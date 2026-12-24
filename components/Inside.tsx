@@ -18,6 +18,7 @@ import { josa, pickedText, returnLetter, sourceText } from "@/lib/words";
 import { useCanShare, useMedia, useSaved, writeSaved } from "./browser";
 import s from "./inside.module.css";
 import { OutLink, TopicMark } from "./Marks";
+import { Q } from "./Q";
 
 interface Props {
   box: Box;
@@ -76,11 +77,11 @@ export const Inside = ({ box, goods, checks, ai, quiet, view, day, today, week, 
 
 const LawSlip = () => (
   <section className={s.law}>
-    <h2>법에도 ‘다만’이 있습니다. 이번 것은 산 사람 편입니다.</h2>
+    <h2>법에도 <Q>‘다만’이</Q> 있습니다. 이번 것은 산 사람 편입니다.</h2>
     <blockquote cite={LAW.openIsFine.url}>“{LAW.openIsFine.text}”</blockquote>
     <Basis laws={[LAW.openIsFine]} />
     <p className={s.fine}>{BIG.fine}</p>
-    <p>물건이 상하면 반품이 막히지만, 속을 보려고 포장을 뜯은 것은 빼 준다는 뜻입니다. ‘뜯으면 반품 불가’라고 적혀 있어도, 이 법보다 불리한 약속은 효력이 없습니다.</p>
+    <p>물건이 상하면 반품이 막히지만, 속을 보려고 포장을 뜯은 것은 빼 준다는 뜻입니다. ‘뜯으면 반품 <Q>불가’라고</Q> 적혀 있어도, 이 법보다 불리한 약속은 효력이 없습니다.</p>
     <p>막히는 것은 써서 값어치가 뚝 떨어졌을 때입니다. 그러니 뜯어서 보고, 켜기 전에 정하세요.</p>
     <p className={s.small}>온라인이나 전화로 산 물건 이야기입니다. 매장에서 산 것과 개인에게 산 중고는 이 법의 반품 대상이 아닙니다.</p>
     <Basis laws={[LAW.used, LAW.noDeal]} />
@@ -135,7 +136,7 @@ const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today:
       ) : (
         again <= due.day && (
           <p>
-            그 전에 {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 ‘다만’이 나오면 <Link href="/my" className={s.whole}>내 상자</Link>에 붙습니다.
+            그 전에 {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 <Q>‘다만’이</Q> 나오면 <Link href="/my" className="whole">내 상자</Link>에 붙습니다.
           </p>
         )
       )}
@@ -185,7 +186,7 @@ const Said = ({ view, ai, quiet }: { view: View; ai: AiId | null; quiet: Quiet |
   return (
     <section className={s.said}>
       <h2>{rows.length > 0 ? `붙어 있던 말 ${rows.length}가지` : "붙어 있던 빈칸"}</h2>
-      {quiet && <p className={s.quiet}>이 제품은 {pickedText(quiet)} 권하면서 ‘다만’이 한 번도 없었습니다.{rows.length > 0 && " 아래는 제품을 가리지 않고 한 말입니다."}</p>}
+      {quiet && <p className={s.quiet}>이 제품은 {pickedText(quiet)} 권하면서 <Q>‘다만’이</Q> 한 번도 없었습니다.{rows.length > 0 && " 아래는 제품을 가리지 않고 한 말입니다."}</p>}
       <ul>
         {rows.map(({ daman, heard }) => (
           <li key={daman.id}>
@@ -292,7 +293,7 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
       )}
       {decided === "keep" && (
         <div className={s.after}>
-          <p>좋습니다. 이 상자는 내 상자에 두었습니다. 마감 전까지 새 ‘다만’이 나오면 거기에 붙습니다.</p>
+          <p>좋습니다. 이 상자는 내 상자에 두었습니다. 마감 전까지 새 <Q>‘다만’이</Q> 나오면 거기에 붙습니다.</p>
           <p className={s.row}>
             <button type="button" className={s.ink} onClick={send}>
               같은 걸 산 사람에게 보내기

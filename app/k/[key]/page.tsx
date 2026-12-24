@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TopicMark } from "@/components/Marks";
+import { Q } from "@/components/Q";
 import { Shell } from "@/components/Shell";
 import s from "@/components/pages.module.css";
 import { AI, type AiId } from "@/lib/daman/ai";
@@ -53,9 +54,13 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <h1 className={s.name}>{goods.name}</h1>
       <p className={s.lede}>
-        {mine.length > 0
-          ? `AI가 권한 ${goods.name} 가운데 ‘다만’이 붙은 제품입니다. 온 것을 고르세요.`
-          : `AI들이 ${josa(goods.name, "을", "를")} 권하면서 한 말입니다. 제품 이름을 분명히 댄 답이 없어, 물건 전체에 붙은 말만 모았습니다.`}
+        {mine.length > 0 ? (
+          <>
+            AI가 권한 {goods.name} 가운데 <Q>‘다만’이</Q> 붙은 제품입니다. 온 것을 고르세요.
+          </>
+        ) : (
+          `AI들이 ${josa(goods.name, "을", "를")} 권하면서 한 말입니다. 제품 이름을 분명히 댄 답이 없어, 물건 전체에 붙은 말만 모았습니다.`
+        )}
       </p>
 
       {mine.length > 0 && (
@@ -86,7 +91,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
         <section className={`${s.part} ${s.split}`}>
           <div>
             <h2>‘다만’ 칸이 빈 제품</h2>
-            <p>세 번 이상 권해졌는데 ‘다만’이 한 번도 없던 것입니다. 흠이 없다는 뜻은 아닙니다.</p>
+            <p>세 번 이상 권해졌는데 <Q>‘다만’이</Q> 한 번도 없던 것입니다. 흠이 없다는 뜻은 아닙니다.</p>
           </div>
           <ul className={s.quiet}>
             {quiet.map((b) => (

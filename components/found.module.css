@@ -76,9 +76,6 @@
   word-break: keep-all;
   text-wrap: balance;
 }
-.words h2 span {
-  white-space: nowrap;
-}
 .words em {
   color: #a5170d;
   font-family: var(--font-big);

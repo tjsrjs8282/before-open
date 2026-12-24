@@ -161,11 +161,6 @@
   text-decoration-thickness: 7px;
 }
 
-/* 두 낱말짜리 링크가 줄 끝에서 갈라지지 않게 */
-.whole {
-  white-space: nowrap;
-}
-
 .box .row {
   display: flex;
   flex-wrap: wrap;

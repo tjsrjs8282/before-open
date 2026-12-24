@@ -99,6 +99,38 @@ test("내용이 짧아도 발은 화면 맨 아래에 있고, 속의 띠는 아�
   expect(Math.abs(bar.x - slip.x)).toBeLessThanOrEqual(1);
 });
 
+test("닫는 따옴표와 뒤에 붙은 토씨가 다른 줄로 갈라지지 않는다", async ({ page }) => {
+  await on(page, "2026-12-25");
+  const split = () =>
+    page.evaluate(() => {
+      const out: string[] = [];
+      const range = document.createRange();
+      const top = (n: Node, i: number) => {
+        range.setStart(n, i);
+        range.setEnd(n, i + 1);
+        return range.getBoundingClientRect();
+      };
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
+        if (!n.parentElement?.offsetParent) continue;
+        for (const m of n.data.matchAll(/[’”](?=[가-힣])/g)) {
+          const quote = top(n, m.index);
+          if (quote.height > 0 && top(n, m.index + 1).top > quote.top + quote.height / 2) out.push(n.data.slice(Math.max(0, m.index - 10), m.index + 8));
+        }
+      }
+      return out;
+    });
+  for (const width of [320, 344, 360, 375, 390, 430, 540, 768, 820, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/k", "/how", "/"]) {
+      await page.goto(path);
+      expect(await split(), `${path} ${width}`).toEqual([]);
+    }
+    await cut(page);
+    expect(await split(), `속 ${width}`).toEqual([]);
+  }
+});
+
 test("스티커의 말이 칸 밖으로 넘치지 않는다", async ({ page }) => {
   await on(page, "2026-12-24");
   const boxes = await page.request.get("/data/index.json").then((r) => r.json() as Promise<{ boxes: { s: string }[] }>);

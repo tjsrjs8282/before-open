@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Q } from "@/components/Q";
 import { Shell } from "@/components/Shell";
 import s from "@/components/pages.module.css";
 import { GOODS, GROUPS, type GroupId } from "@/lib/goods";
@@ -19,7 +20,7 @@ const List = () => {
   return (
     <Shell here="list">
       <h1 className={s.name}>어떤 물건이 왔나요?</h1>
-      <p className={s.lede}>온 물건을 고르면, AI들이 그 제품을 권하면서 붙인 ‘다만’이 나옵니다.</p>
+      <p className={s.lede}>온 물건을 고르면, AI들이 그 제품을 권하면서 붙인 <Q>‘다만’이</Q> 나옵니다.</p>
       <div className={s.shelf}>
         {(Object.entries(GROUPS) as [GroupId, string][]).map(([id, name]) => {
           const goods = GOODS.filter((g) => g.group === id && kinds.has(g.key));
