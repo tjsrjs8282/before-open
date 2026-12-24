@@ -31,10 +31,11 @@ export const Shell = ({ children, here }: { children: ReactNode; here?: "list" |
   </div>
 );
 
-export const Foot = () => {
+/** wide: 상자 화면 밑에 놓일 때 — 넓은 화면에서 상자와 왼쪽 줄을 맞춘다 */
+export const Foot = ({ wide = false }: { wide?: boolean }) => {
   const { kinds, facts } = store();
   return (
-    <footer className={s.foot}>
+    <footer className={s.foot} data-wide={wide}>
       <div className={s.footIn}>
         <h2>다른 물건도 봅니다</h2>
         <ul>

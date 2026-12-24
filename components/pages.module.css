@@ -22,7 +22,10 @@
   font-weight: 800;
 }
 
+/* 내용이 짧아도 발은 화면 맨 아래에 */
 .shell {
+  display: flex;
+  flex-direction: column;
   min-height: calc(100svh - var(--band, 0px));
   background: var(--kraft) url(/kraft.webp) 0 0 / 384px;
 }
@@ -30,6 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
   padding: max(4px, env(safe-area-inset-top)) 16px 0;
@@ -68,6 +72,8 @@
 }
 
 .main {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
   padding: 18px 16px 72px;
@@ -488,4 +494,11 @@
 }
 .quiet span {
   font-size: 14px;
+}
+
+@media (min-width: 1180px) {
+  .foot[data-wide="true"] .footIn {
+    max-width: none;
+    padding-inline: max(44px, calc((100vw - 1440px) / 2));
+  }
 }

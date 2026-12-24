@@ -161,6 +161,11 @@
   text-decoration-thickness: 7px;
 }
 
+/* 두 낱말짜리 링크가 줄 끝에서 갈라지지 않게 */
+.whole {
+  white-space: nowrap;
+}
+
 .box .row {
   display: flex;
   flex-wrap: wrap;
@@ -304,8 +309,9 @@
   padding: 10px 6px;
   border: 0;
   font-family: var(--font-big);
-  font-size: clamp(24px, 7.400vw, 32px);
-  letter-spacing: 0;
+  /* 획이 굵은 글꼴이라 작거나 붙으면 ‘돌려’가 뭉친다 */
+  font-size: clamp(25px, 8.200vw, 36px);
+  letter-spacing: 0.03em;
   box-shadow: 0 2px 4px rgb(50 25 5 / 0.45);
 }
 .two [data-to="back"] {
@@ -343,6 +349,7 @@
   color: var(--ink);
   font: 600 16px / 1.6 var(--font-body);
   letter-spacing: -0.02em;
+  word-break: keep-all;
   resize: vertical;
   field-sizing: content;
 }
@@ -353,6 +360,10 @@
 }
 
 @media (min-width: 960px) {
+  /* 아래 두 칸과 양 끝을 맞춘다 */
+  .top {
+    padding-inline: max(40px, calc((100% - 1100px) / 2));
+  }
   .floor {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

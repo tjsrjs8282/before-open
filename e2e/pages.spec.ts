@@ -61,6 +61,16 @@ test("물건 목록 → 물건 → 상자", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("예시하우스 허리 T80");
 });
 
+test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async ({ page }) => {
+  await page.goto("/");
+  const found = page.getByRole("region", { name: /AI가 제품을 권한 203번 가운데 135번은 ‘다만’이 한마디도 없었습니다/ });
+  await expect(found.getByRole("img", { name: "스티커 열 장 가운데 7장이 빈칸" })).toBeVisible();
+  await expect(found).toContainText("열 번에 일곱 번꼴입니다. 2026.12.06부터 2026.12.20까지 잰 AI 6곳의 답 170개에서 셌습니다.");
+  await expect(found.getByRole("link", { name: "출처: GenRank.com" })).toHaveAttribute("href", "https://www.genrank.com");
+  await found.getByRole("link", { name: "무엇을 어떻게 셌나" }).click();
+  await expect(page).toHaveURL("/how");
+});
+
 test("없는 주소는 목록으로 이어 준다", async ({ page }) => {
   const res = await page.goto("/b/no-such-box");
   expect(res!.status()).toBe(404);

@@ -29,6 +29,10 @@ export const bandText = (seen: Seen, ai: AiId | null, picked: number): string =>
 /** 누가 몇 번 권했나 — '3곳이 12번' · 'ChatGPT가 4번' */
 export const pickedText = ({ ais, times }: Quiet): string => `${ais.length === 1 ? `${AI[ais[0]!].name}${AI[ais[0]!].subject}` : `${ais.length}곳이`} ${times}번`;
 
+const TIMES = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"] as const;
+/** 열 번에 몇 번꼴인가 — 말로 */
+export const inTen = (n: number): string => (n <= 0 ? "열 번에 한 번도 안 되는 꼴" : n >= 10 ? "거의 매번" : `열 번에 ${TIMES[n]} 번꼴`);
+
 export const sourceText = (ai: AiId, week: Day): string => `${AI[ai].name}, ${monthDay(week)} 답`;
 
 /** 판매자에게 보낼 글 — 법이 정한 말만 적고 까닭을 지어내지 않는다 */

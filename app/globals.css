@@ -64,6 +64,11 @@ a svg {
   outline: 3px solid var(--black);
   outline-offset: 2px;
 }
+/* 베껴 둔 겉면 — 스티커가 내려앉는 움직임이 처음부터 다시 돌면 뜯는 순간에 깜빡인다 */
+[data-still] * {
+  animation: none !important;
+  transition: none !important;
+}
 .skip {
   position: absolute;
   left: -9999px;

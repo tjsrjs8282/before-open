@@ -2,12 +2,17 @@ import { describe, expect, it } from "vitest";
 import type { Daman, Seen } from "@/lib/daman/box";
 import { calendar, foldLine } from "@/lib/ics";
 import { dropSaved, parseSaved, putSaved, type SavedBox } from "@/lib/saved";
-import { bandText, josa, pickedText, returnLetter } from "@/lib/words";
+import { bandText, inTen, josa, pickedText, returnLetter } from "@/lib/words";
 
 const daman: Daman = { id: "noise", topic: "noise", lead: { ai: "gemini", week: "2026-12-20", q: "q", quote: "소음이 큽니다." }, others: [], said: { gemini: ["2026-12-20"] }, first: "2026-12-20" };
 const seen = (heard: Seen["heard"], said = 0): Seen => ({ daman, heard, said });
 
 describe("문장", () => {
+  it("몇 번꼴인지 말로 적는다", () => {
+    expect([1, 4, 7, 9].map(inTen)).toEqual(["열 번에 한 번꼴", "열 번에 네 번꼴", "열 번에 일곱 번꼴", "열 번에 아홉 번꼴"]);
+    expect([inTen(0), inTen(10)]).toEqual(["열 번에 한 번도 안 되는 꼴", "거의 매번"]);
+  });
+
   it("띠에는 물어본 AI 가 그 말을 했는지만 적는다", () => {
     expect(bandText(seen("never"), "chatgpt", 3)).toBe("ChatGPT가 3번 권하면서 안 한 말");
     expect(bandText(seen("never"), "naver-briefing", 1)).toBe("네이버 AI 브리핑이 권하면서 안 한 말");

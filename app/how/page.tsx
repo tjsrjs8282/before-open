@@ -44,7 +44,7 @@ const How = () => {
         </section>
         <section>
           <p className={s.fact}>
-            같은 주에 두 곳 넘게 권한 제품 {n(facts.shared)}개 가운데 <em>{n(facts.split)}</em>개는, 누구는 ‘다만’을 말하고 누구는 말하지 않았습니다.
+            같은 질문에 두 곳 이상이 같은 제품을 권한 {n(facts.shared)}번 가운데 <em>{n(facts.split)}</em>번은, 누구는 ‘다만’을 말하고 누구는 말하지 않았습니다.
           </p>
           <p className={s.why}>그래서 어디에 물었느냐에 따라 듣는 말이 달라집니다. {share(facts.split, facts.shared)}%입니다.</p>
         </section>
@@ -53,7 +53,7 @@ const How = () => {
             <p className={s.fact}>
               한 곳에만 물으면 평균 <em>{facts.topics.one.toFixed(1)}</em>가지, 모두 모으면 <em>{facts.topics.all.toFixed(1)}</em>가지를 듣습니다.
             </p>
-            <p className={s.why}>두 곳 넘게 권했고 ‘다만’이 하나라도 있는 제품 {n(facts.topics.boxes)}개의 평균입니다.</p>
+            <p className={s.why}>두 곳 이상이 권했고 ‘다만’이 하나라도 있는 제품 {n(facts.topics.boxes)}개의 평균입니다.</p>
           </section>
         )}
       </div>

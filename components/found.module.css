@@ -1,0 +1,140 @@
+/* 상자 앞면. 윗면보다 조금 어둡고, 모서리에서 그늘이 진다. */
+
+.face {
+  background:
+    linear-gradient(rgb(50 26 6 / 0.5), rgb(50 26 6 / 0.12) 10px, rgb(50 26 6 / 0) 70px),
+    linear-gradient(90deg, rgb(80 46 14 / 0.26), transparent 5%, transparent 95%, rgb(80 46 14 / 0.26)),
+    linear-gradient(rgb(110 66 20 / 0.14), rgb(110 66 20 / 0.14)),
+    var(--kraft) url(/kraft.webp) 0 0 / 384px;
+}
+.in {
+  padding: 40px 16px 46px;
+}
+
+/* 열 장 — 말이 적힌 것과 빈 것 */
+.ten {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px 8px;
+  max-width: 440px;
+}
+.ten span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 7 / 5;
+  background:
+    linear-gradient(rgb(43 29 18 / 0.3) 0 0) 50% 42% / 64% 2px no-repeat,
+    linear-gradient(rgb(43 29 18 / 0.3) 0 0) 50% 66% / 64% 2px no-repeat,
+    #fdfcf8;
+  box-shadow: 0 1px 0 rgb(60 35 10 / 0.45), 0 3px 6px rgb(60 35 10 / 0.28);
+}
+.ten span[data-said="true"] {
+  background: var(--tone);
+  color: var(--text);
+  font-family: var(--font-big);
+  font-size: clamp(16px, 5.100vw, 24px);
+  line-height: 1;
+}
+.ten span:nth-child(3n + 1) {
+  rotate: -2.4deg;
+}
+.ten span:nth-child(3n + 2) {
+  rotate: 1.6deg;
+}
+.ten span:nth-child(3n) {
+  rotate: -0.8deg;
+}
+.ten span:nth-child(4n + 1) {
+  --tone: #cf2418;
+  --text: #fff;
+  border-radius: 10px;
+}
+.ten span:nth-child(4n + 2) {
+  --tone: #ffce1b;
+  --text: var(--black);
+  border-radius: 6px;
+}
+.ten span:nth-child(4n + 3) {
+  --tone: #1a1611;
+  --text: #ffce1b;
+}
+.ten span:nth-child(4n) {
+  --tone: #ff7a1f;
+  --text: var(--black);
+}
+
+.words {
+  margin-top: 26px;
+}
+.words h2 {
+  max-width: 17em;
+  margin: 0;
+  font-size: clamp(23px, 6.300vw, 40px);
+  font-weight: 800;
+  line-height: 1.36;
+  letter-spacing: -0.05em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.words h2 span {
+  white-space: nowrap;
+}
+.words em {
+  color: #a5170d;
+  font-family: var(--font-big);
+  font-size: 1.28em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.words p {
+  max-width: 34em;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.62;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+.words .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 8px;
+}
+.links a {
+  padding: 6px 0;
+  color: inherit;
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 720px) {
+  .in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+    align-items: center;
+    gap: 40px;
+    padding-block: 60px 66px;
+  }
+  .words {
+    order: -1;
+    margin: 0;
+  }
+  .words h2 {
+    font-size: clamp(26px, 3vw, 42px);
+  }
+}
+@media (min-width: 1180px) {
+  .in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 80px;
+    padding-inline: max(44px, calc((100vw - 1440px) / 2));
+  }
+  .ten {
+    gap: 16px 14px;
+    max-width: none;
+  }
+  .ten span[data-said="true"] {
+    font-size: 31px;
+  }
+}

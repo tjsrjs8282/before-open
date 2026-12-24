@@ -16,6 +16,7 @@ export const openFlaps = async (lid: HTMLElement, seam: HTMLElement, reveal: () 
   const stage = document.createElement("div");
   stage.inert = true;
   stage.setAttribute("aria-hidden", "true");
+  stage.dataset.still = "";
   stage.style.cssText = "position:fixed;inset:0;z-index:60;overflow:hidden;perspective:1700px;pointer-events:none";
   stage.style.perspectiveOrigin = `50% ${box.top + y}px`;
 

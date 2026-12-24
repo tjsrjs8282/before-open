@@ -135,7 +135,7 @@ const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today:
       ) : (
         again <= due.day && (
           <p>
-            그 전에 {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 ‘다만’이 나오면 <Link href="/my">내 상자</Link>에 붙습니다.
+            그 전에 {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 ‘다만’이 나오면 <Link href="/my" className={s.whole}>내 상자</Link>에 붙습니다.
           </p>
         )
       )}

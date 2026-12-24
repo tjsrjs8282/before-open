@@ -27,9 +27,9 @@ export interface Facts {
   picks: number;
   /** 그 가운데 같은 답 안에서 그 제품의 '다만'을 말한 횟수 */
   withBut: number;
-  /** 같은 주 같은 질문에서 두 곳 이상이 권한 제품 수 */
+  /** 같은 주 같은 질문에 두 곳 이상이 같은 제품을 권한 횟수 — 제품 수가 아니다. 주가 바뀌면 또 센다 */
   shared: number;
-  /** 그 가운데 누군가는 '다만'을 말하고 누군가는 말하지 않은 수 */
+  /** 그 가운데 누군가는 '다만'을 말하고 누군가는 말하지 않은 횟수 */
   split: number;
   /** 두 곳 이상이 권한 제품에서, 모두 모으면 몇 가지이고 한 곳에서는 평균 몇 가지를 듣나 */
   topics: { all: number; one: number; boxes: number };

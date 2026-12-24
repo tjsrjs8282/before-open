@@ -73,7 +73,7 @@ const BoxPage = async ({ params }: PageProps<"/b/[slug]">) => {
     <>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <Parcel key={box.slug} {...parcelOf(box)} />
-      <Foot />
+      <Foot wide />
     </>
   );
 };

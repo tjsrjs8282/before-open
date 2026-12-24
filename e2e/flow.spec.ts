@@ -71,6 +71,25 @@ test("칼을 끝까지 밀면 열린다. 가르다 만 테이프는 그대로 �
   await expect(inside(page)).toBeVisible();
 });
 
+test("뚜껑이 열리는 첫 순간에도 남은 스티커가 그대로 붙어 있다", async ({ page }) => {
+  await page.goto("/");
+  await settle(page);
+  // 베껴 둔 겉면이 붙는 바로 그때의 모습을 적어 둔다
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    new MutationObserver(() => {
+      const copy = document.querySelector("body > div[inert]");
+      if (!copy || seen.length > 0) return;
+      for (const el of copy.querySelectorAll("[data-sticker]")) seen.push(getComputedStyle(el.parentElement!).opacity);
+    }).observe(document.body, { childList: true });
+  });
+  await cut(page);
+  const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+  expect(seen.length).toBeGreaterThan(0);
+  expect(new Set(seen)).toEqual(new Set(["1"]));
+});
+
 test("속에는 법과 마감이 있고, 뒤로 가기는 상자를 닫는다", async ({ page }) => {
   await page.goto("/");
   await cut(page);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Found } from "@/components/Found";
 import { Parcel } from "@/components/Parcel";
 import { Foot } from "@/components/Shell";
 import { loudBoxes, parcelOf } from "@/lib/page-data";
@@ -23,7 +24,8 @@ const Home = () => {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <Parcel {...parcelOf(box, facts.lead?.slug === box.slug ? facts.lead.ai : undefined)} home />
-      <Foot />
+      <Found />
+      <Foot wide />
     </>
   );
 };

@@ -87,6 +87,18 @@ test("넓은 화면에서 스티커가 서로의 말을 가리지 않는다", as
   }
 });
 
+test("내용이 짧아도 발은 화면 맨 아래에 있고, 속의 띠는 아래 칸과 양 끝이 맞는다", async ({ page }) => {
+  await on(page, "2026-12-24");
+  await page.setViewportSize({ width: 1920, height: 1400 });
+  await page.goto("/my");
+  const foot = (await page.locator("footer").boundingBox())!;
+  expect(Math.round(foot.y + foot.height)).toBe(1400);
+  await page.goto("/");
+  await cut(page);
+  const [bar, slip] = [(await inside(page).getByText("견본전자 클린봇 R10 Ultra").first().boundingBox())!, (await page.getByRole("heading", { name: "돌려보낼 수 있는 마지막 날" }).boundingBox())!];
+  expect(Math.abs(bar.x - slip.x)).toBeLessThanOrEqual(1);
+});
+
 test("스티커의 말이 칸 밖으로 넘치지 않는다", async ({ page }) => {
   await on(page, "2026-12-24");
   const boxes = await page.request.get("/data/index.json").then((r) => r.json() as Promise<{ boxes: { s: string }[] }>);
