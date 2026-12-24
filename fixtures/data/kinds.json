@@ -1,0 +1,348 @@
+[
+ {
+  "key": "robot-vacuum",
+  "questions": [
+   {
+    "slug": "home-vacuums-best-robot-vacuum",
+    "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘"
+   }
+  ],
+  "damans": [
+   {
+    "id": "fit-sill",
+    "topic": "fit",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "로봇청소기는 문턱이 2cm를 넘으면 넘지 못할 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-13",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   }
+  ],
+  "checks": [
+   {
+    "ai": "naver-briefing",
+    "week": "2026-12-20",
+    "q": "home-vacuums-best-robot-vacuum",
+    "quote": "걸레 세제와 먼지봉투 값이 한 해에 얼마인지 살펴보세요."
+   },
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-vacuums-best-robot-vacuum",
+    "quote": "구매 전에는 문턱 높이와 도크를 둘 자리를 꼭 확인하세요."
+   },
+   {
+    "ai": "naver-briefing",
+    "week": "2026-12-20",
+    "q": "home-vacuums-best-robot-vacuum",
+    "quote": "급배수형은 싱크대 배관에 연결할 수 있는지 미리 점검하세요."
+   }
+  ],
+  "boxes": [
+   "sample-견본전자-클린봇-r10-ultra",
+   "sample-모형기술-닦이-m3",
+   "sample-보기가전-스윕-s7-max"
+  ],
+  "quiet": [
+   "sample-가나다-구석봇-c5"
+  ]
+ },
+ {
+  "key": "stick-vacuum",
+  "questions": [
+   {
+    "slug": "home-vacuums-best-cordless-stick",
+    "text": "흡입력 좋은 무선청소기 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-vacuums-best-cordless-stick",
+    "quote": "배터리를 따로 살 수 있는지, 값은 얼마인지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-보기가전-스톰-v7",
+   "sample-예시하우스-에어로-a2"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "earphones",
+  "questions": [
+   {
+    "slug": "electronics-audio-best-general",
+    "text": "무선 이어폰 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "electronics-audio-best-general",
+    "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-견본전자-버즈-라이트-2",
+   "sample-모형기술-이어-x5-pro"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "headphones",
+  "questions": [
+   {
+    "slug": "noise-cancelling-headphones-available-ko",
+    "text": "가장 좋은 노이즈 캔슬링 헤드폰은?"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "noise-cancelling-headphones-available-ko",
+    "quote": "안경을 쓴다면 안경다리가 눌리지 않는지 살펴보세요."
+   }
+  ],
+  "boxes": [
+   "sample-예시하우스-콰이어트-q900"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "laptop",
+  "questions": [
+   {
+    "slug": "electronics-computers-best-general",
+    "text": "대학생 노트북 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "electronics-computers-best-general",
+    "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-견본전자-북-14-air",
+   "sample-보기가전-게임북-g16"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "monitor",
+  "questions": [
+   {
+    "slug": "electronics-tvs-best-general-3",
+    "text": "가성비 좋은 사무용 모니터 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "electronics-tvs-best-general-3",
+    "quote": "책상 깊이가 60cm는 되는지 재 보세요."
+   }
+  ],
+  "boxes": [
+   "sample-가나다-뷰-27q"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "office-chair",
+  "questions": [
+   {
+    "slug": "home-furniture-best-office-chair",
+    "text": "허리에 좋은 사무용 의자 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "naver-briefing",
+    "week": "2026-12-20",
+    "q": "home-furniture-best-office-chair",
+    "quote": "바퀴가 마루에 자국을 남기지 않는지 살펴보세요."
+   },
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-furniture-best-office-chair",
+    "quote": "키와 체중에 맞는 크기인지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "air-fryer",
+  "questions": [
+   {
+    "slug": "home-appliances-small-best-air-fryer",
+    "text": "대용량 에어프라이어 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-appliances-small-best-air-fryer",
+    "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-보기가전-오븐프라이-12l"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "coffee-machine",
+  "questions": [
+   {
+    "slug": "home-coffee-machines-best-fully-automatic",
+    "text": "관리 쉬운 전자동 커피머신 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-coffee-machines-best-fully-automatic",
+    "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-모형기술-바리스타-e3"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "power-bank",
+  "questions": [
+   {
+    "slug": "power-banks-ko",
+    "text": "가장 좋은 보조배터리는?"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "power-banks-ko",
+    "quote": "비행기에 실을 수 있는 100Wh 이하인지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-가나다-파워-20k"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "keyboard",
+  "questions": [
+   {
+    "slug": "electronics-peripherals-best-general-2",
+    "text": "기계식 키보드 입문용 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [],
+  "boxes": [
+   "sample-견본전자-타건-k87"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "projector",
+  "questions": [
+   {
+    "slug": "electronics-projectors-best-general",
+    "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "electronics-projectors-best-general",
+    "quote": "벽까지 거리가 얼마나 되는지 재 보세요."
+   }
+  ],
+  "boxes": [
+   "sample-보기가전-시네마-미니-2"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "dehumidifier",
+  "questions": [
+   {
+    "slug": "home-air-best-humidity",
+    "text": "제습기 어디 브랜드가 좋아?"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-air-best-humidity",
+    "quote": "물통을 비우러 가는 길이 멀지 않은지 살펴보세요."
+   }
+  ],
+  "boxes": [
+   "sample-모형기술-보송-d16"
+  ],
+  "quiet": []
+ },
+ {
+  "key": "frying-pan",
+  "questions": [
+   {
+    "slug": "home-cookware-best-frying-pan-2",
+    "text": "코팅 오래가는 프라이팬 추천해 줘"
+   }
+  ],
+  "damans": [],
+  "checks": [
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-cookware-best-frying-pan-2",
+    "quote": "인덕션에서 쓸 수 있는지 확인하세요."
+   }
+  ],
+  "boxes": [
+   "sample-예시하우스-단단팬-28"
+  ],
+  "quiet": []
+ }
+]

@@ -1,0 +1,111 @@
+// 상자 하나 = 제품 하나. 화면과 스크립트가 같이 쓴다.
+
+import type { Day } from "../dates.ts";
+import { AI_IDS, type AiId } from "./ai.ts";
+import type { TopicId } from "./topics.ts";
+
+/** AI 가 한 말 하나 — 언제 어느 질문에서 했는지까지 */
+export interface Saying {
+  ai: AiId;
+  week: Day;
+  /** GenRank.com 질문 */
+  q: string;
+  quote: string;
+  cut?: true;
+}
+
+export interface Daman {
+  id: string;
+  topic: TopicId;
+  /** 스티커에 찍을 말 */
+  lead: Saying;
+  /** 같은 이야기를 한 다른 답 — AI 마다 가장 새것 하나 */
+  others: Saying[];
+  /** 이 말을 한 주: AI → 주 목록(새것부터) */
+  said: Partial<Record<AiId, Day[]>>;
+  /** 처음 나온 주 */
+  first: Day;
+}
+
+export interface Box {
+  slug: string;
+  name: string;
+  /** 물건 갈래 */
+  goods: string;
+  questions: string[];
+  /** AI 가 이 제품을 권한 주(새것부터) */
+  picked: Partial<Record<AiId, Day[]>>;
+  damans: Daman[];
+  checks: Saying[];
+}
+
+export type Heard = "never" | "sometimes" | "always";
+
+export interface Seen {
+  daman: Daman;
+  heard: Heard;
+  /** 그 AI 가 이 말을 한 주의 수 */
+  said: number;
+}
+
+export interface View {
+  /** 그 AI 가 이 제품을 권한 주의 수 — 0 이면 잰 주에는 권한 적이 없다 */
+  picked: number;
+  /** 스티커로 붙일 것: 한 번도 안 한 말 → 했다 안 했다 한 말 */
+  stickers: Seen[];
+  /** 그 AI 가 권할 때마다 한 말 */
+  heard: Seen[];
+}
+
+const sayers = (d: Daman): number => Object.keys(d.said).length;
+
+/** 상자를 뜯은 뒤에 처음 나온 말인가 — since 는 뜯을 때 가장 새로 잰 주 */
+export const isNew = (daman: Daman, since: Day | null): boolean => since !== null && daman.first > since;
+
+/** 그 AI 에게 물어본 사람에게 이 상자가 어떻게 보이나 — ai 가 null 이면 어디서 물었는지 모른다. 뜯은 뒤에 새로 나온 말은 맨 앞에 */
+export const viewFor = (box: Box, ai: AiId | null, since: Day | null = null): View => {
+  const picked = ai ? (box.picked[ai]?.length ?? 0) : 0;
+  const all: Seen[] = box.damans.map((daman) => {
+    const said = ai ? (daman.said[ai]?.length ?? 0) : 0;
+    const heard: Heard = said === 0 ? "never" : said >= picked ? "always" : "sometimes";
+    return { daman, heard, said };
+  });
+  const order: Record<Heard, number> = { never: 0, sometimes: 1, always: 2 };
+  const sorted = all
+    .map((seen, i) => ({ seen, i }))
+    .sort((a, b) => Number(isNew(b.seen.daman, since)) - Number(isNew(a.seen.daman, since)) || order[a.seen.heard] - order[b.seen.heard] || sayers(b.seen.daman) - sayers(a.seen.daman) || a.i - b.i)
+    .map((x) => x.seen);
+  return { picked, stickers: sorted.filter((s) => s.heard !== "always"), heard: sorted.filter((s) => s.heard === "always") };
+};
+
+/** 이 상자를 처음 열었을 때 골라 둘 AI — 권하면서 가장 말을 아낀 곳 */
+export const quietest = (box: Box): AiId | null => {
+  let best: { ai: AiId; score: number } | null = null;
+  for (const ai of AI_IDS) {
+    const view = viewFor(box, ai);
+    if (view.picked === 0) continue;
+    const never = view.stickers.filter((s) => s.heard === "never").length;
+    const score = never * 10 + Math.min(view.picked, 5);
+    if (!best || score > best.score) best = { ai, score };
+  }
+  return best?.ai ?? null;
+};
+
+/** 이 제품을 권한 횟수 — AI 하나가 한 주에 한 번 */
+export const timesOf = (box: Pick<Box, "picked">): number => Object.values(box.picked).reduce((n, weeks) => n + weeks.length, 0);
+
+/** 권하기만 하고 아무도 '다만'을 적지 않은 제품 — 누가 몇 번 권했나 */
+export interface Quiet {
+  ais: AiId[];
+  times: number;
+}
+export const quietOf = (box: Box): Quiet | null => {
+  const times = timesOf(box);
+  return box.damans.length > 0 || times === 0 ? null : { ais: AI_IDS.filter((ai) => box.picked[ai]), times };
+};
+
+/** 가장 새로 잰 주 */
+export const lastWeek = (box: Box): Day => {
+  const weeks = Object.values(box.picked).flat();
+  return weeks.reduce((a, b) => (a > b ? a : b), weeks[0] ?? "");
+};

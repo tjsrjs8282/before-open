@@ -1,0 +1,1516 @@
+[
+ {
+  "slug": "sample-가나다-구석봇-c5",
+  "name": "가나다 구석봇 C5",
+  "goods": "robot-vacuum",
+  "questions": [
+   "home-vacuums-best-robot-vacuum"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-06"
+   ]
+  },
+  "damans": [],
+  "checks": []
+ },
+ {
+  "slug": "sample-가나다-뷰-27q",
+  "name": "가나다 뷰 27Q",
+  "goods": "monitor",
+  "questions": [
+   "electronics-tvs-best-general-3"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "etc-115qoqs",
+    "topic": "etc",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-13",
+     "q": "electronics-tvs-best-general-3",
+     "quote": "스피커가 없어 소리를 들으려면 따로 구매해야 합니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "size-height",
+    "topic": "size",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "electronics-tvs-best-general-3",
+     "quote": "받침대 높이 조절이 되지 않습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-가나다-파워-20k",
+  "name": "가나다 파워 20K",
+  "goods": "power-bank",
+  "questions": [
+   "power-banks-ko"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ]
+  },
+  "damans": [
+   {
+    "id": "heat",
+    "topic": "heat",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "power-banks-ko",
+     "quote": "빠른 충전을 하면 겉면이 뜨거워집니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "weight",
+    "topic": "weight",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-20",
+     "q": "power-banks-ko",
+     "quote": "무게가 480g이라 주머니에 넣고 다니기에는 무겁습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-견본전자-버즈-라이트-2",
+  "name": "견본전자 버즈 라이트 2",
+  "goods": "earphones",
+  "questions": [
+   "electronics-audio-best-general"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "claude": [
+    "2026-12-20"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "perform-quiet",
+    "topic": "perform",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "electronics-audio-best-general",
+     "quote": "노이즈 캔슬링이 약해 비행기에서는 부족합니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-견본전자-북-14-air",
+  "name": "견본전자 북 14 Air",
+  "goods": "laptop",
+  "questions": [
+   "electronics-computers-best-general"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ]
+  },
+  "damans": [
+   {
+    "id": "etc-lgot9w",
+    "topic": "etc",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-13",
+     "q": "electronics-computers-best-general",
+     "quote": "메모리가 메인보드에 붙어 있어 나중에 늘릴 수 없습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-briefing": [
+      "2026-12-13",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "fit-port",
+    "topic": "fit",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "electronics-computers-best-general",
+     "quote": "USB 단자가 두 개뿐이라 마우스와 충전기를 같이 꽂으면 남는 자리가 없습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "perform-bright",
+    "topic": "perform",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-20",
+     "q": "electronics-computers-best-general",
+     "quote": "화면 밝기가 낮아 창가에서는 어둡게 보입니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-견본전자-클린봇-r10-ultra",
+  "name": "견본전자 클린봇 R10 Ultra",
+  "goods": "robot-vacuum",
+  "questions": [
+   "home-vacuums-best-robot-vacuum"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "care-parts",
+    "topic": "care",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "먼지봉투와 전용 세제 같은 소모품 비용이 해마다 듭니다."
+    },
+    "others": [],
+    "said": {
+     "naver-briefing": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "perform-carpet",
+    "topic": "perform",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "카펫 먼지 흡입은 약하다는 시험이 있어 카펫이 많다면 다른 모델을 권합니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "price",
+    "topic": "price",
+    "lead": {
+     "ai": "claude",
+     "week": "2026-12-06",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "초기 가격이 높은 편입니다."
+    },
+    "others": [],
+    "said": {
+     "claude": [
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "size-height",
+    "topic": "size",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "도크 높이가 47cm라 싱크대 아래에는 들어가지 않습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-13",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "noise",
+    "topic": "noise",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "걸레를 말리는 동안 소음이 두 시간 넘게 이어집니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "perform-hair",
+    "topic": "perform",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-13",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "긴 머리카락이 솔에 감겨 한 달에 한 번은 손으로 떼어 내야 합니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-견본전자-타건-k87",
+  "name": "견본전자 타건 K87",
+  "goods": "keyboard",
+  "questions": [
+   "electronics-peripherals-best-general-2"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "noise",
+    "topic": "noise",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "electronics-peripherals-best-general-2",
+     "quote": "청축은 소음이 커서 사무실에서는 쓰기 어렵습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-모형기술-닦이-m3",
+  "name": "모형기술 닦이 M3",
+  "goods": "robot-vacuum",
+  "questions": [
+   "home-vacuums-best-robot-vacuum"
+  ],
+  "picked": {
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ]
+  },
+  "damans": [
+   {
+    "id": "fit-sill",
+    "topic": "fit",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "문턱이 2cm를 넘으면 넘지 못합니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "service",
+    "topic": "service",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "수리를 맡기면 2주 넘게 걸린다는 후기가 있어 A/S는 아쉽습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-20",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "perform-object",
+    "topic": "perform",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-13",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "장애물 인식이 약해 양말이나 전선에 걸릴 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-모형기술-바리스타-e3",
+  "name": "모형기술 바리스타 E3",
+  "goods": "coffee-machine",
+  "questions": [
+   "home-coffee-machines-best-fully-automatic"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ]
+  },
+  "damans": [
+   {
+    "id": "care-wash",
+    "topic": "care",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-coffee-machines-best-fully-automatic",
+     "quote": "우유 관을 쓸 때마다 분해해 씻어야 해 번거롭습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "noise",
+    "topic": "noise",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-coffee-machines-best-fully-automatic",
+     "quote": "원두를 가는 소리가 커서 이른 아침에는 부담스럽습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-모형기술-보송-d16",
+  "name": "모형기술 보송 D16",
+  "goods": "dehumidifier",
+  "questions": [
+   "home-air-best-humidity"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "weight",
+    "topic": "weight",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-air-best-humidity",
+     "quote": "꽉 찬 물통이 무거워 옮기기 힘듭니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "heat",
+    "topic": "heat",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-air-best-humidity",
+     "quote": "뒤로 뜨거운 바람이 나와 여름에는 방 온도가 오릅니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-모형기술-이어-x5-pro",
+  "name": "모형기술 이어 X5 Pro",
+  "goods": "earphones",
+  "questions": [
+   "electronics-audio-best-general"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-tab": [
+    "2026-12-20"
+   ]
+  },
+  "damans": [
+   {
+    "id": "body-fit",
+    "topic": "body",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "electronics-audio-best-general",
+     "quote": "귀가 작은 사람은 오래 끼면 통증이 있을 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20",
+      "2026-12-13",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "fit-phone",
+    "topic": "fit",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-13",
+     "q": "electronics-audio-best-general",
+     "quote": "안드로이드 휴대폰에서는 기능 절반이 되지 않습니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "perform-call",
+    "topic": "perform",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "electronics-audio-best-general",
+     "quote": "바람이 불면 통화 음질이 떨어집니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "power-life",
+    "topic": "power",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-20",
+     "q": "electronics-audio-best-general",
+     "quote": "배터리를 갈 수 없어 2년쯤 지나면 사용 시간이 줄어듭니다."
+    },
+    "others": [],
+    "said": {
+     "naver-briefing": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-보기가전-게임북-g16",
+  "name": "보기가전 게임북 G16",
+  "goods": "laptop",
+  "questions": [
+   "electronics-computers-best-general"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20"
+   ]
+  },
+  "damans": [
+   {
+    "id": "power-life",
+    "topic": "power",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "electronics-computers-best-general",
+     "quote": "배터리가 3시간을 넘기지 못합니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "weight",
+    "topic": "weight",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "electronics-computers-best-general",
+     "quote": "어댑터까지 3.4kg이라 들고 다니기에는 무겁습니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "noise",
+    "topic": "noise",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "electronics-computers-best-general",
+     "quote": "게임을 하면 팬 소음이 큽니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-보기가전-스윕-s7-max",
+  "name": "보기가전 스윕 S7 Max",
+  "goods": "robot-vacuum",
+  "questions": [
+   "home-vacuums-best-robot-vacuum"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ]
+  },
+  "damans": [
+   {
+    "id": "app",
+    "topic": "app",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "앱 한국어가 어색해 구역 설정이 번거롭습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "care-tank",
+    "topic": "care",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-robot-vacuum",
+     "quote": "물통이 작아 집이 넓으면 도중에 물을 채워야 합니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-보기가전-스톰-v7",
+  "name": "보기가전 스톰 V7",
+  "goods": "stick-vacuum",
+  "questions": [
+   "home-vacuums-best-cordless-stick"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20"
+   ]
+  },
+  "damans": [
+   {
+    "id": "power-life",
+    "topic": "power",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-cordless-stick",
+     "quote": "강한 모드에서는 사용 시간이 8분 남짓으로 짧습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "weight",
+    "topic": "weight",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-cordless-stick",
+     "quote": "본체 무게가 2.9kg이라 오래 들면 손목이 아플 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "care-tank",
+    "topic": "care",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-cordless-stick",
+     "quote": "먼지통이 작아 자주 비워야 합니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-보기가전-시네마-미니-2",
+  "name": "보기가전 시네마 미니 2",
+  "goods": "projector",
+  "questions": [
+   "electronics-projectors-best-general"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "perform-bright",
+    "topic": "perform",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "electronics-projectors-best-general",
+     "quote": "밝기가 400안시라 낮에는 커튼을 쳐도 흐릿합니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "noise",
+    "topic": "noise",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "electronics-projectors-best-general",
+     "quote": "팬 소음이 있어 조용한 장면에서는 거슬립니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "fit-15d6ped",
+    "topic": "fit",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-13",
+     "q": "electronics-projectors-best-general",
+     "quote": "일부 영상 앱은 정식으로 지원하지 않습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "power-plug",
+    "topic": "power",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "electronics-projectors-best-general",
+     "quote": "내장 배터리가 없어 콘센트 옆에서만 쓸 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-보기가전-오븐프라이-12l",
+  "name": "보기가전 오븐프라이 12L",
+  "goods": "air-fryer",
+  "questions": [
+   "home-appliances-small-best-air-fryer"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ]
+  },
+  "damans": [
+   {
+    "id": "size-space",
+    "topic": "size",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-06",
+     "q": "home-appliances-small-best-air-fryer",
+     "quote": "크기가 커서 좁은 조리대에는 올리기 어렵습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-briefing": [
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "care-wash",
+    "topic": "care",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-appliances-small-best-air-fryer",
+     "quote": "기름이 유리문 안쪽에 튀어 세척이 번거롭습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "durable-coating",
+    "topic": "durable",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "home-appliances-small-best-air-fryer",
+     "quote": "바닥 망의 코팅이 벗겨진다는 후기가 있습니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-예시하우스-단단팬-28",
+  "name": "예시하우스 단단팬 28",
+  "goods": "frying-pan",
+  "questions": [
+   "home-cookware-best-frying-pan-2"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-tab": [
+    "2026-12-20"
+   ]
+  },
+  "damans": [
+   {
+    "id": "durable-coating",
+    "topic": "durable",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-20",
+     "q": "home-cookware-best-frying-pan-2",
+     "quote": "센 불에 빈 팬을 올리면 코팅 수명이 크게 줄어듭니다."
+    },
+    "others": [],
+    "said": {
+     "naver-briefing": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "weight",
+    "topic": "weight",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-20",
+     "q": "home-cookware-best-frying-pan-2",
+     "quote": "바닥이 두꺼워 한 손으로 들기에는 무겁습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-예시하우스-에어로-a2",
+  "name": "예시하우스 에어로 A2",
+  "goods": "stick-vacuum",
+  "questions": [
+   "home-vacuums-best-cordless-stick"
+  ],
+  "picked": {
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "perform-carpet",
+    "topic": "perform",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-cordless-stick",
+     "quote": "카펫에 박힌 먼지는 잘 빨아들이지 못합니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "fit-mount",
+    "topic": "fit",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-cordless-stick",
+     "quote": "거치대를 벽에 뚫어 설치해야 합니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-예시하우스-콰이어트-q900",
+  "name": "예시하우스 콰이어트 Q900",
+  "goods": "headphones",
+  "questions": [
+   "noise-cancelling-headphones-available-ko"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "body-sweat",
+    "topic": "body",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "noise-cancelling-headphones-available-ko",
+     "quote": "통풍이 되지 않아 오래 쓰기 답답합니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   },
+   {
+    "id": "price",
+    "topic": "price",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-13",
+     "q": "noise-cancelling-headphones-available-ko",
+     "quote": "가격이 높은 편이라 부담이 될 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "size-space",
+    "topic": "size",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "noise-cancelling-headphones-available-ko",
+     "quote": "접히지 않아 가방에서 자리를 많이 차지합니다."
+    },
+    "others": [],
+    "said": {
+     "chatgpt": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
+    "id": "body-ear",
+    "topic": "body",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "noise-cancelling-headphones-available-ko",
+     "quote": "여름에는 귀에 땀이 찹니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20",
+      "2026-12-06"
+     ]
+    },
+    "first": "2026-12-06"
+   }
+  ],
+  "checks": []
+ },
+ {
+  "slug": "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형",
+  "name": "예시하우스 허리 T80 블랙 에디션 헤드레스트 포함형",
+  "goods": "office-chair",
+  "questions": [
+   "home-furniture-best-office-chair"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-briefing": [
+    "2026-12-20",
+    "2026-12-13"
+   ],
+   "claude": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "gemini": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "google-overview": [
+    "2026-12-20",
+    "2026-12-13",
+    "2026-12-06"
+   ],
+   "naver-tab": [
+    "2026-12-20",
+    "2026-12-13"
+   ]
+  },
+  "damans": [
+   {
+    "id": "body-fit",
+    "topic": "body",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-13",
+     "q": "home-furniture-best-office-chair",
+     "quote": "키가 160cm보다 작으면 발이 바닥에 닿지 않을 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
+   },
+   {
+    "id": "body-hard",
+    "topic": "body",
+    "lead": {
+     "ai": "claude",
+     "week": "2026-12-20",
+     "q": "home-furniture-best-office-chair",
+     "quote": "좌판이 단단해 처음 몇 주는 엉덩이가 배길 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "claude": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   }
+  ],
+  "checks": []
+ }
+]

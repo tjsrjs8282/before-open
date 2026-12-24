@@ -1,0 +1,22 @@
+{
+ "sample": true,
+ "weeks": [
+  "2026-12-20",
+  "2026-12-13",
+  "2026-12-06"
+ ],
+ "answers": 170,
+ "picks": 203,
+ "withBut": 68,
+ "shared": 55,
+ "split": 41,
+ "topics": {
+  "all": 2.6842105263157894,
+  "one": 0.6359649122807017,
+  "boxes": 19
+ },
+ "lead": {
+  "slug": "sample-견본전자-클린봇-r10-ultra",
+  "ai": "chatgpt"
+ }
+}
