@@ -2,6 +2,7 @@
   "name": "before-open",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "뜯기 전에 — AI가 권해서 산 물건에, 그 AI가 말하지 않은 '다만'을 붙여 드립니다. 자료 출처: GenRank.com",
   "engines": {

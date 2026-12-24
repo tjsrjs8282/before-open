@@ -114,3 +114,10 @@ GenRank.com API  →  .cache/ (답 전문, 저장소에 올리지 않음)
 - 틀: Next.js 16, React 19
 - 골판지 결은 `scripts/kraft.ts` 가 셈으로 그린 것이고, 그림 표시와 스티커는 이 저장소에서 새로 그렸습니다. 사진 · 음악 · 남의 그림은 없습니다.
 - 설계 · 코드 · 시험 · 글을 Claude Code(Claude Opus 5.6)와 함께 만들었습니다. 앱이 도는 동안에는 AI를 부르지 않습니다.
+
+## 라이선스
+
+코드는 [MIT](LICENSE)입니다. 가져다 고쳐 쓰셔도 됩니다. 두 가지는 MIT에 들지 않습니다.
+
+- 글꼴은 SIL Open Font License 1.1입니다([`app/fonts/OFL.txt`](app/fonts/OFL.txt)).
+- `data/` 의 인용은 AI 서비스들이 한 말이고, 모은 곳은 GenRank.com입니다. 쓰실 때는 [GenRank.com 이용약관](https://www.genrank.com/terms)을 따르고 출처를 적어 주세요. 키는 저마다 따로 받아야 합니다.
