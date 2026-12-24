@@ -9,8 +9,9 @@
 // 버린 말도 무엇에 대한 말이었는지는 near 에 적어 둔다 — 뽑지 못한 것을 '말하지 않았다' 고 하지 않으려고.
 
 import type { Answer, NamedEntity } from "../genrank/types.ts";
-import { badAt, endsWell, isBad, isNoise, type Label, labelOf, type NoteKind, pick, type Picked, turnsBack } from "./pick.ts";
+import { badAt, endsWell, isBad, isNoise, type Label, labelOf, type NoteKind, pick, type Picked, turnsBack, yielded } from "./pick.ts";
 import { type Block, blocksOf, HEAD_WORD, isClause, plain, sentencesOf } from "./text.ts";
+import { traceOf } from "./alike.ts";
 import { facetsIn, type TopicId, topicOf } from "./topics.ts";
 import { createWho, only } from "./who.ts";
 
@@ -137,6 +138,7 @@ export const readAnswer = (answer: Answer, goods: readonly string[] = [], pool: 
     for (const slug of to) {
       const known = near.get(slug) ?? new Set<string>();
       for (const id of facetsIn(text)) known.add(id);
+      known.add(traceOf(text));
       near.set(slug, known);
     }
   };
@@ -180,12 +182,16 @@ export const readAnswer = (answer: Answer, goods: readonly string[] = [], pool: 
       }
       const got = pick(sentence, label);
       const bad = isBad(sentence);
+      const gave = bad ? null : yielded(sentence);
       // '다만 공식 판매가가 149만 원이라 …' 처럼 '다만' 으로 연 말과 '단점' 칸에 적힌 말은 무엇에 대한 말이든 적는다
-      if (got?.kind === "but" || (bad && !isNoise(sentence)) || turnsBack(sentence) || label === "flaw") hint([...who.find(sentence).map((h) => h.slug), ...(now && !lost ? [now] : []), ...(now === owner.slug || lost ? (owner.also ?? []) : [])], got?.quote ?? sentence, {
+      if (got?.kind === "but" || ((bad || gave) && !isNoise(sentence)) || turnsBack(sentence) || label === "flaw") {
+        const to = [...who.find(sentence).map((h) => h.slug), ...(now && !lost ? [now] : []), ...(now === owner.slug || lost ? (owner.also ?? []) : [])];
+        hint(to, got?.quote ?? gave ?? sentence, {
           wide: !lost && isWide(sentence) && (open || who.aboutEvery(sentence) || who.aboutAll(sentence) || ADVISES.test(sentence)),
           astray: lost,
           sure: label === "flaw",
         });
+      }
       if (got && !lost && !(who.aboutBoth(got.quote) && !one)) {
         const every = !many && who.aboutEvery(got.quote);
         // 괄호 안에서만 불린 제품은 이야기의 주인이 아니다

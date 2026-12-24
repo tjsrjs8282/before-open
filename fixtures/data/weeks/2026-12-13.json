@@ -37,7 +37,8 @@
      "near": {
       "sample-견본전자-클린봇-r10-ultra": [
        "perform-carpet",
-       "perform-suction"
+       "perform-suction",
+       "~카펫 먼지 흡입 약하 시험 많다 권합"
       ]
      }
     },
@@ -105,10 +106,12 @@
      ],
      "near": {
       "*": [
-       "fit-sill"
+       "fit-sill",
+       "~로봇 문턱 2c 넘으 넘지 못할"
       ],
       "sample-견본전자-클린봇-r10-ultra": [
-       "size-height"
+       "size-height",
+       "~도크 높이 47 싱크 아래 들어 않습"
       ]
      }
     },
@@ -129,7 +132,8 @@
      ],
      "near": {
       "sample-보기가전-스윕-s7-max": [
-       "app"
+       "app",
+       "~한국 어색 구역 설정 번거"
       ]
      }
     },
@@ -157,10 +161,12 @@
      ],
      "near": {
       "sample-견본전자-클린봇-r10-ultra": [
-       "perform-hair"
+       "perform-hair",
+       "~머리 솔에 감겨 달에 번은 손으 떼어 내야"
       ],
       "sample-모형기술-닦이-m3": [
-       "perform-object"
+       "perform-object",
+       "~장애 인식 약해 양말 전선 걸릴"
       ]
      }
     }
@@ -239,7 +245,8 @@
      ],
      "near": {
       "sample-보기가전-스톰-v7": [
-       "power-life"
+       "power-life",
+       "~강한 모드 시간 남짓 짧습"
       ]
      }
     },
@@ -270,13 +277,13 @@
       {
        "on": "sample-모형기술-이어-x5-pro",
        "kind": "but",
-       "topic": "fit",
+       "topic": "weight",
        "quote": "안드로이드 휴대폰에서는 기능 절반이 되지 않습니다.",
        "weight": 4
       },
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -284,7 +291,9 @@
      "near": {
       "sample-모형기술-이어-x5-pro": [
        "fit-phone",
-       "perform-?"
+       "perform-?",
+       "weight",
+       "~안드 휴대 기능 절반 되지 않습"
       ]
      }
     },
@@ -296,7 +305,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -310,7 +319,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -324,7 +333,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -348,7 +357,8 @@
      "near": {
       "sample-모형기술-이어-x5-pro": [
        "body-ear",
-       "body-fit"
+       "body-fit",
+       "~귀가 작은 사람 오래 끼면 통증 있을"
       ]
      }
     }
@@ -419,7 +429,8 @@
      ],
      "near": {
       "sample-예시하우스-콰이어트-q900": [
-       "price"
+       "price",
+       "~가격 높은"
       ]
      }
     }
@@ -470,7 +481,8 @@
      ],
      "near": {
       "sample-견본전자-북-14-air": [
-       "perform-memory"
+       "perform-memory",
+       "~메모 메인 붙어 나중 늘릴"
       ]
      }
     },
@@ -511,7 +523,8 @@
      ],
      "near": {
       "sample-보기가전-게임북-g16": [
-       "noise"
+       "noise",
+       "~게임 하면 소음 큽니"
       ]
      }
     },
@@ -547,7 +560,8 @@
      ],
      "near": {
       "sample-가나다-뷰-27q": [
-       "etc-?"
+       "etc-?",
+       "~스피 소리 들으 따로"
       ]
      }
     },
@@ -656,7 +670,8 @@
      ],
      "near": {
       "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형": [
-       "body-fit"
+       "body-fit",
+       "~키가 16 작으 발이 바닥 닿지 않을"
       ]
      }
     },
@@ -720,7 +735,8 @@
      ],
      "near": {
       "sample-보기가전-오븐프라이-12l": [
-       "care-wash"
+       "care-wash",
+       "~기름 유리 안쪽 튀어 세척 번거"
       ]
      }
     }
@@ -748,7 +764,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -767,7 +784,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -786,7 +804,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -807,7 +826,8 @@
      "near": {
       "sample-모형기술-바리스타-e3": [
        "care-wash",
-       "perform-milk"
+       "perform-milk",
+       "~우유 관을 때마 분해 씻어 번거"
       ]
      }
     }
@@ -864,7 +884,8 @@
      ],
      "near": {
       "sample-가나다-파워-20k": [
-       "weight"
+       "weight",
+       "~무게 48 주머 넣고 다니 무겁"
       ]
      }
     }
@@ -923,7 +944,8 @@
      ],
      "near": {
       "sample-보기가전-시네마-미니-2": [
-       "perform-bright"
+       "perform-bright",
+       "~밝기 40 안시 낮에 커튼 쳐도 흐릿"
       ]
      }
     },
@@ -972,7 +994,8 @@
      "near": {
       "sample-보기가전-시네마-미니-2": [
        "app",
-       "fit-?"
+       "fit-?",
+       "~영상 앱은 정식 지원 않습"
       ]
      }
     }
@@ -1058,7 +1081,8 @@
      ],
      "near": {
       "sample-예시하우스-단단팬-28": [
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어"
       ]
      }
     },
@@ -1078,7 +1102,9 @@
      "near": {
       "sample-예시하우스-단단팬-28": [
        "durable-coating",
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어",
+       "~불에 팬을 올리 코팅 수명 크게 줄어"
       ]
      }
     },
@@ -1097,7 +1123,8 @@
      ],
      "near": {
       "sample-예시하우스-단단팬-28": [
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어"
       ]
      }
     }

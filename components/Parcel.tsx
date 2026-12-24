@@ -141,7 +141,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
           </Name>
           <button type="button" className={s.asked} onClick={() => setPicker("ai")} aria-haspopup="dialog">
             <span>물어본 곳</span>
-            <b>{ai ? AI[ai].name : "모름"}</b>
+            <b>{ai ? AI[ai].name : askedAi === "none" || mine ? "모름" : "고르기"}</b>
             <ArrowDown />
           </button>
           <button type="button" className={s.received} onClick={() => setPicker("day")} aria-haspopup="dialog" disabled={!today}>

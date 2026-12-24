@@ -8,15 +8,38 @@
  "answers": 170,
  "picks": 203,
  "silent": 129,
- "shared": 55,
- "split": 38,
- "topics": {
-  "all": 2.526315789473684,
-  "one": 0.5964912280701755,
-  "boxes": 19
+ "byAi": {
+  "chatgpt": {
+   "picks": 49,
+   "silent": 35
+  },
+  "naver-briefing": {
+   "picks": 21,
+   "silent": 13
+  },
+  "claude": {
+   "picks": 45,
+   "silent": 40
+  },
+  "gemini": {
+   "picks": 42,
+   "silent": 20
+  },
+  "google-overview": {
+   "picks": 27,
+   "silent": 12
+  },
+  "naver-tab": {
+   "picks": 19,
+   "silent": 9
+  }
+ },
+ "uneven": {
+  "boxes": 19,
+  "missed": 13
  },
  "lead": {
   "slug": "sample-견본전자-클린봇-r10-ultra",
-  "ai": "chatgpt"
+  "ai": "naver-tab"
  }
 }

@@ -15,6 +15,9 @@ export const AI: Record<AiId, { name: string; josa: "은" | "는"; subject: "이
   "naver-tab": { name: "네이버 AI탭", josa: "은", subject: "이" },
 };
 
+/** 말을 걸지 않아도 검색 결과 맨 위에 뜨는 답. 나머지 넷은 사람이 물어봐야 답한다 */
+export const ON_SEARCH: readonly AiId[] = ["naver-briefing", "google-overview"];
+
 export const isAiId = (v: unknown): v is AiId => typeof v === "string" && (AI_IDS as readonly string[]).includes(v);
 
 /**

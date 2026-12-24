@@ -52,6 +52,7 @@
   inset: 0;
 }
 .front {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -102,7 +103,9 @@
   padding: 11px 16px 9px;
   background: var(--band-bg);
   color: var(--band-text);
-  font-size: 15px;
+  /* 석 장씩 놓이는 칸에서는 '네이버 AI 브리핑이 9번 권하면서 …' 가 한 줄에 다 들게 줄인다 */
+  font-size: 13px;
+  font-size: min(15px, 4.450cqw);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.035em;
@@ -125,8 +128,8 @@
   background: repeating-linear-gradient(-45deg, #ffce1b 0 14px, #1a1611 14px 28px) top / 100% 13px no-repeat, #ffce1b;
 }
 .sticker[data-tone="red"] .band {
-  margin: 17px 24px 0;
-  padding: 7px 12px 6px;
+  margin: 17px 16px 0;
+  padding: 7px 10px 6px;
   border-radius: 999px;
 }
 

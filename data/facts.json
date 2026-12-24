@@ -11,15 +11,38 @@
   "2026-11-01",
   "2026-10-25"
  ],
- "answers": 3714,
- "picks": 21523,
- "silent": 11649,
- "shared": 2703,
- "split": 263,
- "topics": {
-  "all": 1.3756906077348066,
-  "one": 0.47965009208103115,
-  "boxes": 362
+ "answers": 3711,
+ "picks": 21463,
+ "silent": 11443,
+ "byAi": {
+  "claude": {
+   "picks": 4992,
+   "silent": 2636
+  },
+  "gemini": {
+   "picks": 4700,
+   "silent": 1798
+  },
+  "chatgpt": {
+   "picks": 1756,
+   "silent": 831
+  },
+  "google-overview": {
+   "picks": 2922,
+   "silent": 2101
+  },
+  "naver-tab": {
+   "picks": 5076,
+   "silent": 2375
+  },
+  "naver-briefing": {
+   "picks": 2017,
+   "silent": 1702
+  }
+ },
+ "uneven": {
+  "boxes": 362,
+  "missed": 228
  },
  "lead": {
   "slug": "삼성-갤럭시-s26-울트라",

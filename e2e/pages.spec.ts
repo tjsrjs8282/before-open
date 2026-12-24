@@ -12,7 +12,7 @@ test("뜯은 상자가 저절로 쌓인다", async ({ page }) => {
   await cut(page);
   await page.goto("/my");
   const box = page.getByRole("listitem").filter({ hasText: "견본전자 클린봇 R10 Ultra" });
-  await expect(box).toContainText("ChatGPT에게 물어봄");
+  await expect(box).toContainText("네이버 AI탭에게 물어봄");
   await expect(box).toContainText("12월 31일(목)까지 반품할 수 있습니다");
   await expect(box).not.toContainText("새로");
   await box.getByRole("button", { name: "견본전자 클린봇 R10 Ultra 치우기" }).click();
@@ -63,9 +63,9 @@ test("물건 목록 → 물건 → 상자", async ({ page }) => {
 
 test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async ({ page }) => {
   await page.goto("/");
-  const found = page.getByRole("region", { name: /AI가 제품을 권한 203번 가운데 135번은 ‘다만’이 한마디도 없었습니다/ });
-  await expect(found.getByRole("img", { name: "스티커 열 장 가운데 7장이 빈칸" })).toBeVisible();
-  await expect(found).toContainText("열 번에 일곱 번꼴입니다. 2026.12.06부터 2026.12.20까지 잰 AI 6곳의 답 170개에서 셌습니다.");
+  const found = page.getByRole("region", { name: /AI가 제품을 권한 203번 가운데 적어도 120번은 ‘다만’이 한마디도 없었습니다/ });
+  await expect(found.getByRole("img", { name: "스티커 열 장 가운데 6장이 빈칸" })).toBeVisible();
+  await expect(found).toContainText("열 번에 여섯 번꼴입니다. 2026.12.06부터 2026.12.20까지 잰 AI 6곳의 답 170개에서 셌습니다.");
   await expect(found.getByRole("link", { name: "출처: GenRank.com" })).toHaveAttribute("href", "https://www.genrank.com");
   await found.getByRole("link", { name: "무엇을 어떻게 셌나" }).click();
   await expect(page).toHaveURL("/how");

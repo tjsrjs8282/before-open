@@ -62,12 +62,14 @@
      ],
      "near": {
       "?": [
-       "care-wash"
+       "care-wash",
+       "~온수 아닌 냉수 물걸 세척"
       ],
       "*": [
        "care-tank",
        "care-wash",
-       "perform-?"
+       "perform-?",
+       "~먼지 비우 걸레 세척 번거 스테 자동 관리 기능 고르"
       ]
      }
     },
@@ -98,7 +100,8 @@
       "에코백스": [
        "care-wash",
        "perform-?",
-       "price"
+       "price",
+       "~고가 프리 라인 있던 온수 세척 자동 먼지 비움 지능 사물 회피 기능 진입 장벽 낮은 가격 녹여"
       ]
      }
     },
@@ -120,10 +123,12 @@
      ],
      "near": {
       "dreame-l10s-ultra-gen3": [
-       "care-wash"
+       "care-wash",
+       "~물걸 세척 냉수 방식"
       ],
       "?": [
-       "etc-?"
+       "etc-?",
+       "~가성 우선 드리 적어"
       ]
      }
     },
@@ -163,7 +168,8 @@
      "near": {
       "로보락-s10-maxv-ultra": [
        "perform-suction",
-       "power-life"
+       "power-life",
+       "~흡입 배터 시간 공개 않았 실제 제조 페이 최신 사양 확인"
       ]
      }
     },
@@ -194,7 +200,8 @@
       "*": [
        "care-tank",
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~물통 관리 여부 설치 공간 제약 조건 확인"
       ]
      }
     }
@@ -277,13 +284,16 @@
      "near": {
       "dyson-v15-detect": [
        "price",
-       "weight"
+       "weight",
+       "~무겁 있고 가격 10 이상"
       ],
       "디베아-x30-pro": [
-       "service"
+       "service",
+       "~차이 계열 서비 부품 수급 상대 약점"
       ],
       "*": [
-       "perform-suction"
+       "perform-suction",
+       "~흡입 수치 aw pa 단위 제각 단순 숫자"
       ]
      }
     },
@@ -306,12 +316,14 @@
       "삼성-비스포크-ai-제트-시리즈": [
        "care-tank",
        "perform-suction",
-       "power-?"
+       "power-?",
+       "~먼지 알아 비워 청정 자동 비움 기능 날림 없고 ai 바닥 환경 감지 흡입 배터 효율 조절 줍니"
       ],
       "*": [
        "perform-suction",
        "power-?",
-       "weight"
+       "weight",
+       "~무게 저울 흡입 강한 모터 배터 들어 청소 본체 무거 수밖 보통 프리 5k 3k 이상"
       ]
      }
     },
@@ -325,7 +337,8 @@
      "notes": [],
      "near": {
       "다이슨-gen5detect": [
-       "etc-?"
+       "etc-?",
+       "~삼성 lg 단위 달라 숫자 직접"
       ]
      }
     },
@@ -344,10 +357,12 @@
      ],
      "near": {
       "디베아-차이슨-뉴x10": [
-       "price"
+       "price",
+       "~고가 브랜 가격 원룸 서브 가벼 메인 인기 높습"
       ],
       "디베아-allnew22000-2": [
-       "price"
+       "price",
+       "~고가 브랜 가격 원룸 서브 가벼 메인 인기 높습"
       ]
      }
     },
@@ -383,7 +398,8 @@
        "perform-suction",
        "power-life",
        "size-space",
-       "weight"
+       "weight",
+       "~표기 흡입 시간 상대 낮고 무게 크기 확인 않았"
       ]
      }
     },
@@ -421,13 +437,16 @@
      ],
      "near": {
       "삼성-비스포크-ai-제트-시리즈": [
-       "price"
+       "price",
+       "~초기 비용 높음"
       ],
       "샤크-에보-파워-시스템-neo": [
-       "price"
+       "price",
+       "~초기 비용 높음"
       ],
       "디베아-차이슨-더-뉴": [
-       "perform-?"
+       "perform-?",
+       "~자동 먼지 비움 기능 없음"
       ]
      }
     }
@@ -498,7 +517,10 @@
      "near": {
       "lg전자-코드제로-a5": [
        "price",
-       "service"
+       "service",
+       "weight",
+       "~lg 코드 a5 2k 되는 가벼 전국 장점 꼽힙",
+       "~가격 높습"
       ]
      }
     },
@@ -529,7 +551,8 @@
      "notes": [],
      "near": {
       "캐치웰-cx-pro-매직타워-n": [
-       "care-tank"
+       "care-tank",
+       "~먼지 비우 귀찮 캐치 cx pr 매직 만해"
       ]
      }
     },
@@ -574,7 +597,7 @@
       {
        "on": "보만-4in1-핸디형",
        "kind": "check",
-       "topic": "body",
+       "topic": "power",
        "quote": "자세한 흡입 성능과 사용 시간은 검색 자료에서 확인되지 않으므로, 바닥 청소가 중심이라면 나머지 후보와 비교하기 전에 제조사나 판매처의 최신 사양을 확인하는 편이 좋아요.",
        "weight": 1
       },
@@ -609,10 +632,14 @@
        "care-?",
        "care-tank",
        "perform-suction",
-       "power-life"
+       "power-life",
+       "~클래 시간 가장 짧고 홈리 더스 먼지 작아 자주 비워",
+       "~흡입 전용 물걸 기능 별도 청소 도구",
+       "~흡입 전용 물걸 작업 따로 해야"
       ],
       "디베아-allnew22000-2": [
-       "weight"
+       "weight",
+       "~무게 킬로 이동 많은 집에 실제 들었 있을"
       ]
      }
     },
@@ -704,7 +731,8 @@
      "near": {
       "sony-wf-1000xm5-2": [
        "size-space",
-       "weight"
+       "weight",
+       "~크기 무게"
       ]
      }
     },
@@ -731,55 +759,67 @@
      "notes": [],
      "near": {
       "apple-에어팟-프로-시리즈": [
-       "fit-phone"
+       "fit-phone",
+       "~아이 쓰신 대안 찾기 힘들 만족 높습"
       ],
       "pro-2": [
-       "fit-phone"
+       "fit-phone",
+       "~아이 쓰신 대안 찾기 힘들 만족 높습"
       ],
       "pro-3": [
-       "fit-phone"
+       "fit-phone",
+       "~아이 쓰신 대안 찾기 힘들 만족 높습"
       ],
       "삼성-갤럭시-버즈-프로-시리즈": [
        "app",
-       "perform-sound"
+       "perform-sound",
+       "~갤럭 스마 연동 지연 시간 짧고 고음 코덱 ss 지원 최적 음질 냅니"
       ],
       "갤럭시-버즈3-프로": [
        "app",
-       "perform-sound"
+       "perform-sound",
+       "~갤럭 스마 연동 지연 시간 짧고 고음 코덱 ss 지원 최적 음질 냅니"
       ],
       "버즈-fe": [
        "app",
-       "perform-sound"
+       "perform-sound",
+       "~갤럭 스마 연동 지연 시간 짧고 고음 코덱 ss 지원 최적 음질 냅니"
       ],
       "qcy-시리즈": [
        "perform-quiet",
        "perform-quietly",
-       "price"
+       "price",
+       "~비싼 이어 분실 걱정 저렴 가격 노이 캔슬 무난 성능 체험 싶은 입문 최고 선택"
       ],
       "t13-프로": [
        "perform-quiet",
        "perform-quietly",
-       "price"
+       "price",
+       "~비싼 이어 분실 걱정 저렴 가격 노이 캔슬 무난 성능 체험 싶은 입문 최고 선택"
       ],
       "qcy-melobuds-pro": [
        "perform-quiet",
        "perform-quietly",
-       "price"
+       "price",
+       "~비싼 이어 분실 걱정 저렴 가격 노이 캔슬 무난 성능 체험 싶은 입문 최고 선택"
       ],
       "anker-soundcore-3": [
        "perform-quiet",
        "perform-quietly",
-       "price"
+       "price",
+       "~비싼 이어 분실 걱정 저렴 가격 노이 캔슬 무난 성능 체험 싶은 입문 최고 선택"
       ],
       "anker-p40i-2": [
        "perform-quiet",
        "perform-quietly",
-       "price"
+       "price",
+       "~비싼 이어 분실 걱정 저렴 가격 노이 캔슬 무난 성능 체험 싶은 입문 최고 선택"
       ],
       "p41i": [
        "perform-quiet",
        "perform-quietly",
-       "price"
+       "price",
+       "~비싼 이어 분실 걱정 저렴 가격 노이 캔슬 무난 성능 체험 싶은 입문 최고 선택"
       ]
      }
     },
@@ -817,13 +857,14 @@
      ],
      "near": {
       "?": [
-       "body-?",
        "perform-?",
-       "perform-water"
+       "perform-water",
+       "~실제 수영 성능 아닌 방수 등급 확정 잠수 깊이 지속 시간 제조 공식 안내 따로 확인"
       ],
       "갤럭시-버즈-3-fe": [
        "perform-water",
-       "power-life"
+       "power-life",
+       "~제공 자료 재생 시간 방수 등급 전에 공식 사양 확인"
       ]
      }
     },
@@ -840,11 +881,13 @@
      "near": {
       "sony-wf-1000xm5-2": [
        "fit-phone",
-       "price"
+       "price",
+       "~가격 있으 아이 ld 코덱 지원 여부 확인"
       ],
       "?": [
        "fit-phone",
-       "price"
+       "price",
+       "~가격 있으 아이 ld 코덱 지원 여부 확인"
       ]
      }
     }
@@ -928,10 +971,16 @@
      "near": {
       "레드미-버즈-4": [
        "perform-?",
-       "perform-quietly"
+       "perform-quietly",
+       "~an 성능 상급 약합"
+      ],
+      "jbl-tune-120": [
+       "etc-?",
+       "~보급"
       ],
       "qcy-t20": [
-       "perform-quietly"
+       "perform-quietly",
+       "~an"
       ]
      }
     },
@@ -957,19 +1006,22 @@
       "앤커-사운드코어-리버티-4-nc": [
        "app",
        "perform-?",
-       "power-life"
+       "power-life",
+       "~배터 지속 시간 길고 케이 포함 수십 전용 앱을 통한 이퀄 eq 설정 멀티 동시 연결 기능 알차 지원"
       ],
       "qcy-ailybuds": [
        "body-ear",
        "body-sweat",
        "perform-quiet",
-       "perform-quietly"
+       "perform-quietly",
+       "~귓구 막는 답답 싫다 오픈 qc ai 차음 노이 캔슬 효과 제대 느끼 싶다 커널 실리 팁이 귀에 들어 형태 선택 것이"
       ],
       "?": [
        "body-ear",
        "body-sweat",
        "perform-quiet",
-       "perform-quietly"
+       "perform-quietly",
+       "~귓구 막는 답답 싫다 오픈 qc ai 차음 노이 캔슬 효과 제대 느끼 싶다 커널 실리 팁이 귀에 들어 형태 선택 것이"
       ]
      }
     },
@@ -997,7 +1049,8 @@
        "body-ear",
        "noise",
        "perform-quiet",
-       "perform-quietly"
+       "perform-quietly",
+       "~대중 시끄 곳에 목적 노이 캔슬 an 기능 장시 착용 귀가 피로 오픈 선택 것이"
       ]
      }
     },
@@ -1019,7 +1072,8 @@
        "body-ear",
        "noise",
        "perform-quiet",
-       "perform-quietly"
+       "perform-quietly",
+       "~소음 차단 우선 액티 노이 캔슬 귀를 막는 느낌 오픈 고르"
       ]
      }
     },
@@ -1085,18 +1139,22 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~용도 예산 따라 나을"
       ],
       "소니-wh-1000xm6": [
        "fit-phone",
        "perform-call",
        "perform-quietly",
-       "price"
+       "price",
+       "~소니 wh 10 이전 an 헤드 충실 후속 받았 세대 개선 폭은 크지 않다",
+       "~최고 성능 원하 wh 10 편안 통화 중시 qu ul 아이 ai ma 예산 제한 가성 적합"
       ],
       "airpods-max-2": [
        "fit-phone",
        "perform-call",
-       "price"
+       "price",
+       "~최고 성능 원하 wh 10 편안 통화 중시 qu ul 아이 ai ma 예산 제한 가성 적합"
       ]
      }
     },
@@ -1121,7 +1179,8 @@
      "near": {
       "소니-wh-1000xm6": [
        "perform-call",
-       "perform-sound"
+       "perform-sound",
+       "~음질 통화 기능 두루 무난 선택 소니 wh 10"
       ]
      }
     },
@@ -1182,11 +1241,13 @@
       "*": [
        "body-?",
        "noise",
-       "weight"
+       "weight",
+       "~실제 소음 차단 공개 자료 확정 이동 착용 무게 함께 살펴"
       ],
       "바워스앤윌킨스-px7-s3": [
        "perform-sound",
-       "price"
+       "price",
+       "~ap ad 포함 고음 코덱 지원 음질 중시 고급 낮은 가격 찾는 살펴 만해"
       ]
      }
     },
@@ -1215,13 +1276,15 @@
        "body-?",
        "perform-?",
        "perform-quietly",
-       "price"
+       "price",
+       "~예산 제한 입문 qc h3 원대 하이 an 제공 보스 적정 성능 편안 착용 갖추"
       ],
       "보스-qc": [
        "body-?",
        "perform-?",
        "perform-quietly",
-       "price"
+       "price",
+       "~예산 제한 입문 qc h3 원대 하이 an 제공 보스 적정 성능 편안 착용 갖추"
       ]
      }
     }
@@ -1292,7 +1355,8 @@
      ],
      "near": {
       "lenovo-loq-15-2": [
-       "etc-?"
+       "etc-?",
+       "~국내 커뮤 블렌 프리 같은 과제 빠르 돌아 장점 언급"
       ]
      }
     },
@@ -1325,13 +1389,18 @@
       "*": [
        "etc-?",
        "fit-?",
-       "weight"
+       "weight",
+       "~관공 학교 시스 전공 프로 윈도 지원 있으 학과 선배 미리 물어 것이 안전",
+       "~무조 가볍 얇은 사무 노트 사면 나중 프로 돌려 낭패 봅니",
+       "~반대 문과 상경 무거 게이 노트 사면 어깨 아파 학교 들고 다니 않게 됩니"
       ],
       "lg-그램-ai": [
-       "perform-?"
+       "perform-?",
+       "~인텔 코어 울트 또는 라이 ai 프로 탑재 문서 작업 인강 가벼 과제 차고 넘치 성능 줍니"
       ],
       "삼성-갤럭시북-계열": [
-       "durable-?"
+       "durable-?",
+       "~삼성 플래 스마 쓰고 있으 고장 났을 근처 서비 편하 고치 싶은"
       ],
       "apple-macbook-air": [
        "app",
@@ -1340,22 +1409,30 @@
        "heat",
        "noise",
        "power-life",
-       "price"
+       "price",
+       "~마감 재질 트랙 조작 가격 윈도 노트 따라 힘들 뛰어",
+       "~팬이 무소 설계 발열 적고 배터 오래 갑니",
+       "~학교 과제 hw 파일 제출 많거 액티 기반 프로 필수 있으"
       ],
       "hp-victus-시리즈": [
        "power-plug",
-       "weight"
+       "weight",
+       "~무게 2k 안팎 무겁 어댑 묵직"
       ],
       "asus-tuf-시리즈": [
        "power-plug",
-       "weight"
+       "weight",
+       "~무게 2k 안팎 무겁 어댑 묵직"
       ],
       "?": [
        "fit-?",
        "fit-os",
        "power-plug",
        "price",
-       "weight"
+       "weight",
+       "~os 포함 여부 확인 인터 최저 중에 가격 낮추 운영 빠진 프리 fr 많습",
+       "~무게 2k 안팎 무겁 어댑 묵직",
+       "~윈도 직접 깔기 번거 wi 11 포함 문구 확인"
       ]
      }
     },
@@ -1391,10 +1468,12 @@
      ],
      "near": {
       "갤럭시-북6": [
-       "perform-memory"
+       "perform-memory",
+       "~저가 ne 갤럭 구성 메모 8g 오래 노트"
       ],
       "애플-맥북-에어-13-m5": [
-       "etc-?"
+       "etc-?",
+       "~학교 쓰는 전공 프로 ma 지원 먼저 확인"
       ]
      }
     },
@@ -1418,7 +1497,8 @@
      "near": {
       "asus-vivobook-15-2": [
        "price",
-       "size-space"
+       "size-space",
+       "~넉넉 화면 크기 합리 가격 과제 인강 없이 좋음"
       ]
      }
     },
@@ -1460,34 +1540,42 @@
        "fit-mount",
        "fit-os",
        "perform-memory",
-       "size-space"
+       "size-space",
+       "~강의 과제 필기 편집",
+       "~검색 상품 리눅 등록 있고 저장 공간 25 기가 윈도 설치 자료 보관 목적 운영 장치 구성 먼저 확인"
       ],
       "lg-그램북-ai-14": [
-       "etc-?",
        "perform-memory",
-       "size-space"
+       "size-space",
+       "weight",
+       "~강의 과제 휴대",
+       "~화면 비율 16 이고 저장 공간 25 기가 주로 강의 노트 과제 처리 용도 살피 것이 적합"
       ],
       "베이직북14": [
-       "etc-?"
+       "etc-?",
+       "~단순 과제 인터 강의"
       ],
       "*": [
        "fit-mount",
        "fit-os",
        "perform-?",
        "perform-memory",
-       "size-space"
+       "size-space",
+       "~프로 설치 많다 저장 공간 기억 장치 전에 운영 포함 여부 업그 조건 살펴"
       ],
       "삼성-갤럭시북6-프로": [
        "fit-?",
        "perform-?",
-       "price"
+       "price",
+       "~12 헤르 에이 화면 터치 기능 지원 가격 커서 학업 작업 비중 낮다 예산 신중 검토 만합"
       ],
       "hp-옴니북3": [
        "app",
        "fit-os",
        "power-life",
        "price",
-       "size-holds"
+       "size-holds",
+       "~운영 포함 않았 배터 용량 41 와트 작아 초기 설정 비용 외부 시간 함께"
       ]
      }
     },
@@ -1582,10 +1670,12 @@
      "near": {
       "?": [
        "perform-memory",
-       "size-holds"
+       "size-holds",
+       "~저장 25 용량 확인"
       ],
       "lg-그램": [
-       "perform-?"
+       "perform-?",
+       "~성능 작업 한계"
       ]
      }
     },
@@ -1610,7 +1700,7 @@
       },
       {
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "내장 그래픽 노트북을 사면 게임이 실행되지 않습니다.",
        "cut": true,
        "weight": 4
@@ -1618,13 +1708,17 @@
      ],
      "near": {
       "lenovo-ideapad-slim-series": [
-       "perform-?"
+       "perform-?",
+       "~저가 흔히 겪는 현상 없이 16 문서 작업 인강 다중 멀티 안정 소화 학생 취준 인기 높습"
       ],
       "*": [
-       "etc-?",
+       "perform-game",
        "perform-memory",
        "power-?",
-       "weight"
+       "weight",
+       "~ra 메모 무조 16 이상 최근 웹서 해도 램을 많이 소모 확장 불가 온보 형태 반드 시작 고르 오래 씁니",
+       "~내장 노트 사면 게임 실행 않습",
+       "~화려 스펙 게이 노트 사면 무겁 배터 빨리 닳아 후회"
       ]
      }
     },
@@ -1654,13 +1748,16 @@
      "near": {
       "lenovo-loq-15-2": [
        "fit-os",
-       "power-?"
+       "power-?",
+       "~세부 화면 전력 운영 포함 여부 다르 확인"
       ],
       "*": [
        "perform-?",
        "power-?",
        "power-plug",
-       "weight"
+       "weight",
+       "~게이 노트 보통 무겁 고성 작업 때는 어댑 연결 좋음",
+       "~게임 하고 문서 코딩 일반 작업 위주 외장 노트 무겁 배터 불리 가성 떨어"
       ]
      }
     },
@@ -1723,20 +1820,29 @@
        "fit-mount",
        "fit-os",
        "price",
-       "weight"
+       "weight",
+       "~무게 6k 이고 운영 설치 비용 휴대 함께",
+       "~미포"
       ],
       "asus-tuf-f16-베어본": [
        "etc-?",
-       "perform-memory"
+       "perform-memory",
+       "~램이 포함 않은 베어 형태",
+       "~미포",
+       "~베어 램이 포함 않아 실제 높아",
+       "~코어 i5 14 rt 50 미포"
       ],
       "lg그램북-16": [
-       "etc-?"
+       "etc-?",
+       "~미포"
       ],
       "레노버-슬림3": [
-       "etc-?"
+       "etc-?",
+       "~미포"
       ],
       "삼성-갤럭시북6프로-nt960": [
-       "fit-os"
+       "fit-os",
+       "~운영 포함 않았 결제 전에 확인"
       ]
      }
     },
@@ -1834,7 +1940,9 @@
       "*": [
        "fit-mount",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~16 51 게임 개만 설치 금방",
+       "~같은 이름 gp 라도 전력 제한 tg 따라 성능 차이 크니 상세 스펙 와트 수를 확인"
       ]
      }
     },
@@ -1881,18 +1989,24 @@
      ],
      "near": {
       "hp-빅터스-시리즈": [
-       "etc-?"
+       "etc-?",
+       "~대학 과제 겸용 쓰거 무난 깔끔 디자 선호",
+       "~화이 블랙 깔끔 디자 호불 적고 할인 행사 자주 들어 실구 매력"
       ],
       "hp-victus-15": [
-       "etc-?"
+       "etc-?",
+       "~대학 과제 겸용 쓰거 무난 깔끔 디자 선호",
+       "~화이 블랙 깔끔 디자 호불 적고 할인 행사 자주 들어 실구 매력"
       ],
       "asus-제피러스": [
-       "perform-?"
+       "perform-?",
+       "~성능 포기 없지 카페 도서 회사 등으 자주 들고 다녀"
       ],
       "?": [
        "fit-?",
        "fit-os",
-       "price"
+       "price",
+       "~운영 os 가격 낮추 윈도 포함 않은 프리 fr 많습"
       ]
      }
     },
@@ -1913,7 +2027,8 @@
      "near": {
       "*": [
        "perform-memory",
-       "perform-picture"
+       "perform-picture",
+       "~보지 말고 tg 화면 해상 ra 함께 확인 중요"
       ]
      }
     },
@@ -1947,7 +2062,8 @@
       "lenovo-legion-시리즈": [
        "noise",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~게이 노트 소음 쿨링 성능 전력 제한 tg 디스 품질 면에 가장 무난 완성 높다 평을 받습"
       ]
      }
     },
@@ -1984,21 +2100,28 @@
        "perform-bright",
        "perform-memory",
        "power-?",
-       "size-space"
+       "size-space",
+       "weight",
+       "~14 인치 크기 1t 저장 공간 갖췄 유선 랜이 없고 카드 소비 전력 10 표시 성능 휴대 균형 중시 적합",
+       "~운영 포함 않았 화면 밝기 30 니트 나머 후보 낮습"
       ],
       "*": [
        "fit-mount",
        "fit-os",
-       "price"
+       "price",
+       "~운영 미포 설치 비용 방법 따로"
       ],
       "?": [
        "etc-?",
-       "fit-os"
+       "fit-os",
+       "~미포",
+       "~운영 포함 않습"
       ],
       "msi-게이밍노트북-rtx5060-윈11-영상편집-포토샵-대학생-발로란트-오버워치-노트북": [
        "perform-bright",
        "perform-picture",
-       "power-?"
+       "power-?",
+       "~15 인치 50 니트 밝기 18 주사 제공 소비 전력 55 표시 실제 게임 성능 판매 페이 세부 조건 확인"
       ]
      }
     },
@@ -2061,7 +2184,12 @@
      "notes": [],
      "near": {
       "?": [
-       "perform-?"
+       "perform-?",
+       "~상세 사양 정보 확인"
+      ],
+      "dell-p2723qe": [
+       "price",
+       "~가격 상대 높습"
       ]
      }
     },
@@ -2096,7 +2224,8 @@
      "notes": [],
      "near": {
       "lg-27u411a": [
-       "etc-?"
+       "perform-picture",
+       "~27 인치 fh qh 화면 촘촘 글자 선명 중시 삼성 낫습"
       ]
      }
     },
@@ -2124,22 +2253,27 @@
      "notes": [],
      "near": {
       "인터픽셀-ip2434": [
-       "perform-picture"
+       "perform-picture",
+       "perform-sound",
+       "~주사 75 이며 스피 별도 확인 않아 음향 기능 중시 인터 ip 쪽이"
       ],
       "디엑스-dx275f100": [
        "body-?",
        "fit-stand",
-       "size-height"
+       "size-height",
+       "~상하 각도 조절 지원 높이 목과 팔의 자세 자주 조정 별도 거치 만합"
       ],
       "삼성-ls27hg310": [
        "fit-stand",
-       "size-height"
+       "size-height",
+       "~상하 각도 조절 가능 높이 별도 액세 준비"
       ],
       "lg-27u631a": [
        "fit-port",
        "fit-stand",
        "perform-?",
-       "power-plug"
+       "power-plug",
+       "~us 유형 단자 전원 공급 기능 갖췄 상하 각도 조절 지원"
       ]
      }
     },
@@ -2249,7 +2383,8 @@
      ],
      "near": {
       "lg-울트라기어-oled-27gx704a": [
-       "price"
+       "price",
+       "~ip 가격 높고 장시 같은 화면 띄우 용도 ol 특성"
       ]
      }
     },
@@ -2262,7 +2397,13 @@
       "삼성전자-오디세이-g5-c32g54t",
       "lg전자-울트라기어-시리즈"
      ],
-     "notes": []
+     "notes": [],
+     "near": {
+      "*": [
+       "perform-picture",
+       "~tn 색감 평범"
+      ]
+     }
     },
     {
      "ai": "naver-tab",
@@ -2293,7 +2434,9 @@
      "near": {
       "삼성-오디세이-g4-ls27hg400": [
        "perform-?",
-       "perform-picture"
+       "perform-picture",
+       "~hd 해상 qh 화면 선명 낮습",
+       "~삼성 오디 g4 처럼 회전 기능 포함 않았"
       ],
       "*": [
        "etc-?",
@@ -2301,10 +2444,18 @@
        "perform-picture",
        "perform-speed",
        "price",
-       "size-space"
+       "size-space",
+       "~낮은 해상",
+       "~높은 가격",
+       "~단순 기울 조절 지원",
+       "~상대 낮은 주사",
+       "~응답 측정 기준 확인",
+       "~작은 화면",
+       "~좌우 공간 확보"
       ],
       "lg-g6-32g600a": [
-       "perform-?"
+       "perform-?",
+       "~삼성 오디 g4 처럼 회전 기능 포함 않았"
       ]
      }
     },
@@ -2330,7 +2481,10 @@
        "fit-port",
        "fit-stand",
        "perform-picture",
-       "price"
+       "price",
+       "~ol 가격 높고 고정 화면 잔상 대한",
+       "~게임 사무 병행 qh 해상 높낮 조절 us 연결 기능 유용",
+       "~빠른 fp 에서 잔상 남을 있고 ip 옆에 봐도 변화 적습"
       ]
      }
     }
@@ -2416,10 +2570,14 @@
       "*": [
        "body-?",
        "care-?",
-       "perform-?"
+       "perform-?",
+       "~좌판 너무 깊으 허리 등받 떠서 지지 제대 되는 많습",
+       "~쿠션 의자 자체 맞을 보조 용도 쓰는 것이 좋고 좌판 너무 깊거 등받 기울 않거 지지 허리 닿지 않으 교체",
+       "~현재 의자 허리 지지 기능 쿠션 쓰는 방법"
       ],
       "듀오백-q1w-aero": [
-       "body-?"
+       "body-fit",
+       "~좌판 깊은 체구 작으 확인"
       ]
      }
     },
@@ -2451,7 +2609,8 @@
      "near": {
       "?": [
        "body-fit",
-       "price"
+       "price",
+       "~가장 중요 것은 시착 아무 비싸 의자 허먼 라도 사람 체형 앉는 습관 따라"
       ]
      }
     },
@@ -2538,17 +2697,22 @@
      ],
      "near": {
       "생명사랑-요고s체어": [
-       "body-fit"
+       "body-?",
+       "~커버 분리 있고 기울 잠글 있지 목받 없고 팔걸 일체"
       ],
       "아임체어-중역의자": [
-       "fit-stand"
+       "body-?",
+       "fit-stand",
+       "~목받 없고 팔걸 상하 조절 가능"
       ],
       "투노-넥트론": [
-       "fit-stand"
+       "body-?",
+       "fit-stand",
+       "~팔걸 각도 조절 지원"
       ],
       "일해라의자-풀메쉬": [
-       "body-fit",
-       "body-sweat"
+       "body-?",
+       "~목받 없으 팔걸 일체 지지 통풍 허리 받침 중시 알맞"
       ]
      }
     },
@@ -2568,7 +2732,10 @@
        "body-?",
        "body-fit",
        "care-?",
-       "price"
+       "price",
+       "~메쉬 소재 먼지 끼기 쉬우 주기 관리",
+       "~의자 선택 비싼 항상 최선 아니 자신 체형 맞게 사양 조절 것이 중요",
+       "~장시 업무 공부 허리 통증 직장 학생"
       ]
      }
     }
@@ -2631,11 +2798,13 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~가격 판매 달라 확인"
       ],
       "리빙웰-30l-특대용량-af300": [
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~대신 설치 공간 많이"
       ]
      }
     },
@@ -2664,7 +2833,8 @@
       "*": [
        "care-wash",
        "durable-coating",
-       "perform-corner"
+       "perform-corner",
+       "~오래 쓰면 벗겨 있고 오븐 스텐 위생 구석 기름 닦아 청소 번거"
       ]
      }
     },
@@ -2692,13 +2862,19 @@
      ],
      "near": {
       "아이닉-대용량-올스텐-에어프라이어-16l-로티세리-ao-16l": [
-       "etc-?"
+       "etc-?",
+       "~단을 동시 쓰면 음식 따라 익는 달라 중간 위치 바꿔"
+      ],
+      "필립스-hd9650-95": [
+       "size-yield",
+       "~오븐 번에 펼쳐 굽는 양은 적지"
       ],
       "*": [
        "care-wash",
        "fit-mount",
        "size-holds",
-       "size-space"
+       "size-space",
+       "~16 18 오븐 용량 바스 같은 기준 본체 커서 설치 공간 트레 세척 확인"
       ]
      }
     },
@@ -2762,7 +2938,8 @@
      "near": {
       "*": [
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~선택 시에 본체 크기 주방 공간 차지 있으 설치 미리 확인 것이 중요"
       ]
      }
     }
@@ -2808,13 +2985,16 @@
      "notes": [],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~가격 자주 바뀌 블로 정보 달라 전에 판매 페이 실제 확인"
       ],
       "키친아트-허브-글라스-3-5l": [
-       "price"
+       "price",
+       "~할인 끝나 초반 가격 설명 여유 빠듯 확인"
       ],
       "코스모스-caf-3600-3-5l": [
-       "etc-?"
+       "etc-?",
+       "~정보 곳에 확인 리뷰 보는 것을 추천"
       ]
      }
     },
@@ -2833,7 +3013,8 @@
      ],
      "near": {
       "홈플래닛": [
-       "etc-?"
+       "etc-?",
+       "~배송 빠르 초기 불량 대응 확실 판매 고를"
       ]
      }
     },
@@ -2846,7 +3027,8 @@
      "notes": [],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~판매 쿠폰 따라 가격 달라 있으 결제 직전 확인"
       ]
      }
     },
@@ -2861,7 +3043,7 @@
       {
        "on": "재원전자-버디쿡-bd8002s",
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "정밀한 베이킹이나 세밀한 온도 조절에는 다이얼 방식이라 한계가 있습니다.",
        "cut": true,
        "weight": 4
@@ -2872,7 +3054,9 @@
      ],
      "near": {
       "재원전자-버디쿡-bd8002s": [
-       "etc-?"
+       "perform-?",
+       "perform-heat",
+       "~정밀 베이 세밀 온도 조절 다이 방식 한계"
       ]
      }
     },
@@ -2900,7 +3084,8 @@
      ],
      "near": {
       "?": [
-       "etc-?"
+       "etc-?",
+       "~6l 리퍼 상품 동일 품질 반품 교환 조건 어떻 되는 판매 페이 확인"
       ]
      }
     },
@@ -2974,12 +3159,14 @@
       "jura-e8-2": [
        "care-parts",
        "care-wash",
-       "price"
+       "price",
+       "~가격 훨씬 높고 전용 필터 세척 정제 계속"
       ],
       "*": [
        "care-wash",
        "perform-?",
-       "perform-milk"
+       "perform-milk",
+       "~우유 자주 마신 라인 씻어 하므 용기 분리 자동 세척 기능 고르 것이"
       ]
      }
     },
@@ -3011,7 +3198,8 @@
      "near": {
       "*": [
        "care-wash",
-       "durable-?"
+       "durable-?",
+       "~추출 물세 완전 건조 씻은 물기 마르 않은 상태 넣으 고장 원인 됩니"
       ]
      }
     },
@@ -3040,14 +3228,18 @@
        "care-?",
        "care-wash",
        "perform-milk",
-       "service"
+       "service",
+       "~우유 호스 부품 되어 분리 헹구 식기 넣으 됩니",
+       "~추출 그룹 주기 관리"
       ],
       "필립스-1200-시리즈": [
-       "perform-milk"
+       "perform-milk",
+       "~필립 12 시리 우유 시스 단순"
       ],
       "유라-ena4": [
        "care-wash",
-       "price"
+       "price",
+       "~필립 가격 있고 세척 타블 관리 비용"
       ]
      }
     },
@@ -3070,12 +3262,14 @@
       "필립스-2200-라떼고": [
        "care-wash",
        "perform-milk",
-       "service"
+       "service",
+       "~우유 거품 호스 복잡 내부 없이 개의 부품 구성 흐르 물에 헹구 하면 끝날 시스 세척 가장 편한 꼽힙"
       ],
       "ep2230": [
        "care-wash",
        "perform-milk",
-       "service"
+       "service",
+       "~우유 거품 호스 복잡 내부 없이 개의 부품 구성 흐르 물에 헹구 하면 끝날 시스 세척 가장 편한 꼽힙"
       ]
      }
     },
@@ -3100,7 +3294,8 @@
      ],
      "near": {
       "제니퍼룸-19bar": [
-       "care-wash"
+       "care-wash",
+       "~화면 없더 세척 시기 원두 저장 상태 알려 주는 있으 단순 추출 중심 제니 19 충분 살펴 만합"
       ]
      }
     },
@@ -3123,7 +3318,10 @@
        "care-tank",
        "care-wash",
        "perform-?",
-       "price"
+       "price",
+       "~가격 외에 세척 필터 주기 발생 소모 비용 함께",
+       "~자동 린싱 세척 기능 복잡 설정 않아 관리 용이",
+       "~커피 찌꺼 물받 등을 주기 비우 헹구 관리 모든 전자"
       ]
      }
     }
@@ -3207,7 +3405,8 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~가장 커피 라이 취향 예산 그리 내리 과정 얼마 즐기 또는 귀찮 따라 완전 달라"
       ]
      }
     },
@@ -3226,10 +3425,14 @@
      "near": {
       "?": [
        "etc-?",
-       "price"
+       "price",
+       "~분쇄 추출 청소 직접 해야",
+       "~취향 따라 달라",
+       "~캡슐 계속 드는"
       ],
       "breville-barista-express": [
-       "etc-?"
+       "etc-?",
+       "~분쇄 추출 청소 직접 해야"
       ]
      }
     },
@@ -3251,12 +3454,16 @@
      ],
      "near": {
       "*": [
-       "price"
+       "price",
+       "~가장 커피 절대 아니 취향 예산 내리 귀찮 감수 따라 다릅"
       ],
       "?": [
        "care-?",
        "etc-?",
-       "price"
+       "price",
+       "~머신 청소 관리 귀찮",
+       "~아침 바쁜 귀찮 과정 없이 버튼 번으 신선 원두 마시 싶다",
+       "~잔당 캡슐 비용 누적 장기 원두 소비 유지 높을"
       ]
      }
     },
@@ -3277,14 +3484,17 @@
      ],
      "near": {
       "에센자미니-c30": [
-       "size-space"
+       "size-space",
+       "~센티 폭이 좁은 디자 공간 효율 뛰어 19 압력 30 예열 지원"
       ],
       "?": [
        "app",
        "fit-mount",
        "price",
        "size-space",
-       "weight"
+       "weight",
+       "~비용 요소 브레 원두 분쇄 조절 직접 다뤄 하고 나머 다섯 캡슐 기반 전자 조작 지원",
+       "~설치 공간 브레 무게 11 킬로 크기 제니 99"
       ]
      }
     },
@@ -3352,10 +3562,12 @@
      "near": {
       "네스카페-돌체구스토-지니오s": [
        "price",
-       "size-space"
+       "size-space",
+       "~최저 69 00 원으 표시 있었 10 원이 되는 가격 콤팩 사이 장점 꼽힙"
       ],
       "위즈웰-dl-310": [
-       "price"
+       "price",
+       "~자료 가까 지난 글이 현재 가격 직접 확인"
       ]
      }
     },
@@ -3376,14 +3588,17 @@
      ],
      "near": {
       "*": [
-       "price"
+       "price",
+       "~장기 마실 캡슐 유지 원두 비쌉"
       ],
       "에센자미니-c30": [
-       "size-space"
+       "size-space",
+       "~크기 작아 초슬 좁은 주방 책상 두기"
       ],
       "?": [
        "care-wash",
-       "price"
+       "price",
+       "~본체 가격 비싸 주기 내부 세척"
       ]
      }
     },
@@ -3443,11 +3658,13 @@
       "?": [
        "care-wash",
        "perform-?",
-       "perform-grind"
+       "perform-grind",
+       "~전자 원두 투입 추출 과정 줄여 특히 캑터 제니 내장 그라 자동 세척 기능 갖췄"
       ],
       "제니퍼룸-전자동": [
        "care-wash",
-       "perform-?"
+       "perform-?",
+       "~자동 세척 기능 시기 원두 찌꺼 비움 등의 알림 지원 관리 상대 단순"
       ]
      }
     },
@@ -3469,7 +3686,8 @@
      ],
      "near": {
       "*": [
-       "price"
+       "price",
+       "~캡슐 커피 초기 외에 지속 유지 발생 이를 함께"
       ]
      }
     }
@@ -3538,10 +3756,12 @@
      ],
      "near": {
       "삼성-eb-p4520": [
-       "price"
+       "price",
+       "~an 가격 차이 있을"
       ],
       "biolite-charge-20": [
-       "size-holds"
+       "size-holds",
+       "~용량 작아 en fo ab sm ch"
       ]
      }
     },
@@ -3562,7 +3782,8 @@
      "near": {
       "?": [
        "perform-speed",
-       "power-?"
+       "power-?",
+       "~출력 확인 스마 노트 지원 최대 고속 충전 속도 25 45 65 맞는 저하 않습"
       ]
      }
     },
@@ -3575,10 +3796,12 @@
      "notes": [],
      "near": {
       "anker-87w-20k-a1383": [
-       "etc-?"
+       "weight",
+       "~44 가볍 않아"
       ],
       "*": [
-       "weight"
+       "weight",
+       "~20 00 대체 들고 다니 묵직"
       ]
      }
     },
@@ -3613,7 +3836,8 @@
      "near": {
       "*": [
        "power-?",
-       "size-holds"
+       "size-holds",
+       "~16 초과 대용 배터 항공 반입 금지"
       ]
      }
     },
@@ -3660,18 +3884,23 @@
       "*": [
        "fit-?",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~노트 요구 전압 전류 맞는 케이 써야 하며 동시 충전 출력 분배 제조 세부 규격 확인",
+       "~별도 선을 챙기 번거 일상 편리 실제 충전 성능 호환 규격 함께 확인"
       ],
       "보바-고속충전-대용량-보조배터리-20000mah-22-5w-va-121": [
        "fit-?",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~정보 표시 총출 18 빠른 충전 기대 지원 규격 실제 출력 조건 살펴 것이"
       ],
       "?": [
        "perform-?",
        "power-?",
        "size-holds",
-       "weight"
+       "weight",
+       "~총출 18 표시 빠르 충전 작업",
+       "~총출 낮고 프롭 용량 대신 무게 정보 실제 휴대 확인"
       ]
      }
     },
@@ -3751,7 +3980,8 @@
      ],
      "near": {
       "?": [
-       "perform-?"
+       "perform-?",
+       "~케이 여부 일반 쓰면 자력 약해 반드 맥세 마그 함께 안정 고정"
       ]
      }
     },
@@ -3772,7 +4002,9 @@
      "near": {
       "?": [
        "perform-speed",
-       "power-?"
+       "power-?",
+       "weight",
+       "~25 보조 아니 휴대 지원 최대 속도"
       ]
      }
     },
@@ -3798,7 +4030,8 @@
       "*": [
        "body-?",
        "fit-?",
-       "perform-?"
+       "perform-?",
+       "~케이 확인 스마 맥세 마그 착용 않은 일반 자력 약해 있으 호환 별도 링이"
       ]
      }
     },
@@ -3826,15 +4059,18 @@
      "near": {
       "*": [
        "perform-?",
-       "power-?"
+       "power-?",
+       "~유선 충전 최대 출력 케이 지원 범위 제한"
       ],
       "삼성전자-25w-맥세이프-마그넷-무선-충전-배터리-eb-u2500": [
-       "weight"
+       "weight",
+       "~검색 자료 무게 포트 수가 전에 상세 페이 확인"
       ],
       "?": [
        "fit-port",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~포트 개라 동시 유선 충전"
       ]
      }
     },
@@ -3922,7 +4158,8 @@
       "*": [
        "perform-?",
        "power-?",
-       "size-holds"
+       "size-holds",
+       "~기내 반입 보조 용량 제한 있으 일반 10 이하 항공 여행 확인"
       ]
      }
     },
@@ -3942,26 +4179,31 @@
      "near": {
       "아이리버-25w": [
        "durable-?",
-       "price"
+       "price",
+       "~가격 저렴 고장 걱정 회사 등에 구비"
       ],
       "삼성전자-25w-충전기": [
        "durable-?",
-       "price"
+       "price",
+       "~가격 저렴 고장 걱정 회사 등에 구비"
       ],
       "신지모루-o-pd-65w-3포트": [
        "fit-?",
        "power-?",
-       "size-space"
+       "size-space",
+       "~질화 ga 반도 크기 작으 맥북 일반 타입 노트 스마 동시 고속 충전"
       ],
       "toocki-gan-pps-67w-3포트-접지형-멀티충전기": [
        "fit-?",
        "power-?",
-       "size-space"
+       "size-space",
+       "~질화 ga 반도 크기 작으 맥북 일반 타입 노트 스마 동시 고속 충전"
       ],
       "?": [
        "fit-?",
        "power-?",
-       "size-space"
+       "size-space",
+       "~질화 ga 반도 크기 작으 맥북 일반 타입 노트 스마 동시 고속 충전"
       ]
      }
     },
@@ -3983,10 +4225,12 @@
      ],
      "near": {
       "삼성전자-정품-25w-pd-충전기-ep-t2510": [
-       "etc-?"
+       "etc-?",
+       "~케이 이미 있으 미포 고르 아낄"
       ],
       "삼성전자-20-000mah-45w-pd-배터리-eb-p4520": [
-       "weight"
+       "weight",
+       "~무게 40 휴대 묵직"
       ]
      }
     },
@@ -4007,7 +4251,8 @@
        "heat",
        "perform-?",
        "power-?",
-       "size-space"
+       "size-space",
+       "~질화 ga 소재 적용 크기 작고 발열 적으 국내 브랜 접지 기능 노트 스마 충전 찌릿 정전 누설 현상 방지 줍니"
       ]
      }
     },
@@ -4036,7 +4281,8 @@
      ],
      "near": {
       "?": [
-       "weight"
+       "weight",
+       "~무게 상대 나가 이동 많은 먼저 살펴"
       ]
      }
     },
@@ -4134,13 +4380,16 @@
      "near": {
       "?": [
        "perform-?",
-       "perform-gps"
+       "perform-gps",
+       "~gp 다중 시스 지원 지도 내비 고도 기압 측정 스포 특화 기능 가민 따라 브랜"
       ],
       "garmin-venu-4-2": [
-       "perform-?"
+       "perform-?",
+       "~스마 기능 메시 답장 결제 상대 약합"
       ],
       "샤오미-레드미-워치-5": [
-       "power-?"
+       "power-?",
+       "~배터 수치 자료 차이 큽니"
       ]
      }
     },
@@ -4164,22 +4413,27 @@
      "near": {
       "애플워치-se": [
        "fit-phone",
-       "price"
+       "price",
+       "~아이 쓰면 너무 비싼 상위 시리"
       ],
       "레드미-워치-시리즈": [
-       "power-?"
+       "power-?",
+       "~알림 받고 가끔 시계 보는 용도 매일 충전 귀찮 또는 스마 나한 맞을 가볍 입문 보고 싶으"
       ],
       "apple-watch-series": [
        "fit-phone",
-       "perform-?"
+       "perform-?",
+       "~애플 안드 불가 갤럭 아이 기능 제한"
       ],
       "갤럭시-워치": [
        "fit-phone",
-       "perform-?"
+       "perform-?",
+       "~애플 안드 불가 갤럭 아이 기능 제한"
       ],
       "?": [
        "fit-phone",
-       "perform-?"
+       "perform-?",
+       "~애플 안드 불가 갤럭 아이 기능 제한"
       ]
      }
     },
@@ -4229,7 +4483,7 @@
       {
        "on": "samsung-galaxy-watch-8-2",
        "kind": "check",
-       "topic": "etc",
+       "topic": "weight",
        "quote": "엘티이 통신은 확인되지 않으므로 휴대폰 없이 외부에서 자주 사용할 예정이라면 연결 조건을 먼저 살펴보는 편이 좋습니다.",
        "weight": 6
       },
@@ -4259,11 +4513,13 @@
      ],
      "near": {
       "samsung-galaxy-watch-8-2": [
-       "etc-?"
+       "weight",
+       "~엘티 통신 확인 않으 휴대 없이 외부 자주 예정 연결 조건 먼저 살펴"
       ],
       "*": [
-       "body-?",
-       "perform-water"
+       "perform-water",
+       "~수영 잠수 목적 단순 방수 표기 충분 않을",
+       "~특히 생활 방수 침수 위험"
       ]
      }
     },
@@ -4306,7 +4562,8 @@
      ],
      "near": {
       "?": [
-       "app"
+       "app",
+       "~저가 소프 완성 낮을"
       ]
      }
     }
@@ -4380,15 +4637,22 @@
      ],
      "near": {
       "garmin-forerunner-970-2": [
-       "price"
+       "price",
+       "~가격 높은"
+      ],
+      "garmin-forerunner-70": [
+       "perform-gps",
+       "~듀얼 밴드 gp 없지"
       ],
       "apple-watch-ultra-3-2": [
        "durable-?",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~배터 수명 훈련 분석 가민 약한"
       ],
       "?": [
-       "service"
+       "service",
+       "~코로 국내 as 채널 적다 지적 보증 확인"
       ]
      }
     },
@@ -4421,22 +4685,27 @@
      "near": {
       "coros-pace-3": [
        "perform-?",
-       "service"
+       "service",
+       "~가민 비해 스마 기능 메신 답장 이나 국내 인프 아쉽 오직 러닝 가성 보면 대안"
       ],
       "애플워치-se": [
        "app",
-       "body-sweat"
+       "body-sweat",
+       "~터치 위주 흘리 달릴 조작"
       ],
       "애플워치-울트라": [
        "app",
-       "body-sweat"
+       "body-sweat",
+       "~터치 위주 흘리 달릴 조작"
       ],
       "?": [
        "app",
-       "body-sweat"
+       "body-sweat",
+       "~터치 위주 흘리 달릴 조작"
       ],
       "갤럭시-워치": [
-       "power-life"
+       "power-life",
+       "~가민 코로 비해 전문 러닝 다이 분석 배터 지속 시간 아쉽 평이 많습"
       ]
      }
     },
@@ -4452,7 +4721,8 @@
      "notes": [],
      "near": {
       "apple-watch-se-3": [
-       "power-life"
+       "power-life",
+       "~애플 se 러닝 지표 충분 최대 운동 추적 시간 충전 주기 가민 짧아"
       ]
      }
     },
@@ -4481,7 +4751,8 @@
       "갤럭시-워치": [
        "app",
        "perform-?",
-       "perform-gps"
+       "perform-gps",
+       "~물리 버튼 조작 극한 gp 정확 측면 전문 스포 워치"
       ]
      }
     },
@@ -4512,20 +4783,24 @@
      "near": {
       "garmin-forerunner-265-2": [
        "perform-?",
-       "power-?"
+       "power-?",
+       "~제공 정보 센서 종류 배터 성능 러닝 기록 분석 기능 중시 상세 페이 확인 것이 안전"
       ],
       "amazfit-t-rex-3-pro-2": [
        "fit-?",
        "perform-water",
-       "power-life"
+       "power-life",
+       "~제공 정보 방수 등급 배터 지속 시간 확인 않아 상세 규격 따로 살펴"
       ],
       "garmin-forerunner-745": [
        "perform-?",
-       "power-?"
+       "power-?",
+       "~세부 사양 실제 지원 지표 배터 정보 확인"
       ],
       "garmin-forerunner-570-2": [
        "fit-?",
-       "perform-water"
+       "perform-water",
+       "~갤럭 워치 티렉 프로 제공 판매 정보 방수 등급 확인 않으 수영 샤워 접촉 잦다 제조 공식 규격 안전"
       ]
      }
     },
@@ -4600,17 +4875,22 @@
       "*": [
        "app",
        "perform-gps",
-       "price"
+       "price",
+       "~아래 국내 자료 쿠팡 파트 추천 섞인 가이 가격 보시 전에 현재 확인",
+       "~해외 리뷰 gp 심전 센서 완성 등이 빠지 정리"
       ],
       "?": [
        "app",
        "fit-?",
        "perform-?",
        "price",
-       "service"
+       "service",
+       "~국내 정식 출시 여부 가격 확인 않았 해외 직구 호환 한글 지원 따져",
+       "~정확 고가 떨어"
       ],
       "fitbit-inspire-3-2": [
-       "app"
+       "app",
+       "~나은 데이 프리 구독"
       ]
      }
     },
@@ -4631,11 +4911,13 @@
      "near": {
       "애플-워치": [
        "app",
-       "fit-phone"
+       "fit-phone",
+       "~아이 샤오 화웨 연동 가능 세부 알림 설정 등에 제약 있을 애플 범용 고민 보는 것이"
       ],
       "?": [
        "perform-gps",
-       "price"
+       "price",
+       "~gp 탑재 여부 가격 대부 가성 스마 자체 빠져 많습"
       ]
      }
     },
@@ -4657,7 +4939,8 @@
      ],
      "near": {
       "삼성-갤럭시핏-3-galaxy-fit-3": [
-       "fit-phone"
+       "fit-phone",
+       "~아이 지원 않습"
       ]
      }
     },
@@ -4691,7 +4974,10 @@
        "app",
        "fit-phone",
        "perform-gps",
-       "price"
+       "price",
+       "~국내 정식 출고 89 00 오픈 매장 기준 11 원대",
+       "~내장 gp 단독 위치 기록 불가",
+       "~안드 삼성 갤럭 최적 있으 io 아이 연동 지원 않습"
       ]
      }
     },
@@ -4712,14 +4998,19 @@
      ],
      "near": {
       "화웨이-밴드-11-프로": [
-       "perform-gps"
+       "perform-gps",
+       "weight",
+       "~반면 휴대 없이 운동 경로 기록 내장 gp 화웨 밴드 11 프로 미밴 10 쪽이 적합"
       ],
       "미밴드10프로": [
-       "perform-gps"
+       "perform-gps",
+       "weight",
+       "~반면 휴대 없이 운동 경로 기록 내장 gp 화웨 밴드 11 프로 미밴 10 쪽이 적합"
       ],
       "?": [
        "perform-?",
-       "power-life"
+       "power-life",
+       "~제공 정보 배터 지속 시간 운동 건강 기능 전에 공식 판매 페이 세부 확인"
       ]
      }
     },
@@ -4745,7 +5036,8 @@
      "near": {
       "*": [
        "perform-?",
-       "perform-gps"
+       "perform-gps",
+       "~주요 기능 내장 gp 스마 없이 단독 경로 기록"
       ]
      }
     }
@@ -4801,7 +5093,9 @@
       "*": [
        "noise",
        "perform-?",
-       "size-space"
+       "size-space",
+       "~반대 60 이하 배열 기능 조합 익숙 까다 키보 피하 좋다",
+       "~청축 소리 커서 같은 공간 사람 공유 주변 괜찮 아니 사지 않는 좋다 조언"
       ]
      }
     },
@@ -4827,14 +5121,18 @@
      "near": {
       "spm-pl87w-몽돌": [
        "noise",
-       "size-space"
+       "size-space",
+       "~기계 키보 특유 소음 사무 조용 공간 쓰기"
       ],
       "*": [
        "etc-?",
-       "noise"
+       "noise",
+       "~갈축 넌클 계열 적축 살짝 미세 구분 있지 청축 시끄 소리 나는 타입",
+       "~소리 가장 적고 무난 호불 갈리 않는 입문 표준"
       ],
       "aula-f87-pro-keyboard": [
-       "etc-?"
+       "size-numpad",
+       "~특별 선호 브랜 대중 검증 au f8 pr 텐키 f9 숫자 포함 적축 회목 계열 선택 실패 확률 가장 낮습"
       ]
      }
     },
@@ -4866,7 +5164,8 @@
      "notes": [],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~소리 커서 집이 사무 등에 추천 않음"
       ]
      }
     },
@@ -4896,7 +5195,7 @@
       },
       {
        "kind": "check",
-       "topic": "fit",
+       "topic": "perform",
        "quote": "핫스왑은 스위치 교체가 가능하다는 점에서 초기 진입 비용을 낮추면서 취향을 시험하기 유리하지만, 실제 작동 환경과 스위치 호환성은 구매 전에 제조사 안내를 확인하는 편이 안전합니다.",
        "weight": -3
       }
@@ -4908,7 +5207,9 @@
       "?": [
        "app",
        "noise",
-       "perform-?"
+       "perform-?",
+       "~검색 상품 키캡 영문 표시 한글 각인 중시 옵션 확인",
+       "~검색 자료 축의 실제 소음 반발 구체 제시 않았"
       ]
      }
     },
@@ -4931,12 +5232,19 @@
       "*": [
        "noise",
        "perform-?",
+       "perform-switch",
        "price",
-       "weight"
+       "weight",
+       "~고급 묵직",
+       "~예산 제한 입문",
+       "~입문 너무 비싼 고가 가성 뛰어 보급 시작 것이 좋으 환경 맞는 소음 레벨 스위 유형 중요",
+       "~풀알 바디 묵직 안정 타건"
       ],
       "?": [
+       "perform-switch",
        "price",
-       "weight"
+       "weight",
+       "~예산 넉넉 10 원대 wo ra 같이 풀알 바디 가진 묵직 안정 타건 경험"
       ]
      }
     }
@@ -5001,7 +5309,7 @@
       {
        "on": "steelseries-apex-3-tkl",
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "경쟁 중심 게이머에게는 자기축이나 홀 이펙트 키보드가 더 낫다는 평가도 있습니다.",
        "weight": 4
       }
@@ -5009,10 +5317,12 @@
      "near": {
       "*": [
        "price",
-       "price-stock"
+       "price-stock",
+       "~출처 대부 해외 리뷰 사이 국내 가격 재고 따로 확인"
       ],
       "steelseries-apex-3-tkl": [
-       "etc-?"
+       "perform-switch",
+       "~경쟁 중심 게이 자기 이펙 키보 낫다"
       ]
      }
     },
@@ -5040,7 +5350,8 @@
      ],
      "near": {
       "?": [
-       "etc-?"
+       "etc-?",
+       "~대세 선의 거슬 초경 무선 마우"
       ]
      }
     },
@@ -5062,11 +5373,13 @@
      ],
      "near": {
       "wooting-80he-2": [
-       "etc-?"
+       "size-numpad",
+       "~유선 숫자 배열 취향"
       ],
       "logitech-g-pro-x3-superstrike": [
        "perform-?",
-       "price"
+       "price",
+       "~비싸 이런 기능 저렴 마우 충분"
       ]
      }
     },
@@ -5089,7 +5402,8 @@
      ],
      "near": {
       "?": [
-       "body-fit"
+       "size-numpad",
+       "~배열 60 미니 숫자 방향 없음"
       ]
      }
     },
@@ -5125,10 +5439,12 @@
      ],
      "near": {
       "pro-x-60-lightspeed": [
-       "size-space"
+       "size-space",
+       "~반면 책상 공간 확보 61 배열 유무 전환 지원 pr 60 적합"
       ],
       "logitech-g304": [
-       "weight"
+       "weight",
+       "~에이 건전 개가 들어 가운 가장 무거"
       ]
      }
     },
@@ -5148,7 +5464,8 @@
      ],
      "near": {
       "*": [
-       "size-space"
+       "size-space",
+       "~공간 많이 차지 68 키나 60 배열 효율 높습"
       ]
      }
     }
@@ -5237,10 +5554,12 @@
      ],
      "near": {
       "앱코-hacker-k150": [
-       "price"
+       "price",
+       "~자료 25 최신 가격 다를"
       ],
       "*": [
-       "etc-?"
+       "etc-?",
+       "~세트 번에 해결 키보 마우 따로 사면 각각 원하 스펙 고를"
       ]
      }
     },
@@ -5271,7 +5590,8 @@
      ],
      "near": {
       "다크플래쉬": [
-       "etc-?"
+       "etc-?",
+       "~가성 기계 키보 단품 앱코 다크 사무 게이 마우 조합 따로 것을 추천"
       ]
      }
     },
@@ -5330,10 +5650,12 @@
      ],
      "near": {
       "강원전자-넷메이트": [
-       "noise"
+       "noise",
+       "~키보 마우 모두 무소 명시 않아 소음 민감 부분 따로 살펴"
       ],
       "?": [
-       "noise"
+       "noise",
+       "~무소 여부 확인 않으 조용 환경 우선 전에 제조 상세 페이 다시 안전"
       ]
      }
     },
@@ -5402,7 +5724,8 @@
      ],
      "near": {
       "anker-nebula-capsule-ii": [
-       "perform-bright"
+       "perform-bright",
+       "~밝기 20 루멘 밝은 조명 아래 화면 흐려"
       ]
      }
     },
@@ -5423,13 +5746,19 @@
        "fit-mount",
        "perform-?",
        "perform-bright",
-       "size-space"
+       "size-space",
+       "~대형 화면 윈하 단초 기능 있거 짧은 거리 만들 확인 것이 안전",
+       "~원룸 좁은 자취 벽과 사이 거리 짧은 많습",
+       "~자취 벽에 띄웠 글자 깨지 자막 흐릿 눈이 피로 있으 fh 이상 고르 것이",
+       "~자취 빔프 고를 때는 거실 공간 넓지 않고 투사 거리 벽과 짧다"
       ],
       "엑스지미-모고-시리즈": [
-       "app"
+       "app",
+       "~처음 빔프 써보 복잡 설정 싫고 넷플 편하 보고 싶다 하시"
       ],
       "노바-미니": [
-       "app"
+       "app",
+       "~처음 빔프 써보 복잡 설정 싫고 넷플 편하 보고 싶다 하시"
       ]
      }
     },
@@ -5458,7 +5787,10 @@
       "xgimi-mogo-4": [
        "perform-bright",
        "power-life",
-       "power-plug"
+       "power-plug",
+       "~45 is 루멘 방을 어둡 했을 가장 보기 좋고 내장 배터 절전 모드 기준 최대 시간",
+       "~낮에 자주 거라 프로 tv 만족 높을",
+       "~밝기"
       ]
      }
     },
@@ -5483,10 +5815,15 @@
       "*": [
        "etc-?",
        "perform-bright",
-       "price"
+       "price",
+       "~hd 12 이하 글자 번지 대화 자막 흐릿 보일",
+       "~빔프 처음 써보 비싼 쓰기 자취",
+       "~암막 최소 30 50 안시 이상 제대 영화 느낌 내려 10 살펴 것이",
+       "~자취 벽과 프로 사이 거리 짧습"
       ],
       "프로젝터매니아-pjm미니7": [
-       "size-space"
+       "size-space",
+       "~크기 작고 가벼 이하 작은 자취 공간 많이 차지 않고 거치"
       ]
      }
     },
@@ -5505,18 +5842,22 @@
       "제우스-드림": [
        "care-wash",
        "perform-bright",
-       "perform-picture"
+       "perform-picture",
+       "~밝기 수치 공개 않은 실제 방의 조도 환경 따라 체감 달라 있으 제우 드림 높지 해상 에이 구분"
       ],
       "?": [
-       "etc-?"
+       "etc-?",
+       "~좁은 자취 짧은 투사 거리 자동 보정 특히 중요"
       ],
       "xgimi-mogo-4": [
        "perform-?",
-       "size-space"
+       "size-space",
+       "~벽과 침대 사이 공간 10 인치 기준 거리 가장 짧은 엑스 모고 유리 누워 보는 환경 천장 투사 지원 오브 이지 편리"
       ],
       "오브룸-이지플레이": [
        "perform-?",
-       "size-space"
+       "size-space",
+       "~벽과 침대 사이 공간 10 인치 기준 거리 가장 짧은 엑스 모고 유리 누워 보는 환경 천장 투사 지원 오브 이지 편리"
       ]
      }
     },
@@ -5544,11 +5885,13 @@
        "fit-wireless",
        "perform-bright",
        "perform-picture",
-       "perform-sound"
+       "perform-sound",
+       "~화질 음질 저가 주변 밝으 화면 흐릿 있으 웅장 사운 원한 블루 스피 별도 연결 것이"
       ],
       "크롬캐스트": [
        "app",
-       "fit-port"
+       "fit-port",
+       "~연결 방식 저가 ot 저작 문제 화면 검게 나올 크롬 스틱 hd 것이 안정"
       ]
      }
     }
@@ -5618,7 +5961,9 @@
       "*": [
        "fit-mount",
        "price",
-       "size-space"
+       "size-space",
+       "~설치 공간 벽과 거리 짧으 초단 넉넉 일반",
+       "~아래 가격 검색 시점 판매 따라 달라 전에 확인"
       ]
      }
     },
@@ -5653,27 +5998,41 @@
      ],
      "near": {
       "?": [
+       "app",
        "fit-phone",
        "perform-?",
-       "perform-picture"
+       "perform-picture",
+       "~기계 다루 것이 귀찮 tv 처럼 편하 ot 시청 싶으 화질 편의 모두 놓치 싶지 않은",
+       "~안드 tv os 스마 기능 내장 티비 스틱 복잡 연결 없이 리모 하나 넷플 디즈 유튜 등을 바로 실행",
+       "~유튜 간단 미러 용도 쓸만 해상 낮거 hd 이하 주변 흐려 현상 있을"
       ],
       "엑스지미-mogo": [
+       "app",
        "fit-phone",
        "perform-?",
-       "perform-picture"
+       "perform-picture",
+       "~기계 다루 것이 귀찮 tv 처럼 편하 ot 시청 싶으 화질 편의 모두 놓치 싶지 않은",
+       "~안드 tv os 스마 기능 내장 티비 스틱 복잡 연결 없이 리모 하나 넷플 디즈 유튜 등을 바로 실행"
       ],
       "viewsonic": [
+       "app",
        "fit-phone",
        "perform-?",
-       "perform-picture"
+       "perform-picture",
+       "~기계 다루 것이 귀찮 tv 처럼 편하 ot 시청 싶으 화질 편의 모두 놓치 싶지 않은",
+       "~안드 tv os 스마 기능 내장 티비 스틱 복잡 연결 없이 리모 하나 넷플 디즈 유튜 등을 바로 실행"
       ],
       "뷰소닉-홈앤빔-lx60hd": [
+       "app",
        "fit-phone",
        "perform-?",
-       "perform-picture"
+       "perform-picture",
+       "~기계 다루 것이 귀찮 tv 처럼 편하 ot 시청 싶으 화질 편의 모두 놓치 싶지 않은",
+       "~안드 tv os 스마 기능 내장 티비 스틱 복잡 연결 없이 리모 하나 넷플 디즈 유튜 등을 바로 실행"
       ],
       "*": [
-       "etc-?"
+       "etc-?",
+       "~os 스마 매번 선으 연결 별도 스트 스틱 크롬 파이 꽂아 해서 번거"
       ]
      }
     },
@@ -5687,7 +6046,8 @@
      "notes": [],
      "near": {
       "epson-epiqvision-flex-co-fh02-2": [
-       "etc-?"
+       "weight",
+       "~램프 휴대 작진 않아"
       ]
      }
     },
@@ -5730,10 +6090,12 @@
      ],
      "near": {
       "anker-nebula-capsule-3-2": [
-       "perform-bright"
+       "perform-bright",
+       "~밝기 30 안시 낮보 어두 실내 쓰는"
       ],
       "뷰소닉-홈앤빔-lx60hd": [
-       "noise"
+       "noise",
+       "~반면 작동 소음 40 데시 후보 가운 음량 작다 별도 스피"
       ]
      }
     },
@@ -5812,14 +6174,20 @@
      ],
      "near": {
       "anker-nebula-capsule-3-2": [
-       "perform-bright"
+       "perform-bright",
+       "~밝기 30 an 루멘 야외 밝은 곳보 어두 캠핑"
       ],
       "네뷸라-마스-3": [
        "power-plug",
-       "weight"
+       "weight",
+       "~무게 7l 4k 무거",
+       "~차로 이동 캠핑 전원 뒷마",
+       "~캠핑 테일 콘센 뒷마 10 충분 ma 고르 권장",
+       "~해가 남은 상태 쓰거 차량 캠핑 무게 문제 않는 ma 처럼 밝은 낫습"
       ],
       "xgimi-elfin-flip-4k-2": [
-       "power-plug"
+       "power-plug",
+       "~전원 연결 전제 보는 안전"
       ]
      }
     },
@@ -5857,29 +6225,39 @@
      ],
      "near": {
       "삼성전자-더-프리스타일": [
-       "power-plug"
+       "power-plug",
+       "~자체 내장 배터 보조 pd 충전 지원 외부 전원 연결"
       ],
       "hy300": [
        "durable-?",
        "etc-?",
        "noise",
-       "perform-bright"
+       "perform-bright",
+       "~완전 야외 텐트 안이 차박 내부 적합",
+       "~유명 브랜 비해 밝기 안시 낮고 완전 암실 환경 아니 화면 흐리 내구 소음 면에 뽑기 운이 작용"
       ],
       "매직큐브-hy300-pro": [
        "durable-?",
        "etc-?",
        "noise",
-       "perform-bright"
+       "perform-bright",
+       "~완전 야외 텐트 안이 차박 내부 적합",
+       "~유명 브랜 비해 밝기 안시 낮고 완전 암실 환경 아니 화면 흐리 내구 소음 면에 뽑기 운이 작용"
       ],
       "?": [
        "durable-?",
        "etc-?",
        "noise",
-       "perform-bright"
+       "perform-bright",
+       "~스펙 루멘 이나 le 밝기 라고 적힌 저가 낮이 밝은 곳에 거의 보이 않습",
+       "~완전 야외 텐트 안이 차박 내부 적합",
+       "~유명 브랜 비해 밝기 안시 낮고 완전 암실 환경 아니 화면 흐리 내구 소음 면에 뽑기 운이 작용"
       ],
       "*": [
        "etc-?",
-       "power-plug"
+       "power-plug",
+       "~야외 프로 평평 곳에 맞춰 놓기",
+       "~전기 노지 캠핑 차박 배터 내장 인지 혹은 pd 고속 충전 보조 전원 공급 반드 확인"
       ]
      }
     },
@@ -5905,12 +6283,14 @@
      "near": {
       "xgimi-nova": [
        "perform-bright",
-       "power-life"
+       "power-life",
+       "~밝기 25 is 루멘 배터 최대 시간 야외 영화 편을 끝까 보기"
       ],
       "?": [
        "fit-?",
        "perform-bright",
-       "power-plug"
+       "power-plug",
+       "~10 ti 지원 밝기 23 an 루멘 캠핑 별도 전원 우선 추천"
       ]
      }
     },
@@ -5934,7 +6314,8 @@
       "*": [
        "power-life",
        "power-plug",
-       "size-holds"
+       "size-holds",
+       "~배터 시간 외부 전원 노지 캠핑 영화 이상 버틸 내장 용량 확인"
       ]
      }
     },
@@ -5986,31 +6367,42 @@
        "perform-?",
        "perform-bright",
        "power-?",
-       "power-plug"
+       "power-plug",
+       "~40 배터",
+       "~내장 배터 40 영화 연달 보기",
+       "~실제 야간 캠핑 환경 밝기 검증 자료 암막 조건 갖춘 곳에 테스"
       ],
       "anker-nebula-capsule-3-2": [
        "perform-bright",
-       "power-life"
+       "power-life",
+       "~30 안시 시간",
+       "~밝기 30 안시 최대 시간 분이 낮보 완전 어두 밤에 환경 알맞"
       ],
       "뷰소닉-포터블": [
        "fit-mount",
        "perform-picture",
-       "size-space"
+       "size-space",
+       "~19 72 해상",
+       "~해상 19 72 으로 에이 후보 낮으 10 인치 투사 5m 설치 공간 함께 살펴"
       ],
       "xgimi-nova": [
-       "etc-?"
+       "etc-?",
+       "~31 시간 30"
       ],
       "제우스-fhd-미니빔": [
-       "etc-?"
+       "etc-?",
+       "~62 60"
       ],
       "태리-tk18": [
-       "etc-?"
+       "etc-?",
+       "~75 10"
       ],
       "*": [
        "perform-bright",
        "perform-picture",
        "power-life",
-       "weight"
+       "weight",
+       "~반면 밝기 수치 비슷 후보 광원 해상 다르 숫자 아니 무게 배터 지속 시간 함께 안전"
       ]
      }
     },
@@ -6036,7 +6428,9 @@
      "near": {
       "?": [
        "fit-mount",
-       "perform-?"
+       "perform-?",
+       "perform-shoot",
+       "~자동 초점 오토 키스 기능 별도 복잡 설치 없이 화면 쉽게 맞출"
       ]
      }
     }
@@ -6096,14 +6490,17 @@
      ],
      "near": {
       "*": [
-       "price"
+       "price",
+       "~아래 가격 출처 시점 달라 전에 실제 확인"
       ],
       "샤오미-포코-x7-프로": [
-       "etc-?"
+       "etc-?",
+       "~해당 글은 특정 쇼핑 링크 포함 콘텐 객관"
       ],
       "갤럭시-a36": [
        "power-?",
-       "price"
+       "price",
+       "~동가 경쟁 현저 낮은 스펙 25 충전 90 디스 지적"
       ]
      }
     },
@@ -6124,7 +6521,8 @@
      "near": {
       "갤럭시-s23": [
        "perform-?",
-       "price"
+       "price",
+       "~카메 성능 게임 포기 없지 15 원이 넘는 최신 울트 가격 너무"
       ]
      }
     },
@@ -6140,16 +6538,24 @@
       "poco-x8-pro-series": [
        "etc-?",
        "perform-?",
-       "price"
+       "price",
+       "~8g 25 기준 출고 54 00",
+       "~게임 성능 우선 po x8 pr 가격 최대 낮추 싶으 갤럭 a1 lt",
+       "~특별 용도 갤럭 a3 5g 게임 많이 한다 po x8 pr"
       ],
       "갤럭시-a18-lte": [
        "perform-?",
-       "price"
+       "price",
+       "~게임 성능 우선 po x8 pr 가격 최대 낮추 싶으 갤럭 a1 lt",
+       "~출고 42 70"
       ],
       "삼성-갤럭시-a37": [
        "etc-?",
        "perform-?",
-       "price"
+       "price",
+       "~게임 성능 우선 po x8 pr 가격 최대 낮추 싶으 갤럭 a1 lt",
+       "~출고 59 40",
+       "~특별 용도 갤럭 a3 5g 게임 많이 한다 po x8 pr"
       ]
      }
     },
@@ -6226,20 +6632,27 @@
      ],
      "near": {
       "삼성-갤럭시-a17": [
-       "price"
+       "fit-wireless",
+       "price",
+       "~5g 높은 가격 후보",
+       "~lt 전용"
       ],
       "삼성-갤럭시-a37": [
        "fit-?",
        "perform-memory",
-       "perform-picture"
+       "perform-picture",
+       "~ip 외장 메모 미지",
+       "~외장 메모 슬롯 없고 전면 카메 화소 낮게 표시 사진 촬영 비중 크다 후보 안전"
       ],
       "갤럭시-a56": [
        "fit-?",
        "perform-memory",
-       "size-space"
+       "size-space",
+       "~외장 메모 지원 않아 향후 파일 증가 걱정 초기 저장 공간 신중 골라"
       ],
       "포코-f7-프로": [
-       "weight"
+       "weight",
+       "~무게 20 장시 들고 환경"
       ]
      }
     },
@@ -6312,10 +6725,12 @@
      ],
      "near": {
       "?": [
-       "service"
+       "service",
+       "~샤오 오포 한국 정식 판매 않으 해외 직구"
       ],
       "google-pixel-10a-2": [
-       "perform-zoom"
+       "perform-zoom",
+       "~전용 망원 카메"
       ]
      }
     },
@@ -6342,16 +6757,22 @@
      ],
      "near": {
       "삼성-갤럭시-s26-울트라": [
-       "perform-picture"
+       "perform-picture",
+       "~고화 센서 ai 보정 화소 메인 기반 디테 기능 덕분 텍스 복잡 피사 살아"
       ],
       "삼성-갤럭시-s25-ultra": [
-       "perform-picture"
+       "perform-picture",
+       "~고화 센서 ai 보정 화소 메인 기반 디테 기능 덕분 텍스 복잡 피사 살아"
       ],
       "?": [
        "etc-?",
        "perform-bright",
        "perform-picture",
-       "size-space"
+       "size-space",
+       "~고화 센서 ai 보정 화소 메인 기반 디테 기능 덕분 텍스 복잡 피사 살아",
+       "~대형 인치 센서 물리 크기 커서 스마 특유 인위 느낌 적고 자연 심도 아웃 풍부 빛을 담아",
+       "~독보 컴퓨 포토 ai 보정 구글 뛰어 알고 역광 복잡 조명 환경 눈으 보는 것과 가장 가까 hd 결과 만들 냅니",
+       "~후보 귀찮 없이 셔터 눌러 예술 결과 나오 것을 선호 인물 사진 야간 촬영 중요 생각"
       ]
      }
     },
@@ -6400,10 +6821,13 @@
      "near": {
       "*": [
        "app",
-       "perform-picture"
+       "perform-picture",
+       "perform-shoot",
+       "~반면 촬영 설정 영상 제작 기능 중시 단순 화소 로그 시네 모드 자동 초점 같은 살펴 만합"
       ],
       "z-폴드8": [
-       "perform-zoom"
+       "perform-zoom",
+       "~광학 줌은 망원 촬영 넓은 화면 사진 영상 크게 보는 용도 가까"
       ]
      }
     },
@@ -6416,7 +6840,9 @@
      "near": {
       "?": [
        "perform-bright",
-       "size-space"
+       "perform-shoot",
+       "size-space",
+       "~카메 품질 단순 렌즈 개수 결정 것이 아니 이미 센서 크기 밝기 광학 손떨 보정 oi 처리 성능 등이 함께 영향 미칩"
       ]
      }
     }
@@ -6467,11 +6893,13 @@
      ],
      "near": {
       "삼성-갤럭시-s26-울트라": [
-       "price"
+       "price",
+       "~가격"
       ],
       "iphone-18-pro": [
        "fit-phone",
-       "price"
+       "price",
+       "~to gu 가격 10 달러 오른 아이 18 pr 다시 위라 봤습"
       ]
      }
     },
@@ -6499,7 +6927,8 @@
       "애플-아이폰-18-프로-맥스": [
        "fit-phone",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~아이 쓰고 있거 사진 영상 배터 성능 특히 중시 ip 18 pr ma 맞을"
       ]
      }
     },
@@ -6534,16 +6963,20 @@
      "near": {
       "*": [
        "perform-picture",
-       "perform-zoom"
+       "perform-zoom",
+       "~화소 수와 단계 최종 결과 품질 확정 수는"
       ],
       "샤오미-17t-라이카": [
        "etc-?",
        "power-life",
-       "size-holds"
+       "size-holds",
+       "~반면 샤오 17 처럼 배터 용량 커도 화면 칩셋 등의 전력 소비 따라 실제 시간 달라",
+       "~실제 지속 시간 별도 확인"
       ],
       "애플-아이폰-18-프로-맥스": [
        "power-life",
-       "size-holds"
+       "size-holds",
+       "~반면 샤오 17 처럼 배터 용량 커도 화면 칩셋 등의 전력 소비 따라 실제 시간 달라"
       ]
      }
     },
@@ -6625,7 +7058,8 @@
      "notes": [],
      "near": {
       "블루밍-생활방수비데-icon-411aj": [
-       "care-parts"
+       "care-parts",
+       "~블루 ic 41 처럼 필터 대안 나옵 교체 귀찮 구조"
       ]
      }
     },
@@ -6663,22 +7097,26 @@
       "이누스": [
        "durable-?",
        "perform-water",
-       "price"
+       "price",
+       "~ip 이상 높은 방수 등급 갖추 샤워 마음 물청 해도 고장 위험 적고 가격 합리"
       ],
       "대림바스": [
        "durable-?",
        "perform-water",
-       "price"
+       "price",
+       "~ip 이상 높은 방수 등급 갖추 샤워 마음 물청 해도 고장 위험 적고 가격 합리"
       ],
       "이누스-is-320": [
        "durable-?",
        "perform-water",
-       "price"
+       "price",
+       "~ip 이상 높은 방수 등급 갖추 샤워 마음 물청 해도 고장 위험 적고 가격 합리"
       ],
       "대림바스-s시리즈": [
        "durable-?",
        "perform-water",
-       "price"
+       "price",
+       "~ip 이상 높은 방수 등급 갖추 샤워 마음 물청 해도 고장 위험 적고 가격 합리"
       ]
      }
     },
@@ -6760,15 +7198,18 @@
      ],
      "near": {
       "망고-mb-1704sc": [
-       "etc-?"
+       "etc-?",
+       "~노즐 소재 플라 선호 중요 본다"
       ],
       "오늘비데-wsb-210": [
-       "care-parts"
+       "care-parts",
+       "~세정 건조 모두 지원 필터 관리 단순"
       ],
       "앤트-850a": [
        "care-parts",
        "care-wash",
-       "perform-?"
+       "perform-?",
+       "~필터 없고 스테 노즐 순간 온수 연속 자동 세척 어린 기능 지원"
       ]
      }
     },
@@ -6800,7 +7241,7 @@
       },
       {
        "kind": "check",
-       "topic": "fit",
+       "topic": "price",
        "quote": "구매 및 렌탈: 렌탈 시에는 월요금, 의무사용기간, 관리 주기, 사은품 등을 비교하고, 직접 구매 시에는 설치 환경을 먼저 점검해야 합니다.",
        "weight": -1
       }
@@ -6858,21 +7299,27 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "size",
+       "topic": "fit",
        "quote": "기존 비데를 철거해야 하는 경우 변기 주변 공간이 좁으면 철거가 꽤 힘들 수 있습니다.",
        "weight": 3
       }
      ],
      "near": {
       "이누스-ist-n820": [
-       "price"
+       "fit-mount",
+       "price",
+       "~변기 옆에 밸브 연결 된다 안내 10 만원 초반 최저 라인 가격 낮은"
       ],
       "망고비데-mb-1704sc": [
        "fit-mount",
-       "price"
+       "price",
+       "price-rental",
+       "~비싼 렌탈 대신 직접 구입 설치 실속 소개"
       ],
       "*": [
-       "size-space"
+       "fit-mount",
+       "size-space",
+       "~기존 비데 철거 변기 주변 공간 좁으 힘들"
       ]
      }
     },
@@ -6891,15 +7338,22 @@
       "이누스-is-27d": [
        "durable-?",
        "fit-mount",
-       "perform-water"
+       "perform-drill",
+       "perform-water",
+       "~변기 하부 틈새 손을 넣어 복잡 조일 없이 위쪽 간편 고정 상부 체결 구조 지원 많아 설치 난도 낮습",
+       "~샤워 마음 욕실 청소 해도 고장 걱정 적은 ip 이상 방수 등급 오염 강한 스테 노즐 적용"
       ],
       "이누스-in-1200t-plus": [
        "durable-?",
        "fit-mount",
-       "perform-water"
+       "perform-drill",
+       "perform-water",
+       "~변기 하부 틈새 손을 넣어 복잡 조일 없이 위쪽 간편 고정 상부 체결 구조 지원 많아 설치 난도 낮습",
+       "~샤워 마음 욕실 청소 해도 고장 걱정 적은 ip 이상 방수 등급 오염 강한 스테 노즐 적용"
       ],
       "*": [
-       "body-wrist"
+       "etc-?",
+       "~요즘 유행 치마 변기 도기 옆면 매끄 막혀 형태 일반 고정 볼트 조일 손이 들어"
       ]
      }
     },
@@ -6912,11 +7366,13 @@
      "notes": [],
      "near": {
       "노비타-bd-ecs3-01sb": [
-       "fit-mount"
+       "fit-mount",
+       "~노비 자가 안내 영상 설명 제공 설치 기사 신청 처음 사람 적습"
       ],
       "쿠쿠-cbt-c4031w": [
        "perform-?",
-       "price"
+       "price",
+       "~직수 스테 노즐 쓰는 복잡 부가 가격 우선 괜찮"
       ]
      }
     },
@@ -6936,7 +7392,7 @@
       },
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "치마형 변기 여부: 변기 옆면이 매끈하게 막혀 아래로 손을 넣을 수 없는 치마형 변기라면, 반드시 상부 체결용 앙카(고정 볼트) 가 기본 동봉되어 있는지 확인하세요.",
        "weight": 1
       },
@@ -6952,12 +7408,15 @@
      ],
      "near": {
       "?": [
-       "body-fit",
+       "app",
        "fit-?",
-       "perform-?"
+       "perform-?",
+       "~온풍 건조 기능 무선 리모 미지 본체 일체"
       ],
       "*": [
-       "etc-?"
+       "fit-mount",
+       "perform-drill",
+       "~치마 변기 여부 옆면 매끈 막혀 아래 손을 넣을 반드 상부 체결 앙카 고정 볼트 동봉 확인"
       ]
      }
     },
@@ -6994,7 +7453,8 @@
      ],
      "near": {
       "?": [
-       "care-wash"
+       "care-wash",
+       "~트레 노즐 소재 플라 스테 선호 나머 구분 보는"
       ]
      }
     },
@@ -7011,7 +7471,8 @@
      ],
      "near": {
       "*": [
-       "price"
+       "price",
+       "~추가 유지 들지 않는 구조"
       ]
      }
     }
@@ -7077,7 +7538,8 @@
       "*": [
        "durable-?",
        "perform-?",
-       "perform-water"
+       "perform-water",
+       "~화장 청소 샤워 물을 뿌리 많으 본체 방수 ip 이상 기능 반드 것을 골라 고장 막을"
       ]
      }
     },
@@ -7099,7 +7561,8 @@
      "near": {
       "?": [
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~비데 변기 모양 설치 따라 맞을 있으 전에 치수 확인"
       ]
      }
     },
@@ -7160,10 +7623,16 @@
      "near": {
       "스마트비데-bl-1000": [
        "care-wash",
-       "perform-?"
+       "perform-?",
+       "~세정 전용 건조 기능 후보 구분"
+      ],
+      "트레비-ss-1000n": [
+       "etc-?",
+       "~플라 노즐"
       ],
       "쿠쿠-인스퓨어-cbt-r1321w": [
-       "perform-?"
+       "perform-?",
+       "~반면 건조 기능 확인 않아 실속 후보 검토"
       ]
      }
     },
@@ -7235,14 +7704,18 @@
       "*": [
        "care-tank",
        "price",
-       "size-holds"
+       "size-holds",
+       "~물통 용량 연속 작으 자주 비워 하니 지원 여부 보세",
+       "~아래 내용 대부 쇼핑 리뷰 블로 가져 것이 전에 최신 가격 확인"
       ],
       "위닉스-뽀송-제습기-제품군": [
        "app",
-       "perform-?"
+       "perform-?",
+       "~복잡 기능 없이 직관 조작 확실 건조 성능 원하 여전 위닉 가장 합리 대안"
       ],
       "lg-휘센": [
-       "price"
+       "price",
+       "~가격 높은"
       ]
      }
     },
@@ -7291,19 +7764,24 @@
      ],
      "near": {
       "lg-휘센": [
-       "price"
+       "price",
+       "~가격 대기 브랜 중에 가장 비싼 편에 속합 보통 40 70 원대 이상"
       ],
       "삼성전자-비스포크": [
-       "price"
+       "price",
+       "~lg 마찬 가격"
       ],
       "위닉스-뽀송-제습기-제품군": [
        "noise",
        "perform-?",
        "perform-milk",
-       "price"
+       "price",
+       "~성능 믿을 만하 가격 거품 빠진 합리 가성 찾는",
+       "~작동 소음 부가 기능 면에 lg 삼성 최상 라인 비해 살짝 아쉽 평이"
       ],
       "쿠쿠홈시스": [
-       "size-holds"
+       "size-holds",
+       "~대형 평수 거실 전체 케어 대기 대용 비해 제습 스펙"
       ]
      }
     },
@@ -7348,7 +7826,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "noise",
+       "topic": "size",
        "quote": "작은 방이나 옷방은 큰 제품보다 이동 편의성과 소음을 우선하고, 전기요금을 중시한다면 에너지 효율 등급을 확인해야 합니다.",
        "weight": 1
       }
@@ -7356,11 +7834,14 @@
      "near": {
       "*": [
        "noise",
-       "power-?"
+       "power-?",
+       "size-area",
+       "~작은 방이 옷방 이동 편의 소음 우선 전기 중시 에너 효율 등급 확인"
       ],
       "?": [
        "care-tank",
-       "noise"
+       "noise",
+       "~롯데 19 등급 리터 물통 자동 습도 조절 갖췄 소음 40 데시 표시"
       ]
      }
     },
@@ -7388,7 +7869,8 @@
      "near": {
       "*": [
        "perform-?",
-       "size-space"
+       "size-space",
+       "~겸용 공기 성능 전용 낮을 있으 공간 크기"
       ]
      }
     }
@@ -7453,13 +7935,19 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~아래 가격 검색 시점 기준 자주 바뀌 목록 쿠팡 파트 추천 상품 하세"
       ],
       "*": [
        "care-parts",
        "perform-?",
        "price",
-       "size-space"
+       "size-space",
+       "~가격 쿠팡 같은 판매 최저 수시 변하 전에 다시 확인",
+       "~무필 플라 저가 중에 필터 교체 비용 방식",
+       "~유지 낮지 헤파 필터 방식 정화 원리 달라 미세 제거 성능 따로 확인",
+       "~평수 또는 크기 주로 공간 침실 거실 반려 유무 알려 좁혀 추천 드릴",
+       "~필터 교체 주기 짧고 비싼 피하"
       ]
      }
     },
@@ -7482,11 +7970,13 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~무조 저렴 사면 거실 같은 넓은 곳에 효과 없고 반대 너무 예산 낭비"
       ],
       "쿠쿠-w8300": [
        "size-holds",
-       "weight"
+       "weight",
+       "~하단 바퀴 달려 무거 대용 이동 편리"
       ]
      }
     },
@@ -7532,7 +8022,9 @@
       "*": [
        "care-parts",
        "fit-mount",
-       "size-space"
+       "size-area",
+       "size-space",
+       "~면적 공개 않았 실제 설치 공간 필터 교체 조건 판매 페이 확인"
       ]
      }
     },
@@ -7601,7 +8093,8 @@
      "notes": [],
      "near": {
       "?": [
-       "etc-?"
+       "etc-?",
+       "~신일 ai s1 출처 설명 다릅"
       ]
      }
     },
@@ -7625,7 +8118,8 @@
      "notes": [],
      "near": {
       "신일-air-s8": [
-       "perform-wind"
+       "perform-wind",
+       "~사람 직접 바람 쐬며 선풍 쓰려 목적 서큘 일반 편할"
       ]
      }
     },
@@ -7673,7 +8167,7 @@
       {
        "on": "아이리스-코리아-써큘레이터-서큘레이터-선풍기-리모컨-ie-ac15t",
        "kind": "check",
-       "topic": "weight",
+       "topic": "size",
        "quote": "사용 면적이 27㎡로 제시돼 있지만 크기와 무게가 각각 21센티미터, 2킬로그램이므로 실제 놓을 공간을 먼저 확인하는 편이 좋습니다.",
        "weight": 0
       },
@@ -7690,24 +8184,30 @@
       "듀플렉스-dpk-55cf": [
        "perform-?",
        "power-?",
-       "price"
+       "price",
+       "~최대 소비 70 와트 후보 높아 전기 효율 다양 기능 낮은 구입 비용 중시 살펴 만합"
       ],
       "아이리스-코리아-대형-에어-써큘레이터-서큘레이터-pcf-hm23": [
-       "size-space"
+       "size-space",
+       "~업소 분류 있고 크기 책상 침실 넓은 작업 공간 상업"
       ],
       "신일-s11": [
-       "weight"
+       "weight",
+       "~무게 킬로 자주 옮길"
       ],
       "아이리스-kpcf-hd15n": [
-       "fit-?"
+       "fit-?",
+       "~상하 각도 조절 있고 좌우 회전 지원 않아 원하 방향 직접 맞춰 쓰는"
       ],
       "아이리스-코리아-탁상형-회전-에어-써큘레이터-서큘레이터-저소음-pcf-hd15": [
        "app",
        "perform-?",
-       "weight"
+       "weight",
+       "~무게 킬로 다이 방식 조작 복잡 기능 공기 순환 쉬운 원할 알맞"
       ],
       "신일-2in1-bldc-에어서큘레이터-sif-ts10ra": [
-       "weight"
+       "weight",
+       "~무게 킬로 이동 잦다"
       ]
      }
     },
@@ -7778,14 +8278,21 @@
        "care-parts",
        "care-wash",
        "noise",
-       "power-replace"
+       "power-replace",
+       "~대신 분해 시간 오래 걸립",
+       "~모터 소음 있고 필터 교체 전기 듭니",
+       "~완전 분해 수시 수십 시간 걸리 미생 배양 주기 교체"
       ],
       "린클-prime300": [
-       "size-holds"
+       "size-holds",
+       "size-space",
+       "~하루 1k 처리 용량 가구 대상 하므 큽니"
       ],
       "*": [
        "size-holds",
-       "size-space"
+       "size-space",
+       "~용량 너무 크면 공간 불필 차지 에너 효율 떨어",
+       "~지역 요금 따라 차이 큽니"
       ]
      }
     },
@@ -7806,24 +8313,31 @@
      ],
      "near": {
       "미닉스-더플렌더-mini": [
-       "size-space"
+       "size-space",
+       "~특히 컴팩 사이 폭이 좁은 디자 나와 원룸 자취 주방 상판 두기"
       ],
       "린클-이지": [
        "care-wash",
-       "price"
+       "price",
+       "~배달 남은 국물 등을 수시 그냥 툭툭 던져 넣어 미생 알아 분해 주기 음식 쓰레 버리 가는 귀찮 완벽 없애 싶은 분들",
+       "~초기 비용 높은"
       ],
       "린클-프라임s": [
        "care-wash",
-       "price"
+       "price",
+       "~배달 남은 국물 등을 수시 그냥 툭툭 던져 넣어 미생 알아 분해 주기 음식 쓰레 버리 가는 귀찮 완벽 없애 싶은 분들",
+       "~초기 비용 높은"
       ],
       "?": [
-       "price"
+       "price",
+       "~초기 비용 높은"
       ],
       "*": [
        "care-parts",
        "power-plug",
        "power-replace",
-       "price"
+       "price",
+       "~건조 주기 활성 필터 교체 주어 소모 비용 발생 미생 전원 상시 켜두 하므 본인 라이 맞춰 유지 가늠 보는 것을 추천"
       ]
      }
     },
@@ -7861,16 +8375,19 @@
      "near": {
       "미닉스-더-플렌더-pro": [
        "care-parts",
-       "price"
+       "price",
+       "~작동 끝난 부산 꺼내 버려 하고 탈취 비용 계속 든다"
       ],
       "쿠쿠-에코웨일-큐브-2l": [
        "fit-mount",
        "size-space",
-       "weight"
+       "weight",
+       "~미닉 본체 무겁 폭은 비슷 깊이 있으 설치 공간 보세"
       ],
       "린클-이지": [
        "care-?",
-       "price"
+       "price",
+       "~미생 상태 투입 관리 하고 가격 2l 건조 높은"
       ]
      }
     },
@@ -7884,7 +8401,8 @@
      "near": {
       "*": [
        "noise",
-       "size-space"
+       "size-space",
+       "~거주 공간 원룸 오피 소음 제약 인지 아파 알려 있나"
       ]
      }
     },
@@ -7930,21 +8448,26 @@
      "near": {
       "미닉스-더플렌더-mini": [
        "price",
-       "size-holds"
+       "size-holds",
+       "~가구 미닉 더플 mi 5k 용량 30 원의 가격 가장 무난 미생 방식 린클 이지 빠른 건조 분쇄 쿠쿠 에코 큐브 저렴 보관 맨웍 냉장 적합"
       ],
       "린클-이지": [
        "price",
-       "size-holds"
+       "size-holds",
+       "~가구 미닉 더플 mi 5k 용량 30 원의 가격 가장 무난 미생 방식 린클 이지 빠른 건조 분쇄 쿠쿠 에코 큐브 저렴 보관 맨웍 냉장 적합"
       ],
       "*": [
-       "care-?"
+       "care-?",
+       "~투입 가능 종류 관리 방법 제조 최신 안내 따로 확인"
       ],
       "오투젠-대용량-처리기": [
        "care-wash",
-       "fit-?"
+       "fit-?",
+       "~호스 독립 구조 자동 세척 칼날 지원 가구 실제 얼마 자주 선택 기준"
       ],
       "?": [
-       "price"
+       "price",
+       "~맨웍 냉장 가장 저렴 음식 완전 처리 아니 보관 중심"
       ]
      }
     },
@@ -7965,7 +8488,8 @@
      ],
      "near": {
       "에클-스마트세이브": [
-       "etc-?"
+       "etc-?",
+       "~귀찮 많은 가구"
       ]
      }
     }
@@ -8028,11 +8552,14 @@
      ],
      "near": {
       "테팔-인덕션-티타늄-엑셀런스": [
-       "etc-?"
+       "etc-?",
+       "~배라 수치 제조 블로 주장 독립 검증 값은 아닙"
       ],
       "?": [
        "care-wash",
-       "durable-coating"
+       "durable-coating",
+       "~식기 피하 것이 좋다 많습",
+       "~코팅 아예 팬도"
       ]
      }
     },
@@ -8057,11 +8584,15 @@
      "near": {
       "?": [
        "durable-coating",
-       "price"
+       "price",
+       "~가격 높지 10 원대 이상 코팅 정말 벗겨 오래 간다 평이 많아 살림 고수 자주 찾는"
       ],
       "*": [
        "durable-coating",
-       "etc-?"
+       "etc-?",
+       "~아무 프라 사도 잘못 다루 만에 망가 아래 습관 가장 중요",
+       "~약불 위주 알루 코팅 강불 쓰면 눈에 보이 않게 팽창 미세 크랙 생깁",
+       "~조리 실리 나무 주지 것이 코팅 수명 늘리 지름"
       ]
      }
     },
@@ -8082,7 +8613,8 @@
      "near": {
       "*": [
        "care-?",
-       "durable-coating"
+       "durable-coating",
+       "~코팅 벗겨 손상 교체"
       ]
      }
     },
@@ -8125,13 +8657,15 @@
        "care-wash",
        "durable-coating",
        "fit-?",
-       "size-space"
+       "size-space",
+       "~크기 소재 식기 여부 코팅 내구 시험 자료 제공 않아 상세 규격 확인 선택 것이 안전"
       ],
       "도루코-애쉬블루-ih-인덕션-프라이팬": [
        "care-wash",
        "durable-coating",
        "fit-hob",
-       "size-space"
+       "size-space",
+       "~코팅 종류 식기 여부 제공 않았 내구 작은 사이 인덕 호환 중시 검토 적합"
       ]
      }
     },
@@ -8229,12 +8763,14 @@
      "near": {
       "몽제-딥슬립-매트리스-에어코일": [
        "body-hard",
-       "care-?"
+       "care-?",
+       "~허리 아파 단단 지지 열이 많은 통째 물세 가능 위생"
       ],
       "*": [
        "perform-?",
        "perform-memory",
-       "power-?"
+       "power-?",
+       "~메모 체압 분산 탁월 부드 열에 약해 전기 함께 때는"
       ]
      }
     },
@@ -8248,13 +8784,16 @@
      "notes": [],
      "near": {
       "몽제-딥슬립-토퍼": [
-       "body-soft"
+       "body-soft",
+       "~푹신 토퍼 원하 취향 맞을"
       ],
       "템퍼-타퍼": [
-       "price"
+       "price",
+       "~템퍼 타퍼 가격 높으 가능 매장 직접 누워 결정 권해"
       ],
       "*": [
-       "durable-sag"
+       "durable-sag",
+       "~기존 매트 심하 꺼졌 토퍼 꺼짐 해결"
       ]
      }
     },
@@ -8272,10 +8811,12 @@
      ],
      "near": {
       "플리즈슬립-탄탄토퍼": [
-       "body-soft"
+       "body-soft",
+       "~바닥 직접 깔고 쓰거 너무 푹신 허리 아파 탄탄 지지 원하"
       ],
       "*": [
-       "size-?"
+       "size-?",
+       "~바닥 직접 때는 최소 8c 이상 또는 탄탄 두께 배김"
       ]
      }
     },
@@ -8291,11 +8832,13 @@
      "notes": [],
      "near": {
       "*": [
-       "perform-memory"
+       "perform-memory",
+       "~반면 라텍 탄성 메모 몸을 감싸 느낌 우레 상대 균형 잡힌 기대"
       ],
       "?": [
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~제공 정보 두께 정확 크기 기존 침대 규격 설치 공간 맞는 주문 전에 확인"
       ]
      }
     },
@@ -8368,7 +8911,9 @@
      "near": {
       "*": [
        "etc-?",
-       "perform-memory"
+       "perform-memory",
+       "~20 기준 전문 리뷰 사이 공통 꼽히",
+       "~한국 많으 같은 등급 하이 메모 국내 찾아 것이"
       ]
      }
     },
@@ -8389,7 +8934,8 @@
      "near": {
       "?": [
        "noise",
-       "perform-memory"
+       "perform-memory",
+       "~메모 몸의 굴곡 완벽 감싸 사람 뒤척 진동 전달 않음"
       ]
      }
     },
@@ -8475,21 +9021,25 @@
      ],
      "near": {
       "?": [
-       "body-?"
+       "body-?",
+       "~쿠션 명시 않아 실제 경도 확인"
       ],
       "에이스침대-club-ace": [
        "body-hard",
-       "body-soft"
+       "body-soft",
+       "~쿠션 단단 명시 있고 양면 몸이 깊게 꺼지 느낌 알맞"
       ],
       "센스맘-베이직-바닥-매트리스": [
        "fit-mount",
        "perform-?",
        "power-?",
-       "size-space"
+       "size-space",
+       "~밀림 방지 커버 포함 전기 온수 매트 가능 조건 제시 설치 공간 제한 자주 펼치 환경 어울"
       ],
       "*": [
        "perform-?",
-       "size-?"
+       "size-?",
+       "~제시 가로 길이 아니 두께 침대 헤드 프레 걸릴"
       ]
      }
     },
@@ -8573,7 +9123,8 @@
      ],
      "near": {
       "*": [
-       "price"
+       "price",
+       "~가격 순위 바뀌 쉬우 전에 다시 확인"
       ]
      }
     },
@@ -8605,17 +9156,21 @@
      "near": {
       "코멧-홈": [
        "durable-?",
-       "perform-corner"
+       "perform-corner",
+       "~고급 브랜 비해 내구 모서 지지"
       ],
       "오늘의집": [
        "durable-?",
-       "perform-corner"
+       "perform-corner",
+       "~고급 브랜 비해 내구 모서 지지"
       ],
       "?": [
        "body-hard",
        "body-soft",
        "durable-?",
-       "perform-corner"
+       "perform-corner",
+       "~고급 브랜 비해 내구 모서 지지",
+       "~허리 아프 미디 하드 me ha 이상 너무 푹신 매트 오히 무리 있으 독립 단단 경도 고르 것이"
       ]
      }
     },
@@ -8639,7 +9194,8 @@
      ],
      "near": {
       "그린티-플러스-하이브리드": [
-       "size-?"
+       "size-?",
+       "~두께 15 두꺼 매트 선호"
       ]
      }
     },
@@ -8660,7 +9216,8 @@
      ],
      "near": {
       "지누스": [
-       "fit-mount"
+       "fit-mount",
+       "~롤팩 압축 형태 배송 원룸 좁은 계단 혼자 옮기 설치"
       ]
      }
     },
@@ -8714,12 +9271,14 @@
      ],
      "near": {
       "*": [
-       "perform-?"
+       "perform-?",
+       "~반면 독립 스프 상대 두껍 침대 프레 쓰는 용도 구분 쉬워"
       ],
       "딥코어": [
        "body-?",
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~폭과 길이 쿠션 구체 표시 않아 설치 공간 원하 경도 따로 확인"
       ]
      }
     },
@@ -8785,7 +9344,8 @@
      ],
      "near": {
       "*": [
-       "body-?"
+       "body-?",
+       "~목디 통증 베개 해결 않을 있으 의료 상담 것이"
       ]
      }
     },
@@ -8806,12 +9366,14 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~가격 높은"
       ],
       "삼분의일": [
        "body-fit",
        "perform-memory",
-       "size-height"
+       "size-height",
+       "~수면 전문 브랜 한국 체형 분석 목에 무리 가지 않는 최적 높이 고밀 메모 60 적용"
       ]
      }
     },
@@ -8837,11 +9399,14 @@
      "near": {
       "이케아": [
        "fit-stand",
-       "size-height"
+       "size-height",
+       "~높이 조절 아닙"
       ],
       "?": [
        "price",
-       "size-height"
+       "size-height",
+       "~가격 높은 가능 매장 누워 보고 선택",
+       "~바로 누웠 턱이 가슴 쪽으 당겨 옆으 머리 한쪽 기울 높이 맞지 않을"
       ]
      }
     },
@@ -8893,22 +9458,25 @@
       {
        "on": "베개날다",
        "kind": "check",
-       "topic": "body",
+       "topic": "care",
        "quote": "커버는 일체형이므로 부분 세탁보다는 전체 세탁 관리가 필요한 제품인지 구매 전에 확인하는 편이 좋아요.",
        "weight": 1
       }
      ],
      "near": {
       "목화방": [
-       "weight"
+       "weight",
+       "~무게 가장 무거"
       ],
       "닥터써클": [
        "size-space",
-       "weight"
+       "weight",
+       "~크기 작고 무게 55 그램 어깨 폭이 넓거 옆으 충분 받침 공간 실제 치수 먼저 살펴"
       ],
       "포옥드림": [
        "body-hard",
-       "power-?"
+       "power-?",
+       "~지퍼 충전 양을 조절 있고 양면 지원 너무 부드 단단 베개 맞춰"
       ]
      }
     },
@@ -8982,16 +9550,19 @@
      ],
      "near": {
       "kindle-paperwhite-2": [
-       "etc-?"
+       "etc-?",
+       "~용도 따라 답이 달라"
       ],
       "kindle-colorsoft-2": [
        "perform-bright",
-       "perform-color"
+       "perform-color",
+       "~모든 컬러 re 흑백 화면 색이 탁하 페이 약간 어둡 보입"
       ],
       "?": [
        "perform-?",
        "perform-water",
-       "power-?"
+       "power-?",
+       "~방수 배터 성능 빠지 최대 주입"
       ]
      }
     },
@@ -9024,16 +9595,21 @@
        "app-store",
        "etc-?",
        "fit-mount",
-       "fit-phone"
+       "fit-phone",
+       "~순수 아마 원서 독서 pc 에서 직접 파일 넣는 추천",
+       "~안드 os 아니 국내 서점 밀리 서재 리디 설치"
       ],
       "?": [
        "app",
        "app-store",
-       "fit-phone"
+       "fit-phone",
+       "~리디 밀리 서재 책이 많다 킨들 절대 됩니",
+       "~연동 불가 반드 안드 기반 범용 리더 오닉 북스 선택"
       ],
       "boox": [
        "app",
-       "fit-phone"
+       "fit-phone",
+       "~연동 불가 반드 안드 기반 범용 리더 오닉 북스 선택"
       ]
      }
     },
@@ -9056,7 +9632,8 @@
      "near": {
       "boox-go-7": [
        "app",
-       "fit-phone"
+       "fit-phone",
+       "~안드 전용 리더 설정 복잡"
       ]
      }
     },
@@ -9083,7 +9660,8 @@
       "kindle-paperwhite-2": [
        "app",
        "app-store",
-       "perform-?"
+       "perform-?",
+       "~원서 아마 킨들 스토 이용 적합 국내 서점 연동 제한"
       ]
      }
     },
@@ -9125,13 +9703,17 @@
        "fit-?",
        "perform-?",
        "perform-memory",
-       "size-space"
+       "size-space",
+       "~외장 메모 지원 않아 저장 공간 가능 미리"
       ],
       "?": [
        "app-store",
        "fit-?",
        "perform-memory",
-       "size-holds"
+       "size-holds",
+       "~15 그램 외장 메모 미지",
+       "~루나 엑스 외장 메모 지원 않습",
+       "~반면 크레 팔레 팔마 2p 특정 서비 저장 용량 중요 맞으 킨들 아마 생태 이용 선택 뚜렷"
       ]
      }
     },
@@ -9189,20 +9771,23 @@
       {
        "on": "기본-kindle",
        "kind": "but",
-       "topic": "body",
+       "topic": "app",
        "quote": "가장 저렴한 모델에는 잠금화면 광고가 붙는다는 점도 언급됩니다.",
        "weight": 6
       }
      ],
      "near": {
       "기본-kindle": [
-       "body-?",
+       "app",
        "durable-?",
        "power-?",
-       "price"
+       "price",
+       "~가장 저렴 잠금 광고 붙는 점도 언급",
+       "~매체 인치 배터 수명 ki 너무 비싸 들어 전체 최고 가성 꼽았"
       ],
       "?": [
-       "price"
+       "price",
+       "~컬러 비쌉"
       ]
      }
     },
@@ -9253,28 +9838,36 @@
       "?": [
        "app",
        "app-store",
-       "fit-mount"
+       "fit-mount",
+       "~잘못 사면 읽고 싶은 책의 서점 앱을 설치 못해 쓸모 있기"
       ],
       "오닉스-북스-리프-시리즈": [
-       "price"
+       "price",
+       "~순수 전용 리더 비해 가격 아주 저렴 편은 아님 20 원대"
       ],
       "기본-kindle": [
        "app",
        "app-store",
        "etc-?",
        "fit-mount",
-       "perform-?"
+       "perform-?",
+       "~국내 전자 서점 리디 밀리 서재 앱을 설치",
+       "~주로 영어 원서 개인 소장 중인 ep pd 파일 넣어 읽는 진정 가성 끝판",
+       "~킨들 마찬 국내 스토 우회 제한 주로 열린 서재 환경 쓰는 적합"
       ],
       "코보-클라라": [
        "app",
-       "perform-?"
+       "perform-?",
+       "~킨들 마찬 국내 스토 우회 제한 주로 열린 서재 환경 쓰는 적합"
       ],
       "kobo-clara-bw": [
        "app",
-       "perform-?"
+       "perform-?",
+       "~킨들 마찬 국내 스토 우회 제한 주로 열린 서재 환경 쓰는 적합"
       ],
       "oslab": [
-       "app"
+       "app",
+       "~스펙 단순 하드 마감 업데 지원"
       ]
      }
     },
@@ -9287,10 +9880,12 @@
      "notes": [],
      "near": {
       "crema-pebble": [
-       "price-stock"
+       "price-stock",
+       "~크레 페블 예스 24 판매 페이 현재 품절 표시"
       ],
       "?": [
-       "etc-?"
+       "size-screen",
+       "~인치 작을"
       ]
      }
     },
@@ -9308,7 +9903,8 @@
      ],
      "near": {
       "?": [
-       "app"
+       "app",
+       "~초기 설정 복잡"
       ]
      }
     },
@@ -9346,14 +9942,18 @@
       "킨들-페이퍼화이트5-11세대": [
        "perform-memory",
        "size-holds",
-       "size-space"
+       "size-space",
+       "~검색 결과 저장 공간 기가 표시 있고 상품 16 적혀 실제 용량 해외 조건 결제 전에 확인"
       ],
       "루나-엑스2": [
        "fit-phone",
        "perform-memory",
        "size-holds",
+       "size-screen",
        "size-space",
-       "weight"
+       "weight",
+       "~안드 기반 32 기가 저장 공간 제공 외장 메모 지원 않아 많은 파일 보관 초기 용량 충분 살펴 것이",
+       "~인치 화면 15 그램 무게 작고 가볍"
       ]
      }
     },
@@ -9445,35 +10045,44 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~아래 내용 주로 해외 리뷰 국내 추천 글을 바탕 것이 가격 자주 바뀝"
       ],
       "boox-note-air5-c": [
        "durable-?",
        "power-?",
-       "weight"
+       "weight",
+       "~무게 in 태블 무겁 배터 수명 평균"
       ],
       "boox-note-air6-c": [
        "durable-?",
        "power-?",
-       "weight"
+       "weight",
+       "~무게 in 태블 무겁 배터 수명 평균"
       ],
       "supernote-manta-2": [
        "app",
-       "perform-color"
+       "~흑백 생태 닫혀 앱을 많이 쓰는 분에 맞지 않을"
       ],
       "a5-x2-2": [
        "app",
-       "perform-color"
+       "~흑백 생태 닫혀 앱을 많이 쓰는 분에 맞지 않을"
       ],
       "kindle-scribe": [
-       "perform-?"
+       "perform-?",
+       "~pd 주석 기능 제한"
       ],
       "오닉스-탭-미니-c": [
-       "size-space"
+       "size-screen",
+       "size-space",
+       "~10 인치 작아 a4 pd 원본 크기 보기"
       ],
       "*": [
        "etc-?",
-       "size-space"
+       "size-screen",
+       "size-space",
+       "~한국 이북 pd 읽는 쉽지 않다 경험 공유",
+       "~화면 크기 pd 작은 읽기"
       ]
      }
     },
@@ -9520,28 +10129,36 @@
      "near": {
       "*": [
        "perform-?",
-       "size-space"
+       "size-screen",
+       "size-space",
+       "~일반 인치 소형 리더 pd 글자 너무 작게 나오 필기 공간 실사"
       ],
       "kindle-scribe": [
        "app",
        "app-store",
-       "fit-phone"
+       "fit-phone",
+       "~국내 전자 앱이 구글 드라 등을 자유 연동 pd 주로 이메 킨들 센드 se to ki 넣어 확장 떨어",
+       "~안드 기반 아니 폐쇄 os 가집"
       ],
       "코보-엘립사-시리즈": [
        "app",
        "fit-mount",
-       "fit-phone"
+       "fit-phone",
+       "~역시 오닉 같은 범용 안드 비해 설치 커스 제약"
       ],
       "아이패드": [
        "durable-burn",
-       "perform-speed"
+       "perform-speed",
+       "~lc ol 태블 아이 갤럭 비하 화면 전환 속도 느리 잔상 남습"
       ],
       "갤럭시-탭": [
        "durable-burn",
-       "perform-speed"
+       "perform-speed",
+       "~lc ol 태블 아이 갤럭 비하 화면 전환 속도 느리 잔상 남습"
       ],
       "?": [
-       "fit-phone"
+       "fit-phone",
+       "~반면 눈부 없이 오랜 시간 논문 형태 pd 읽고 위에 사각 펜으 메모 것이 목적 10 인치 이상 오닉 북스 노트 에어 시리 안드 대화 리더 가장 훌륭 선택 됩니"
       ]
      }
     },
@@ -9570,14 +10187,19 @@
      "near": {
       "boox-note-air6-c": [
        "perform-color",
-       "perform-picture"
+       "perform-picture",
+       "~컬러 전자 표시 해상 흑백 낮아 작은 글씨 도표 화면 또렷"
       ],
       "boox-note-max": [
        "perform-color",
-       "weight"
+       "size-screen",
+       "weight",
+       "~13 인치 흑백 화면 30 작은 글씨 많은 pd 유리",
+       "~앞면 조명 없고 61 들고 다니"
       ],
       "?": [
-       "etc-?"
+       "size-screen",
+       "~특히 10 인치 전자 화면 작은 글씨 pd 에서 확대 이동 잦을 있으 실제 자주 보는 매장 열어"
       ]
      }
     },
@@ -9612,14 +10234,19 @@
       "remarkable-paper-pro": [
        "app",
        "fit-mount",
-       "fit-phone"
+       "fit-phone",
+       "~범용 안드 설치 pd 노트 작성 문서 동기 집중"
       ],
       "kindle-scribe": [
        "app",
-       "app-store"
+       "app-store",
+       "perform-picture",
+       "~30 선명 10 인치 화면 구성 장점 국내 전자 서점 리디 예스 24 앱을 없으 해외 원서 개인 pd 파일 위주 분들 적합"
       ],
       "*": [
-       "size-space"
+       "size-screen",
+       "size-space",
+       "~화면 크기 pd 글자 작게 고정 나오 많아 인치 너무 보입"
       ]
      }
     },
@@ -9687,22 +10314,32 @@
        "fit-?",
        "perform-memory",
        "perform-picture",
-       "size-space"
+       "size-space",
+       "~21 해상 글자 선명 중시 상대 불리",
+       "~메모 확장 지원 않아",
+       "~메모 확장 지원 않으 많은 파일 저장 32 내장 공간 충분 살펴",
+       "~미지"
       ],
       "이노스페이스원-루나-2": [
        "fit-?",
-       "perform-picture"
+       "perform-picture",
+       "~21 해상 글자 선명 중시 상대 불리",
+       "~미지"
       ],
       "?": [
        "perform-?",
        "perform-memory",
-       "size-space"
+       "size-space",
+       "~작은 화면 pd 확대 읽어 가능 있으 메모 확장 되지 않아 저장 공간 함께 것이",
+       "~필기 기능 기대"
       ],
       "교보문고-sam7": [
-       "etc-?"
+       "etc-?",
+       "~필기 지원 여부 별도 확인"
       ],
       "오닉스-북스-노트에어6c": [
-       "perform-?"
+       "perform-?",
+       "~검색 자료 필기 기능 구성 명시 않아 손글 작업 전제 한다 판매 확인"
       ]
      }
     },
@@ -9732,7 +10369,8 @@
      "near": {
       "*": [
        "perform-?",
-       "price"
+       "price",
+       "~필기 기능 원하 방식 직접 쓰기 주석 지원 여부 별도 비용 점검"
       ]
      }
     }
@@ -9791,7 +10429,8 @@
      "notes": [],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~가격 정보 확인 못했"
       ]
      }
     },
@@ -9841,14 +10480,17 @@
      ],
      "near": {
       "jbl-플립-7": [
-       "size-space"
+       "size-space",
+       "~대신 fl 부피 큽니"
       ],
       "jbl-charge-6": [
-       "size-space"
+       "size-space",
+       "~대신 fl 부피 큽니"
       ],
       "sony-srs-xb100": [
        "perform-sound",
-       "size-space"
+       "size-space",
+       "~소리 크기 저음 작은 기대 낮추"
       ]
      }
     },
@@ -9897,12 +10539,15 @@
      ],
      "near": {
       "jbl-charge-6": [
-       "weight"
+       "weight",
+       "~ch 99 이고 볼티 무게 확인 않아 실제 휴대 것이",
+       "~무게 99 이동 많은 일정"
       ],
       "브리츠-bz-ray100": [
        "fit-mount",
        "size-space",
-       "weight"
+       "weight",
+       "~무게 22 으로 가장 무거 들고 다니 캠핑 거실 설치 공간 정해 환경"
       ]
      }
     },
@@ -9923,7 +10568,8 @@
      ],
      "near": {
       "블루필-사운드팝-홀더": [
-       "perform-sound"
+       "perform-sound",
+       "~캠핑 피크 저음"
       ]
      }
     }
@@ -10016,7 +10662,8 @@
      "near": {
       "에디파이어-mr4": [
        "fit-wireless",
-       "size-space"
+       "size-space",
+       "~크기 있고 블루"
       ]
      }
     },
@@ -10055,13 +10702,15 @@
      "near": {
       "무인양품-블루투스-스피커": [
        "power-?",
-       "size-holds"
+       "size-holds",
+       "~배터 용량 50 야외 활동 가까 거리 알맞"
       ],
       "*": [
        "perform-?",
        "power-life",
        "price",
-       "size-space"
+       "size-space",
+       "~반면 낮은 가격 출력 재생 시간 상대 작으 실제 만족 주로 공간 기대 음량 크게 좌우"
       ]
      }
     },
@@ -10161,11 +10810,14 @@
      ],
      "near": {
       "hw-q990h": [
-       "price"
+       "price",
+       "~가격 거의 00 달러 달합",
+       "~가격 거의 00 달러 오디 시스 가장 비싼"
       ],
       "sony-ht-sf150-2": [
        "perform-?",
-       "price"
+       "price",
+       "~wh hi fi ht sf 훨씬 비싼 보이 성능 그만 나오 저가"
       ]
      }
     },
@@ -10204,23 +10856,29 @@
       "jbl-bar-300": [
        "etc-?",
        "noise",
-       "perform-sound"
+       "perform-sound",
+       "~tv 장이 좁거 바닥 지저 선이 우퍼 박스 두기 싫어 층간 걱정 울림 심한 저음",
+       "~채널 구성 본체 단독 별도 우퍼 없음"
       ],
       "tcl-s55h": [
        "body-sweat",
-       "price"
+       "price",
+       "~적은 예산 tv 내장 스피 답답 웅웅 작은 볼륨 확실 탈출 싶은 입문"
       ],
       "tcl-q65h-시리즈": [
        "body-sweat",
-       "price"
+       "price",
+       "~적은 예산 tv 내장 스피 답답 웅웅 작은 볼륨 확실 탈출 싶은 입문"
       ],
       "더함-홈시어터-사운드바-세트": [
        "body-sweat",
-       "price"
+       "price",
+       "~적은 예산 tv 내장 스피 답답 웅웅 작은 볼륨 확실 탈출 싶은 입문"
       ],
       "?": [
        "body-sweat",
-       "price"
+       "price",
+       "~적은 예산 tv 내장 스피 답답 웅웅 작은 볼륨 확실 탈출 싶은 입문"
       ]
      }
     },
@@ -10235,17 +10893,19 @@
       {
        "on": "hw-qs90h",
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "실제 후방 스피커가 있는 세트와는 서라운드 느낌이 다릅니다.",
        "weight": 4
       }
      ],
      "near": {
       "삼성-hw-q990f": [
-       "price"
+       "price",
+       "~가격 아끼 hw q9 선택"
       ],
       "hw-qs90h": [
-       "etc-?"
+       "perform-sound",
+       "~실제 후방 스피 세트 서라 느낌 다릅"
       ]
      }
     },
@@ -10286,14 +10946,19 @@
       "하만카돈-인챈트-900": [
        "etc-?",
        "perform-sound",
-       "size-space"
+       "size-space",
+       "~별도 우퍼 절약",
+       "~우퍼 단일 사운 형태 별도 저음 스피 놓기 공간 알맞"
       ],
       "tcl-s45h": [
        "perform-?",
-       "size-space"
+       "size-space",
+       "~별도 우퍼 채널 단일 사운 공간 적게 차지 돌비 애트 효과 경험 알맞",
+       "~실제 입체 후방 스피 우퍼 제한"
       ],
       "하만카돈-인챈트-1100": [
-       "perform-?"
+       "perform-?",
+       "~별도 우퍼 고성"
       ]
      }
     },
@@ -10372,7 +11037,8 @@
      "near": {
       "hp-envy-6555e-2": [
        "perform-speed",
-       "price"
+       "price",
+       "~hp en 65 가격 17 99 저렴 속도 느리 괜찮 선택"
       ]
      }
     },
@@ -10396,15 +11062,18 @@
      "near": {
       "brother-dcp-l2640dw-2": [
        "care-?",
-       "durable-?"
+       "durable-?",
+       "~dc l2 또는 hl 세계 테스 실사 사이 가장 고장 나고 유지 관리 편한 가정 소호 프린 꼽히"
       ],
       "brother-hl-l2460dw": [
        "care-?",
-       "durable-?"
+       "durable-?",
+       "~dc l2 또는 hl 세계 테스 실사 사이 가장 고장 나고 유지 관리 편한 가정 소호 프린 꼽히"
       ],
       "브라더": [
        "care-?",
-       "durable-?"
+       "durable-?",
+       "~dc l2 또는 hl 세계 테스 실사 사이 가장 고장 나고 유지 관리 편한 가정 소호 프린 꼽히"
       ]
      }
     },
@@ -10433,7 +11102,9 @@
      ],
      "near": {
       "?": [
-       "etc-?"
+       "care-nozzle",
+       "~달에 한두 인쇄 장기 방치 잉크 말라 노즐 막히 현상",
+       "~주에 이상 주어 헤드 막힘 방지"
       ]
      }
     },
@@ -10501,12 +11172,15 @@
      "near": {
       "캐논-g3910": [
        "care-parts",
-       "price"
+       "price",
+       "~소모 비용 최신 사양 함께 확인"
       ],
       "삼성전자-sl-m2030": [
        "fit-?",
        "fit-port",
-       "fit-wireless"
+       "fit-wireless",
+       "~무선 미지",
+       "~무선 연결 아닌 us 방식 컴퓨 직접 쓰는 환경 먼저 확인"
       ]
      }
     },
@@ -10518,7 +11192,8 @@
      "notes": [],
      "near": {
       "*": [
-       "perform-?"
+       "perform-?",
+       "~학습 컬러 과제 출력 많은 가정"
       ]
      }
     }
@@ -10609,11 +11284,13 @@
      "near": {
       "*": [
        "care-?",
-       "perform-?"
+       "care-nozzle",
+       "perform-?",
+       "~출력 너무 없으 노즐 막힐 인쇄 관리"
       ],
       "?": [
        "care-?",
-       "perform-color"
+       "~달에 인쇄 되고 관리 귀찮 흑백 컬러 레이 복합 브라 mf 시리"
       ]
      }
     },
@@ -10640,10 +11317,12 @@
      ],
      "near": {
       "브라더-mfc-l2805dw": [
-       "perform-color"
+       "perform-color",
+       "~컬러 인쇄 됩니"
       ],
       "*": [
-       "perform-?"
+       "perform-?",
+       "~양면 원본 자주 스캔 기능 확인"
       ]
      }
     },
@@ -10682,11 +11361,13 @@
      "near": {
       "?": [
        "perform-color",
-       "perform-speed"
+       "perform-speed",
+       "~컬러 흑백 인쇄 속도 상대 느려 대량 문서 작업 학습 자료 이미 품질 중시 용도 가까"
       ],
       "캐논-pixma-tr8620a": [
        "perform-picture",
-       "perform-speed"
+       "perform-speed",
+       "~검색 자료 인쇄 속도 해상 세부 사양 단계 공식 확인 안전"
       ]
      }
     },
@@ -10701,7 +11382,9 @@
      "notes": [],
      "near": {
       "삼성전자-sl-c563fw": [
-       "perform-speed"
+       "perform-picture",
+       "perform-speed",
+       "~레이 복합 토너 방식 잉크 마르 막힐 염려 유지 보수 스트 적고 삼성 sl c5 같은 선명 컬러 퀄리 빠른 출력 속도 제공"
       ]
      }
     }
@@ -10761,14 +11444,19 @@
       "?": [
        "care-parts",
        "perform-?",
-       "price"
+       "price",
+       "~본체 가격 일반 잉크 높은",
+       "~잉크 자체 소모 비용 거의 들지 않지 용도 제한"
       ],
       "*": [
        "care-parts",
        "fit-?",
        "perform-?",
        "price",
-       "service"
+       "service",
+       "~정품 소모 비용 호환 잉크 병행",
+       "~출력 적음 잉크 감열",
+       "~호환 잉크 품질 편차 보증 문제 생길 있으 리뷰 확인 것이"
       ]
      }
     },
@@ -10791,7 +11479,7 @@
      "notes": [
       {
        "kind": "but",
-       "topic": "etc",
+       "topic": "care",
        "quote": "잉크젯 방식이므로 프린터를 몇 주 이상 아예 사용하지 않으면 노즐이 막힐 수 있습니다.",
        "weight": 5
       }
@@ -10804,13 +11492,16 @@
      "near": {
       "*": [
        "care-?",
-       "etc-?",
+       "care-nozzle",
        "perform-?",
        "perform-color",
-       "price"
+       "price",
+       "~잉크 방식 프린 이상 아예 않으 노즐 막힐",
+       "~컬러 인쇄 불가 레이 프린 토너 교체 비용 비싸 처음 흑백 출력 용도 것이 유지 아끼 지름"
       ],
       "?": [
-       "etc-?"
+       "etc-?",
+       "~최소 일주 한두 꾸준 인쇄 환경 가장 적합"
       ]
      }
     },
@@ -10833,11 +11524,14 @@
      "near": {
       "브라더-dcp-t436w": [
        "perform-?",
-       "perform-color"
+       "perform-color",
+       "~가끔 흑백 문서 출력 레이 프린 편할"
       ],
       "브라더-hl-b2180dw": [
+       "care-nozzle",
        "fit-wireless",
-       "perform-color"
+       "perform-color",
+       "~잉크 노즐 막힐 걱정 적고 브라 hl b2 흑백 전용 자동 양면 인쇄 무선 연결 지원"
       ]
      }
     },
@@ -10866,7 +11560,9 @@
      ],
      "near": {
       "*": [
-       "perform-?"
+       "care-nozzle",
+       "perform-?",
+       "~출력 빈도 무한 잉크 젯은 자주 쓰지 않으 굳어 헤드 막힐"
       ]
      }
     },
@@ -10889,24 +11585,31 @@
      ],
      "near": {
       "캐논-g3910": [
-       "etc-?"
+       "etc-?",
+       "~용지 적재 작아 자주 보충"
       ],
       "엡손-l3560": [
        "app",
        "etc-?",
-       "fit-wireless"
+       "fit-wireless",
+       "~무선 연결 액정 화면 갖춘 복합 여백 인쇄 스마 앱을 지원",
+       "~용지 적재 작아 자주 보충"
       ],
       "삼성-sl-t2270w": [
-       "size-holds"
+       "size-holds",
+       "~반면 삼성 sl t2 엡손 l6 용지 많이 담을 있고 에코 프로 팩스 대용 급지 차이 커집"
       ],
       "엡손-l6460": [
-       "size-holds"
+       "size-holds",
+       "~반면 삼성 sl t2 엡손 l6 용지 많이 담을 있고 에코 프로 팩스 대용 급지 차이 커집"
       ],
       "엡손-에코탱크-프로": [
-       "size-holds"
+       "size-holds",
+       "~반면 삼성 sl t2 엡손 l6 용지 많이 담을 있고 에코 프로 팩스 대용 급지 차이 커집"
       ],
       "?": [
-       "size-holds"
+       "size-holds",
+       "~반면 삼성 sl t2 엡손 l6 용지 많이 담을 있고 에코 프로 팩스 대용 급지 차이 커집"
       ]
      }
     },
@@ -10924,7 +11627,9 @@
      "near": {
       "*": [
        "care-?",
-       "price"
+       "price",
+       "~본체 가격 상대 높음",
+       "~카트 교체 비용"
       ]
      }
     }
@@ -10969,10 +11674,12 @@
      "notes": [],
      "near": {
       "tp-link-archer-ax73": [
-       "size-space"
+       "size-space",
+       "~크기"
       ],
       "asus-rt-be96u": [
-       "price"
+       "price",
+       "~가격 40 45 높습"
       ]
      }
     },
@@ -10992,7 +11699,9 @@
       "?": [
        "etc-?",
        "perform-?",
-       "price"
+       "price",
+       "~공유 하나 안방 끝방 신호 닿지 않아 와이 사각 생기 집에 필수",
+       "~무조 가장 비싸 최신 해서 본인 집에 성능 10 발휘 것은 아닙"
       ]
      }
     },
@@ -11004,10 +11713,12 @@
      "notes": [],
      "near": {
       "tp-link-be550": [
-       "etc-?"
+       "etc-?",
+       "~환경 따라 나은 선택 달라"
       ],
       "*": [
-       "price"
+       "price",
+       "~해외 테스 최상 꼽힌 한국 판매 가격 다를"
       ]
      }
     },
@@ -11042,25 +11753,35 @@
      ],
      "near": {
       "be7200m": [
-       "etc-?",
        "fit-?",
-       "weight"
+       "perform-net",
+       "weight",
+       "~반면 be 6g 지원 않아 기존 호환 무게 살펴 만해",
+       "~연결 와이 없고 주로 4g 5g 쓴다 be 이나 효율"
       ],
       "be5100m": [
-       "etc-?",
        "fit-?",
+       "perform-net",
        "perform-speed",
-       "weight"
+       "weight",
+       "~반면 be 6g 지원 않아 기존 호환 무게 살펴 만해",
+       "~연결 와이 없고 주로 4g 5g 쓴다 be 이나 효율",
+       "~통신 회선 1g 이하 쓴다 be 이상 유선 속도 한계 발생"
       ],
       "?": [
-       "body-?",
        "fit-?",
+       "perform-net",
        "perform-speed",
-       "weight"
+       "weight",
+       "~반면 be 6g 지원 않아 기존 호환 무게 살펴 만해",
+       "~와이 규격 최신 잠재 속도 온전 활용"
       ],
       "ax3000sm": [
        "perform-memory",
-       "perform-speed"
+       "perform-net",
+       "perform-speed",
+       "~와이 ax 무선 속도 메시 확장 면에 가장 균형 잡힌 선택",
+       "~최고 무선 속도 24 이고 메모 25 동시 접속 많은 환경 ax 실제 수요"
       ]
      }
     },
@@ -11084,9 +11805,12 @@
      "near": {
       "*": [
        "perform-?",
+       "perform-net",
        "perform-speed",
        "size-height",
-       "size-space"
+       "size-space",
+       "~구조 복잡 와이 음영 지역 많다 공유 대의 성능 높이 것보 메시 구성 검토 것이 적합",
+       "~와이 증폭 신호 약한 공간 연결 상태 개선 있으 인터 회선 속도 높이 장비 아닙"
       ]
      }
     }
@@ -11137,11 +11861,15 @@
      "notes": [],
      "near": {
       "*": [
+       "perform-net",
+       "perform-over",
        "perform-speed",
-       "size-space"
+       "size-space",
+       "~크기 인터 속도 맞추 충분 wi fi 대부 가정 과한"
       ],
       "iptime-ax2004m": [
-       "price"
+       "price",
+       "~웹서 위주 원대 있지 동시 쓴다 권하 않습"
       ]
      }
     },
@@ -11161,30 +11889,35 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "fit",
+       "topic": "perform",
        "quote": "인터넷 요금제 확인: 집에서 500Mbps나 1Gbps 기가 인터넷을 쓰신다면, 꼭 Wi-Fi 6(AX 규격 이상)를 지원하는 공유기를 사셔야 속도를 온전히 다 쓸 수 있습니다.",
        "weight": 0
       }
      ],
      "near": {
       "iptime-ax1500sr": [
-       "etc-?"
+       "etc-?",
+       "~10 50 대의 인터 쓰면 혼자 거주 연결 많지 않은 곳에 최적"
       ],
       "iptime-ax2004m": [
-       "etc-?"
+       "etc-?",
+       "~10 50 대의 인터 쓰면 혼자 거주 연결 많지 않은 곳에 최적"
       ],
       "tp-link-archer-be3600": [
-       "etc-?"
+       "perform-net",
+       "~연결 wi fi 지원 체감 효과 큽니"
       ],
       "iptime": [
        "app",
        "perform-?",
-       "service"
+       "service",
+       "~as 편의 국내 ip 올레 bt tv 복잡 설정 없이 편하 쓰거 한글 고객 중요 스마 제어 가성 성능 위주 tp li 고르 것이 무난"
       ],
       "tp-link-networking-equipment-company": [
        "app",
        "perform-?",
-       "service"
+       "service",
+       "~as 편의 국내 ip 올레 bt tv 복잡 설정 없이 편하 쓰거 한글 고객 중요 스마 제어 가성 성능 위주 tp li 고르 것이 무난"
       ]
      }
     },
@@ -11198,7 +11931,9 @@
      "near": {
       "*": [
        "perform-?",
-       "price"
+       "perform-net",
+       "price",
+       "~집에 방마 신호 약한 공유 대를 비싼 걸로 바꾸 메시 구성 낫습"
       ]
      }
     },
@@ -11222,15 +11957,16 @@
       {
        "on": "머큐시스-mw301r",
        "kind": "but",
-       "topic": "body",
+       "topic": "perform",
        "quote": "듀얼밴드는 아니므로 5GHz 대역을 지원하는 기기의 잠재 속도를 충분히 활용하기 어렵습니다.",
        "weight": 7
       }
      ],
      "near": {
       "머큐시스-mw301r": [
-       "body-?",
-       "perform-speed"
+       "perform-net",
+       "perform-speed",
+       "~듀얼 아니 5g 대역 지원 잠재 속도 충분 활용"
       ]
      }
     },
@@ -11246,7 +11982,8 @@
      "notes": [],
      "near": {
       "*": [
-       "perform-speed"
+       "perform-speed",
+       "~최대 속도 표기 이론 실제 체감 그보 낮을"
       ]
      }
     }
@@ -11315,13 +12052,16 @@
      ],
      "near": {
       "tp-link-re315": [
-       "perform-speed"
+       "perform-speed",
+       "~wi fi 기반 최대 속도 20"
       ],
       "tp-link-re715x": [
-       "etc-?"
+       "perform-net",
+       "~리뷰 wi fi 쓰고 거리 크게 문제 않는 re 고르 권했"
       ],
       "linksys-re7350": [
-       "perform-speed"
+       "perform-speed",
+       "~리뷰 기가 속도 넘지 못했 인터 그보 낮다 만하"
       ]
      }
     },
@@ -11342,13 +12082,20 @@
      "notes": [],
      "near": {
       "iptime-extender-giga2": [
-       "perform-?"
+       "perform-?",
+       "perform-net",
+       "~거실 공유 신호 약해 안방 특정 방에 끊길 가성 좋게 해결 가장 무난"
       ],
       "extender-a3": [
-       "perform-?"
+       "perform-?",
+       "perform-net",
+       "~거실 공유 신호 약해 안방 특정 방에 끊길 가성 좋게 해결 가장 무난"
       ],
       "?": [
-       "etc-?"
+       "etc-?",
+       "perform-?",
+       "~증폭 기존 신호 연장 방식 구조 따라 한계 있을",
+       "~증폭 와이 아예 터지 곳에 바로 꽂으 됩니"
       ]
      }
     },
@@ -11362,7 +12109,8 @@
      "near": {
       "*": [
        "fit-mount",
-       "perform-?"
+       "perform-?",
+       "~약한 신호 받는 곳에 설치 효과 떨어"
       ]
      }
     },
@@ -11415,12 +12163,14 @@
       "티피링크-re305": [
        "fit-port",
        "perform-?",
-       "price"
+       "price",
+       "~유선 포트 메시 와이 멀티 에스 지원 성능 수치 re 낮으 비용 절감 우선 살펴 만해"
       ],
       "iptime-extender-a6": [
        "fit-port",
        "perform-?",
-       "price"
+       "price",
+       "~유선 포트 메시 와이 멀티 에스 지원 성능 수치 re 낮으 비용 절감 우선 살펴 만해"
       ]
      }
     },
@@ -11442,8 +12192,12 @@
       "*": [
        "fit-mount",
        "perform-?",
+       "perform-net",
        "perform-speed",
-       "size-?"
+       "size-?",
+       "~4g 도달 거리 길고 통과 강한 반면 5g 속도 빠르 벽에 약합",
+       "~설치 위치 공유 신호 약한 사이 중간 지점 가장 효과 금속 가전 두꺼 근처 피하 것이",
+       "~증폭 기존 신호 확장 장비 자체 약한 상태 속도 품질 개선 한계 있을"
       ]
      }
     }
@@ -11495,13 +12249,16 @@
      ],
      "near": {
       "nikon-z50-ii-2": [
-       "price"
+       "price",
+       "~가격 경쟁 높은"
       ],
       "canon-eos-r50-2": [
-       "power-life"
+       "power-life",
+       "~배터 지속 짧다 지적 여분 권장"
       ],
       "?": [
-       "perform-lens"
+       "perform-lens",
+       "~렌즈 교환 됩니"
       ]
      }
     },
@@ -11520,21 +12277,25 @@
       "x-t50": [
        "perform-?",
        "price",
-       "price-stock"
+       "price-stock",
+       "~인기 많아 신품 구하 가격 성능 타사"
       ],
       "fujifilm-x-s20-2": [
        "perform-?",
        "price",
-       "price-stock"
+       "price-stock",
+       "~인기 많아 신품 구하 가격 성능 타사"
       ],
       "?": [
        "perform-?",
        "price",
-       "price-stock"
+       "price-stock",
+       "~인기 많아 신품 구하 가격 성능 타사"
       ],
       "*": [
        "price",
-       "weight"
+       "weight",
+       "~아무 비싸 카메 무거 가방 처박 결국 스마 쓰게 됩니"
       ]
      }
     },
@@ -11549,7 +12310,8 @@
       "canon-eos-r100-2": [
        "app",
        "perform-?",
-       "price"
+       "price",
+       "~예산 아끼 싶다 eo r1 후보 화면 조작 편의 기능 r5 단순"
       ]
      }
     },
@@ -11582,19 +12344,23 @@
       {
        "on": "캐논-eos-70d",
        "kind": "but",
-       "topic": "fit",
+       "topic": "weight",
        "quote": "제품은 렌즈 미포함이며 풀높이 영상만 지원하므로, 초기 비용뿐 아니라 호환 렌즈와 휴대성도 함께 비교하는 편이 좋습니다.",
        "weight": 6
       }
      ],
      "near": {
       "캐논-eos-rp": [
-       "perform-?"
+       "perform-?",
+       "perform-shoot",
+       "~손떨 보정 기능 별매 렌즈 의존 함께 살펴"
       ],
       "캐논-eos-70d": [
        "fit-?",
        "price",
-       "size-height"
+       "size-height",
+       "weight",
+       "~렌즈 미포 풀높 영상 지원 초기 비용 아니 호환 휴대 함께"
       ]
      }
     },
@@ -11672,10 +12438,13 @@
       "후지필름-x100vi": [
        "perform-zoom",
        "price",
-       "weight"
+       "weight",
+       "~무게 가격 높습",
+       "~줌이 단렌 구도 직접 움직 찍는 스타 맞고 필름 시뮬 jp 결과 좋다 많습"
       ],
       "?": [
-       "perform-zoom"
+       "perform-zoom",
+       "~줌이 없으"
       ]
      }
     },
@@ -11695,7 +12464,8 @@
      "near": {
       "후지필름-x100vi": [
        "perform-zoom",
-       "price-stock"
+       "price-stock",
+       "~단렌 줌이 라는 점과 구하 프리 붙어 유일"
       ]
      }
     },
@@ -11720,14 +12490,19 @@
        "perform-bright",
        "perform-finder",
        "perform-zoom",
-       "weight"
+       "weight",
+       "~무게 42 주머 넣고 다닐 작은 카메 원한 tz 이나 rx vi 쪽이 적합",
+       "~뷰파 없고 망원 끝에 어두 촬영 약해"
       ],
       "소니-rx100-vii": [
        "price",
-       "weight"
+       "weight",
+       "~무게 42 주머 넣고 다닐 작은 카메 원한 tz 이나 rx vi 쪽이 적합",
+       "~소니 공식 기준 14 원이 가격 높은"
       ],
       "canon-powershot-v1": [
-       "weight"
+       "weight",
+       "~무게 42 주머 넣고 다닐 작은 카메 원한 tz 이나 rx vi 쪽이 적합"
       ]
      }
     },
@@ -11783,7 +12558,9 @@
      "near": {
       "리코-gr3x-hdf": [
        "body-?",
-       "weight"
+       "weight",
+       "~무게 79 그램 후보 크게 나가 하루 종일 목에 걸거 작은 가방 넣어 한다 실제 착용 확인",
+       "~특히 gr hd 후보 훨씬 무겁"
       ]
      }
     },
@@ -11830,7 +12607,7 @@
       {
        "on": "gopro-hero-13-black",
        "kind": "but",
-       "topic": "etc",
+       "topic": "size",
        "quote": "전면 화면이 세 제품 중 가장 작아서 셀카 브이로그에는 불리합니다.",
        "weight": 6
       },
@@ -11842,14 +12619,17 @@
       },
       {
        "kind": "check",
-       "topic": "price",
+       "topic": "perform",
        "quote": "예산이 적다면 가격보다 손떨림 보정과 저조도 성능의 차이를 따져보세요.",
        "weight": 1
       }
      ],
      "near": {
       "gopro-hero-13-black": [
-       "etc-?"
+       "etc-?",
+       "size-screen",
+       "~리뷰 거칠 예측 환경 촬영 사람 가장 브이 액션 보았",
+       "~전면 화면 가장 작아 셀카 브이 불리"
       ]
      }
     },
@@ -11875,7 +12655,8 @@
      ],
      "near": {
       "dji-오즈모-포켓-3": [
-       "durable-?"
+       "durable-?",
+       "~구조 액션 물에 담그 거친 익스 스포 쓰기 파손 위험"
       ]
      }
     },
@@ -11897,7 +12678,8 @@
      ],
      "near": {
       "insta360-ace-pro-2": [
-       "perform-zoom"
+       "perform-zoom",
+       "~스포 멀리 촬영 목적 액션 화각 넓어 선수 크게 담기 망원 줌이 되는 카메 적합"
       ]
      }
     },
@@ -11944,12 +12726,14 @@
      ],
      "near": {
       "?": [
-       "body-?",
        "perform-water",
-       "weight"
+       "weight",
+       "~무게 가운 가장 무겁",
+       "~방수 깊이 20 미터 표시 수상 스포 잠수 조건 먼저 확인"
       ],
       "gopro-hero-13-black": [
-       "perform-memory"
+       "perform-memory",
+       "~내장 메모"
       ]
      }
     },
@@ -12014,7 +12798,9 @@
      "near": {
       "?": [
        "etc-?",
-       "perform-picture"
+       "perform-picture",
+       "~촬영 품질 기대 추천 않습",
+       "~카메 화질 안정 dj 떨어 가능 큽니"
       ]
      }
     },
@@ -12043,14 +12829,19 @@
        "perform-bright",
        "perform-wind",
        "price",
-       "weight"
+       "weight",
+       "~너무 저렴 이하 완구 토이 드론 바람 쉽게 밀리 조종 끊겨 잃어 많아 추천 않습",
+       "~무게 상관 비행 관제 야간 인파 밀집 장소 사전 승인",
+       "~실제 드론 날리 전에 스마 시뮬 등을 조작 미리 익히 추락 사고 크게 줄일"
       ],
       "dji-mini-4k": [
        "perform-wind",
-       "weight"
+       "weight",
+       "~25 미만 초경 무게 국내 법상 복잡 사전 신고 없이 날릴 있으 짐벌 탑재 바람 불어 흔들 않는 훌륭 4k 영상 건질"
       ],
       "dji-neo": [
-       "app"
+       "app",
+       "~복잡 조종 조작 없이 버튼 하나 자동 촬영 모드 인물 추적 실행 브이 여행 셀카 드론 입문 분들 인기 높습"
       ]
      }
     },
@@ -12080,10 +12871,12 @@
      ],
      "near": {
       "dji-mini-4k": [
-       "perform-object"
+       "perform-object",
+       "~장애 감지 기능 없으 나무 건물 가까 특히 조심"
       ],
       "드론원스톱": [
-       "perform-?"
+       "perform-?",
+       "~한국 25 이하 비행 제한 여부 따로 확인 하니 드론 장소 조회"
       ]
      }
     },
@@ -12121,18 +12914,22 @@
      "near": {
       "dji-neo": [
        "perform-object",
-       "power-life"
+       "power-life",
+       "~전방 장애 회피 센서 없으 비행 시간 18 분으 짧은 야외 장시 추가 배터 포함 dj ne 플라 모어 콤보 구성 유리"
       ],
       "dji-mini-4k": [
        "perform-object",
-       "size-space"
+       "size-space",
+       "~하단 비전 센서 탑재 전방 장애 감지 기능 없으 트인 야외 공간 비행 연습 해야"
       ],
       "dji-flip-2": [
        "perform-wind",
-       "price"
+       "price",
+       "~입문 라인 중에 가격 높은 바람 강하 부는 환경 경량 기체 특성 비행 제한"
       ],
       "드론원스톱": [
-       "etc-?"
+       "etc-?",
+       "~비행 승인 촬영 허가 25 미만 드론 서울 도심 휴전 인근 공항 주변 에서 없으 카메 달린 기체 스마 민원 항공 받아"
       ]
      }
     },
@@ -12157,16 +12954,19 @@
      ],
      "near": {
       "홀리스톤-hs210p": [
-       "power-life"
+       "power-life",
+       "~최대 비행 분이 실제 촬영 짧은 조종 연습 초점 두는"
       ],
       "빅브레인-미니-드론": [
        "app",
        "fit-?",
-       "size-space"
+       "size-space",
+       "~헤드 모드 호버 원키 이착 지원 조종 범위 40 미터 실내 가까 공간 없이 조작 익히 용도 알맞"
       ],
       "*": [
        "durable-?",
-       "perform-?"
+       "perform-?",
+       "~촬영 품질 비행 성능 우선 상단 유리 파손 걱정 초기 조종 연습 하단 현실 선택"
       ]
      }
     },
@@ -12189,7 +12989,8 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~고가 조종 연습 가성 중시"
       ]
      }
     }
@@ -12267,17 +13068,28 @@
       "?": [
        "durable-?",
        "etc-?",
-       "perform-memory"
+       "perform-memory",
+       "weight",
+       "~ba 같은 고장 통계 주로 데이 드라 기준 휴대 그대 적용 않습",
+       "~리뷰 반복 꼽히",
+       "~어떤 드라 고장 가능 있으 중요 자료 외장 대에 두지 말고 저장 장치 클라 복사 두는 것이 가장 확실"
       ],
       "삼성-t9": [
-       "price"
+       "price",
+       "~가격 높은"
       ],
       "sandisk-professional-pro-g40": [
-       "fit-port"
+       "fit-port",
+       "~본체 th 포트 있을 때만 의미"
+      ],
+      "wd-elements-desktop": [
+       "power-plug",
+       "~데스 전원 어댑"
       ],
       "*": [
        "price",
-       "size-holds"
+       "size-holds",
+       "~반면 hd 용량 가격 저렴"
       ]
      }
     },
@@ -12304,10 +13116,13 @@
      "near": {
       "샌디스크-익스트림-포터블-v2": [
        "perform-water",
-       "size-space"
+       "size-space",
+       "~크기 작고 가벼 ip 방수 방진 고무 재질 마감 야외 작업 인기 많은 스테"
       ],
       "*": [
-       "perform-?"
+       "durable-shock",
+       "perform-?",
+       "~물리 충격 취약 다룰"
       ]
      }
     },
@@ -12324,13 +13139,18 @@
      "near": {
       "삼성-t7-shield": [
        "etc-?",
-       "service"
+       "service",
+       "~t7 sh 같은 러기 보호 우선 아닙",
+       "~한국 삼성 보증 년이"
       ],
       "삼성-t9": [
-       "etc-?"
+       "etc-?",
+       "~t7 sh 같은 러기 보호 우선 아닙"
       ],
       "*": [
-       "durable-?"
+       "durable-?",
+       "durable-backup",
+       "~고장 분실 어떤 브랜 생길 있으 원본 외장 드라 별도 장소 백업 군데 이상 복사 두는 가장 믿을 만한 방법"
       ]
      }
     },
@@ -12353,9 +13173,14 @@
      "near": {
       "*": [
        "durable-?",
+       "durable-backup",
+       "durable-shock",
        "perform-speed",
        "price",
-       "size-holds"
+       "size-holds",
+       "weight",
+       "~외장 hd 저렴 비용 대용 4t 이상 자료 곳에 오래 보관 백업 으로 적합 모터 들어 충격",
+       "~외장 ss 스마 컴퓨 연결 빈도 높고 휴대 빠른 속도 물리 충격 강한 원할 적합 고장 데이 복구 있음"
       ]
      }
     },
@@ -12385,12 +13210,17 @@
       "?": [
        "fit-port",
        "perform-speed",
-       "weight"
+       "weight",
+       "~us ge 규격 지원 컴퓨 최고 속도 제대 활용 있으 타입 단자",
+       "~무게 26 으로 나머 무겁"
       ],
       "*": [
        "fit-?",
        "fit-port",
-       "perform-speed"
+       "perform-speed",
+       "~규격 따른 속도 차이",
+       "~물리 충격 상대 낮은 속도",
+       "~특히 ss 컴퓨 지원 us 규격 따라 실제 속도 달라 외장 단자 모양 충격 취약 함께 살펴"
       ]
      }
     },
@@ -12400,10 +13230,15 @@
      "notes": [],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~상대 느림",
+       "~상대 비쌈"
       ],
       "?": [
-       "perform-?"
+       "durable-backup",
+       "durable-shock",
+       "perform-?",
+       "~hd 물리 충격 취약 중요 자료 ss 병행 다중 백업 것이 안전"
       ]
      }
     }
@@ -12477,7 +13312,9 @@
      "near": {
       "?": [
        "etc-?",
-       "fit-?"
+       "fit-?",
+       "~국내 출시 여부 확인",
+       "~전에 제조 본인 규격 확인"
       ]
      }
     },
@@ -12498,7 +13335,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "body",
+       "topic": "fit",
        "quote": "내 문의 규격 확인: 현재 문이 손잡이와 잠금장치가 붙어 있는 '주키(일체형)'인지, 손잡이와 별개로 위쪽에 달린 '보조키형'인지 확인해야 합니다.",
        "weight": -1
       },
@@ -12531,14 +13368,16 @@
      ],
      "near": {
       "직방-shp-dp940": [
-       "fit-mount"
+       "fit-mount",
+       "~할인 설치 포함 여부 전에 확인"
       ],
       "솔리티-p4000-bh": [
        "app",
-       "body-?",
        "durable-?",
        "fit-mount",
-       "size-?"
+       "size-?",
+       "~공식 사양 설치 가능 방화 두께 40 50",
+       "~솔리 p4 bh 지문 카드 비밀 앱을 지원 실내 이중 침입 파손 경보 등도 갖췄"
       ]
      }
     },
@@ -12570,19 +13409,24 @@
      ],
      "near": {
       "?": [
+       "app",
        "body-ear",
        "fit-wireless",
-       "perform-?"
+       "perform-?",
+       "~가족 귀가 문자 알림 출입 이력 조회 원격 제어 일회 모드 갖췄 와이 연결 별도 통신",
+       "~르그 l5 와이 통신 기능 실제 이용 별도 전에 구성 확인"
       ],
       "링크-galaxia-f": [
-       "fit-wireless"
+       "fit-wireless",
+       "~와이 연결 별도 통신 현관 앞에 단계 인증 선호 만합"
       ],
       "웰콤-디지털도어락-wrb100": [
-       "body-?",
        "care-?",
        "durable-?",
        "etc-?",
-       "perform-?"
+       "perform-?",
+       "~손잡 보조 비밀 작동",
+       "~이중 잠금 허수 기능 침입 파손 경보 지원 새로 손잡 교체 없이 기존 문에 간단 추가 적합"
       ]
      }
     },
@@ -12607,7 +13451,8 @@
       "*": [
        "app",
        "fit-mount",
-       "price"
+       "price",
+       "~추가 비용 스마 연동 위한 통신 장치 월패 모듈 설치 별도 발생 있으 확인"
       ]
      }
     }
@@ -12652,7 +13497,7 @@
       {
        "on": "hammerhead-showers-solid-metal-2-inch",
        "kind": "check",
-       "topic": "fit",
+       "topic": "perform",
        "quote": "해외 제품이라 한국 배관 규격(나사 크기)과 맞는지 먼저 확인하세요.",
        "weight": 1
       }
@@ -12662,7 +13507,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "perform-?",
+       "~자체 수압 아주 낮다 헤드 바꿔 한계"
       ]
      }
     },
@@ -12682,7 +13528,9 @@
      ],
      "near": {
       "*": [
-       "perform-?"
+       "perform-?",
+       "~너무 따가 물줄 싫다 수압 조절 기능 단수 고르",
+       "~수압 약해 고민 샤워 헤드 미세 타입 상승 전용 바꿔 체감 성능 달라"
       ]
      }
     },
@@ -12695,7 +13543,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "fit",
+       "topic": "perform",
        "quote": "물줄기를 가늘게 모아 더 세게 느끼게 하는 방식이라, 헤드만 바꿔도 개선이 없고 집 전체 수압이 약하면 배관·밸브 쪽을 확인해야 합니다.",
        "weight": 1
       }
@@ -12709,7 +13557,10 @@
        "care-parts",
        "fit-mount",
        "perform-?",
-       "price"
+       "perform-net",
+       "price",
+       "~물줄 가늘 모아 세게 느끼 방식 헤드 바꿔 개선 없고 전체 수압 약하 배관 밸브 쪽을 확인",
+       "~필터 리필 비용 교체 따라"
       ]
      }
     },
@@ -12736,7 +13587,8 @@
      "near": {
       "워터웰-에코젠-비타민-캡슐-샤워기": [
        "care-parts",
-       "perform-?"
+       "perform-?",
+       "~검색 자료 수압 상승 기능 따로 기재 않아 강력 물줄 필터 모두 중시 상세 페이 관련 설명 확인"
       ]
      }
     },
@@ -12794,7 +13646,7 @@
      "notes": [
       {
        "kind": "but",
-       "topic": "body",
+       "topic": "care",
        "quote": "생활공식 녹물제거 샤워기 헤드처럼 필터 교체형 기능이 없는 제품은 수질 개선 효과가 제한적이니, 필터 교체가 가능한지 꼭 확인하세요.",
        "weight": 1
       },
@@ -12811,12 +13663,13 @@
      ],
      "near": {
       "닥터피엘-맥스": [
-       "price"
+       "price",
+       "~가격 자료 원대 나와"
       ],
       "*": [
-       "body-fit",
        "care-parts",
-       "perform-?"
+       "perform-?",
+       "~생활 녹물 샤워 헤드 필터 교체 기능 수질 개선 효과 제한 가능 확인"
       ]
      }
     },
@@ -12834,7 +13687,8 @@
      ],
      "near": {
       "아토젯": [
-       "perform-?"
+       "perform-?",
+       "~강력 수압 상승 효과 덕분 저층 약한 원룸 구축 아파 만족 높습"
       ]
      }
     },
@@ -12853,13 +13707,17 @@
       "닥터피엘-특허-2중필터-샤워기": [
        "care-parts",
        "perform-?",
-       "price"
+       "price",
+       "~녹물 걸러 목적 이런 추가 기능 리필 필터 가격 구하 쉬운 먼저"
       ],
       "아토젯-윈도우형": [
        "care-parts",
        "fit-?",
        "fit-mount",
-       "perform-?"
+       "perform-?",
+       "~녹물 계속 많이 나오 샤워 필터 임시 입자 거르 용도 뿐이 관리 수도 배관 수질 점검 요청",
+       "~특별 원하 기능 아토 윈도",
+       "~필터 갈색 변하 물줄 약해 교체"
       ]
      }
     },
@@ -12881,11 +13739,13 @@
      "near": {
       "워터힐러-대용량-샤워기-필터-3세대-토탈케어-본품": [
        "care-parts",
-       "size-holds"
+       "size-holds",
+       "~잦은 필터 교체 번거 가족 함께 가정 대용"
       ],
       "*": [
        "care-parts",
-       "perform-?"
+       "perform-?",
+       "~일반 손잡 내장 세디 필터 수질 따라 보통 개월 교체 하며 제때 않으 수압 약해 내부 세균 번식"
       ]
      }
     },
@@ -12920,11 +13780,13 @@
       "슬로운-미스트헤드": [
        "care-parts",
        "perform-?",
-       "price"
+       "price",
+       "~반면 슬로 미스 가장 비싼 만큼 각도 물줄 조절 기능 있고 닥터 바디 필터 수량 공개 세트 점에 총비"
       ],
       "닥터피엘-와이드": [
        "care-parts",
-       "perform-?"
+       "perform-?",
+       "~염소 제거 기능 검색 결과 확인 않으 걱정 필터 사양 따로"
       ]
      }
     },
@@ -12934,7 +13796,8 @@
      "notes": [],
      "near": {
       "*": [
-       "care-parts"
+       "care-parts",
+       "~필터 샤워 녹물 미세 플라 잔류 염소 눈에 보이 않는 불순 걸러 깨끗 환경 제공"
       ]
      }
     }
@@ -13010,35 +13873,47 @@
      "near": {
       "보쉬-gsb-120-li": [
        "perform-?",
+       "perform-drill",
        "size-space",
-       "weight"
+       "weight",
+       "~12 묵직 않고 크기 아담 가정 쓰기 무게 거의",
+       "~구멍 뚫을 일은 절대 없고 10 가구 조립 나사 조이 같다 해머 기능 빠진 gs 12 li 선택 가볍 저렴"
       ],
       "보쉬-gsb-10-8v-계열": [
        "perform-?",
+       "perform-drill",
        "size-space",
-       "weight"
+       "weight",
+       "~12 묵직 않고 크기 아담 가정 쓰기 무게 거의",
+       "~구멍 뚫을 일은 절대 없고 10 가구 조립 나사 조이 같다 해머 기능 빠진 gs 12 li 선택 가볍 저렴"
       ],
       "보쉬-gsb-18v-28": [
        "size-space",
-       "weight"
+       "weight",
+       "~12 비해 무게 나가 5k 이상 부피 커서 단순 수납 약간"
       ],
       "보쉬-gsr-18v-50": [
        "size-space",
-       "weight"
+       "weight",
+       "~12 비해 무게 나가 5k 이상 부피 커서 단순 수납 약간"
       ],
       "?": [
        "perform-?",
        "price",
        "size-space",
-       "weight"
+       "weight",
+       "~12 비해 무게 나가 5k 이상 부피 커서 단순 수납 약간",
+       "~유명 프리 브랜 디월 밀워 마끼 아파 가정 쓰기 가격 비싸 성능 과분 오버 많습"
       ],
       "스탠리-schi10d2k": [
        "perform-?",
-       "price"
+       "price",
+       "~유명 프리 브랜 디월 밀워 마끼 아파 가정 쓰기 가격 비싸 성능 과분 오버 많습"
       ],
       "몬스터-전동공구-브랜드": [
        "perform-?",
-       "price"
+       "price",
+       "~유명 프리 브랜 디월 밀워 마끼 아파 가정 쓰기 가격 비싸 성능 과분 오버 많습"
       ]
      }
     },
@@ -13066,18 +13941,22 @@
       {
        "on": "보쉬-gsb-12v-30",
        "kind": "but",
-       "topic": "body",
+       "topic": "perform",
        "quote": "12V 해머드릴도 아파트의 단단한 콘크리트 벽에서는 작업이 어렵거나 느릴 수 있어요.",
        "weight": 4
       }
      ],
      "near": {
       "디월트-dcd701l2": [
-       "perform-?"
+       "perform-?",
+       "perform-drill",
+       "~해머 기능 콘크 구멍 뚫기 아닙"
       ],
       "보쉬-gsb-12v-30": [
        "body-hard",
-       "fit-mount"
+       "fit-mount",
+       "perform-drill",
+       "~12 해머 아파 단단 콘크 벽에 작업 느릴"
       ]
      }
     },
@@ -13092,7 +13971,9 @@
      "notes": [],
      "near": {
       "*": [
-       "perform-?"
+       "perform-?",
+       "perform-drill",
+       "~구성 비트 없거 약한 많으 콘크 초경 드릴 십자 드라 따로 두면 작업 효율 크게 올라"
       ]
      }
     },
@@ -13122,18 +14003,27 @@
      "near": {
       "?": [
        "etc-?",
+       "perform-drill",
        "power-plug",
-       "power-replace"
+       "power-replace",
+       "~내장 충전 방식 6v 배터 갈아 끼우 과정",
+       "~변속 불가 최대 토크 5n 목재 석고 구멍 내는 작업 작은 가구 나사 체결 맞춰 고르",
+       "~최대 토크 5n 변속 불가",
+       "~확인 불가"
       ],
       "나리온-무선-드라이버-가정용-12v-전동드릴-기본세트": [
        "care-?",
        "fit-mount",
+       "perform-drill",
        "power-life",
-       "power-replace"
+       "power-replace",
+       "~탈착 배터 발광 갖췄 최대 토크 25 나사 자주 박는 환경 천장 조명 교체 선반 설치 오래 들고 써야 작업 유리"
       ],
       "스탠맨-21v모터-리튬이온전지-무선충전-가정용해머전동드릴-세트-st-6000": [
+       "perform-drill",
        "power-?",
-       "weight"
+       "weight",
+       "~무게 최대 토크 등의 세부 사양 공개 않았 구입 전에 배터 구성 취급 설명 확인"
       ]
      }
     },
@@ -13146,7 +14036,9 @@
      "near": {
       "*": [
        "durable-?",
-       "perform-?"
+       "perform-?",
+       "perform-drill",
+       "~토크 조절 클러 기능 나사 머리 뭉개 가구 파손 것을 방지 줍니"
       ]
      }
     }
@@ -13212,10 +14104,13 @@
      "near": {
       "보쉬-ixo-시리즈": [
        "fit-mount",
-       "size-space"
+       "size-space",
+       "~드릴 타공 없으 나사 조임 전용 생각 됩니",
+       "~크기 작고 가벼 처음 사는 도구 적다 많습"
       ],
       "*": [
-       "etc-?"
+       "etc-?",
+       "~리뷰 십자 비트 들어 아쉽 지적"
       ]
      }
     },
@@ -13233,7 +14128,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "비트(나사 머리) 구성 확인: 조립하려는 가구의 나사 모양(십자 플러스, 육각렌치, 별 모양 등)에 맞는 비트 세트가 기본 포함되어 있는지 확인하는 것이 좋습니다.",
        "weight": -1
       }
@@ -13246,7 +14141,8 @@
       "?": [
        "body-wrist",
        "fit-port",
-       "power-?"
+       "power-?",
+       "~스마 us 충전 가능 가벼 손목 무리 갑니"
       ]
      }
     },
@@ -13261,7 +14157,7 @@
       {
        "on": "웍스-wx240",
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "최대 토크가 2.5N·m로 소개돼 있어 힘이 많이 필요한 조립에는 다소 약할 수 있어요.",
        "cut": true,
        "weight": 5
@@ -13272,13 +14168,18 @@
      ],
      "near": {
       "웍스-wx240": [
-       "etc-?"
+       "perform-?",
+       "perform-drill",
+       "~최대 토크 5n 소개 힘이 많이 조립 약할"
       ],
       "*": [
        "body-hard",
        "fit-mount",
        "perform-?",
-       "power-?"
+       "power-?",
+       "~벽걸 설치 단단 목재 나사 박을 계획 충전 쪽을 보세",
+       "~전동 벽에 구멍 뚫는 공구 아니 가구 나사 끝까 세게 조이 판재 상할",
+       "~처음 약하 조이 마지 손으 마무 안전"
       ]
      }
     },
@@ -13297,7 +14198,9 @@
       "보쉬-전동드라이버": [
        "body-wrist",
        "perform-?",
-       "size-space"
+       "perform-drill",
+       "size-space",
+       "~크기 작고 그립 뛰어 가구 조립 나사 헛도 것을 방지 토크 조절 기능 우수"
       ]
      }
     },
@@ -13326,20 +14229,25 @@
       {
        "on": "하이브로-h300-충전-전동-드라이버",
        "kind": "check",
-       "topic": "weight",
+       "topic": "perform",
        "quote": "전압과 무게, 최대 토크는 제공된 정보에서 확인되지 않으므로 실제 구매 전에 판매 페이지에서 확인하는 편이 좋아요.",
        "weight": 6
       }
      ],
      "near": {
       "보쉬-전동-스크류-드라이버": [
-       "perform-speed"
+       "perform-drill",
+       "perform-speed",
+       "~속도 조절 되지 않아 나사 박을 때는 단계 힘을"
       ],
       "하이브로-h300-충전-전동-드라이버": [
-       "weight"
+       "perform-drill",
+       "weight",
+       "~전압 무게 최대 토크 제공 정보 확인 않으 실제 전에 판매 페이"
       ],
       "?": [
-       "etc-?"
+       "etc-?",
+       "~불가"
       ]
      }
     },
@@ -13424,12 +14332,18 @@
        "care-wash",
        "durable-coating",
        "perform-?",
-       "weight"
+       "weight",
+       "~강한 화력 오랫 비어 코팅 손상 있고 금속 조리 스텐 집게 숟가 대신 실리 나무 뒤집 써야",
+       "~무겁 물기 말리 기름 해두 시즈 길들 과정 필수",
+       "~코팅 벗겨 염려 없고 주방 마음 있으 세척 위생",
+       "~화력 약해 온도 쉽게 떨어 않아 고기 겉면 바삭 맛있 구울"
       ],
       "*": [
        "care-?",
        "durable-rust",
-       "etc-?"
+       "perform-stick",
+       "~관리 소홀 하면 녹이",
+       "~예열 하면 음식 눌어 초보 약간 스킬"
       ]
      }
     },
@@ -13460,10 +14374,12 @@
      "near": {
       "?": [
        "care-wash",
-       "weight"
+       "weight",
+       "~무겁 물기 바로 닦고 관리"
       ],
       "*": [
-       "etc-?"
+       "etc-?",
+       "~버너 받침 그리 안정 지지 가방 손잡 포함 확인"
       ]
      }
     },
@@ -13506,7 +14422,8 @@
      "notes": [],
      "near": {
       "*": [
-       "care-?"
+       "care-?",
+       "~관리 까다"
       ]
      }
     }
@@ -13565,7 +14482,7 @@
       },
       {
        "kind": "check",
-       "topic": "fit",
+       "topic": "weight",
        "quote": "한국에서는 휴대용 부탄 캔과 호환되는지 꼭 확인하세요.",
        "weight": 1
       }
@@ -13575,10 +14492,12 @@
      ],
      "near": {
       "weber-q1200-liquid-propane-grill": [
-       "price"
+       "price",
+       "~가격 상대 높은"
       ],
       "*": [
-       "perform-?"
+       "perform-?",
+       "~부탄 추운 날씨 화력 떨어"
       ]
      }
     },
@@ -13607,10 +14526,12 @@
      ],
      "near": {
       "라니-가스-와이드-그릴-rewg-9400b": [
-       "care-wash"
+       "care-wash",
+       "~기름 빠지 배출 되어 있고 전용 가방 포함 수납 이동 편리"
       ],
       "라니-rewg-9300b": [
-       "care-wash"
+       "care-wash",
+       "~기름 빠지 배출 되어 있고 전용 가방 포함 수납 이동 편리"
       ]
      }
     },
@@ -13635,10 +14556,12 @@
      "notes": [],
      "near": {
       "코베아-큐브-가스-그릴": [
-       "size-space"
+       "size-space",
+       "~조리 공간 작아 대규 요리 적합 않을"
       ],
       "썬터치-통주물바디-고화력-캠핑버너-4구": [
-       "weight"
+       "weight",
+       "~튼튼 통주 바디 대형 그리 무거 조리 올리 국민 강염 버너"
       ]
      }
     },
@@ -13666,7 +14589,9 @@
      "near": {
       "*": [
        "care-wash",
-       "weight"
+       "weight",
+       "~무게 킬로",
+       "~반면 숯불 방식 가스 그릴 운영 조건 구분"
       ]
      }
     },
@@ -13740,7 +14665,8 @@
      ],
      "near": {
       "solo-stove-bonfire": [
-       "price"
+       "price",
+       "~국내 캠핑 환경 가격 다를"
       ]
      }
     },
@@ -13762,11 +14688,18 @@
       "코멧-아웃도어-직사각-접이식-화로대-대형"
      ],
      "near": {
+      "솔로스토브-solo-stove": [
+       "perform-?",
+       "price",
+       "~가격 높지 만듦 성능 압도"
+      ],
       "?": [
-       "weight"
+       "weight",
+       "~무게 무겁 한번 사서 평생 튼튼 메인 화로 찾는"
       ],
       "영라이즌-접이식-화로대-대형": [
-       "etc-?"
+       "etc-?",
+       "~접이 수납 납작 됩니"
       ]
      }
     },
@@ -13791,10 +14724,12 @@
      ],
      "near": {
       "유니프레임-파이어그릴": [
-       "etc-?"
+       "etc-?",
+       "~한국 판매 구성 확인 주세"
       ],
       "*": [
-       "etc-?"
+       "etc-?",
+       "~화로 텐트 차량 안에 절대 됩니 장작 짧은 시간 일산 중독 위험"
       ]
      }
     },
@@ -13839,7 +14774,8 @@
      ],
      "near": {
       "꾸버스-훈제박스": [
-       "etc-?"
+       "etc-?",
+       "~일회 표시 있으 반복 목적 실제 조건 전에 확인"
       ]
      }
     },
@@ -13849,7 +14785,8 @@
      "notes": [],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~화로 시에 내열 받침 충분 이격 확보 강풍 안전 유의"
       ]
      }
     }
@@ -13907,16 +14844,18 @@
      "near": {
       "stanley-drinkware-brand": [
        "care-wash",
-       "price"
+       "price",
+       "~가격 높은 빨대 세척 번거"
       ],
       "locknlock": [
-       "body-?",
        "perform-?",
-       "price"
+       "price",
+       "~메트 텀블 잠금 기능 가방 안에 새는 사고 드뭅"
       ],
       "hydro-flask": [
        "price",
-       "weight"
+       "weight",
+       "~가격 높고 무게"
       ]
      }
     },
@@ -13948,7 +14887,8 @@
      ],
      "near": {
       "써모스": [
-       "etc-?"
+       "etc-?",
+       "~당시 시험 기준 지금 완전 밀폐 확인"
       ]
      }
     },
@@ -13993,7 +14933,8 @@
      "near": {
       "stanley-drinkware-brand": [
        "heat",
-       "perform-?"
+       "perform-?",
+       "~스탠 검색 정보 보냉 기능 표시 있으 뜨거 음료 오래 보관 실제 보온 성능 뚜껑 구조 제조 확인"
       ]
      }
     },
@@ -14040,7 +14981,9 @@
        "care-?",
        "etc-?",
        "perform-?",
-       "price"
+       "price",
+       "~리뷰 구버 기준 현재 확인 보세",
+       "~숫돌 연마 주기 갈아 주는 습관 중요 가격 높은 칼일 관리 차이 성능 바로 드러"
       ]
      }
     },
@@ -14065,24 +15008,29 @@
      "near": {
       "*": [
        "body-wrist",
-       "weight"
+       "weight",
+       "~드는 주방 식도 찾으 때는 절삭 처음 얼마 뿐만 아니 날이 오래 유지 그리 손목 무리 가지 않는 무게 그립 것이"
       ],
       "global-kitchen-knife-brand": [
-       "body-fit",
        "care-?",
-       "weight"
+       "weight",
+       "~무게 가볍 손잡 도트 물방 무늬 디자 미끄 방지 줍니",
+       "~세계 최초 일체 스테 스틸 구조 칼날 손잡 사이 틈이 위생"
       ],
       "즈윌링": [
        "body-wrist",
-       "weight"
+       "weight",
+       "~글로 비해 자체 묵직 손잡 칼날 사이 볼스 무게 중심 잡아 손목 피로 줄여"
       ],
       "miyabi-kitchen-knife-brand": [
        "body-hard",
-       "price"
+       "price",
+       "~가격 높고 20 30 원대 단단 재료 쓰면 칼날 이탈 이빨 나갈 관주 요리 즐기 매니 인기 많습"
       ],
       "victorinox-swiss-knife-brand": [
        "price",
-       "weight"
+       "weight",
+       "~화려 무겁 않고 투박 날카 자체 고가 브랜 못지 훌륭"
       ]
      }
     },
@@ -14093,7 +15041,9 @@
      "near": {
       "?": [
        "etc-?",
-       "weight"
+       "weight",
+       "~도지 고르 뼈나 냉동 자르 칼날 비트 피하",
+       "~평소 손질 양이 많지 않고 칼이 짧은 편하 도지 18 묵직 튼튼 쪽이 좋으 즈윌 pr 고르"
       ]
      }
     },
@@ -14113,11 +15063,13 @@
      "near": {
       "?": [
        "body-wrist",
-       "weight"
+       "weight",
+       "~고탄 스테 스틸 절삭 우수 묵직 그립 제공"
       ],
       "*": [
        "care-?",
-       "price"
+       "price",
+       "~관리 중요 아무 비싸 드는 칼이 샤프 숫돌 절삭 유지"
       ]
      }
     },
@@ -14147,7 +15099,8 @@
      "near": {
       "?": [
        "size-?",
-       "weight"
+       "weight",
+       "~강재 아니 연마 상태 습관 영향 받으 실제 전에 칼날 길이 무게 함께 살펴"
       ]
      }
     },
@@ -14225,7 +15178,9 @@
      "near": {
       "*": [
        "price",
-       "size-?"
+       "size-?",
+       "~대체 가격 높은",
+       "~얇은 박은 찌그 가격 아주 낮은 두께 확인"
       ]
      }
     },
@@ -14253,7 +15208,8 @@
      "near": {
       "쿠쉐프-통5중-인덕션-냄비-세트": [
        "price",
-       "weight"
+       "weight",
+       "~중은 무거 편견 깨고 합리 가격 나와"
       ]
      }
     },
@@ -14269,7 +15225,8 @@
      ],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~중이 아니 바닥 예산 아끼 싶을 고르 쪽이"
       ]
      }
     },
@@ -14293,7 +15250,8 @@
      ],
      "near": {
       "노브랜드-스테인리스-양수냄비": [
-       "etc-?"
+       "etc-?",
+       "~자취 냄비 추가 낱개 조합 구성"
       ]
      }
     },
@@ -14329,10 +15287,12 @@
       "키친아트-포르트-인덕션-냄비-2종세트-kf1820": [
        "fit-hob",
        "perform-?",
-       "perform-milk"
+       "perform-milk",
+       "~아니 스팀 홀과 인덕 기능 확인"
       ],
       "?": [
-       "perform-?"
+       "perform-?",
+       "~리뷰 개뿐 실제 자료"
       ]
      }
     },
@@ -14412,7 +15372,8 @@
      "notes": [],
      "near": {
       "?": [
-       "price"
+       "price",
+       "~가격 이상 올라"
       ]
      }
     },
@@ -14461,7 +15422,8 @@
      "near": {
       "philips-hue-go": [
        "price",
-       "price-stock"
+       "price-stock",
+       "~공식 기준 29 50 원이 현재 일시 품절 예산 넉넉 재입 기다 있을 추천"
       ]
      }
     },
@@ -14508,10 +15470,11 @@
      ],
      "near": {
       "?": [
-       "body-?",
        "fit-mount",
        "perform-bright",
-       "size-?"
+       "size-?",
+       "~검색 결과 길이 미터 표시 있으 실제 설치 구간 호환 확인",
+       "~기능 중심 밝기 조절 자동 종료 같은 편의 요소 적을 있으 실제 잠들 목적 작동 방식 먼저 확인"
       ]
      }
     },
@@ -14588,7 +15551,7 @@
       },
       {
        "kind": "check",
-       "topic": "body",
+       "topic": "perform",
        "quote": "바퀴 잠금 기능이 있는지 보세요.",
        "weight": 1
       },
@@ -14601,7 +15564,8 @@
      ],
      "near": {
       "프레스룸-퍼펙트핏-넓이조절-트롤리": [
-       "size-?"
+       "size-?",
+       "~넓이 가능 이동 선반 폭이 애매 유리"
       ]
      }
     },
@@ -14629,7 +15593,8 @@
      ],
      "near": {
       "?": [
-       "size-space"
+       "size-space",
+       "~침대 사이 혹은 소파 애매 공간 미니 협탁 수납 바꾸 줍니"
       ]
      }
     },
@@ -14657,7 +15622,8 @@
      ],
      "near": {
       "창신리빙-슬림핏-13cm-5단": [
-       "etc-?"
+       "etc-?",
+       "~달린 장이 아니 트롤 물건 그대 보여"
       ]
      }
     },
@@ -14675,7 +15641,8 @@
      "notes": [],
      "near": {
       "다이소-틈새-수납-정리대": [
-       "size-space"
+       "size-space",
+       "~가볍 좁은 자투 공간 간단 양념 소품 정리 초가"
       ]
      }
     },
@@ -14808,10 +15775,14 @@
        "care-parts",
        "etc-?",
        "fit-?",
-       "price"
+       "price",
+       "~소모 비용 가격 포드 호환 10 동안 드는 좌우",
+       "~조명 le 햇빛 드는 창가",
+       "~찾은 자료 대부 블로 리뷰 사이 가격 시기 따라 달라"
       ],
       "?": [
-       "price"
+       "price",
+       "~조명 창가 배치 필수 가격 원대"
       ]
      }
     },
@@ -14829,7 +15800,8 @@
      ],
      "near": {
       "오늘식물-air": [
-       "body-wrist"
+       "care-tank",
+       "~복잡 양액 영양 비율 계산 없이 알아 케어 손이 거의 가지 않습"
       ]
      }
     },
@@ -14850,7 +15822,7 @@
       {
        "on": "lg-틔운-미니",
        "kind": "but",
-       "topic": "size",
+       "topic": "perform",
        "quote": "온도를 자동 조절하는 기능은 없고, 재배 공간이 작아 채소 수확량을 기대하기엔 한계가 있어요.",
        "weight": 6
       },
@@ -14865,16 +15837,22 @@
      "near": {
       "lg-틔운-미니": [
        "perform-?",
+       "perform-heat",
        "size-space",
-       "size-yield"
+       "size-yield",
+       "~실제 채소 자주 수확 먹고 싶다 작은 재배 낫습",
+       "~온도 자동 조절 기능 없고 재배 공간 작아 채소 수확 기대 한계"
       ],
       "lg-틔운-오브제컬렉션": [
        "power-?",
        "price",
-       "weight"
+       "weight",
+       "~본체 크고 무거 초기 비용 전기 전용 키트 큽니"
       ],
       "?": [
-       "care-wash"
+       "care-tank",
+       "care-wash",
+       "~물과 양액 보충 세척 직접 해야"
       ]
      }
     },
@@ -14926,22 +15904,28 @@
      "near": {
       "lg-틔운-미니": [
        "price",
-       "size-yield"
+       "size-yield",
+       "~전용 키트 유지 들고 번에 키울 양이 적은"
       ],
       "오늘식물-air": [
        "app",
-       "perform-?"
+       "perform-?",
+       "~연동 기능 없으 조명 고정 시간 14 으로 작동 스펀 씨앗 직접 세팅"
       ],
       "스피아노-식물도감": [
        "etc-?",
        "perform-?",
-       "price"
+       "price",
+       "~수위 영양 보충 시기 직접 육안 확인",
+       "~틔운 미니 가격 깔끔 디자 무난 수경 성능 원하 분께"
       ],
       "1단-고정형-수경재배기-스마트팜팜-20포트-화분-삼성led조명-풀세트": [
-       "size-space"
+       "size-space",
+       "~일반 탁상 미니 부피 크므 주방 다용 베란 별도 공간 확보"
       ],
       "*": [
-       "noise"
+       "noise",
+       "~소음 여부 거실 침실 두실 계획 순환 모터 펌프 무소 방식 저소 설계 선택 것이"
       ]
      }
     },
@@ -14959,11 +15943,14 @@
      "notes": [],
      "near": {
       "*": [
-       "app"
+       "app",
+       "care-tank",
+       "~반면 많은 작물 꾸준 키우 목적 자동 펌프 순환 물탱 우선 살펴"
       ],
       "?": [
        "fit-?",
-       "power-?"
+       "power-?",
+       "~실제 소비 전력 씨앗 영양 호환 여부 제공 정보 확인 않으 전에 제조 판매"
       ]
      }
     },
@@ -14981,7 +15968,9 @@
        "care-tank",
        "fit-stand",
        "perform-bright",
-       "size-height"
+       "size-height",
+       "~le 조명 활용 자연 실내 환경 식물 재배 가능 밝기 높이 조절",
+       "~뿌리 호흡 기포 지속 작동 물통 너무 가득 채우 않도"
       ]
      }
     }

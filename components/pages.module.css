@@ -347,6 +347,7 @@
   font-weight: 800;
   line-height: 1.36;
   letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 .fact em {
   color: #a5170d;
@@ -359,6 +360,73 @@
 .part .why {
   color: #4a3826;
   font-size: 14.5px;
+}
+
+/* 곳마다 열 번에 몇 번이나 말이 없었나 */
+.rates {
+  max-width: 700px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rates li {
+  display: grid;
+  grid-template: "name rate" "strip strip" "count count" / 1fr auto;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 0 11px;
+  border-top: 2px solid var(--ink);
+}
+.rates li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+.rates b {
+  grid-area: name;
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.rates em {
+  grid-area: rate;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.rates small {
+  grid-area: count;
+  color: #4a3826;
+  font-size: 13.5px;
+  letter-spacing: -0.02em;
+}
+.strip {
+  grid-area: strip;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.strip i {
+  aspect-ratio: 7 / 5;
+  background:
+    linear-gradient(rgb(43 29 18 / 0.32) 0 0) 50% 38% / 60% 1.5px no-repeat,
+    linear-gradient(rgb(43 29 18 / 0.32) 0 0) 50% 66% / 60% 1.5px no-repeat,
+    #fdfcf8;
+  box-shadow: 0 1px 2px rgb(60 35 10 / 0.45);
+}
+.strip i[data-said="true"] {
+  background:
+    linear-gradient(var(--black) 0 0) 50% 50% / 62% 30% no-repeat,
+    var(--yellow);
+}
+@media (min-width: 640px) {
+  .rates li {
+    grid-template: "name strip rate" "count strip rate" / 200px 1fr 62px;
+    gap: 0 20px;
+  }
+  .rates em {
+    text-align: right;
+  }
 }
 
 .empty {
@@ -494,6 +562,20 @@
 }
 .quiet span {
   font-size: 14px;
+}
+.more summary {
+  max-width: 44em;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+}
+.more .quiet {
+  margin-top: 0;
+}
+.more .quiet li:first-child {
+  border-top: 0;
 }
 
 @media (min-width: 1180px) {

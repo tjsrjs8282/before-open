@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aiOf } from "@/lib/daman/ai";
+import { echoes } from "@/lib/daman/alike";
 import { createMatcher } from "@/lib/daman/match";
 import { readAnswer } from "@/lib/daman/notes";
 import { type Label, pick } from "@/lib/daman/pick";
@@ -271,7 +272,7 @@ describe("여섯 AI 의 꼴", () => {
     // '다만' 도 '단점' 도 없이 적힌 말은 스티커로 붙이지 않고, 소음 이야기를 했다는 것만 적어 둔다
     const read = readAnswer(answer(`### 보기가전 스톰 V7\n- ${said}`));
     expect(read.notes).toEqual([]);
-    expect(read.near[V7.slug]).toEqual(["noise"]);
+    expect(read.near[V7.slug]).toContain("noise");
   });
 
   it("이름을 못 알아본 제품의 말은 누구에게도 붙이지 않는다", () => {
@@ -309,10 +310,34 @@ describe("여섯 AI 의 꼴", () => {
 });
 
 describe("버린 말도 적어 둔다 — '하지 않았다' 고 잘못 말하지 않으려고", () => {
-  const near = (text: string, entities?: (typeof R10)[]) => readAnswer(answer(text, entities), ["로봇청소기"]).near;
+  const all = (text: string, entities?: (typeof R10)[]) => readAnswer(answer(text, entities), ["로봇청소기"]).near;
+  /** 갈래 이름만 — 낱말을 적어 둔 것은 따로 본다 */
+  const near = (text: string, entities?: (typeof R10)[]) => Object.fromEntries(Object.entries(all(text, entities)).map(([slug, ids]) => [slug, ids.filter((id) => !id.startsWith("~"))]));
 
   it("흠이 한마디도 없으면 비어 있다", () => {
     expect(near("### 보기가전 스톰 V7\n- 가볍고 조용합니다. 소음 걱정이 없습니다.")).toEqual({});
+  });
+
+  it("흠을 먼저 내주고 칭찬으로 끝난 말은 스티커로 붙이지 않지만, 말하지 않은 것으로 치지도 않는다", () => {
+    for (const [text, id] of [
+      ["가격대는 높지만 성능은 최고로 꼽힙니다.", "price"],
+      ["초기 구매 비용은 캡슐이나 반자동보다 높지만, 원두 값이 싸서 오래 쓸수록 이득입니다.", "price"],
+      ["건조 기능은 없지만 온수가 잘 나옵니다.", "perform-?"],
+      ["LTE 전용이지만 화면이 큽니다.", "fit-wireless"],
+      ["무게는 조금 나가지만 힘이 좋습니다.", "weight"],
+    ] as const) {
+      const line = `### 보기가전 스톰 V7\n- ${text}`;
+      expect([text, buts(line)]).toEqual([text, []]);
+      expect([text, near(line)[V7.slug] ?? []]).toEqual([text, expect.arrayContaining([id])]);
+    }
+    for (const text of ["유지비는 낮지만 소리도 작습니다.", "걱정이 없으나 값도 쌉니다.", "작지만 강한 힘을 냅니다."]) expect([text, near(`### 보기가전 스톰 V7\n- ${text}`)]).toEqual([text, {}]);
+  });
+
+  it("갈래로는 못 알아볼 말도 겹치는 낱말로 알아본다", () => {
+    const [trace = ""] = all("### 보기가전 스톰 V7\n- 노즐이 플라스틱이라 스테인리스를 바란다면 아쉽습니다.")[V7.slug]!.filter((id) => id.startsWith("~"));
+    expect(echoes(trace, "노즐 소재는 플라스틱입니다.")).toBe(true);
+    expect(echoes(trace, "물통이 작아 자주 채웁니다.")).toBe(false);
+    expect(echoes("noise", "소음이 큽니다.")).toBe(false);
   });
 
   it("물건 모두를 두고 한 말과, 누구 이야기인지 모르는 말을 나눈다", () => {
@@ -416,6 +441,19 @@ describe("갈래와 AI 이름", () => {
     expect(topicOf("카펫 먼지 흡입은 약합니다")).toBe("perform");
   });
 
+  it("낱말 속에 숨은 글자로 갈래를 잘못 붙이지 않는다", () => {
+    const not = (text: string, topic: string) => expect([text, topicOf(text) === topic]).toEqual([text, false]);
+    not("일체형은 교체나 벽 공사가 필요해 설치하기 어렵습니다", "body");
+    not("필터 교체형 기능이 없는 제품은 효과가 제한적입니다", "body");
+    not("기기의 잠재 속도를 충분히 쓰기 어렵습니다", "body");
+    not("숫자키가 없는 작은 배열이에요", "body");
+    not("잠금화면 광고가 붙습니다", "body");
+    not("단단한 콘크리트 벽에서는 작업이 어렵습니다", "body");
+    not("닦고 관리하는 데 손이 더 갑니다", "body");
+    expect(topicOf("체형에 따라 허리가 불편할 수 있습니다")).toBe("body");
+    expect(topicOf("잠자리가 배깁니다")).toBe("body");
+  });
+
   it("같은 이야기는 어느 낱말로 해도 같은 이름을 받는다", () => {
     const id = (text: string) => facetOf(topicOf(text), text);
     expect(["국내 서점 앱 이용이 어렵습니다", "교보문고 앱을 설치할 수 없는 폐쇄형입니다", "안드로이드가 아니라 전자책 앱 설치가 불가합니다"].map(id)).toEqual(["app-store", "app-store", "app-store"]);
@@ -426,11 +464,15 @@ describe("갈래와 AI 이름", () => {
   it("넓게 적어 둔 이야기와 견준다", () => {
     expect(facetsIn("밝은 낮에는 흐리고 배터리도 짧습니다")).toEqual(expect.arrayContaining(["perform-bright", "power-life"]));
     expect(facetsIn("그냥 그렇습니다")).toEqual(["etc-?"]);
+    const near = (...ids: string[]) => new Set(ids);
     // 갈래를 가르지 못한 흔적은 같은 갈래의 모든 말과 겹칠 수 있다
-    expect(touches(new Set(["perform-?"]), "perform-zoom", "perform")).toBe(true);
-    expect(touches(new Set(["perform-bright"]), "perform-zoom", "perform")).toBe(false);
-    expect(touches(new Set(["perform-bright"]), "perform-1x2y3z", "perform")).toBe(true);
-    expect(touches(new Set(["noise"]), "price", "price")).toBe(false);
+    expect(touches(near("perform-?"), "줌이 없어 멀리 있는 것은 담기 어렵습니다")).toBe(true);
+    expect(touches(near("perform-bright"), "줌이 없어 멀리 있는 것은 담기 어렵습니다")).toBe(false);
+    expect(touches(near("perform-bright"), "기능이 단순합니다")).toBe(true);
+    expect(touches(near("noise"), "가격이 비쌉니다")).toBe(false);
+    // 한 문장에 두 이야기가 있으면 어느 쪽이든
+    expect(touches(near("price"), "부피가 크고 가격대가 높습니다")).toBe(true);
+    expect(touches(near("size-space"), "부피가 크고 가격대가 높습니다")).toBe(true);
   });
 
   it("모델 이름이 바뀌어도 어느 AI 인지 안다", () => {

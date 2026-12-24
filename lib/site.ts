@@ -9,6 +9,9 @@ export const SITE = {
   about: "ChatGPT · Claude · Gemini · 네이버 · 구글의 AI가 권한 제품마다, 물어본 AI는 말하지 않았고 다른 AI는 말한 ‘다만’을 스티커로 붙여 보여 줍니다. 반품할 수 있는 날도 함께 셉니다.",
 } as const;
 
+/** 코드와 자료가 있는 곳 */
+export const REPO = "https://github.com/tjsrjs8282/before-open";
+
 const GENRANK = "https://www.genrank.com/ko-kr";
 export const genrank = {
   home: "https://www.genrank.com",

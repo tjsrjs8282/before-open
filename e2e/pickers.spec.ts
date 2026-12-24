@@ -7,13 +7,13 @@ test("물어본 AI를 바꾸면 빼놓은 말이 달라진다", async ({ page })
   await page.goto("/");
   await page.getByRole("button", { name: /물어본 곳/ }).click();
   const sheet = page.getByRole("dialog", { name: "어느 AI한테 물어봤나요?" });
-  await expect(sheet.getByRole("button", { name: /ChatGPT/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(sheet.getByRole("button", { name: /네이버 AI탭/ })).toHaveAttribute("aria-pressed", "true");
   await sheet.getByRole("button", { name: /Gemini/ }).click();
   await expect(sheet).toBeHidden();
   await expect(page).toHaveURL(/ai=gemini/);
   await expect(live(page)).toContainText("Gemini가 3번 권하면서 안 한 말");
-  // Gemini 가 권할 때마다 한 말(도크 높이)은 스티커로 붙지 않는다
-  await expect(stickers(page)).toHaveCount(5);
+  // Gemini 가 권할 때마다 한 말(도크 높이)과 비슷하게 건드린 말(소모품 · 값 · 관리)은 스티커로 붙지 않는다
+  await expect(stickers(page)).toHaveCount(2);
   await page.reload();
   await expect(live(page)).toContainText("Gemini가");
 });
@@ -54,7 +54,7 @@ test("없는 이름 · 목록에 없는 제품", async ({ page }) => {
   await expect(sheet).toContainText("‘냉장고’에 맞는 제품이 없습니다.");
   await sheet.getByLabel("이름으로 좁히기").fill("");
   await sheet.getByRole("button", { name: "여기 없는 로봇청소기입니다" }).click();
-  await expect(page).toHaveURL(/\/b\/any--robot-vacuum\?ai=chatgpt$/);
+  await expect(page).toHaveURL(/\/b\/any--robot-vacuum\?ai=naver-tab$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("로봇청소기");
   await expect(live(page)).toContainText("어느 로봇청소기에나 붙는 말");
   await expect(live(page)).toContainText("로봇청소기는 문턱이 2cm를 넘으면 넘지 못할 수 있습니다.");
@@ -70,7 +70,7 @@ test("‘다만’이 한 번도 없던 제품은 목록에 빈칸으로 있고,
   await live(page).getByRole("button", { name: "빈 스티커 떼기" }).click();
   await expect(live(page)).toContainText("어느 로봇청소기에나 붙는 말");
   await cut(page);
-  await expect(inside(page)).toContainText("이 제품은 3곳이 6번 권하면서 ‘다만’이 한 번도 없었습니다.");
+  await expect(inside(page)).toContainText("3곳이 6번 권하면서 ‘다만’을 한 번도 적지 않았습니다.");
 });
 
 test("목록이 늦거나 끊기면 그렇다고 말하고 다시 받게 한다", async ({ page }) => {

@@ -81,5 +81,5 @@ await save(path.join(OUT, "facts.json"), { sample, ...facts });
 if (skipped.size > 0) console.log(`다루지 않는 AI 의 답은 건너뛰었습니다: ${[...skipped].join(", ")}`);
 const withDaman = boxes.filter((b) => b.damans.length > 0).length;
 console.log(`${full.length}주 · 답 ${facts.answers}개 · 제품 ${boxes.length}개(다만이 있는 것 ${withDaman}개) → ${path.relative(ROOT, OUT)}`);
-console.log(`권한 ${facts.picks}번 가운데 다만이 한마디도 없던 것 ${facts.silent}번 · 두 곳 이상이 권한 ${facts.shared}번 가운데 말이 갈린 것 ${facts.split}번`);
+console.log(`권한 ${facts.picks}번 가운데 다만이 한마디도 없던 것 ${facts.silent}번 · 두 곳 이상이 권했고 다만이 있는 제품 ${facts.uneven.boxes}개 가운데 말을 빼놓은 곳이 있는 것 ${facts.uneven.missed}개`);
 if (facts.lead) console.log(`첫 화면: ${boxes.find((b) => b.slug === facts.lead!.slug)?.name} — ${facts.lead.ai} 에게 물어본 경우`);

@@ -19,6 +19,17 @@ const pickedBy = (box: Box): string => {
   return names.length > 2 ? `AI ${names.length}곳이` : josa(names.join(", "), "이", "가");
 };
 
+/** 빈칸인 제품은 많게는 백 개쯤이다 — 많이 권해진 것만 펴 두고 나머지는 접는다 */
+const SHOWN = 12;
+const QuietRow = ({ box }: { box: Box }) => (
+  <li>
+    <Link href={`/b/${encodeURIComponent(box.slug)}`} prefetch={false}>
+      <b>{box.name}</b>
+      <span>{pickedText(quietOf(box)!)} 권함</span>
+    </Link>
+  </li>
+);
+
 export const dynamicParams = false;
 export const generateStaticParams = () => [...store().kinds.keys()].map((key) => ({ key }));
 
@@ -56,7 +67,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
       <p className={s.lede}>
         {mine.length > 0 ? (
           <>
-            AI가 권한 {goods.name} 가운데 <Q>‘다만’이</Q> 붙은 제품입니다. 온 것을 고르세요.
+            AI가 권한 {goods.name} 가운데 <Q>‘다만’이</Q> 붙은 제품입니다. 많이 권해진 차례입니다. 온 것을 고르세요.
           </>
         ) : (
           `AI들이 ${josa(goods.name, "을", "를")} 권하면서 한 말입니다. 제품 이름을 분명히 댄 답이 없어, 물건 전체에 붙은 말만 모았습니다.`
@@ -93,16 +104,23 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
             <h2>‘다만’ 칸이 빈 제품</h2>
             <p>세 번 이상 권해졌는데 또렷한 <Q>‘다만’을</Q> 찾지 못한 것입니다. 흠이 없다는 뜻은 아닙니다.</p>
           </div>
-          <ul className={s.quiet}>
-            {quiet.map((b) => (
-              <li key={b.slug}>
-                <Link href={`/b/${encodeURIComponent(b.slug)}`} prefetch={false}>
-                  <b>{b.name}</b>
-                  <span>{pickedText(quietOf(b)!)} 권함</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ul className={s.quiet}>
+              {quiet.slice(0, SHOWN).map((b) => (
+                <QuietRow key={b.slug} box={b} />
+              ))}
+            </ul>
+            {quiet.length > SHOWN && (
+              <details className={s.more}>
+                <summary>나머지 {quiet.length - SHOWN}개 보기</summary>
+                <ul className={s.quiet}>
+                  {quiet.slice(SHOWN).map((b) => (
+                    <QuietRow key={b.slug} box={b} />
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
         </section>
       )}
 

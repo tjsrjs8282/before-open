@@ -44,10 +44,12 @@
      "near": {
       "sample-견본전자-클린봇-r10-ultra": [
        "perform-carpet",
-       "perform-suction"
+       "perform-suction",
+       "~카펫 먼지 흡입 약하 시험 많다 권합"
       ],
       "sample-보기가전-스윕-s7-max": [
-       "care-tank"
+       "care-tank",
+       "~물통 작아 집이 넓으 도중 물을 채워"
       ]
      }
     },
@@ -86,7 +88,8 @@
      "near": {
       "sample-견본전자-클린봇-r10-ultra": [
        "care-parts",
-       "price"
+       "price",
+       "~먼지 전용 세제 같은 소모 비용 해마 듭니"
       ]
      }
     },
@@ -162,13 +165,16 @@
      ],
      "near": {
       "*": [
-       "fit-sill"
+       "fit-sill",
+       "~로봇 문턱 2c 넘으 넘지 못할"
       ],
       "sample-견본전자-클린봇-r10-ultra": [
-       "size-height"
+       "size-height",
+       "~도크 높이 47 싱크 아래 들어 않습"
       ],
       "sample-모형기술-닦이-m3": [
-       "fit-sill"
+       "fit-sill",
+       "~문턱 2c 넘으 넘지 못합"
       ]
      }
     },
@@ -197,10 +203,12 @@
      "near": {
       "sample-견본전자-클린봇-r10-ultra": [
        "care-?",
-       "noise"
+       "noise",
+       "~걸레 말리 동안 소음 시간 넘게 이어"
       ],
       "sample-보기가전-스윕-s7-max": [
-       "app"
+       "app",
+       "~한국 어색 구역 설정 번거"
       ]
      }
     },
@@ -221,7 +229,8 @@
      ],
      "near": {
       "sample-모형기술-닦이-m3": [
-       "service"
+       "service",
+       "~수리 맡기 넘게 걸린 아쉽"
       ]
      }
     }
@@ -258,7 +267,8 @@
      "near": {
       "sample-보기가전-스톰-v7": [
        "body-wrist",
-       "weight"
+       "weight",
+       "~본체 무게 9k 오래 들면 손목 아플"
       ]
      }
     },
@@ -321,10 +331,12 @@
      ],
      "near": {
       "sample-보기가전-스톰-v7": [
-       "power-life"
+       "power-life",
+       "~강한 모드 시간 남짓 짧습"
       ],
       "sample-예시하우스-에어로-a2": [
-       "perform-carpet"
+       "perform-carpet",
+       "~카펫 박힌 먼지 빨아 못합"
       ]
      }
     },
@@ -344,7 +356,8 @@
      ],
      "near": {
       "sample-보기가전-스톰-v7": [
-       "care-tank"
+       "care-tank",
+       "~먼지 작아 자주 비워"
       ]
      }
     },
@@ -356,7 +369,8 @@
      "notes": [],
      "near": {
       "sample-예시하우스-에어로-a2": [
-       "fit-mount"
+       "fit-mount",
+       "~거치 벽에 뚫어 설치"
       ]
      }
     }
@@ -379,7 +393,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -400,7 +414,7 @@
       },
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -408,7 +422,8 @@
      "near": {
       "sample-모형기술-이어-x5-pro": [
        "power-life",
-       "power-replace"
+       "power-replace",
+       "~배터 년쯤 지나 시간 줄어"
       ]
      }
     },
@@ -421,7 +436,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -442,7 +457,7 @@
       },
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -451,7 +466,8 @@
       "sample-모형기술-이어-x5-pro": [
        "perform-call",
        "perform-sound",
-       "perform-wind"
+       "perform-wind",
+       "~바람 불면 통화 음질 떨어"
       ]
      }
     },
@@ -480,11 +496,13 @@
      "near": {
       "sample-모형기술-이어-x5-pro": [
        "body-ear",
-       "body-fit"
+       "body-fit",
+       "~귀가 작은 사람 오래 끼면 통증 있을"
       ],
       "sample-견본전자-버즈-라이트-2": [
        "perform-quiet",
-       "perform-quietly"
+       "perform-quietly",
+       "~노이 캔슬 약해 비행"
       ]
      }
     },
@@ -526,7 +544,8 @@
      ],
      "near": {
       "sample-예시하우스-콰이어트-q900": [
-       "size-space"
+       "size-space",
+       "~접히 않아 가방 자리 많이 차지"
       ]
      }
     },
@@ -574,7 +593,9 @@
      "near": {
       "sample-예시하우스-콰이어트-q900": [
        "body-ear",
-       "body-sweat"
+       "body-sweat",
+       "~여름 귀에 땀이 찹니",
+       "~통풍 되지 않아 오래 쓰기 답답"
       ]
      }
     },
@@ -619,7 +640,8 @@
      "near": {
       "sample-보기가전-게임북-g16": [
        "power-plug",
-       "weight"
+       "weight",
+       "~어댑 4k 들고 다니 무겁"
       ]
      }
     },
@@ -683,10 +705,12 @@
       "sample-견본전자-북-14-air": [
        "fit-port",
        "power-?",
-       "size-space"
+       "size-space",
+       "~us 단자 개뿐 마우 충전 같이 꽂으 남는 자리"
       ],
       "sample-보기가전-게임북-g16": [
-       "noise"
+       "noise",
+       "~게임 하면 소음 큽니"
       ]
      }
     },
@@ -706,7 +730,8 @@
      ],
      "near": {
       "sample-보기가전-게임북-g16": [
-       "power-life"
+       "power-life",
+       "~배터 시간 넘기 못합"
       ]
      }
     },
@@ -726,7 +751,8 @@
      ],
      "near": {
       "sample-견본전자-북-14-air": [
-       "perform-bright"
+       "perform-bright",
+       "~화면 밝기 낮아 창가 어둡 보입"
       ]
      }
     }
@@ -777,7 +803,8 @@
      "near": {
       "sample-가나다-뷰-27q": [
        "fit-stand",
-       "size-height"
+       "size-height",
+       "~받침 높이 조절 되지 않습"
       ]
      }
     }
@@ -845,7 +872,8 @@
      ],
      "near": {
       "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형": [
-       "body-hard"
+       "body-hard",
+       "~좌판 단단 처음 주는 엉덩 배길"
       ]
      }
     },
@@ -908,7 +936,8 @@
      ],
      "near": {
       "sample-보기가전-오븐프라이-12l": [
-       "durable-coating"
+       "durable-coating",
+       "~바닥 망의 코팅 벗겨"
       ]
      }
     },
@@ -942,7 +971,8 @@
      ],
      "near": {
       "sample-보기가전-오븐프라이-12l": [
-       "care-wash"
+       "care-wash",
+       "~기름 유리 안쪽 튀어 세척 번거"
       ]
      }
     }
@@ -970,7 +1000,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -989,7 +1020,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -1015,10 +1047,12 @@
      ],
      "near": {
       "sample-모형기술-바리스타-e3": [
-       "noise"
+       "noise",
+       "~원두 가는 소리 커서 이른 아침"
       ],
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -1039,7 +1073,8 @@
      "near": {
       "sample-모형기술-바리스타-e3": [
        "care-wash",
-       "perform-milk"
+       "perform-milk",
+       "~우유 관을 때마 분해 씻어 번거"
       ]
      }
     }
@@ -1103,7 +1138,8 @@
      "near": {
       "sample-가나다-파워-20k": [
        "heat",
-       "power-?"
+       "power-?",
+       "~빠른 충전 하면 겉면 뜨거"
       ]
      }
     },
@@ -1123,7 +1159,8 @@
      ],
      "near": {
       "sample-가나다-파워-20k": [
-       "weight"
+       "weight",
+       "~무게 48 주머 넣고 다니 무겁"
       ]
      }
     }
@@ -1166,7 +1203,8 @@
      ],
      "near": {
       "sample-견본전자-타건-k87": [
-       "noise"
+       "noise",
+       "~청축 소음 커서 사무 쓰기"
       ]
      }
     }
@@ -1195,7 +1233,8 @@
      ],
      "near": {
       "sample-보기가전-시네마-미니-2": [
-       "perform-bright"
+       "perform-bright",
+       "~밝기 40 안시 낮에 커튼 쳐도 흐릿"
       ]
      }
     },
@@ -1228,7 +1267,8 @@
      ],
      "near": {
       "sample-보기가전-시네마-미니-2": [
-       "power-plug"
+       "power-plug",
+       "~내장 배터 콘센 옆에"
       ]
      }
     },
@@ -1248,7 +1288,8 @@
      ],
      "near": {
       "sample-보기가전-시네마-미니-2": [
-       "noise"
+       "noise",
+       "~소음 조용 장면 거슬"
       ]
      }
     },
@@ -1319,7 +1360,8 @@
      "near": {
       "sample-모형기술-보송-d16": [
        "heat",
-       "perform-wind"
+       "perform-wind",
+       "~뒤로 뜨거 바람 나와 여름 온도 오릅"
       ]
      }
     },
@@ -1340,7 +1382,8 @@
      "near": {
       "sample-모형기술-보송-d16": [
        "care-tank",
-       "weight"
+       "weight",
+       "~물통 무거 옮기 힘듭"
       ]
      }
     }
@@ -1368,7 +1411,8 @@
      ],
      "near": {
       "sample-예시하우스-단단팬-28": [
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어"
       ]
      }
     },
@@ -1388,7 +1432,9 @@
      "near": {
       "sample-예시하우스-단단팬-28": [
        "durable-coating",
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어",
+       "~불에 팬을 올리 코팅 수명 크게 줄어"
       ]
      }
     },
@@ -1407,7 +1453,8 @@
      ],
      "near": {
       "sample-예시하우스-단단팬-28": [
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어"
       ]
      }
     },
@@ -1429,7 +1476,9 @@
       "sample-예시하우스-단단팬-28": [
        "etc-?",
        "size-?",
-       "weight"
+       "weight",
+       "~달걀 미끄 떨어",
+       "~바닥 두꺼 손으 들기 무겁"
       ]
      }
     }

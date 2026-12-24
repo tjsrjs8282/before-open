@@ -53,17 +53,17 @@
    }
   ],
   "boxes": [
-   "드리미-l50s-pro-ultra",
-   "드리미-x50s-pro-master",
    "로보락-s10-maxv-ultra",
    "삼성-비스포크-ai-스팀-울트라",
-   "삼성-비스포크-ai-스팀-울트라-vr90f01aag",
-   "에브리봇-q7-plus-올인원-로봇청소기-2026년-최신형론칭",
    "에코백스-t50-프로-옴니",
-   "프리티케어-l1-pro",
-   "홈리아-ha-x520wds",
    "dreame-l10s-ultra-gen3",
-   "xiaomi-로봇청소기-h50-pro"
+   "xiaomi-로봇청소기-h50-pro",
+   "홈리아-ha-x520wds",
+   "프리티케어-l1-pro",
+   "드리미-l50s-pro-ultra",
+   "드리미-x50s-pro-master",
+   "삼성-비스포크-ai-스팀-울트라-vr90f01aag",
+   "에브리봇-q7-plus-올인원-로봇청소기-2026년-최신형론칭"
   ],
   "quiet": [
    "dreame-l40s-pro-ultra",
@@ -188,31 +188,31 @@
    }
   ],
   "boxes": [
-   "다이슨-v12",
+   "삼성-비스포크-ai-제트-시리즈",
+   "비브르-스톰파워-v50",
    "dyson-v15-detect",
-   "다이슨-v16",
-   "다이슨-v16-피스톤-애니멀",
-   "다이슨-v8-플러피",
-   "디베아-dibea-the-new",
-   "디베아-무선청소기-one-step-클린스테이션-자동-먼지비움-bldc-차이슨-원룸-청소기",
-   "디베아-차이슨-더-뉴",
+   "비브르-v25000",
+   "lg전자-코드제로-a5",
    "디베아-allnew-시리즈",
    "디베아-allnew22000-2",
    "디베아-one-step-클린스테이션",
-   "디베아-x30-pro",
-   "로보락-h60-hub",
-   "미니센-mnc-100",
-   "비브르-스톰파워-v50",
-   "비브르-thunder-v16",
-   "비브르-v25000",
-   "삼성-비스포크-ai-제트-시리즈",
+   "다이슨-v16-피스톤-애니멀",
    "샤오미-g20-lite",
-   "샤크-무선청소기-에보파워시스템-std-자동먼지비움-cs151krgyae",
+   "디베아-x30-pro",
+   "다이슨-v8-플러피",
+   "디베아-dibea-the-new",
+   "미니센-mnc-100",
    "샤크-에보-파워-시스템-neo",
-   "샤크-에보파워시스템-std",
-   "클래파-bvc-h10",
    "lg-코드제로-a5-as520ha",
-   "lg전자-코드제로-a5"
+   "다이슨-v16",
+   "디베아-차이슨-더-뉴",
+   "샤크-에보파워시스템-std",
+   "다이슨-v12",
+   "디베아-무선청소기-one-step-클린스테이션-자동-먼지비움-bldc-차이슨-원룸-청소기",
+   "로보락-h60-hub",
+   "비브르-thunder-v16",
+   "샤크-무선청소기-에보파워시스템-std-자동먼지비움-cs151krgyae",
+   "클래파-bvc-h10"
   ],
   "quiet": [
    "아이닉-i50-아이타워",
@@ -357,27 +357,27 @@
    }
   ],
   "boxes": [
-   "공식-애플-에어팟-5-mkfw4kh-a",
-   "레드미-버즈-4",
-   "삼성-갤럭시-버즈-fe-fan-edition",
-   "샤오미-redmi-buds-6-lite",
-   "샤오미-redmi-buds-8-lite",
-   "필립스-tat1109",
-   "apple-airpods-4-액티브-노이즈-캔슬링-모델",
-   "apple-airpods-5",
-   "apple-airpods-pro-3-2",
-   "cmf-버즈-2-프로",
-   "galaxy-buds3-fe",
-   "jbl-tune-120",
-   "qcy-멜로버즈-프로-플러스",
-   "qcy-air",
-   "qcy-ht08",
-   "qcy-t13-anc-시리즈-t13-anc-t13-anc-2-등",
-   "qcy-t13x",
    "samsung-galaxy-buds-4-pro-2",
+   "apple-airpods-pro-3-2",
+   "sony-wf-1000xm6-2",
    "samsung-galaxy-buds-fe",
    "sony-wf-1000xm5-2",
-   "sony-wf-1000xm6-2"
+   "qcy-ht08",
+   "apple-airpods-5",
+   "qcy-멜로버즈-프로-플러스",
+   "필립스-tat1109",
+   "qcy-air",
+   "샤오미-redmi-buds-6-lite",
+   "jbl-tune-120",
+   "레드미-버즈-4",
+   "공식-애플-에어팟-5-mkfw4kh-a",
+   "샤오미-redmi-buds-8-lite",
+   "cmf-버즈-2-프로",
+   "qcy-t13-anc-시리즈-t13-anc-t13-anc-2-등",
+   "qcy-t13x",
+   "삼성-갤럭시-버즈-fe-fan-edition",
+   "apple-airpods-4-액티브-노이즈-캔슬링-모델",
+   "galaxy-buds3-fe"
   ],
   "quiet": [
    "앤커-p31i",
@@ -422,7 +422,6 @@
    "필립스-tat2200",
    "anker-soundcore-c50i",
    "nothing-ear-a-2",
-   "qcy-시리즈",
    "qcy-ailybuds",
    "tecnonexo-lx-96"
   ]
@@ -481,16 +480,16 @@
    }
   ],
   "boxes": [
-   "소니-wh-1000xm5",
-   "소니-wh-1000xm6",
-   "airpods-max",
-   "airpods-max-2",
-   "apple-airpods-max",
-   "apple-airpods-max-2세대",
    "bose-quietcomfort-ultra-headphones-2nd-gen",
-   "sennheiser-hdb-630-2",
+   "소니-wh-1000xm6",
+   "airpods-max-2",
+   "소니-wh-1000xm5",
    "sennheiser-momentum-4-wireless-2",
-   "sony-wh-ch720n-2"
+   "sennheiser-hdb-630-2",
+   "sony-wh-ch720n-2",
+   "apple-airpods-max",
+   "airpods-max",
+   "apple-airpods-max-2세대"
   ],
   "quiet": [
    "앤커-사운드코어-space-q45",
@@ -562,24 +561,6 @@
     "first": "2026-11-15"
    },
    {
-    "id": "etc-1kst5fy",
-    "topic": "etc",
-    "lead": {
-     "ai": "gemini",
-     "week": "2026-11-15",
-     "q": "budget-laptops-strong-performance-ko",
-     "quote": "내장 그래픽 노트북을 사면 게임이 실행되지 않습니다.",
-     "cut": true
-    },
-    "others": [],
-    "said": {
-     "gemini": [
-      "2026-11-15"
-     ]
-    },
-    "first": "2026-11-15"
-   },
-   {
     "id": "fit-mount",
     "topic": "fit",
     "lead": {
@@ -615,6 +596,24 @@
     "first": "2026-11-15"
    },
    {
+    "id": "perform-game",
+    "topic": "perform",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-11-15",
+     "q": "budget-laptops-strong-performance-ko",
+     "quote": "내장 그래픽 노트북을 사면 게임이 실행되지 않습니다.",
+     "cut": true
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-11-15"
+     ]
+    },
+    "first": "2026-11-15"
+   },
+   {
     "id": "perform-memory",
     "topic": "perform",
     "lead": {
@@ -633,8 +632,8 @@
     "first": "2026-11-22"
    },
    {
-    "id": "etc-1172j1h",
-    "topic": "etc",
+    "id": "perform-over",
+    "topic": "perform",
     "lead": {
      "ai": "claude",
      "week": "2026-10-25",
@@ -712,51 +711,51 @@
    }
   ],
   "boxes": [
+   "hp-victus-15",
+   "레노버-loq-시리즈",
+   "lg-그램",
+   "삼성-갤럭시북4",
+   "apple-맥북-에어-m3",
+   "asus-tuf-gaming-f16",
+   "베이직스-베이직북16-pro",
+   "레노버-loq-15ahp11",
    "갤럭시-북6",
    "갤럭시북5",
-   "레노버-loq-15ahp11",
-   "레노버-loq-15irx10",
-   "레노버-loq-시리즈",
-   "맥북-네오",
-   "베이직스-노트북-베이직북-16인치-사무용-업무용-대학생-인강용-가벼운-16gb-512gb",
-   "베이직스-베이직북16-pro",
-   "삼성-갤럭시북-pro-14-2026년형",
-   "삼성-갤럭시북4",
-   "삼성-갤럭시북4-i7",
    "삼성-갤럭시북6-프로",
+   "apple-macbook-air",
    "삼성전자-갤럭시북4-nt750xgr-a71a-i7-16gb-512gb-사무용-노트북",
+   "apple-맥북-에어-m2",
+   "lg전자-2026-그램북-16인치",
+   "레노버-loq-15irx10",
+   "베이직스-노트북-베이직북-16인치-사무용-업무용-대학생-인강용-가벼운-16gb-512gb",
+   "lenovo-legion-pro-7i",
+   "맥북-네오",
+   "삼성-갤럭시북4-i7",
    "삼성전자-갤럭시북5-nt750xhw-a51a",
-   "삼성전자-갤럭시북6-프로-nt940xjg-k51a",
+   "acer-predator-helios-neo-16",
+   "hp-옴니북3",
+   "lenovo-legion-5i",
+   "삼성-갤럭시북-pro-14-2026년형",
    "삼성전자-갤럭시북6-nt740vjq-a38a",
    "서피스-프로-12형",
-   "에이서-게이밍-노트북-니트로-v-16-anv16-i31-59fz-코어5-rtx5060-16gb-512gb-윈도우11",
-   "에이서-니트로-v16s-게이밍노트북-rtx5060-가성비-40-6cm-16인치-대학생-영상편집-오버워치2",
    "에이수스-비보북16",
-   "acer-predator-helios-neo-16",
-   "apple-맥북-에어-m2",
-   "apple-맥북-에어-m3",
-   "apple-macbook-air",
    "apple-macbook-air-m2",
-   "asus-tuf-f16-베어본",
-   "asus-tuf-gaming-f16",
    "hp-15-fc1058au",
    "hp-오멘-16-ai7-rtx5060-사무용-게이밍-영상편집-노트북",
-   "hp-오멘-16-am0338tx",
-   "hp-옴니북3",
-   "hp-옴니북3-16인치",
-   "hp-victus-15",
-   "lenovo-legion-5i",
-   "lenovo-legion-pro-7i",
-   "lg-그램",
-   "lg-gram-pro-ai-16zd90u-gx56k",
    "lg그램북-16ud55u",
-   "lg전자-2026-그램북-16인치",
-   "lg전자-2026-그램북-16인치-라이젠-ai-5-가성비-사무용-인강용-노트북-프리도스",
    "macbook-air-m4-2",
+   "razer-blade-16-2026",
+   "삼성전자-갤럭시북6-프로-nt940xjg-k51a",
+   "에이서-게이밍-노트북-니트로-v-16-anv16-i31-59fz-코어5-rtx5060-16gb-512gb-윈도우11",
+   "에이서-니트로-v16s-게이밍노트북-rtx5060-가성비-40-6cm-16인치-대학생-영상편집-오버워치2",
+   "asus-tuf-f16-베어본",
+   "hp-오멘-16-am0338tx",
+   "hp-옴니북3-16인치",
+   "lg-gram-pro-ai-16zd90u-gx56k",
+   "lg전자-2026-그램북-16인치-라이젠-ai-5-가성비-사무용-인강용-노트북-프리도스",
    "msi-사이보그-17",
    "msi-사이보그-a17-r5-240-rtx5050-윈도우11-게이밍-노트북",
    "msi-rtx-5060",
-   "razer-blade-16-2026",
    "samsung-galaxy-book6-nt760vjt-a71a",
    "samsung-galaxy-book6-series"
   ],
@@ -950,31 +949,31 @@
    }
   ],
   "boxes": [
-   "레노버-l24-4e",
-   "레노버-l27q-4a",
-   "삼성-오디세이-g4-ls27hg400",
-   "삼성-오디세이-g5-ls32cg550-80-81cm-qhd-165hz",
-   "삼성-ls24hg310",
-   "알파스캔-aoc-q27b30e",
-   "이노스-27gs120cm",
-   "이노스-27qa100m",
+   "한성-tfg32q10p",
    "이노스-27qls120m",
    "인터픽셀-ip2434",
-   "인터픽셀-ipq2710-qhd-ips-100hz-c타입-화이트-모니터",
-   "크로스오버-245f199",
-   "크로스오버-27usw9-uhd4k-ips-usb-c-화이트",
-   "한성-tfg24f18v",
-   "한성-tfg32q10p",
-   "한성컴퓨터-tfg27q14p2",
-   "dell-se2726d",
-   "lg-27u411b",
-   "lg-27up850k",
+   "msi-mp242l650",
+   "삼성-오디세이-g4-ls27hg400",
+   "삼성-오디세이-g5-ls32cg550-80-81cm-qhd-165hz",
    "lg-울트라기어-oled-27gx704a",
-   "lg-울트라hd-모니터-4k-27us550-bkr",
+   "lg-27up850k",
    "lg-g4-27g440a-68cm-27인치-게이밍모니터-ips-240hz",
    "lg-g6-32g600a",
-   "lg-pc-모니터-u4-fhd-bkr",
-   "msi-mp242l650"
+   "lg-27u411b",
+   "레노버-l27q-4a",
+   "알파스캔-aoc-q27b30e",
+   "이노스-27qa100m",
+   "크로스오버-245f199",
+   "한성컴퓨터-tfg27q14p2",
+   "삼성-ls24hg310",
+   "레노버-l24-4e",
+   "이노스-27gs120cm",
+   "인터픽셀-ipq2710-qhd-ips-100hz-c타입-화이트-모니터",
+   "크로스오버-27usw9-uhd4k-ips-usb-c-화이트",
+   "한성-tfg24f18v",
+   "dell-se2726d",
+   "lg-울트라hd-모니터-4k-27us550-bkr",
+   "lg-pc-모니터-u4-fhd-bkr"
   ],
   "quiet": [
    "lg-27ms500",
@@ -1185,17 +1184,17 @@
    }
   ],
   "boxes": [
-   "듀오백-cc-g25f",
+   "허먼밀러-에어론",
+   "sidiz-t50",
    "듀오백-q7-05hlda-c",
-   "리버노보-옴니-프로",
-   "생명사랑-요고s체어-온열-허리자세교정-디스크에-좋은-집중력-사무용의자-편한-중역의자",
-   "시디즈-t90",
-   "아임체어-중역의자",
+   "투노-넥트론",
    "이케아-예르브피엘레트",
    "체어스코-에르고",
-   "투노-넥트론",
-   "허먼밀러-에어론",
-   "sidiz-t50"
+   "리버노보-옴니-프로",
+   "시디즈-t90",
+   "아임체어-중역의자",
+   "듀오백-cc-g25f",
+   "생명사랑-요고s체어-온열-허리자세교정-디스크에-좋은-집중력-사무용의자-편한-중역의자"
   ],
   "quiet": [
    "sidiz-t80",
@@ -1302,8 +1301,8 @@
     "first": "2026-10-25"
    },
    {
-    "id": "etc-1indq3h",
-    "topic": "etc",
+    "id": "perform-heat",
+    "topic": "perform",
     "lead": {
      "ai": "claude",
      "week": "2026-10-25",
@@ -1388,8 +1387,8 @@
     "first": "2026-12-06"
    },
    {
-    "id": "etc-b0ri8v",
-    "topic": "etc",
+    "id": "perform-b0ri8v",
+    "topic": "perform",
     "lead": {
      "ai": "claude",
      "week": "2026-12-06",
@@ -1451,13 +1450,13 @@
    }
   ],
   "boxes": [
-   "디에인샵-원형-종이호일-30매-일회용접시-에어프라이어용기",
-   "아이닉-대용량-올스텐-에어프라이어-16l-로티세리-ao-16l",
    "재원전자-버디쿡-에어프라이어-3-9l",
-   "재원전자-버디쿡-bd8002s",
+   "아이닉-대용량-올스텐-에어프라이어-16l-로티세리-ao-16l",
+   "홈플래닛-5l-에어프라이어",
    "쿠쿠-18l-오븐형-에어프라이어-cafo-c1810edg",
    "홈플래닛-2l",
-   "홈플래닛-5l-에어프라이어",
+   "재원전자-버디쿡-bd8002s",
+   "디에인샵-원형-종이호일-30매-일회용접시-에어프라이어용기",
    "홈플래닛-af-201-1",
    "홈플래닛-kz-5001-5l",
    "munjjing-오븐-에어프라이어-18l"
@@ -1606,29 +1605,28 @@
    }
   ],
   "boxes": [
-   "드롱기-데디카",
-   "드롱기-디나미카",
-   "드롱기-마그니피카-시리즈",
-   "드롱기-마그니피카-s",
-   "라떼고-5400-시리즈",
-   "와블리스-s3810",
-   "유라-jura-시리즈",
-   "유라-ena4",
-   "제니퍼룸-전자동",
-   "제니퍼룸-전자동-커피머신-스팀라떼-pro-19bar-홈카페-에스프레소",
-   "제니퍼룸-전자동-커피머신19bar-홈카페-에스프레소-원두-커피-가정용-사무실",
-   "테라-카페-demi",
    "필립스-1200-시리즈",
-   "필립스-1200-ep1224-03",
-   "필립스-2200-시리즈",
-   "필립스-라떼고",
-   "필립스-라떼고-5400-ep5447",
-   "필립스-라떼고-5500-시리즈",
-   "breville-bambino-plus-2",
+   "드롱기-데디카",
+   "드롱기-마그니피카-s",
    "breville-barista-express",
+   "필립스-2200-시리즈",
+   "breville-bambino-plus-2",
+   "제니퍼룸-전자동",
+   "필립스-라떼고",
+   "드롱기-디나미카",
+   "유라-ena4",
+   "technivorm-moccamaster-kbgv-select-2",
    "de-longhi-dinamica-plus-2",
    "jura-e8-2",
-   "technivorm-moccamaster-kbgv-select-2"
+   "라떼고-5400-시리즈",
+   "필립스-라떼고-5500-시리즈",
+   "제니퍼룸-전자동-커피머신-스팀라떼-pro-19bar-홈카페-에스프레소",
+   "드롱기-마그니피카-시리즈",
+   "제니퍼룸-전자동-커피머신19bar-홈카페-에스프레소-원두-커피-가정용-사무실",
+   "와블리스-s3810",
+   "테라-카페-demi",
+   "필립스-1200-ep1224-03",
+   "필립스-라떼고-5400-ep5447"
   ],
   "quiet": [
    "네스프레소-에센자-미니",
@@ -1801,8 +1799,8 @@
     "first": "2026-11-15"
    },
    {
-    "id": "body-fit",
-    "topic": "body",
+    "id": "weight",
+    "topic": "weight",
     "lead": {
      "ai": "naver-briefing",
      "week": "2026-11-22",
@@ -1863,33 +1861,33 @@
    }
   ],
   "boxes": [
-   "디지지-디볼트-25w-usb-pd-갤탭-아이폰-c타입-고속-충전기-피시방-호텔",
-   "모루이-65w-20-000mah-보조배터리",
-   "바우아토-포켓쉴",
-   "벨킨-boostcharge-pro-qi2-마그네틱-보조배터리-5k-10k",
-   "보바-고속충전-대용량-보조배터리-20000mah-22-5w-va-121",
-   "삼성-맥세이프-마그넷-보조배터리-5-000mah",
-   "삼성-eb-p4520",
-   "삼성-pd-배터리팩-20000mah",
    "삼성전자-20-000mah-45w-pd-배터리-eb-p4520",
-   "샤오미-20-000mah-22-5w-pb2022zm",
-   "샤오미-67w-20-000mah-일체형-케이블-모델",
-   "샤오미-7세대-20-000mah",
-   "샤오미-울트라씬-마그네틱-초슬림-보조배터리-5000mah",
-   "신지모루-오피디-140w-접지-4포트-gan-pd3-1-멀티-충전기",
    "아트뮤-pd-qi2-25w-맥세이프-보조배터리-qb610-10-000mah",
+   "삼성-eb-p4520",
    "아트뮤-qi2-15w-맥세이프-초슬림-보조배터리-qb310",
-   "알로코리아-라이트",
    "앤커-랩탑-파워뱅크-25-000mah-165w",
-   "앤커-맥고-anker-maggo-qi2-지원-보조배터리-6-600mah-10-000mah",
-   "앤커-프라임-anker-prime-737-27-650mah-250w",
+   "샤오미-울트라씬-마그네틱-초슬림-보조배터리-5000mah",
+   "보바-고속충전-대용량-보조배터리-20000mah-22-5w-va-121",
    "앤커-프라임-26250mah-300w",
+   "바우아토-포켓쉴",
+   "샤오미-7세대-20-000mah",
+   "앤커-맥고-anker-maggo-qi2-지원-보조배터리-6-600mah-10-000mah",
+   "anker-prime-27-650mah-250w",
+   "삼성-pd-배터리팩-20000mah",
+   "샤오미-67w-20-000mah-일체형-케이블-모델",
+   "앤커-프라임-anker-prime-737-27-650mah-250w",
    "엘락-ds-21",
    "지오맥스-초슬림-맥세이프-마그네틱",
    "코드웨이-50w-충전기",
    "프롭스-45w-pps",
    "anker-maggo-power-bank-10-000mah-30w",
-   "anker-prime-27-650mah-250w"
+   "디지지-디볼트-25w-usb-pd-갤탭-아이폰-c타입-고속-충전기-피시방-호텔",
+   "모루이-65w-20-000mah-보조배터리",
+   "벨킨-boostcharge-pro-qi2-마그네틱-보조배터리-5k-10k",
+   "삼성-맥세이프-마그넷-보조배터리-5-000mah",
+   "샤오미-20-000mah-22-5w-pb2022zm",
+   "신지모루-오피디-140w-접지-4포트-gan-pd3-1-멀티-충전기",
+   "알로코리아-라이트"
   ],
   "quiet": [
    "삼성-eb-p3400",
@@ -1994,8 +1992,8 @@
     "first": "2026-11-15"
    },
    {
-    "id": "etc-1nafhyu",
-    "topic": "etc",
+    "id": "perform-1nafhyu",
+    "topic": "perform",
     "lead": {
      "ai": "claude",
      "week": "2026-11-01",
@@ -2082,38 +2080,38 @@
    }
   ],
   "boxes": [
-   "가민-포러너-시리즈-970-570-등",
+   "삼성-갤럭시핏-3-galaxy-fit-3",
+   "xiaomi-smart-band-11-regular-model",
+   "apple-watch-se-3",
+   "xiaomi-smart-band-11-active",
+   "애플-워치",
+   "coros-pace-3",
+   "garmin-forerunner-570-2",
+   "샤오미-미-밴드-10",
+   "apple-watch-series-10-2",
+   "samsung-galaxy-watch-8-2",
+   "garmin-forerunner-970-2",
    "갤럭시-워치",
+   "애플워치-울트라-3",
+   "apple-watch-se-2nd-generation",
    "갤럭시-워치-7",
    "갤럭시-워치-울트라-2",
-   "낫싱-cmf-워치3-프로-러닝-스마트워치-ip68-듀얼-gps-원격-촬영-통화-aod-런닝-조깅",
-   "삼성-갤럭시핏-3-galaxy-fit-3",
-   "샤오미-미-밴드-10",
-   "샤오미-미밴드-10-프로",
-   "샤오미-미밴드7",
-   "애플-워치",
-   "애플워치-울트라-2",
-   "애플워치-울트라-3",
-   "애플워치-se",
-   "젤리타이거-젤리10",
-   "화웨이-밴드-10",
-   "화웨이-밴드-11-프로",
-   "화웨이-밴드-시리즈",
-   "apple-watch-se-2nd-generation",
-   "apple-watch-se-3",
-   "apple-watch-series",
-   "apple-watch-series-10-2",
-   "apple-watch-series-11-2",
-   "apple-watch-ultra-3-2",
-   "coros-pace-3",
-   "fitbit-inspire-3-2",
-   "garmin-forerunner-570-2",
-   "garmin-forerunner-970-2",
-   "garmin-venu-4-2",
-   "samsung-galaxy-watch-8-2",
    "samsung-galaxy-watch-series",
-   "xiaomi-smart-band-11-regular-model",
-   "xiaomi-smart-band-11-active"
+   "애플워치-울트라-2",
+   "애플워치-se",
+   "화웨이-밴드-11-프로",
+   "샤오미-미밴드-10-프로",
+   "apple-watch-series",
+   "apple-watch-ultra-3-2",
+   "화웨이-밴드-10",
+   "낫싱-cmf-워치3-프로-러닝-스마트워치-ip68-듀얼-gps-원격-촬영-통화-aod-런닝-조깅",
+   "화웨이-밴드-시리즈",
+   "apple-watch-series-11-2",
+   "fitbit-inspire-3-2",
+   "garmin-venu-4-2",
+   "젤리타이거-젤리10",
+   "가민-포러너-시리즈-970-570-등",
+   "샤오미-미밴드7"
   ],
   "quiet": [
    "garmin-forerunner-265-2",
@@ -2138,7 +2136,6 @@
    "pyho-패션-스마트밴드-m6",
    "갤럭시워치8-클래식",
    "샤오미-스마트-밴드",
-   "아마즈핏-계열",
    "삼성-갤럭시-워치8-클래식",
    "샤오미-레드미-스마트워치-6",
    "샤오미-레드미-워치-6-라이트",
@@ -2259,21 +2256,21 @@
    }
   ],
   "boxes": [
-   "레드래곤-s101",
-   "레이니75",
-   "로지텍-g413-se-g102-ic-세트",
-   "로지텍-k380-k380s",
-   "맥스틸-저소음-키보드",
-   "앱코-k660-arc",
-   "키크론-v1-pro-max",
-   "logitech-g-pro-x3-superstrike",
-   "logitech-g102-lightsync",
    "logitech-g304",
-   "logitech-pebble-m350-and-m350s",
+   "wooting-80he-2",
+   "logitech-g102-lightsync",
+   "로지텍-k380-k380s",
    "spm-pl87w-몽돌",
+   "레이니75",
    "steelseries-apex-3-tkl",
-   "wob-크러쉬80-리부트",
-   "wooting-80he-2"
+   "logitech-pebble-m350-and-m350s",
+   "앱코-k660-arc",
+   "logitech-g-pro-x3-superstrike",
+   "레드래곤-s101",
+   "로지텍-g413-se-g102-ic-세트",
+   "맥스틸-저소음-키보드",
+   "키크론-v1-pro-max",
+   "wob-크러쉬80-리부트"
   ],
   "quiet": [
    "logitech-g-pro-x-superlight-2-2",
@@ -2410,18 +2407,6 @@
       "quote": "밝기 표기 단위(ANSI 루멘, ISO 루멘, LED 루멘)가 제품마다 달라 숫자를 그대로 비교하면 안 됩니다."
      },
      {
-      "ai": "google-overview",
-      "week": "2026-12-20",
-      "q": "portable-mini-projectors-camping-travel-ko",
-      "quote": "밝기 한계: 휴대용 모델은 대부분 해가 진 뒤나 텐트·숙소 암막 환경에 맞춰져 있으므로 낮 야외 투사는 기대치를 낮추는 편이 좋습니다."
-     },
-     {
-      "ai": "chatgpt",
-      "week": "2026-12-13",
-      "q": "electronics-projectors-best-general",
-      "quote": "휴대용 제품들은 대체로 낮이나 밝은 조명 아래에서 TV처럼 선명하게 보기 어렵습니다."
-     },
-     {
       "ai": "naver-briefing",
       "week": "2026-12-06",
       "q": "electronics-projectors-best-general",
@@ -2430,7 +2415,6 @@
     ],
     "said": {
      "chatgpt": [
-      "2026-12-13",
       "2026-12-06",
       "2026-11-29",
       "2026-11-01"
@@ -2441,12 +2425,36 @@
      ],
      "claude": [
       "2026-12-20"
+     ]
+    },
+    "first": "2026-11-01"
+   },
+   {
+    "id": "weight",
+    "topic": "weight",
+    "lead": {
+     "ai": "chatgpt",
+     "week": "2026-12-13",
+     "q": "electronics-projectors-best-general",
+     "quote": "휴대용 제품들은 대체로 낮이나 밝은 조명 아래에서 TV처럼 선명하게 보기 어렵습니다."
+    },
+    "others": [
+     {
+      "ai": "google-overview",
+      "week": "2026-12-20",
+      "q": "portable-mini-projectors-camping-travel-ko",
+      "quote": "밝기 한계: 휴대용 모델은 대부분 해가 진 뒤나 텐트·숙소 암막 환경에 맞춰져 있으므로 낮 야외 투사는 기대치를 낮추는 편이 좋습니다."
+     }
+    ],
+    "said": {
+     "chatgpt": [
+      "2026-12-13"
      ],
      "google-overview": [
       "2026-12-20"
      ]
     },
-    "first": "2026-11-01"
+    "first": "2026-12-13"
    },
    {
     "id": "etc-1l5tal3",
@@ -2530,55 +2538,55 @@
    }
   ],
   "boxes": [
+   "xgimi-mogo-4",
+   "samsung-the-freestyle-2nd-gen",
    "뷰소닉-홈앤빔-lx60hd",
-   "뷰소닉-휴대용-미니빔",
-   "비비텍-bs570",
+   "anker-nebula-capsule-3-2",
+   "xgimi-mogo-3-pro",
+   "hy300",
+   "epson-epiqvision-flex-co-fh02-2",
+   "lg-시네빔-큐브-hu710pb",
+   "projector-mania-pjm500f",
+   "xgimi-nova",
+   "lg-electronics-cinebeam-pf510qa",
+   "저스-미니빔",
+   "완보-t2-ultra-프로젝터",
+   "lg-시네빔-큐브-2026년형",
+   "xgimi-elfin-flip-4k-2",
+   "anker-nebula-capsule-ii",
+   "vankyo-leisure-200",
+   "viewsonic-m1-pro",
+   "엑스지미-호라이즌20",
+   "이지캐스트-v3",
+   "anker-nebula-mars-3-2",
    "삼성전자-더-프리스타일",
-   "앤커-네뷸라-캡슐-3-레이저-등",
+   "엑스지미-헤일로-플러스-xgimi-halo-plus",
+   "오브룸-이지플레이-ov-bp13",
+   "hy320",
+   "magcubic-hy300-pro",
+   "뷰소닉-휴대용-미니빔",
    "앤커-네뷸라-캡슐3-full-hd-휴대용-미니-빔프로젝터-d2425",
    "엑스지미-xgimi-mogo-2-pro",
-   "엑스지미-헤일로-플러스-xgimi-halo-plus",
-   "엑스지미-호라이즌20",
-   "엡손-ef-21w",
-   "엡손-ef-22",
-   "오브룸-미니-빔프로젝터-ov-bp01",
-   "오브룸-이지플레이-ov-bp13",
    "옵토마-pk31",
    "완보-t2-max",
-   "완보-t2-ultra-프로젝터",
-   "이지캐스트-v3",
-   "이코노미쿠스-full-hd",
-   "저스-미니빔",
+   "ds-1080p-소형-빔프로젝터",
+   "hy300-pro",
+   "misuko-미니-빔프로젝터",
+   "roly-미니빔프로젝터-fhd",
+   "비비텍-bs570",
+   "엡손-ef-21w",
+   "오브룸-미니-빔프로젝터-ov-bp01",
    "제우스-x770",
    "조이코스-미니빔-jcb-1000x",
    "태리-tk18",
-   "anker-nebula-capsule-3-2",
-   "anker-nebula-capsule-ii",
-   "anker-nebula-mars-3-2",
+   "앤커-네뷸라-캡슐-3-레이저-등",
+   "엡손-ef-22",
+   "이코노미쿠스-full-hd",
    "anker-nebula-x1-2",
    "benq-ht2060",
-   "ds-1080p-소형-빔프로젝터",
    "epson-ef22b-홈-시네마-프로젝터",
-   "epson-epiqvision-flex-co-fh02-2",
-   "hy300",
-   "hy300-pro",
-   "hy320",
-   "lg-시네빔-큐브-hu710pb",
-   "lg-시네빔-큐브-2026년형",
    "lg-시네빔-q-pu600b",
-   "lg-electronics-cinebeam-pf510qa",
-   "magcubic-hy300-pro",
-   "misuko-미니-빔프로젝터",
-   "projector-mania-pjm500f",
-   "roly-미니빔프로젝터-fhd",
-   "samsung-the-freestyle-2nd-gen",
-   "samsung-the-freestyle",
-   "vankyo-leisure-200",
-   "viewsonic-m1-pro",
-   "xgimi-elfin-flip-4k-2",
-   "xgimi-mogo-3-pro",
-   "xgimi-mogo-4",
-   "xgimi-nova"
+   "samsung-the-freestyle"
   ],
   "quiet": [
    "lg-시네빔-pf610p",
@@ -2719,36 +2727,30 @@
     "week": "2026-11-22",
     "q": "electronics-phones-best-general-2",
     "quote": "구매 방식: 자급제와 알뜰폰 조합으로 통신비를 줄이거나, 상태 좋은 중고·리퍼 기기를 고를 때는 배터리 효율과 AS 조건을 함께 확인하는 것이 좋습니다."
-   },
-   {
-    "ai": "naver-briefing",
-    "week": "2026-11-08",
-    "q": "smartphones-available-today-ko",
-    "quote": "가성비 휴대폰을 고를 때는 가격 외에도 OLED 디스플레이 주사율, 배터리 용량, 칩셋 성능, 그리고 앞으로 받을 수 있는 보안 업데이트 기간까지 확인해야 합니다."
    }
   ],
   "boxes": [
-   "갤럭시-a36",
-   "갤럭시-a56",
-   "삼성-갤럭시-a-시리즈",
-   "삼성-갤럭시-a17",
-   "삼성-갤럭시-a17-lte",
-   "삼성-갤럭시-a35-5g",
-   "삼성-갤럭시-a37",
    "삼성-갤럭시-s26-울트라",
-   "삼성-갤럭시-z-폴드-8-울트라",
-   "삼성-공식-갤럭시-s26-fe-256gb-자급제-sm-s741n",
-   "삼성-공식-갤럭시-z폴드8-256gb-자급제-sm-f971n-n배송",
-   "샤오미-포코-x7-프로",
    "애플-아이폰-18-프로-맥스",
-   "포코-f7-프로",
-   "google-pixel-10a-2",
+   "삼성-갤럭시-a37",
+   "삼성-갤럭시-a17",
    "iphone-18-pro",
-   "moto-g-2026",
-   "oppo-find-x9-ultra",
-   "samsung-galaxy-s26-fe",
    "xiaomi-17-ultra-2",
-   "z-폴드8"
+   "갤럭시-a56",
+   "samsung-galaxy-s26-fe",
+   "갤럭시-a36",
+   "oppo-find-x9-ultra",
+   "삼성-갤럭시-a17-lte",
+   "google-pixel-10a-2",
+   "삼성-갤럭시-a35-5g",
+   "샤오미-포코-x7-프로",
+   "z-폴드8",
+   "삼성-갤럭시-z-폴드-8-울트라",
+   "삼성-갤럭시-a-시리즈",
+   "포코-f7-프로",
+   "moto-g-2026",
+   "삼성-공식-갤럭시-z폴드8-256gb-자급제-sm-f971n-n배송",
+   "삼성-공식-갤럭시-s26-fe-256gb-자급제-sm-s741n"
   ],
   "quiet": [
    "갤럭시-s23",
@@ -2819,35 +2821,38 @@
   ],
   "damans": [
    {
-    "id": "etc-3rfipb",
-    "topic": "etc",
+    "id": "fit-mount",
+    "topic": "fit",
     "lead": {
      "ai": "chatgpt",
-     "week": "2026-11-22",
+     "week": "2026-12-20",
      "q": "home-bidets-best-general-3",
-     "quote": "기존 변좌를 떼고 급수 호스와 비데를 연결하는 과정이라, 밸브가 낡았거나 변기가 특수한 형태면 혼자 하기 어려울 수 있습니다."
+     "quote": "욕실에 콘센트가 없다면 전기 비데는 바로 설치하기 어렵습니다."
     },
     "others": [
      {
       "ai": "claude",
-      "week": "2026-10-25",
+      "week": "2026-12-06",
       "q": "home-bidets-best-general-3",
-      "quote": "기존 비데를 철거해야 한다면 주의가 필요합니다."
+      "quote": "변기 형태: 일체형이나 매립형은 변기 교체나 벽 공사가 필요해 직접 설치하기 어렵습니다."
      }
     ],
     "said": {
      "chatgpt": [
+      "2026-12-20",
       "2026-11-22"
      ],
      "claude": [
+      "2026-12-06",
+      "2026-11-08",
       "2026-10-25"
      ]
     },
     "first": "2026-10-25"
    },
    {
-    "id": "etc-1cifk8f",
-    "topic": "etc",
+    "id": "perform-drill",
+    "topic": "perform",
     "lead": {
      "ai": "naver-briefing",
      "week": "2026-12-13",
@@ -2861,24 +2866,6 @@
      ]
     },
     "first": "2026-12-13"
-   },
-   {
-    "id": "body-fit",
-    "topic": "body",
-    "lead": {
-     "ai": "claude",
-     "week": "2026-12-06",
-     "q": "home-bidets-best-general-3",
-     "quote": "변기 형태: 일체형이나 매립형은 변기 교체나 벽 공사가 필요해 직접 설치하기 어렵습니다."
-    },
-    "others": [],
-    "said": {
-     "claude": [
-      "2026-12-06",
-      "2026-11-08"
-     ]
-    },
-    "first": "2026-11-08"
    },
    {
     "id": "care-parts",
@@ -2896,23 +2883,6 @@
      ]
     },
     "first": "2026-11-08"
-   },
-   {
-    "id": "fit-mount",
-    "topic": "fit",
-    "lead": {
-     "ai": "chatgpt",
-     "week": "2026-12-20",
-     "q": "home-bidets-best-general-3",
-     "quote": "욕실에 콘센트가 없다면 전기 비데는 바로 설치하기 어렵습니다."
-    },
-    "others": [],
-    "said": {
-     "chatgpt": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
    }
   ],
   "checks": [
@@ -2935,12 +2905,6 @@
     "quote": "필터 유무: 필터형은 주기적으로 필터를 사야 하므로 장기 유지비를 함께 계산하세요."
    },
    {
-    "ai": "claude",
-    "week": "2026-12-06",
-    "q": "home-bidets-best-general-3",
-    "quote": "좁은 공간: 기존 비데를 철거할 때 공간이 좁으면 꽤 힘들 수 있다는 후기가 있으니 여유를 확인하세요."
-   },
-   {
     "ai": "naver-briefing",
     "week": "2026-11-29",
     "q": "home-bidets-best-general",
@@ -2957,26 +2921,32 @@
     "week": "2026-11-01",
     "q": "home-bidets-best-general-3",
     "quote": "기존 콘센트 위치가 맞지 않으면 전기 공사가 필요할 수 있습니다."
+   },
+   {
+    "ai": "gemini",
+    "week": "2026-11-01",
+    "q": "home-bidets-transactional-general",
+    "quote": "변기 사이즈 확인: 집 변기가 일반형인지, 세로 길이가 짧은 소형 도기인지 확인 후 호환 여부를 확인하세요."
    }
   ],
   "boxes": [
-   "노비타-방수-비데-bd-ah70t",
-   "노비타-콤팩트-비데-bd-n330t",
-   "노비타-bd-ae10n",
    "노비타-bd-h530e0",
-   "대림바스-dds-s1350a",
-   "망고-mb-1704sc",
-   "블루밍-생활방수비데-icon-411aj",
-   "블루밍-직수-방수-살균-비데-ipx-x623sa-plus",
-   "블루밍-ipx-x623sa-plus",
-   "스마트비데-26년형-방수-비데-bl-1000",
-   "스마트비데-bl-1000",
-   "아메리칸-스탠다드-아쿠아r-시리즈",
    "오늘비데-wsb-210",
    "이누스-is-27d",
+   "노비타-콤팩트-비데-bd-n330t",
+   "망고-mb-1704sc",
+   "스마트비데-bl-1000",
+   "노비타-bd-ae10n",
+   "블루밍-생활방수비데-icon-411aj",
+   "블루밍-ipx-x623sa-plus",
+   "쿠쿠-인스퓨어-cbt-g1032mw",
+   "대림바스-dds-s1350a",
+   "블루밍-직수-방수-살균-비데-ipx-x623sa-plus",
+   "아메리칸-스탠다드-아쿠아r-시리즈",
+   "노비타-방수-비데-bd-ah70t",
+   "스마트비데-26년형-방수-비데-bl-1000",
    "코웨이-룰루-라인",
    "쿠쿠-인스퓨어-이지필터",
-   "쿠쿠-인스퓨어-cbt-g1032mw",
    "sk매직-bid-s17d"
   ],
   "quiet": [
@@ -3157,16 +3127,16 @@
     "quote": "에너지 효율: 장기간 사용 시 전기세 부담을 줄이기 위해 에너지 소비 효율 등급을 확인하는 것이 좋습니다."
    },
    {
-    "ai": "naver-briefing",
+    "ai": "naver-tab",
     "week": "2026-11-15",
     "q": "home-air-best-humidity",
-    "quote": "장시간 사용 시에는 인버터 기능이 있는 제품을 선택하는 것이 좋으며, 제습효율(L/kWh)을 확인하는 것이 중요합니다."
+    "quote": "작은 방이나 옷방은 큰 제품보다 이동 편의성과 소음을 우선하고, 전기요금을 중시한다면 에너지 효율 등급을 확인해야 합니다."
    }
   ],
   "boxes": [
+   "lg-휘센",
    "위닉스-뽀송-제습기-제품군",
-   "휘센-오브제컬렉션",
-   "lg-휘센"
+   "휘센-오브제컬렉션"
   ],
   "quiet": [
    "lg전자-휘센-오브제컬렉션-에어컨-라인업"
@@ -3245,21 +3215,21 @@
    }
   ],
   "boxes": [
-   "삼성-비스포크",
    "삼성전자-블루스카이-3100",
-   "삼성전자-블루스카이-5500",
-   "샤오미-미에어-4-pro",
-   "오아-퓨어-미니-oa-ap005",
-   "오아-퓨어-미니-공기청정기",
-   "위닉스-공기청정기-타워엣지-컴팩트-at5m200-mwk",
    "위닉스-제로-s",
+   "lg-퓨리케어-360-hit",
+   "오아-퓨어-미니-공기청정기",
+   "삼성전자-블루스카이-5500",
+   "위닉스-공기청정기-타워엣지-컴팩트-at5m200-mwk",
+   "필립스-600i",
+   "lg전자-가성비-공기청정기-as183hwwa",
+   "샤오미-미에어-4-pro",
+   "levoit-core-300-2",
+   "삼성-비스포크",
+   "오아-퓨어-미니-oa-ap005",
    "위닉스-타워-프라임-aprm833-jwk",
    "쿠쿠-인스퓨어-t8700",
-   "필립스-600i",
-   "levoit-core-300-2",
    "lg-퓨리케어-360-시리즈",
-   "lg-퓨리케어-360-hit",
-   "lg전자-가성비-공기청정기-as183hwwa",
    "lg전자-퓨리케어-360-힛-hit-as133mwha"
   ],
   "quiet": [
@@ -3377,13 +3347,13 @@
   ],
   "boxes": [
    "루메나-fan-grande-2",
-   "보국-bkf-3130dc",
-   "보네이도-633",
-   "보네이도-633dc-kr3",
-   "신일-2in1-bldc-에어서큘레이터-sif-ts10ra",
    "신일-s11",
+   "홈플래닛-ndx2015rah",
+   "보국-bkf-3130dc",
    "아이리스-kpcf-hd15n",
-   "홈플래닛-ndx2015rah"
+   "보네이도-633dc-kr3",
+   "보네이도-633",
+   "신일-2in1-bldc-에어서큘레이터-sif-ts10ra"
   ],
   "quiet": [
    "신일-air-s11-sif-dh09wh",
@@ -3579,12 +3549,12 @@
    }
   ],
   "boxes": [
-   "락앤락-음식물-쓰레기-냉장고",
-   "락앤락-음식물-쓰레기-냉장고-2세대",
-   "린클-이지",
-   "린클-프라임",
    "미닉스-더-플렌더-pro",
+   "린클-이지",
+   "락앤락-음식물-쓰레기-냉장고",
+   "린클-프라임",
    "스마트카라-스톤-2l",
+   "락앤락-음식물-쓰레기-냉장고-2세대",
    "한경희-스마트-ai-에코히트-음식물처리기"
   ],
   "quiet": [
@@ -3653,6 +3623,12 @@
     "quote": "모델에 따라 가스레인지 전용인 경우가 많으므로 인덕션 사용 시 열원 호환 여부를 꼭 확인해야 합니다."
    },
    {
+    "ai": "claude",
+    "week": "2026-11-22",
+    "q": "home-cookware-best-frying-pan-2",
+    "quote": "인덕션 사용 여부, 가구 수에 맞는 크기(1~2인 24cm, 3인 이상 28cm 정도)를 먼저 확인하세요."
+   },
+   {
     "ai": "naver-tab",
     "week": "2026-11-22",
     "q": "home-cookware-best-frying-pan-2",
@@ -3672,12 +3648,12 @@
    }
   ],
   "boxes": [
-   "알텐바흐-5중-스테인리스",
-   "알텐바흐-통5중-스테인리스-팬",
+   "테팔-인덕션-티타늄-엑셀런스",
    "즈윌링-마르퀴나-플러스",
+   "알텐바흐-통5중-스테인리스-팬",
+   "알텐바흐-5중-스테인리스",
    "코젤-미네르바-세라믹-코팅-미니-사각-프라이팬",
    "테팔-뉴컴포트그립-후라이팬",
-   "테팔-인덕션-티타늄-엑셀런스",
    "트루쿡-자이언트-계란말이-팬",
    "hexclad-hybrid-12"
   ],
@@ -3799,9 +3775,9 @@
   ],
   "boxes": [
    "024홈-국민토퍼",
-   "라누베-프리미엄",
+   "퀵슬립-q3",
    "몽제-딥슬립-매트리스-에어코일",
-   "퀵슬립-q3"
+   "라누베-프리미엄"
   ],
   "quiet": [
    "몽제-딥슬립-토퍼",
@@ -4098,45 +4074,8 @@
   ],
   "damans": [
    {
-    "id": "etc-15itwrz",
-    "topic": "etc",
-    "lead": {
-     "ai": "claude",
-     "week": "2026-11-22",
-     "q": "e-readers-pdfs-note-taking-ko",
-     "quote": "6인치 이북리더기는 PDF를 읽기에는 괜찮아도 필기에는 화면이 작아 불편합니다."
-    },
-    "others": [
-     {
-      "ai": "google-overview",
-      "week": "2026-12-13",
-      "q": "e-readers-pdfs-note-taking-ko",
-      "quote": "화면이 작으면 여백 자르기를 해도 PDF 표·수식·단 구성이 답답해지고, 펜 필기 기능이 없는 일반 독서용 리더기는 메모 활용도가 떨어지기 때문입니다."
-     },
-     {
-      "ai": "gemini",
-      "week": "2026-11-08",
-      "q": "e-readers-pdfs-note-taking-ko",
-      "quote": "PDF 문서(논문, 전공서적, 서류 등)는 보통 A4 규격에 맞춰져 있어 6~7인치대의 일반 리더기로 보면 글씨가 작아 읽기 어렵고, 필기공간이 부족하기 때문입니다."
-     }
-    ],
-    "said": {
-     "claude": [
-      "2026-11-22",
-      "2026-11-01"
-     ],
-     "gemini": [
-      "2026-11-08"
-     ],
-     "google-overview": [
-      "2026-12-13"
-     ]
-    },
-    "first": "2026-11-01"
-   },
-   {
-    "id": "etc-jjuucs",
-    "topic": "etc",
+    "id": "size-screen",
+    "topic": "size",
     "lead": {
      "ai": "claude",
      "week": "2026-12-06",
@@ -4151,6 +4090,12 @@
       "quote": "한 권씩 읽는 작은 이북리더기는 PDF 페이지가 작아 확대·이동을 자주 해야 해요."
      },
      {
+      "ai": "google-overview",
+      "week": "2026-12-13",
+      "q": "e-readers-pdfs-note-taking-ko",
+      "quote": "화면이 작으면 여백 자르기를 해도 PDF 표·수식·단 구성이 답답해지고, 펜 필기 기능이 없는 일반 독서용 리더기는 메모 활용도가 떨어지기 때문입니다."
+     },
+     {
       "ai": "gemini",
       "week": "2026-11-15",
       "q": "e-readers-pdfs-note-taking-ko",
@@ -4160,16 +4105,21 @@
     "said": {
      "claude": [
       "2026-12-06",
-      "2026-11-08"
+      "2026-11-22",
+      "2026-11-01"
      ],
      "gemini": [
-      "2026-11-15"
+      "2026-11-15",
+      "2026-11-08"
      ],
      "chatgpt": [
       "2026-12-13"
+     ],
+     "google-overview": [
+      "2026-12-13"
      ]
     },
-    "first": "2026-11-08"
+    "first": "2026-11-01"
    },
    {
     "id": "service",
@@ -4183,6 +4133,23 @@
     "others": [],
     "said": {
      "naver-briefing": [
+      "2026-11-08"
+     ]
+    },
+    "first": "2026-11-08"
+   },
+   {
+    "id": "etc-1hh9fw5",
+    "topic": "etc",
+    "lead": {
+     "ai": "claude",
+     "week": "2026-11-08",
+     "q": "e-readers-pdfs-note-taking-ko",
+     "quote": "작은 리더기는 PDF에 불편할 수 있습니다."
+    },
+    "others": [],
+    "said": {
+     "claude": [
       "2026-11-08"
      ]
     },
@@ -4255,64 +4222,63 @@
     "quote": "필기 기능 사용 시, 원하는 방식(직접 쓰기, 주석 등)과 펜 지원 여부, 별도 구매 비용을 점검해야 합니다."
    },
    {
+    "ai": "google-overview",
+    "week": "2026-11-29",
+    "q": "e-readers-pdfs-note-taking-ko",
+    "quote": "화면 크기: A4 문서·논문 위주라면 10.3인치급을, 이동 중 가벼운 확인 위주라면 7인치급을 고려하세요."
+   },
+   {
     "ai": "gemini",
     "week": "2026-11-22",
     "q": "e-readers-overall-ko",
     "quote": "장시간 들고 읽을 예정이라면 무게(보통 150g~200g 대)를 꼭 확인하세요."
-   },
-   {
-    "ai": "naver-briefing",
-    "week": "2026-11-22",
-    "q": "e-readers-pdfs-note-taking-ko",
-    "quote": "필기 기능의 경우, 펜 지원 여부와 더불어 메모를 다른 기기로 내보내는 방식 등 세부적인 사용 경험을 확인하는 것이 중요합니다."
    }
   ],
   "boxes": [
-   "기본-kindle",
-   "대연-콤마",
+   "kindle-paperwhite-2",
+   "onyx-boox-go-6",
+   "kindle-scribe",
+   "remarkable-paper-pro",
+   "boox-go-7",
+   "이노스페이스원-루나-2",
+   "crema-palette",
+   "boox-note-max",
+   "kobo-libra-colour-2",
+   "오닉스-북스-고-10-3",
+   "boox-note-air6-c",
+   "이노스페이스원-루나-x2",
+   "크레마-모티프-crema-motif",
+   "오닉스-포크-5",
+   "boox-note-air5-c",
+   "킨들-페이퍼화이트5-11세대",
+   "boox-go-10-3-gen-2",
+   "kindle-colorsoft-2",
+   "kobo-elipsa-2e",
+   "note-air3",
+   "remarkable-2",
+   "boox-go-color-7-gen-ii",
    "루나-엑스2",
+   "오닉스-탭-미니-c",
+   "코보-엘립사-시리즈",
+   "기본-kindle",
    "리디페이퍼5",
    "미북-m6-meebook-m6",
    "미북-m7-meebook-m7",
+   "boox-go-color-7",
+   "boox-tab-x",
+   "note-air3-c",
+   "대연-콤마",
+   "코보-클라라",
+   "하이센스-a5",
+   "amazon-kindle-2024-기본-모델",
+   "supernote-a5x2",
    "샤오미-잉크팜",
    "아마존-킨들-기본형-전자책-리더기",
-   "오닉스-북스-고-10-3",
-   "오닉스-탭-미니-c",
-   "오닉스-포크-5",
-   "이노스페이스원-루나-2",
-   "이노스페이스원-루나-x2",
-   "코보-엘립사-시리즈",
-   "코보-클라라",
-   "크레마-모티프-crema-motif",
-   "킨들-페이퍼화이트5-11세대",
-   "하이센스-a5",
    "후지쯔-구아데르노",
-   "amazon-kindle-2024-기본-모델",
-   "boox-go-10-3-gen-2",
-   "boox-go-7",
-   "boox-go-color-7",
-   "boox-go-color-7-gen-ii",
-   "boox-note-air5-c",
-   "boox-note-air6-c",
-   "boox-note-max",
    "boox-palma",
-   "boox-tab-x",
-   "crema-palette",
-   "kindle-colorsoft-2",
-   "kindle-paperwhite-2",
-   "kindle-scribe",
    "kindle-scribe-colorsoft-2",
-   "kobo-elipsa-2e",
-   "kobo-libra-colour-2",
-   "note-air3",
-   "note-air3-c",
-   "onyx-boox-go-6",
    "onyx-boox-note-air-3-c",
-   "poke-포크-시리즈",
-   "remarkable-2",
-   "remarkable-paper-pro",
-   "sony-dpt-rp3",
-   "supernote-a5x2"
+   "sony-dpt-rp3"
   ],
   "quiet": [
    "crema-pebble",
@@ -4323,7 +4289,6 @@
    "amazon-kindle-e-reader-line",
    "리디페이퍼4",
    "오닉스-북스-포크-6-onyx-boox-poke-6",
-   "크레마-시리즈",
    "오닉스-북스-노트-에어-시리즈",
    "오닉스-북스-노트에어6c",
    "이노스페이스원-지구",
@@ -4416,22 +4381,22 @@
    }
   ],
   "boxes": [
-   "무인양품-블루투스-스피커",
-   "볼티움-캠핑용",
-   "브리츠-bz-ray100",
+   "에디파이어-mr4",
+   "jbl-charge-6",
+   "sony-srs-xb100",
+   "jbl-go-5",
+   "jbl-clip-5-2",
+   "jbl-go-4-2",
    "브리츠-bz-tk1",
    "블루필-사운드팝-홀더",
    "에디파이어-m60",
-   "에디파이어-mr4",
-   "크리에이티브-pebble-pro",
-   "하만카돈-루나2",
    "jbl-305p-mkii-2",
-   "jbl-charge-6",
-   "jbl-clip-5-2",
-   "jbl-go-4-2",
-   "jbl-go-5",
+   "브리츠-bz-ray100",
+   "하만카돈-루나2",
+   "무인양품-블루투스-스피커",
    "jbl-xtreme-5-3",
-   "sony-srs-xb100"
+   "볼티움-캠핑용",
+   "크리에이티브-pebble-pro"
   ],
   "quiet": [
    "jbl-플립-7",
@@ -4496,7 +4461,7 @@
   ],
   "damans": [
    {
-    "id": "size-space",
+    "id": "size-area",
     "topic": "size",
     "lead": {
      "ai": "claude",
@@ -4575,17 +4540,17 @@
    }
   ],
   "boxes": [
-   "소노스-arc-arc-ultra-sub-era-300-패키지",
-   "유맥스-mx80w",
-   "하만카돈-인챈트-1100",
    "hw-q990h",
-   "hw-qs90h",
    "jbl-bar-1300mk2",
-   "jbl-bar-800-mk2",
-   "sennheiser-ambeo-soundbar-max",
    "sonos-arc-ultra",
+   "하만카돈-인챈트-1100",
+   "jbl-bar-800-mk2",
+   "tcl-s45h",
+   "sennheiser-ambeo-soundbar-max",
+   "유맥스-mx80w",
+   "hw-qs90h",
    "sony-bravia-theater-bar-7",
-   "tcl-s45h"
+   "소노스-arc-arc-ultra-sub-era-300-패키지"
   ],
   "quiet": [
    "jbl-bar-1000mk2",
@@ -4639,6 +4604,53 @@
   ],
   "damans": [
    {
+    "id": "care-nozzle",
+    "topic": "care",
+    "lead": {
+     "ai": "claude",
+     "week": "2026-11-01",
+     "q": "printers-have-lowest-ink-running-costs-ko",
+     "quote": "잉크젯은 컬러·사진에 강하고 장당 인쇄비가 1~6원대로 저렴하지만 속도가 느리고 안 쓰면 노즐이 막힙니다."
+    },
+    "others": [
+     {
+      "ai": "gemini",
+      "week": "2026-11-29",
+      "q": "all-one-printers-home-offices-ko",
+      "quote": "잉크젯의 고질적인 문제인 ‘노즐 막힘’(오랜 기간 사용하지 않으면 잉크가 말라붙는 현상)이 없습니다."
+     },
+     {
+      "ai": "naver-briefing",
+      "week": "2026-11-22",
+      "q": "printers-overall-ko",
+      "quote": "잉크젯 프린터는 장기간 사용하지 않으면 노즐이 마르거나 막힐 수 있으므로 주기적인 관리가 필요합니다."
+     },
+     {
+      "ai": "google-overview",
+      "week": "2026-11-22",
+      "q": "printers-have-lowest-ink-running-costs-ko",
+      "quote": "사용 주기 관리: 잉크젯 방식은 오래 쓰지 않으면 노즐이 막힐 수 있어 주기적으로 전원을 켜고 출력하는 관리가 필요합니다."
+     }
+    ],
+    "said": {
+     "claude": [
+      "2026-11-01"
+     ],
+     "gemini": [
+      "2026-11-29",
+      "2026-11-15"
+     ],
+     "naver-briefing": [
+      "2026-11-22",
+      "2026-10-25"
+     ],
+     "google-overview": [
+      "2026-11-22"
+     ]
+    },
+    "first": "2026-10-25"
+   },
+   {
     "id": "price",
     "topic": "price",
     "lead": {
@@ -4663,7 +4675,8 @@
     ],
     "said": {
      "gemini": [
-      "2026-12-20"
+      "2026-12-20",
+      "2026-11-29"
      ],
      "naver-briefing": [
       "2026-12-20",
@@ -4676,99 +4689,34 @@
     "first": "2026-11-29"
    },
    {
-    "id": "care-1mivezy",
-    "topic": "etc",
-    "lead": {
-     "ai": "gemini",
-     "week": "2026-11-15",
-     "q": "printers-have-lowest-ink-running-costs-ko",
-     "quote": "잉크젯 방식이므로 프린터를 몇 주 이상 아예 사용하지 않으면 노즐이 막힐 수 있습니다."
-    },
-    "others": [
-     {
-      "ai": "google-overview",
-      "week": "2026-11-29",
-      "q": "printers-have-lowest-ink-running-costs-ko",
-      "quote": "무한잉크 프린터는 초기 기기 구매 가격이 일반 카트리지형보다 높을 수 있고, 출력을 너무 오래 하지 않으면 노즐 관리가 필요할 수 있습니다."
-     },
-     {
-      "ai": "naver-briefing",
-      "week": "2026-11-22",
-      "q": "printers-overall-ko",
-      "quote": "잉크젯 프린터는 장기간 사용하지 않으면 노즐이 마르거나 막힐 수 있으므로 주기적인 관리가 필요합니다."
-     }
-    ],
-    "said": {
-     "gemini": [
-      "2026-11-15"
-     ],
-     "naver-briefing": [
-      "2026-11-22",
-      "2026-10-25"
-     ],
-     "google-overview": [
-      "2026-11-29",
-      "2026-11-22"
-     ]
-    },
-    "first": "2026-10-25"
-   },
-   {
     "id": "perform-color",
     "topic": "perform",
     "lead": {
-     "ai": "gemini",
-     "week": "2026-11-29",
-     "q": "printers-have-lowest-ink-running-costs-ko",
-     "quote": "컬러 레이저 프린터는 토너 값이 4색(CMYK)으로 들어가기 때문에 흑백에 비해 유지비가 꽤 비쌉니다."
+     "ai": "chatgpt",
+     "week": "2026-12-20",
+     "q": "printers-overall-ko",
+     "quote": "가끔 흑백 문서만 출력한다면 잉크젯보다 흑백 레이저가 더 잘 맞을 수 있어요."
     },
-    "others": [
-     {
-      "ai": "chatgpt",
-      "week": "2026-12-20",
-      "q": "printers-overall-ko",
-      "quote": "가끔 흑백 문서만 출력한다면 잉크젯보다 흑백 레이저가 더 잘 맞을 수 있어요."
-     }
-    ],
+    "others": [],
     "said": {
-     "gemini": [
-      "2026-11-29"
-     ],
      "chatgpt": [
       "2026-12-20"
      ]
     },
-    "first": "2026-11-29"
+    "first": "2026-12-20"
    },
    {
-    "id": "etc-1gjit55",
-    "topic": "perform",
+    "id": "care-1mivezy",
+    "topic": "care",
     "lead": {
-     "ai": "claude",
-     "week": "2026-11-01",
-     "q": "printers-have-lowest-ink-running-costs-ko",
-     "quote": "잉크젯은 컬러·사진에 강하고 장당 인쇄비가 1~6원대로 저렴하지만 속도가 느리고 안 쓰면 노즐이 막힙니다."
-    },
-    "others": [],
-    "said": {
-     "claude": [
-      "2026-11-01"
-     ]
-    },
-    "first": "2026-11-01"
-   },
-   {
-    "id": "etc-q9zr74",
-    "topic": "etc",
-    "lead": {
-     "ai": "gemini",
+     "ai": "google-overview",
      "week": "2026-11-29",
-     "q": "all-one-printers-home-offices-ko",
-     "quote": "잉크젯의 고질적인 문제인 ‘노즐 막힘’(오랜 기간 사용하지 않으면 잉크가 말라붙는 현상)이 없습니다."
+     "q": "printers-have-lowest-ink-running-costs-ko",
+     "quote": "무한잉크 프린터는 초기 기기 구매 가격이 일반 카트리지형보다 높을 수 있고, 출력을 너무 오래 하지 않으면 노즐 관리가 필요할 수 있습니다."
     },
     "others": [],
     "said": {
-     "gemini": [
+     "google-overview": [
       "2026-11-29"
      ]
     },
@@ -4821,35 +4769,36 @@
    }
   ],
   "boxes": [
-   "브라더-dcp-t436w",
+   "dcp-t730dw",
+   "캐논-g3910",
+   "canon-g2910",
+   "samsung-sl-c513w",
+   "samsung-sl-m2030w",
+   "삼성-sl-t2170w",
    "브라더-hl-b2180dw",
    "브라더-mfc-l2805dw",
+   "엡손-스터디-메이트",
+   "브라더-dcp-t436w",
    "브라더-mfc-l3760cdw",
-   "삼성-sl-t2170w",
+   "brother-mfc-l8930cdw-2",
+   "신도리코-c300",
+   "brother-mfc-l3780cdw",
+   "epson-ecotank-et-2980",
+   "hp-smart-tank-5105-2",
+   "엡손-에코탱크-l3560-무한잉크-복합기",
+   "엡손-에코탱크-l6390",
+   "엡손-l3560",
+   "epson-ecotank-l3260",
    "삼성전자-sl-c513",
    "삼성전자-sl-c565fw",
-   "신도리코-c300",
-   "엡손-스터디-메이트",
-   "엡손-에코탱크-l3560-무한잉크-복합기",
-   "엡손-ecotank-l6370",
-   "엡손-l3560",
-   "캐논-정품-무한-비즈니스잉크젯-팩스-복합기-gx7090",
-   "캐논-컬러-레이저-팩스-복합기-mf6697cx",
-   "캐논-g3910",
-   "캐논-g3910-정품잉크포함-공식-인증-무한잉크-가정용-프린트기-무선-wifi",
-   "캐논-mf274dn",
-   "brother-mfc-l3780cdw",
-   "brother-mfc-l8930cdw-2",
-   "canon-g2910",
-   "dcp-t730dw",
-   "epson-ecotank-et-2980",
-   "epson-ecotank-l3260",
    "g1910",
    "hp-envy-6555e-2",
    "hp-laserjet-m209d-2",
-   "hp-smart-tank-5105-2",
-   "samsung-sl-c513w",
-   "samsung-sl-m2030w"
+   "엡손-ecotank-l6370",
+   "캐논-정품-무한-비즈니스잉크젯-팩스-복합기-gx7090",
+   "캐논-컬러-레이저-팩스-복합기-mf6697cx",
+   "캐논-g3910-정품잉크포함-공식-인증-무한잉크-가정용-프린트기-무선-wifi",
+   "캐논-mf274dn"
   ],
   "quiet": [
    "엡손-에코탱크-l3256",
@@ -4897,7 +4846,6 @@
    "samsung-sl-j1780w",
    "삼성전자-m2893fw",
    "엡손-에코탱크-l6290",
-   "엡손-에코탱크-l6390",
    "엡손-l6490",
    "캐논-픽스마-ts3720",
    "캐논-pixma-e4590-에코-복합기",
@@ -4932,13 +4880,13 @@
   ],
   "damans": [
    {
-    "id": "perform-speed",
+    "id": "perform-net",
     "topic": "perform",
     "lead": {
-     "ai": "gemini",
-     "week": "2026-11-01",
-     "q": "budget-friendly-wi-fi-routers-ko",
-     "quote": "공유기가 100Mbps(Fast Ethernet) 포트만 지원하는 저가형 모델이면 인터넷 속도를 다 쓸 수 없습니다.",
+     "ai": "naver-tab",
+     "week": "2026-11-08",
+     "q": "electronics-networking-best-general",
+     "quote": "기존 공유기가 와이파이 5 이하 규격이라면 증폭기만의 와이파이 6 효과는 제한될 수 있어요.",
      "cut": true
     },
     "others": [
@@ -4962,103 +4910,97 @@
      },
      {
       "ai": "claude",
-      "week": "2026-12-06",
+      "week": "2026-12-13",
       "q": "budget-friendly-wi-fi-routers-ko",
-      "quote": "인터넷 회선 속도가 100~500Mbps라면 고성능 모델은 과할 수 있습니다."
+      "quote": "2026년 기준으로 대부분의 가정에는 WiFi 6이 충분하다는 의견이 많아, Wi-Fi 7은 꼭 필요한 경우가 아니면 과할 수 있습니다."
      },
+     {
+      "ai": "chatgpt",
+      "week": "2026-10-25",
+      "q": "wi-fi-routers-overall-ko",
+      "quote": "기기가 대부분 Wi‑Fi 6이고 인터넷도 1Gbps 이하라면, 고급 Wi‑Fi 7 모델은 과할 수 있습니다."
+     }
+    ],
+    "said": {
+     "naver-tab": [
+      "2026-12-20",
+      "2026-11-08"
+     ],
+     "chatgpt": [
+      "2026-10-25"
+     ],
+     "gemini": [
+      "2026-12-13"
+     ],
+     "claude": [
+      "2026-12-13",
+      "2026-12-06"
+     ],
+     "naver-briefing": [
+      "2026-12-20",
+      "2026-11-15",
+      "2026-11-08",
+      "2026-11-01"
+     ]
+    },
+    "first": "2026-10-25"
+   },
+   {
+    "id": "perform-speed",
+    "topic": "perform",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-11-01",
+     "q": "budget-friendly-wi-fi-routers-ko",
+     "quote": "공유기가 100Mbps(Fast Ethernet) 포트만 지원하는 저가형 모델이면 인터넷 속도를 다 쓸 수 없습니다.",
+     "cut": true
+    },
+    "others": [
      {
       "ai": "google-overview",
       "week": "2026-11-29",
       "q": "wi-fi-routers-overall-ko",
       "quote": "100Mbps급 구형 공유기를 쓰면 속도가 제한되며, 1Gbps 초과 회선이나 NAS 활용 시 2.5Gbps 이상 포트를 확인해야 합니다.",
       "cut": true
+     },
+     {
+      "ai": "naver-briefing",
+      "week": "2026-11-22",
+      "q": "wi-fi-routers-overall-ko",
+      "quote": "공유기의 WAN 포트 속도가 요금제보다 낮으면 속도를 충분히 활용하기 어렵습니다.",
+      "cut": true
      }
     ],
     "said": {
      "gemini": [
-      "2026-12-13",
       "2026-11-01"
-     ],
-     "naver-tab": [
-      "2026-12-20"
-     ],
-     "claude": [
-      "2026-12-06"
      ],
      "google-overview": [
       "2026-11-29"
      ],
      "naver-briefing": [
-      "2026-12-20",
       "2026-11-22",
-      "2026-11-15",
-      "2026-11-08",
       "2026-11-01"
      ]
     },
     "first": "2026-11-01"
    },
    {
-    "id": "etc-667mk7",
-    "topic": "etc",
+    "id": "perform-over",
+    "topic": "perform",
     "lead": {
-     "ai": "chatgpt",
-     "week": "2026-10-25",
-     "q": "wi-fi-routers-overall-ko",
-     "quote": "기기가 대부분 Wi‑Fi 6이고 인터넷도 1Gbps 이하라면, 고급 Wi‑Fi 7 모델은 과할 수 있습니다."
+     "ai": "claude",
+     "week": "2026-12-06",
+     "q": "budget-friendly-wi-fi-routers-ko",
+     "quote": "인터넷 회선 속도가 100~500Mbps라면 고성능 모델은 과할 수 있습니다."
     },
-    "others": [
-     {
-      "ai": "claude",
-      "week": "2026-12-13",
-      "q": "budget-friendly-wi-fi-routers-ko",
-      "quote": "2026년 기준으로 대부분의 가정에는 WiFi 6이 충분하다는 의견이 많아, Wi-Fi 7은 꼭 필요한 경우가 아니면 과할 수 있습니다."
-     }
-    ],
+    "others": [],
     "said": {
-     "chatgpt": [
-      "2026-10-25"
-     ],
      "claude": [
-      "2026-12-13"
+      "2026-12-06"
      ]
     },
-    "first": "2026-10-25"
-   },
-   {
-    "id": "fit-hhfses",
-    "topic": "fit",
-    "lead": {
-     "ai": "naver-tab",
-     "week": "2026-11-08",
-     "q": "electronics-networking-best-general",
-     "quote": "기존 공유기가 와이파이 5 이하 규격이라면 증폭기만의 와이파이 6 효과는 제한될 수 있어요.",
-     "cut": true
-    },
-    "others": [],
-    "said": {
-     "naver-tab": [
-      "2026-11-08"
-     ]
-    },
-    "first": "2026-11-08"
-   },
-   {
-    "id": "etc-nwn55",
-    "topic": "etc",
-    "lead": {
-     "ai": "naver-tab",
-     "week": "2026-11-08",
-     "q": "electronics-networking-best-general",
-     "quote": "5GHz가 필요하면 싱글밴드 제품은 피하는 편이 좋아요."
-    },
-    "others": [],
-    "said": {
-     "naver-tab": [
-      "2026-11-08"
-     ]
-    },
-    "first": "2026-11-08"
+    "first": "2026-12-06"
    },
    {
     "id": "care-1lwhboz",
@@ -5098,18 +5040,6 @@
     "quote": "설치 전에는 공유기와 증폭기를 둘 위치에서 각각 와이파이 신호 세기를 확인해 보세요."
    },
    {
-    "ai": "google-overview",
-    "week": "2026-12-06",
-    "q": "electronics-networking-best-general",
-    "quote": "공유기·인터넷 세대 확인: 기존 공유기가 Wi-Fi 6 이상인지, 기가 인터넷을 쓰는지 확인해야 속도가 덜 줄어듭니다."
-   },
-   {
-    "ai": "naver-tab",
-    "week": "2026-11-29",
-    "q": "wi-fi-routers-overall-ko",
-    "quote": "6GHz 대역을 이용하려면 트라이밴드 지원 여부를 확인해야 해요."
-   },
-   {
     "ai": "naver-tab",
     "week": "2026-11-29",
     "q": "budget-friendly-wi-fi-routers-ko",
@@ -5117,31 +5047,43 @@
    },
    {
     "ai": "naver-tab",
+    "week": "2026-11-22",
+    "q": "budget-friendly-wi-fi-routers-ko",
+    "quote": "인터넷 회선 속도: 기가비트 인터넷을 사용한다면 유선 속도가 1Gbps인지 확인하는 것이 중요합니다."
+   },
+   {
+    "ai": "naver-tab",
     "week": "2026-11-15",
     "q": "electronics-networking-best-general",
     "quote": "메시 기능을 실제로 쓰려면 기존 공유기도 같은 방식으로 연결되는지 확인해야 하며, 단순 신호 확장만 한다면 일반 리피터 모드도 충분합니다."
+   },
+   {
+    "ai": "gemini",
+    "week": "2026-11-01",
+    "q": "budget-friendly-wi-fi-routers-ko",
+    "quote": "반드시 '기가비트(1Gbps/1000Mbps) 지원' 표기를 확인하세요."
    }
   ],
   "boxes": [
-   "머큐시스-mw301r",
    "아이피타임-ax3004r",
+   "iptime-be3600plus",
+   "tp-link-be550",
+   "iptime-be9400qca",
+   "be5100m",
+   "iptime-ax3000se",
    "아이피타임-extender-be3600q",
    "asus-rt-be96u",
-   "ax3000sm",
-   "be5100m",
    "be5100plus",
-   "iptime-a604se",
-   "iptime-ax3000se",
+   "tp-link-re315",
+   "머큐시스-mw301r",
    "iptime-be19000qca",
-   "iptime-be3600plus",
-   "iptime-be9400qca",
-   "iptime-n604sr",
    "netgear-nighthawk-eax80",
-   "re223be",
    "tp-link-archer-ax1500",
    "tp-link-archer-be900",
-   "tp-link-be550",
-   "tp-link-re315",
+   "ax3000sm",
+   "iptime-a604se",
+   "iptime-n604sr",
+   "re223be",
    "tp-link-re653be-2"
   ],
   "quiet": [
@@ -5263,36 +5205,36 @@
    }
   ],
   "boxes": [
-   "리코-gr-iii",
-   "리코-gr3x-hdf",
-   "소니-a6400",
-   "소니-rx10-iv",
-   "소니-rx100-vii",
-   "소니-zv-1-ii",
-   "올림푸스-뮤",
-   "캐논-익서스-ixus-285-hs-a",
-   "캐논-eos-70d",
-   "캐논-eos-rp",
-   "캐논-powershot-g7-x-mark-iii",
-   "캐논-sx740-hs",
-   "캠프스냅-110d",
-   "파나소닉-루믹스-dc-tz300",
-   "파나소닉-lumix-tz99",
-   "후지필름-x-half",
-   "후지필름-x-s20",
-   "후지필름-x-t30-ii",
-   "후지필름-x100vi",
-   "canon-eos-r100-2",
    "canon-eos-r50-2",
-   "canon-powershot-v1",
-   "nikon-z30-2",
+   "소니-rx100-vii",
    "nikon-z50-ii-2",
-   "ricoh-gr-iii",
-   "ricoh-gr-iv-2",
-   "sony-a6000",
-   "sony-zv-e10-2",
    "sony-zv-e10-ii",
-   "x-t50"
+   "후지필름-x100vi",
+   "소니-a6400",
+   "파나소닉-lumix-tz99",
+   "canon-powershot-v1",
+   "소니-zv-1-ii",
+   "파나소닉-루믹스-dc-tz300",
+   "리코-gr-iii",
+   "캐논-powershot-g7-x-mark-iii",
+   "후지필름-x-half",
+   "canon-eos-r100-2",
+   "x-t50",
+   "후지필름-x-s20",
+   "nikon-z30-2",
+   "캐논-익서스-ixus-285-hs-a",
+   "캐논-eos-rp",
+   "후지필름-x-t30-ii",
+   "ricoh-gr-iv-2",
+   "캐논-sx740-hs",
+   "sony-zv-e10-2",
+   "소니-rx10-iv",
+   "캠프스냅-110d",
+   "sony-a6000",
+   "리코-gr3x-hdf",
+   "올림푸스-뮤",
+   "캐논-eos-70d",
+   "ricoh-gr-iii"
   ],
   "quiet": [
    "리코-gr4",
@@ -5407,22 +5349,22 @@
    }
   ],
   "boxes": [
-   "고프로-히어로-시리즈",
-   "유프로-프리미엄2",
-   "포팩트-k01",
-   "akaso-brave-4",
-   "brave-7-le",
-   "dji-오즈모-포켓-3",
-   "dji-오즈모-포켓-시리즈",
-   "dji-osmo-action-4",
-   "dji-osmo-action-6",
-   "dji-osmo-pocket-3",
-   "dji-osmo-pocket-4",
-   "dji-osmo-pocket-4p",
-   "gopro-hero-13-black",
-   "gopro-mission-1-pro-2",
    "insta360-ace-pro-2",
-   "insta360-x6-2"
+   "gopro-hero-13-black",
+   "dji-osmo-action-6",
+   "dji-osmo-action-4",
+   "dji-오즈모-포켓-3",
+   "dji-osmo-pocket-3",
+   "고프로-히어로-시리즈",
+   "dji-osmo-pocket-4",
+   "akaso-brave-4",
+   "dji-osmo-pocket-4p",
+   "insta360-x6-2",
+   "brave-7-le",
+   "dji-오즈모-포켓-시리즈",
+   "gopro-mission-1-pro-2",
+   "유프로-프리미엄2",
+   "포팩트-k01"
   ],
   "quiet": [
    "dji-osmo-action-5-pro",
@@ -5559,18 +5501,18 @@
    }
   ],
   "boxes": [
+   "dji-mini-4k",
+   "dji-neo-2-3",
+   "dji-neo",
+   "dji-mini-5-pro-2",
+   "potensic-atom-2",
+   "dji-flip-2",
    "시마-x26",
-   "시마드론-x23",
    "홀리스톤-hs210p",
    "dji-air-3s-2",
-   "dji-flip-2",
-   "dji-mini-4k",
-   "dji-mini-5-pro-2",
-   "dji-neo",
-   "dji-neo-2-3",
-   "hhsl-e88-max",
    "kf100max",
-   "potensic-atom-2",
+   "시마드론-x23",
+   "hhsl-e88-max",
    "syma-fly"
   ],
   "quiet": [
@@ -5599,8 +5541,8 @@
   ],
   "damans": [
    {
-    "id": "etc-1b0xeu0",
-    "topic": "etc",
+    "id": "durable-shock",
+    "topic": "durable",
     "lead": {
      "ai": "chatgpt",
      "week": "2026-11-08",
@@ -5632,6 +5574,33 @@
      ]
     },
     "first": "2026-11-01"
+   },
+   {
+    "id": "durable-backup",
+    "topic": "durable",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-10-25",
+     "q": "reliable-external-ssds-hard-drives-ko",
+     "quote": "'3-2-1 백업 법칙' 준수: 어떤 브랜드의 외장 드라이브라도 100% 영구적인 제품은 없습니다."
+    },
+    "others": [
+     {
+      "ai": "chatgpt",
+      "week": "2026-12-20",
+      "q": "reliable-external-ssds-hard-drives-ko",
+      "quote": "외장 SSD든 HDD든 단 한 대만 두는 건 백업으로 충분하지 않습니다."
+     }
+    ],
+    "said": {
+     "gemini": [
+      "2026-10-25"
+     ],
+     "chatgpt": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-10-25"
    },
    {
     "id": "durable-bquhc1",
@@ -5667,40 +5636,6 @@
      ]
     },
     "first": "2026-10-25"
-   },
-   {
-    "id": "etc-lfthjs",
-    "topic": "etc",
-    "lead": {
-     "ai": "gemini",
-     "week": "2026-10-25",
-     "q": "reliable-external-ssds-hard-drives-ko",
-     "quote": "'3-2-1 백업 법칙' 준수: 어떤 브랜드의 외장 드라이브라도 100% 영구적인 제품은 없습니다."
-    },
-    "others": [],
-    "said": {
-     "gemini": [
-      "2026-10-25"
-     ]
-    },
-    "first": "2026-10-25"
-   },
-   {
-    "id": "etc-1bx8ztu",
-    "topic": "etc",
-    "lead": {
-     "ai": "chatgpt",
-     "week": "2026-12-20",
-     "q": "reliable-external-ssds-hard-drives-ko",
-     "quote": "외장 SSD든 HDD든 단 한 대만 두는 건 백업으로 충분하지 않습니다."
-    },
-    "others": [],
-    "said": {
-     "chatgpt": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
    }
   ],
   "checks": [
@@ -5748,14 +5683,14 @@
    }
   ],
   "boxes": [
-   "삼성-t7-shield",
    "삼성-t9",
+   "삼성-t7-shield",
    "crucial-x9-pro-2",
-   "lacie-rugged-ssd-pro5-2",
-   "seagate-expansion-desktop",
-   "seagate-one-touch-2tb",
-   "seagate-portable",
    "wd-elements-desktop",
+   "seagate-expansion-desktop",
+   "seagate-portable",
+   "lacie-rugged-ssd-pro5-2",
+   "seagate-one-touch-2tb",
    "wd-my-passport-2tb"
   ],
   "quiet": [
@@ -5855,10 +5790,10 @@
   ],
   "boxes": [
    "게이트맨-gp-500r",
-   "게이트맨-gp-900d",
-   "아카라-l100",
+   "웰콤-디지털도어락-wrb100",
    "아카라라이프-l100",
-   "웰콤-디지털도어락-wrb100"
+   "아카라-l100",
+   "게이트맨-gp-900d"
   ],
   "quiet": [
    "솔리티-wts700",
@@ -5910,6 +5845,33 @@
   ],
   "damans": [
    {
+    "id": "care-parts",
+    "topic": "care",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-13",
+     "q": "home-bath-fixtures-best-general-2",
+     "quote": "필터 관리: 필터 샤워기의 경우, 필터 색상이 변하면 교체 시기가 되었음을 의미하므로 주기적으로 확인하고 교체해야 합니다."
+    },
+    "others": [
+     {
+      "ai": "claude",
+      "week": "2026-11-15",
+      "q": "home-bath-fixtures-best-general-3",
+      "quote": "생활공식 녹물제거 샤워기 헤드처럼 필터 교체형 기능이 없는 제품은 수질 개선 효과가 제한적이니, 필터 교체가 가능한지 꼭 확인하세요."
+     }
+    ],
+    "said": {
+     "naver-briefing": [
+      "2026-12-13"
+     ],
+     "claude": [
+      "2026-11-15"
+     ]
+    },
+    "first": "2026-11-15"
+   },
+   {
     "id": "fit-mount",
     "topic": "fit",
     "lead": {
@@ -5935,40 +5897,6 @@
      ]
     },
     "first": "2026-10-25"
-   },
-   {
-    "id": "care-parts",
-    "topic": "care",
-    "lead": {
-     "ai": "naver-briefing",
-     "week": "2026-12-13",
-     "q": "home-bath-fixtures-best-general-2",
-     "quote": "필터 관리: 필터 샤워기의 경우, 필터 색상이 변하면 교체 시기가 되었음을 의미하므로 주기적으로 확인하고 교체해야 합니다."
-    },
-    "others": [],
-    "said": {
-     "naver-briefing": [
-      "2026-12-13"
-     ]
-    },
-    "first": "2026-12-13"
-   },
-   {
-    "id": "body-fit",
-    "topic": "body",
-    "lead": {
-     "ai": "claude",
-     "week": "2026-11-15",
-     "q": "home-bath-fixtures-best-general-3",
-     "quote": "생활공식 녹물제거 샤워기 헤드처럼 필터 교체형 기능이 없는 제품은 수질 개선 효과가 제한적이니, 필터 교체가 가능한지 꼭 확인하세요."
-    },
-    "others": [],
-    "said": {
-     "claude": [
-      "2026-11-15"
-     ]
-    },
-    "first": "2026-11-15"
    }
   ],
   "checks": [
@@ -5992,6 +5920,12 @@
     "quote": "헤드를 바꿔도 약하면 기존 헤드나 호스의 막힘·꺾임도 확인해 보세요."
    },
    {
+    "ai": "chatgpt",
+    "week": "2026-12-13",
+    "q": "home-bath-fixtures-best-general-2",
+    "quote": "집 전체 수압이 약하거나 샤워기만 유난히 약하면 헤드뿐 아니라 필터 막힘·호스 꺾임·수전 문제도 확인해 보세요."
+   },
+   {
     "ai": "gemini",
     "week": "2026-12-06",
     "q": "home-bath-fixtures-best-general-3",
@@ -6008,23 +5942,17 @@
     "week": "2026-11-22",
     "q": "home-bath-fixtures-best-general-2",
     "quote": "헤드만 바꿔도 계속 약하면 호스가 꺾였거나 막혔는지, 샤워수전 쪽 문제인지도 확인해 보세요."
-   },
-   {
-    "ai": "naver-briefing",
-    "week": "2026-12-13",
-    "q": "home-bath-fixtures-best-general-2",
-    "quote": "샤워기 헤드를 고를 때는 연결 규격, 필터 교체 주기, 물줄기 모드, 그립감 등을 확인하는 것이 좋습니다."
    }
   ],
   "boxes": [
-   "3m-스탠다드-샤워필터",
-   "닥터피엘-필터-샤워기-세트",
-   "모나카러버-도넛",
    "바디럽-퓨어썸-베이직-샤워기",
+   "3m-스탠다드-샤워필터",
    "소프롱-sh-50-6p-극저수압용",
-   "시프트-i세디먼트-비타민-샤워기",
+   "퓨어썸-비타-샤워기",
+   "닥터피엘-필터-샤워기-세트",
    "올팜-두피마사지-샤워기헤드-필터-샤워기-욕실-수압상승-온오프-고압-절수-샤워",
-   "퓨어썸-비타-샤워기"
+   "모나카러버-도넛",
+   "시프트-i세디먼트-비타민-샤워기"
   ],
   "quiet": [
    "바디럽-퓨어썸-샤워기",
@@ -6093,8 +6021,8 @@
   ],
   "damans": [
    {
-    "id": "fit-mount",
-    "topic": "fit",
+    "id": "perform-drill",
+    "topic": "perform",
     "lead": {
      "ai": "chatgpt",
      "week": "2026-10-25",
@@ -6103,10 +6031,22 @@
     },
     "others": [
      {
+      "ai": "naver-briefing",
+      "week": "2026-11-08",
+      "q": "home-tools-best-cordless-drill-2",
+      "quote": "소형 드라이버는 나사 체결에 초점을 맞추므로, 벽 뚫기나 굵은 피스 체결이 필요하면 전동드릴이나 해머드릴을 별도로 고려해야 합니다."
+     },
+     {
       "ai": "naver-tab",
       "week": "2026-11-01",
       "q": "home-tools-best-cordless-drill-2",
       "quote": "내장 배터리와 낮은 전압을 갖춘 제품은 큰 힘이 필요한 목재 결합이나 벽 설치보다는 나사 체결 중심의 작업에 더 잘 맞습니다."
+     },
+     {
+      "ai": "google-overview",
+      "week": "2026-10-25",
+      "q": "home-tools-best-cordless-drill",
+      "quote": "너무 저가형 12V 제품은 아파트의 단단한 콘크리트 벽을 뚫을 때 힘이 부족할 수 있기 때문입니다."
      }
     ],
     "said": {
@@ -6115,23 +6055,12 @@
      ],
      "naver-tab": [
       "2026-11-01"
-     ]
-    },
-    "first": "2026-10-25"
-   },
-   {
-    "id": "body-hard",
-    "topic": "body",
-    "lead": {
-     "ai": "google-overview",
-     "week": "2026-10-25",
-     "q": "home-tools-best-cordless-drill",
-     "quote": "너무 저가형 12V 제품은 아파트의 단단한 콘크리트 벽을 뚫을 때 힘이 부족할 수 있기 때문입니다."
-    },
-    "others": [],
-    "said": {
+     ],
      "google-overview": [
       "2026-10-25"
+     ],
+     "naver-briefing": [
+      "2026-11-08"
      ]
     },
     "first": "2026-10-25"
@@ -6170,23 +6099,6 @@
      ]
     },
     "first": "2026-10-25"
-   },
-   {
-    "id": "etc-11vs0ib",
-    "topic": "etc",
-    "lead": {
-     "ai": "naver-briefing",
-     "week": "2026-11-08",
-     "q": "home-tools-best-cordless-drill-2",
-     "quote": "소형 드라이버는 나사 체결에 초점을 맞추므로, 벽 뚫기나 굵은 피스 체결이 필요하면 전동드릴이나 해머드릴을 별도로 고려해야 합니다."
-    },
-    "others": [],
-    "said": {
-     "naver-briefing": [
-      "2026-11-08"
-     ]
-    },
-    "first": "2026-11-08"
    }
   ],
   "checks": [
@@ -6209,63 +6121,63 @@
     "quote": "일부 제품은 내장 배터리 방식이므로 교체가 필요한지 구매 전에 확인하는 편이 좋아요."
    },
    {
-    "ai": "naver-briefing",
-    "week": "2026-12-13",
-    "q": "home-tools-best-cordless-drill",
-    "quote": "토크 조절 클러치 기능은 나사 머리가 뭉개지거나 가구 판재가 파손되는 것을 방지하므로 필수적으로 확인하는 것이 좋습니다."
-   },
-   {
-    "ai": "chatgpt",
-    "week": "2026-11-29",
-    "q": "home-tools-best-cordless-drill-2",
-    "quote": "토크 조절이 꼭 필요하면 토크 조절 어댑터 포함 여부를 확인하세요."
-   },
-   {
     "ai": "claude",
     "week": "2026-11-08",
     "q": "home-tools-best-cordless-drill-2",
     "quote": "비트 구성: 별매 비트가 필요할 수 있으니 세트 구성을 확인하세요."
    },
    {
-    "ai": "naver-tab",
-    "week": "2026-11-29",
+    "ai": "gemini",
+    "week": "2026-11-08",
     "q": "home-tools-best-cordless-drill-2",
-    "quote": "토크 조절이 명시된 제품은 사타 미니 세트이며, 나머지 제품은 해당 기능 여부를 구매 전에 확인해야 해요."
+    "quote": "비트 세트에 4mm, 5mm 육각 비트가 포함되어 있는지 확인하세요."
+   },
+   {
+    "ai": "naver-tab",
+    "week": "2026-12-20",
+    "q": "home-tools-best-cordless-drill",
+    "quote": "구매 전에는 배터리와 충전기가 포함되는지, 원하는 작업에 필요한 힘과 무게인지 확인하는 편이 좋아요."
+   },
+   {
+    "ai": "chatgpt",
+    "week": "2026-12-20",
+    "q": "home-tools-best-cordless-drill",
+    "quote": "구매할 땐 본체만 파는 제품이 아니라 배터리·충전기 포함 세트인지 확인하세요."
    }
   ],
   "boxes": [
-   "나리온-21v-해머-드라이버",
-   "디월트-로터리-sds-충전해머드릴-12v-베어툴-dch072n",
-   "디월트-임팩드릴-dcf845-전동-20v-임팩트드라이버",
-   "디월트-dcd701l2",
-   "디월트-dcd999-해머드릴",
-   "디월트-dcf601-12v-max-소형-드라이버",
-   "마끼다-18v-충전-경량-해머드릴-베이직-2-0-1팩-세트",
-   "마끼다-충전해머드릴-dhp482z",
-   "마끼다-df012dse",
-   "보쉬-bosch-gsr-12v-15",
-   "보쉬-12v-계열-gsr-120-등",
-   "보쉬-전동-스크류-드라이버",
    "보쉬-go-3",
+   "전동-드릴-보쉬-gsr-120-li",
    "보쉬-gsb-120-li",
-   "보쉬-gsb-120-li-1b",
-   "보쉬-gsb-12v-30",
-   "보쉬-gsr-12v",
    "보쉬-ixo-시리즈",
    "블랙앤데커-bdcdd12k",
+   "보쉬-gsb-12v-30",
+   "솔리드-s-md40",
+   "나리온-21v-해머-드라이버",
+   "디월트-dcd701l2",
+   "보쉬-gsr-12v",
+   "보쉬-bosch-gsr-12v-15",
+   "디월트-임팩드릴-dcf845-전동-20v-임팩트드라이버",
+   "디월트-dcf601-12v-max-소형-드라이버",
+   "마끼다-df012dse",
+   "보쉬-gsb-120-li-1b",
+   "웍스-wx240",
+   "효자-21v",
+   "bosch-gsb-18v-25-hammer-drill",
+   "dcd701",
+   "hoto-qwldz001",
+   "디월트-로터리-sds-충전해머드릴-12v-베어툴-dch072n",
+   "디월트-dcd999-해머드릴",
+   "마끼다-18v-충전-경량-해머드릴-베이직-2-0-1팩-세트",
+   "마끼다-충전해머드릴-dhp482z",
+   "보쉬-12v-계열-gsr-120-등",
+   "보쉬-전동-스크류-드라이버",
    "블랙앤데커-bdchd18k",
    "샤오미-hoto-12v-충전식-전동-드릴",
    "샤오미-mi-무선-드라이버",
    "솔리드-충전-전동-드라이버-드릴-가정용-미니-소형-무선-세트-스크류-s-md40",
-   "솔리드-s-md40",
-   "웍스-wx240",
-   "전동-드릴-보쉬-gsr-120-li",
    "하이브로-드라이버",
-   "하이브로-h500",
-   "효자-21v",
-   "bosch-gsb-18v-25-hammer-drill",
-   "dcd701",
-   "hoto-qwldz001"
+   "하이브로-h500"
   ],
   "quiet": [
    "웍스-4v-wx242",
@@ -6466,44 +6378,44 @@
     "quote": "철망이나 받침대가 열에 변형될 수 있어 오래 쓸 제품을 찾는다면 소재와 교체 부품을 확인하세요."
    },
    {
-    "ai": "naver-briefing",
-    "week": "2026-11-22",
-    "q": "home-grills-best-griddle",
-    "quote": "가벼운 무게와 이동 편의성, 그리고 캠핑장뿐만 아니라 가정의 인덕션 등 다양한 열원에서 사용 가능한지 확인하는 것이 좋습니다."
+    "ai": "google-overview",
+    "week": "2026-11-08",
+    "q": "home-grills-best-gas-grill",
+    "quote": "이동성 및 수납: 전용 하드케이스나 가방이 기본 포함되어 있는지 확인하면 캠핑장 이동 시 파손을 방지할 수 있습니다."
    }
   ],
   "boxes": [
-   "꾸버스-그리들-캠핑-무쇠-솥뚜껑-불판-전골-구이팬-38cm",
-   "꾸버스-풀스텐-듀얼-캠핑-화로대-l",
+   "웨버-트래블러",
+   "브라텐-직화-가스-그릴-pro",
+   "코베아-035-sts-컨테이너",
+   "coleman-roadtrip-285-2",
+   "weber-q2800n",
+   "브라텐-가스그릴",
+   "웨버-q1200",
+   "캠핑문-campingmoon-mt-45-접이식-대형-화로대",
+   "페트로막스-아타고",
+   "솔로스토브-레인저",
+   "캠프파이어-메쉬-화로대",
+   "weber-q1200-liquid-propane-grill",
    "꾸버스-풀스텐-듀얼-캠핑-화로대-l-유리패널-set",
    "레토-오픈뷰-접이식-사각-화로대",
-   "레토-이중연소-캠핑-화로대",
-   "브라텐-가스그릴",
-   "브라텐-직화-가스-그릴-pro",
-   "블랙몬스터-아이언-그리들",
-   "솔로스토브-레인저",
    "스노우피크-설봉원-gs-355",
+   "웨버-q1200-가스-그릴",
+   "코베아-구이바다-미니",
+   "코베아-헥사-아이언-화로대",
+   "꾸버스-그리들-캠핑-무쇠-솥뚜껑-불판-전골-구이팬-38cm",
+   "꾸버스-풀스텐-듀얼-캠핑-화로대-l",
+   "레토-이중연소-캠핑-화로대",
+   "블랙몬스터-아이언-그리들",
    "스노우피크-화로l-st-032rs",
    "안성주물-그리들",
    "안성주물-무쇠-그리들-특대",
-   "웨버-트래블러",
-   "웨버-q1200",
-   "웨버-q1200-가스-그릴",
    "유니프레임-파이어-그릴-솔로",
    "접이식-사각-캠핑-화로대-lcp-fs05",
-   "캠프파이어-메쉬-화로대",
-   "캠핑문-campingmoon-mt-45-접이식-대형-화로대",
    "코베아-035-sts-이중연소-화로대",
-   "코베아-035-sts-컨테이너",
-   "코베아-구이바다-미니",
-   "코베아-헥사-아이언-화로대",
    "쿠팡-탐사-그리들-33cm",
    "토요토미-gear-mission-bf-gm1",
-   "페트로막스-아타고",
-   "페트로막스-petromax-그리들-fs48",
-   "coleman-roadtrip-285-2",
-   "weber-q1200-liquid-propane-grill",
-   "weber-q2800n"
+   "페트로막스-petromax-그리들-fs48"
   ],
   "quiet": [
    "카고컨테이너-화로대",
@@ -6739,9 +6651,9 @@
   ],
   "boxes": [
    "도루코-마이셰프",
+   "mercer-culinary",
    "사카이-타카유키",
-   "카이-슌",
-   "mercer-culinary"
+   "카이-슌"
   ],
   "quiet": [
    "사카이-타카유키-프로의-요리사가-애용하는-부엌칼-브랜드"
@@ -6819,13 +6731,13 @@
    }
   ],
   "boxes": [
-   "몬트렉스-10년-쓰는-무연마제-스텐냄비세트",
+   "핀일로-통5중-304-클린스텐-인덕션-냄비-2종-세트-편수16-양수20",
    "스테니-무연마제-통5중-인덕션-스텐-냄비세트",
+   "몬트렉스-10년-쓰는-무연마제-스텐냄비세트",
    "스테니-통5중-세트",
-   "알텐바흐-미니티-통5중-편수-12cm",
    "퀸센스-인덕션-냄비-2종-세트",
-   "키친아트-포르트-인덕션-냄비-2종세트-kf1820",
-   "핀일로-통5중-304-클린스텐-인덕션-냄비-2종-세트-편수16-양수20"
+   "알텐바흐-미니티-통5중-편수-12cm",
+   "키친아트-포르트-인덕션-냄비-2종세트-kf1820"
   ],
   "quiet": [
    "쿠쉐프-통5중-인덕션-냄비-세트",
@@ -6903,8 +6815,8 @@
    }
   ],
   "boxes": [
-   "ikea-토카보",
-   "philips-hue-go"
+   "philips-hue-go",
+   "ikea-토카보"
   ],
   "quiet": [
    "yopence-물결-무선-무드등",
@@ -6943,8 +6855,8 @@
   ],
   "damans": [
    {
-    "id": "body-sweat",
-    "topic": "body",
+    "id": "fit-mount",
+    "topic": "fit",
     "lead": {
      "ai": "naver-briefing",
      "week": "2026-12-20",
@@ -7007,8 +6919,8 @@
   ],
   "boxes": [
    "다하미가구-돌로미티-슬라이딩-틈새-수납장",
-   "리센트-핸들리스-슬라이딩-수납장",
    "아이모던-폭좁은-슬림-거실수납장-2단",
+   "리센트-핸들리스-슬라이딩-수납장",
    "조이-슬라이딩-틈새수납장-냉장고-틈새장-인출식-수납장-160x615x624-200x715x624-820-2-화이트",
    "창신리빙-슬림핏-13cm-5단"
   ],
@@ -7059,7 +6971,7 @@
     "first": "2026-11-29"
    },
    {
-    "id": "care-16ip7f2",
+    "id": "care-tank",
     "topic": "care",
     "lead": {
      "ai": "claude",
@@ -7138,20 +7050,20 @@
    }
   ],
   "boxes": [
-   "1단-고정형-수경재배기-스마트팜팜-20포트-화분-삼성led조명-풀세트",
-   "교원-웰스팜",
-   "바바-vava-식물재배기",
-   "발코니팜-팟-우드",
+   "lg-틔운-미니",
    "오늘식물-air",
    "팜인팜-12구",
-   "팜인팜-led-식물재배기-스마트팜-12구-등",
    "click-grow-smart-garden-3",
-   "click-grow-smart-garden-9",
+   "교원-웰스팜",
    "lg-틔운",
-   "lg-틔운-미니",
+   "바바-vava-식물재배기",
+   "발코니팜-팟-우드",
+   "팜인팜-led-식물재배기-스마트팜-12구-등",
+   "click-grow-smart-garden-9",
    "lg-틔운-오브제컬렉션",
    "lg전자-틔운-미니-식물생활가전-l023p1",
-   "lg전자-틔운-미니-l023m1"
+   "lg전자-틔운-미니-l023m1",
+   "1단-고정형-수경재배기-스마트팜팜-20포트-화분-삼성led조명-풀세트"
   ],
   "quiet": [
    "팜인팜-led-수경재배기",

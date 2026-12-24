@@ -83,7 +83,8 @@
      ],
      "near": {
       "sample-견본전자-클린봇-r10-ultra": [
-       "price"
+       "price",
+       "~초기 가격 높은"
       ]
      }
     },
@@ -128,10 +129,12 @@
      ],
      "near": {
       "*": [
-       "fit-sill"
+       "fit-sill",
+       "~로봇 문턱 2c 넘으 넘지 못할"
       ],
       "sample-견본전자-클린봇-r10-ultra": [
-       "size-height"
+       "size-height",
+       "~도크 높이 47 싱크 아래 들어 않습"
       ]
      }
     },
@@ -158,7 +161,8 @@
      ],
      "near": {
       "sample-모형기술-닦이-m3": [
-       "service"
+       "service",
+       "~수리 맡기 넘게 걸린 아쉽"
       ]
      }
     }
@@ -195,7 +199,8 @@
      "near": {
       "sample-보기가전-스톰-v7": [
        "body-wrist",
-       "weight"
+       "weight",
+       "~본체 무게 9k 오래 들면 손목 아플"
       ]
      }
     },
@@ -244,7 +249,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -258,7 +263,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -272,7 +277,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -286,7 +291,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "perform",
+       "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
@@ -309,7 +314,8 @@
      "near": {
       "sample-모형기술-이어-x5-pro": [
        "body-ear",
-       "body-fit"
+       "body-fit",
+       "~귀가 작은 사람 오래 끼면 통증 있을"
       ]
      }
     }
@@ -380,7 +386,9 @@
      "near": {
       "sample-예시하우스-콰이어트-q900": [
        "body-ear",
-       "body-sweat"
+       "body-sweat",
+       "~여름 귀에 땀이 찹니",
+       "~통풍 되지 않아 오래 쓰기 답답"
       ]
      }
     }
@@ -430,7 +438,8 @@
      ],
      "near": {
       "sample-견본전자-북-14-air": [
-       "perform-memory"
+       "perform-memory",
+       "~메모 메인 붙어 나중 늘릴"
       ]
      }
     },
@@ -587,7 +596,8 @@
      ],
      "near": {
       "sample-보기가전-오븐프라이-12l": [
-       "size-space"
+       "size-space",
+       "~크기 커서 좁은 조리 올리"
       ]
      }
     },
@@ -622,7 +632,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -641,7 +652,8 @@
      ],
      "near": {
       "*": [
-       "etc-?"
+       "etc-?",
+       "~석회 제거 얼마 자주 넣어 확인"
       ]
      }
     },
@@ -806,7 +818,8 @@
      "near": {
       "sample-모형기술-보송-d16": [
        "heat",
-       "perform-wind"
+       "perform-wind",
+       "~뒤로 뜨거 바람 나와 여름 온도 오릅"
       ]
      }
     }
@@ -834,7 +847,8 @@
      ],
      "near": {
       "sample-예시하우스-단단팬-28": [
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어"
       ]
      }
     },
@@ -853,7 +867,8 @@
      ],
      "near": {
       "sample-예시하우스-단단팬-28": [
-       "etc-?"
+       "etc-?",
+       "~달걀 미끄 떨어"
       ]
      }
     }

@@ -12,6 +12,12 @@ export interface Store {
   facts: Facts & { sample: boolean };
 }
 
+/** 읽어 보고 뺀 말의 수 — 진짜 자료에만 있다 */
+export const droppedCount = (): number => {
+  const file = path.join(process.cwd(), "data", "dropped.json");
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as unknown[]).length : 0;
+};
+
 let kept: Store | null = null;
 
 export const store = (): Store => {

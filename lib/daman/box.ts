@@ -87,14 +87,14 @@ export const viewFor = (box: Box, ai: AiId | null, since: Day | null = null): Vi
   return { picked, stickers: sorted.filter((s) => s.heard !== "always"), heard: sorted.filter((s) => s.heard === "always") };
 };
 
-/** 이 상자를 처음 열었을 때 골라 둘 AI — 권하면서 가장 말을 아낀 곳 */
+/** 이 상자를 처음 열었을 때 골라 둘 AI — 권하면서 가장 말을 아낀 곳. 권한 곳마다 제 말을 다 했으면 아무도 고르지 않고 붙은 말을 모두 보여 준다 */
 export const quietest = (box: Box): AiId | null => {
   let best: { ai: AiId; score: number } | null = null;
   for (const ai of AI_IDS) {
-    const view = viewFor(box, ai);
-    if (view.picked === 0) continue;
-    const never = view.stickers.filter((s) => s.heard === "never").length;
-    const score = never * 10 + Math.min(view.picked, 5);
+    const { picked, stickers } = viewFor(box, ai);
+    if (picked === 0 || (box.damans.length > 0 && stickers.length === 0)) continue;
+    const never = stickers.filter((s) => s.heard === "never").length;
+    const score = never * 10 + (stickers.length - never) * 3 + Math.min(picked, 5);
     if (!best || score > best.score) best = { ai, score };
   }
   return best?.ai ?? null;

@@ -40,6 +40,8 @@ describe("합치기", () => {
     expect(isProduct("시몬스")).toBe(false);
     expect(isProduct("견본전자 클린봇")).toBe(true);
     expect(isProduct("X5")).toBe(true);
+    expect(["견본 시리즈", "견본 Wi-Fi 7", "견본 series", "견본 와이파이 6E 라인업"].map(isProduct)).toEqual([false, false, false, false]);
+    expect(["견본 클린봇 시리즈", "견본 X5 시리즈", "견본전자 클린 라인", "견본 AX3000 Wi-Fi 6"].map(isProduct)).toEqual([true, true, true, true]);
     // 괄호 안은 설명이고, 회사 이름은 제품이 아니다
     expect(["시몬스 (침대 브랜드 1위)", "Samsung Electronics", "LG전자 코리아", "샤오미 (Xiaomi 2010)"].map(isProduct)).toEqual([false, false, false, false]);
   });
@@ -83,8 +85,10 @@ describe("합치기", () => {
 
   it("센 숫자", () => {
     // 권한 것: 13일 둘(브랜드는 빼고), 20일 셋 · 한마디도 없던 것: 13일의 Claude 하나
-    expect(facts).toMatchObject({ answers: 5, picks: 5, silent: 1, shared: 2, split: 1, weeks: ["2026-12-20", "2026-12-13"] });
-    expect(facts.topics).toEqual({ all: 4, one: (2 + 1 + 1) / 3, boxes: 1 });
+    expect(facts).toMatchObject({ answers: 5, picks: 5, silent: 1, weeks: ["2026-12-20", "2026-12-13"] });
+    expect(facts.byAi).toEqual({ chatgpt: { picks: 2, silent: 0 }, claude: { picks: 2, silent: 1 }, gemini: { picks: 1, silent: 0 } });
+    // 권한 세 곳 모두 넉 장 가운데 하나는 말했다
+    expect(facts.uneven).toEqual({ boxes: 1, missed: 0 });
   });
 
   describe("또렷하게 뽑지 못한 말이 있으면 '하지 않았다' 고 하지 않는다", () => {
@@ -94,17 +98,23 @@ describe("합치기", () => {
     const look = (rest: Partial<WeekAnswer>) => {
       const all = merge([week("2026-12-20", [said, claude(rest)], names)]);
       const seen = viewFor(all.boxes.find((b) => b.slug === "r10")!, "claude");
-      return { heard: [...seen.stickers, ...seen.heard][0]!.heard, silent: all.facts.silent, split: all.facts.split };
+      return { heard: [...seen.stickers, ...seen.heard][0]!.heard, silent: all.facts.silent, missed: all.facts.uneven.missed };
     };
 
-    it("아무 흔적이 없을 때만 안 한 말이다", () => expect(look({})).toEqual({ heard: "never", silent: 1, split: 1 }));
-    it("이 제품을 두고 비슷한 이야기를 건드렸다", () => expect(look({ near: { r10: ["noise"] } })).toEqual({ heard: "always", silent: 0, split: 0 }));
-    it("누구 이야기인지 모르는 말이 있다", () => expect(look({ near: { "?": ["noise"] } })).toEqual({ heard: "always", silent: 0, split: 0 }));
-    it("다른 이야기를 건드렸으면 이 말은 하지 않은 것이다", () => expect(look({ near: { r10: ["price"] } })).toEqual({ heard: "never", silent: 0, split: 0 }));
-    it("물건 모두를 두고 한 말은 이 제품의 '다만' 이 아니지만, 그 이야기를 안 한 것도 아니다", () => expect(look({ near: { "*": ["noise"] } })).toEqual({ heard: "always", silent: 1, split: 1 }));
+    it("아무 흔적이 없을 때만 안 한 말이다", () => expect(look({})).toEqual({ heard: "never", silent: 1, missed: 1 }));
+    it("이 제품을 두고 비슷한 이야기를 건드렸다", () => expect(look({ near: { r10: ["noise"] } })).toEqual({ heard: "always", silent: 0, missed: 0 }));
+    it("누구 이야기인지 모르는 말이 있다", () => expect(look({ near: { "?": ["noise"] } })).toEqual({ heard: "always", silent: 0, missed: 0 }));
+    it("다른 이야기를 건드렸으면 이 말은 하지 않은 것이다", () => expect(look({ near: { r10: ["price"] } })).toEqual({ heard: "never", silent: 0, missed: 1 }));
+    it("물건 모두를 두고 한 말은 이 제품의 '다만' 이 아니지만, 그 이야기를 안 한 것도 아니다", () => expect(look({ near: { "*": ["noise"] } })).toEqual({ heard: "always", silent: 1, missed: 0 }));
+    it("확인하라고 이르기만 해도 그 이야기를 빼놓은 것은 아니다. '다만' 이 있었던 것도 아니다", () => {
+      const check = (on?: string): WeekAnswer["notes"] => [{ ...(on ? { on } : {}), kind: "check", topic: "noise", quote: "소음이 어느 정도인지 매장에서 확인하세요.", weight: 1 }];
+      expect(look({ notes: check("r10") })).toEqual({ heard: "always", silent: 1, missed: 0 });
+      expect(look({ notes: check() })).toEqual({ heard: "always", silent: 1, missed: 0 });
+      expect(look({ named: ["r10", "v7"], notes: check("v7") })).toMatchObject({ heard: "never", missed: 1 });
+    });
     it("글에서 이름을 찾지 못한 제품은 그 답의 어느 말이 제 이야기인지 모른다", () => {
-      expect(look({ named: ["r10", "v7"], unread: ["r10"], near: { v7: ["noise"] } })).toMatchObject({ heard: "always", split: 0 });
-      expect(look({ named: ["r10", "v7"], near: { v7: ["noise"] } })).toMatchObject({ heard: "never", split: 1 });
+      expect(look({ named: ["r10", "v7"], unread: ["r10"], near: { v7: ["noise"] } })).toMatchObject({ heard: "always", missed: 0 });
+      expect(look({ named: ["r10", "v7"], near: { v7: ["noise"] } })).toMatchObject({ heard: "never", missed: 1 });
     });
     it("비슷한 말이 섞인 제품의 빈 상자는 한마디도 없었다고 하지 않는다", () => {
       const all = merge(["2026-12-06", "2026-12-13", "2026-12-20"].map((d, i) => week(d, [claude(i === 0 ? { near: { r10: ["price"] } } : {})])));
@@ -135,10 +145,10 @@ describe("합치기", () => {
 
   it("갈래가 갈려도 말이 거의 같으면 한 장이다. 한마디라도 다른 이야기가 섞인 묶음은 합치지 않는다", () => {
     const papers = (quotes: string[]) => merge([week("2026-12-20", [{ ai: "gemini", named: ["r10"], notes: quotes.map((quote) => but("r10", quote, topicOf(quote))) }])]).boxes[0]!.damans.map((d) => [d.lead, ...d.others].map((x) => x.quote));
-    const same = ["단독 해머 기능은 없어 콘크리트 벽 타공용은 아닙니다.", "해머 기능은 없어서 콘크리트 벽 구멍 뚫기용은 아닙니다."];
+    const same = ["훈련 분석은 견본전자보다 얕다는 평가가 많습니다.", "러닝 분석 기능은 견본전자보다 얕다는 평가가 많습니다."];
     expect(new Set(same.map((q) => facetOf(topicOf(q), q) ?? topicOf(q))).size).toBe(2);
     expect(papers(same)).toHaveLength(1);
-    expect(papers(["배터리가 하루를 못 버팁니다.", "러닝 분석이 가민보다 얕고 배터리도 짧다는 평이 많습니다.", "러닝 분석이 가민보다 얕다는 평이 많습니다."])).toHaveLength(2);
+    expect(papers(["배터리가 하루를 못 버팁니다.", "러닝 분석이 견본전자보다 얕고 배터리도 짧다는 평이 많습니다.", "러닝 분석이 견본전자보다 얕다는 평이 많습니다."])).toHaveLength(2);
   });
 
   it("물어본 AI 에 따라 스티커가 달라진다", () => {
@@ -160,6 +170,14 @@ describe("합치기", () => {
   it("가장 말을 아낀 곳을 고른다", () => {
     expect(quietest(box)).toBe("claude");
     expect(quietest({ ...box, picked: {} } as Box)).toBeNull();
+  });
+
+  it("권한 곳이 제 말을 다 했으면 아무도 골라 두지 않고, 붙은 말을 모두 보여 준다", () => {
+    const alone = merge([week("2026-12-20", [{ ai: "gemini", named: ["r10"], notes: [but("r10", "소음이 큽니다.", "noise")] }])]).boxes[0]!;
+    expect(quietest(alone)).toBeNull();
+    expect(viewFor(alone, null).stickers).toHaveLength(1);
+    // '다만' 이 없는 상자에서는 많이 권한 곳
+    expect(quietest({ ...alone, damans: [], picked: { gemini: ["2026-12-20"], claude: ["2026-12-20", "2026-12-13"] } })).toBe("claude");
   });
 });
 

@@ -15,8 +15,10 @@ const outside = (name: string): string => name.replace(/\([^)]*\)/g, " ").replac
 export const isThing = (name: string): boolean => !NOT_THING.test(outside(name).toLowerCase());
 
 const MAKER = /^\S+\s+(?:electronics|sds|전자|코리아|korea|inc\.?|corporation)$/i;
+/** 여럿을 묶어 부르는 말과 규격 — 'QCY 시리즈' · 'ASUS Wi-Fi 7' 에서 이것을 빼면 만든 곳만 남는다 */
+const FAMILY = /(?:^|\s)(?:시리즈|라인(?:업)?|계열|제품군|series|line-?up|wi-?fi\s?\d\w?|와이파이\s?\d\w?)(?=\s|$)/gi;
 /** 만든 곳 이름뿐인 것은 상자가 되지 못한다 — 숫자가 있거나 두 낱말은 되어야 제품이다 */
 export const isProduct = (name: string): boolean => {
-  const bare = outside(name);
-  return isThing(name) && !MAKER.test(bare) && (/\d/.test(bare) || bare.split(" ").length >= 2);
+  const bare = outside(name).replace(FAMILY, " ").trim();
+  return isThing(name) && !MAKER.test(bare) && (/\d/.test(bare) || bare.split(/\s+/).length >= 2);
 };

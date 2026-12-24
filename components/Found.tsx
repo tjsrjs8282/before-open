@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { BIG } from "@/lib/big";
-import { AI_IDS } from "@/lib/daman/ai";
+import { AI, AI_IDS } from "@/lib/daman/ai";
 import { dotted } from "@/lib/dates";
+import { atLeast, ofTen, quietOnSearch, silenceOf } from "@/lib/silence";
 import { genrank } from "@/lib/site";
 import { store } from "@/lib/store";
 import { inTen } from "@/lib/words";
@@ -16,12 +17,12 @@ const PLACES = [1, 8, 4, 5, 3, 7, 0, 9, 2, 6];
 export const Found = () => {
   const { facts } = store();
   if (facts.picks === 0) return null;
-  const { silent } = facts;
-  const blank = Math.round((silent / facts.picks) * 10);
+  const blank = ofTen(facts.silent / facts.picks);
   const said = new Set(PLACES.slice(0, 10 - blank));
   const n = (v: number) => v.toLocaleString("ko-KR");
   const last = facts.weeks[0]!;
   const first = facts.weeks.at(-1)!;
+  const search = quietOnSearch(silenceOf(facts));
   return (
     <section className={s.face} aria-labelledby="found">
       <div className={s.in}>
@@ -34,11 +35,16 @@ export const Found = () => {
         </div>
         <div className={s.words}>
           <h2 id="found">
-            AI가 제품을 권한 {n(facts.picks)}번 가운데 <em>{n(silent)}</em>번은 <Q>‘다만’이</Q> 한마디도 없었습니다.
+            AI가 제품을 권한 {n(facts.picks)}번 가운데 적어도 <em>{n(atLeast(facts.silent))}</em>번은 <Q>‘다만’이</Q> 한마디도 없었습니다.
           </h2>
           <p>
             {inTen(blank)}입니다. {first === last ? `${dotted(last)}에 잰` : `${dotted(first)}부터 ${dotted(last)}까지 잰`} AI {AI_IDS.length}곳의 답 {n(facts.answers)}개에서 셌습니다.
           </p>
+          {search.length > 0 && (
+            <p>
+              검색 결과 맨 위에 뜨는 답은 더했습니다. {search.map((x) => `${AI[x.ai].name}${AI[x.ai].josa} ${inTen(ofTen(x.rate))}`).join(", ")}입니다.
+            </p>
+          )}
           <p className={s.links}>
             <Link href="/how">무엇을 어떻게 셌나</Link>
             <a href={genrank.home} target="_blank" rel="noopener">
