@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import type { Daman, Seen } from "@/lib/daman/box";
+import { calendar, foldLine } from "@/lib/ics";
+import { dropSaved, parseSaved, putSaved, type SavedBox } from "@/lib/saved";
+import { bandText, josa, pickedText, returnLetter } from "@/lib/words";
+
+const daman: Daman = { id: "noise", topic: "noise", lead: { ai: "gemini", week: "2026-12-20", q: "q", quote: "소음이 큽니다." }, others: [], said: { gemini: ["2026-12-20"] }, first: "2026-12-20" };
+const seen = (heard: Seen["heard"], said = 0): Seen => ({ daman, heard, said });
+
+describe("문장", () => {
+  it("띠에는 물어본 AI 가 그 말을 했는지만 적는다", () => {
+    expect(bandText(seen("never"), "chatgpt", 3)).toBe("ChatGPT가 3번 권하면서 안 한 말");
+    expect(bandText(seen("never"), "naver-briefing", 1)).toBe("네이버 AI 브리핑이 권하면서 안 한 말");
+    expect(bandText(seen("sometimes", 1), "claude", 4)).toBe("Claude가 4번 권하면서 1번만 한 말");
+    expect(bandText(seen("never"), null, 0)).toBe("Gemini만 한 말");
+    expect(bandText({ ...seen("never"), daman: { ...daman, said: { gemini: ["2026-12-20"], claude: ["2026-12-20"] } } }, "chatgpt", 0)).toBe("2곳이 한 말");
+  });
+
+  it("누가 몇 번 권했나", () => {
+    expect(pickedText({ ais: ["chatgpt"], times: 4 })).toBe("ChatGPT가 4번");
+    expect(pickedText({ ais: ["chatgpt", "claude", "gemini"], times: 12 })).toBe("3곳이 12번");
+  });
+
+  it("조사", () => {
+    expect(josa("로봇청소기", "을", "를")).toBe("로봇청소기를");
+    expect(josa("이어폰", "을", "를")).toBe("이어폰을");
+    expect(josa("스톰 V7", "을", "를")).toBe("스톰 V7을");
+    expect(josa("이어 X5 Pro", "을", "를")).toBe("이어 X5 Pro를");
+    expect(josa("북 14 Air", "을", "를")).toBe("북 14 Air을");
+  });
+
+  it("반품 글에는 받은 날을 모르면 날짜를 지어 넣지 않는다", () => {
+    expect(returnLetter("견본전자 R10", "2026-12-24")).toMatch(/^12월 24일에 받은 견본전자 R10 반품을/);
+    expect(returnLetter("견본전자 R10", null)).toMatch(/^견본전자 R10 반품을/);
+  });
+});
+
+describe("달력 파일", () => {
+  const file = calendar([{ uid: "a@x", day: "2026-12-30", title: "반품 마감이 내일입니다; 확인, 하세요", note: "첫 줄\n둘째 줄", url: "https://example.com/b/1" }], "20261224T000000Z");
+
+  it("하루 종일 일정이고 쉼표 · 줄바꿈을 바르게 적는다", () => {
+    expect(file).toContain("DTSTART;VALUE=DATE:20261230\r\nDTEND;VALUE=DATE:20261231");
+    const joined = file.replace(/\r\n /g, "");
+    expect(joined).toContain("SUMMARY:반품 마감이 내일입니다\\; 확인\\, 하세요");
+    expect(joined).toContain("DESCRIPTION:첫 줄\\n둘째 줄\\nhttps://example.com/b/1");
+  });
+
+  it("한 줄이 75바이트를 넘지 않고, 이으면 원래 글이다", () => {
+    const long = `SUMMARY:${"가나다라마바사".repeat(12)}`;
+    const folded = foldLine(long);
+    for (const line of folded.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
+    expect(folded.replace(/\r\n /g, "")).toBe(long);
+  });
+});
+
+describe("내 상자", () => {
+  const box = (slug: string): SavedBox => ({ slug, name: slug, ai: "claude", day: "2026-12-24", week: "2026-12-20", decided: null });
+
+  it("같은 제품은 한 번만, 새것이 앞", () => {
+    const list = putSaved(putSaved(putSaved([], box("a")), box("b")), { ...box("a"), decided: "keep" });
+    expect(list.map((b) => [b.slug, b.decided])).toEqual([["a", "keep"], ["b", null]]);
+    expect(dropSaved(list, "a").map((b) => b.slug)).toEqual(["b"]);
+  });
+
+  it("망가진 값은 버리고 읽을 수 있는 것만 남긴다", () => {
+    expect(parseSaved("{")).toEqual([]);
+    expect(parseSaved('{"a":1}')).toEqual([]);
+    expect(parseSaved(JSON.stringify([box("a"), { slug: 3 }, { ...box("c"), ai: "x", day: "어제" }]))).toEqual([box("a"), { ...box("c"), ai: null, day: null }]);
+  });
+});

@@ -1,0 +1,112 @@
+/* 쌓아 둔 상자 — 옆에서 본 상자가 층층이. 테이프 한 줄이 윗변을 지난다. */
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pile li {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(rgb(255 240 208 / 0.4), rgb(255 240 208 / 0.16)), url(/kraft.webp) 90px 40px / 300px;
+  border: 1.5px solid rgb(70 40 12 / 0.7);
+  box-shadow: 0 6px 10px rgb(60 35 10 / 0.34);
+}
+/* 윗변을 지나는 테이프 */
+.pile li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 15px;
+  background: linear-gradient(rgb(255 255 255 / 0.3), transparent 45%, rgb(70 38 8 / 0.2)), rgb(166 113 52 / 0.93);
+}
+.pile li + li {
+  margin-top: -1.5px;
+}
+.pile li:nth-child(3n + 2) {
+  margin-left: 14px;
+  margin-right: -4px;
+}
+.pile li:nth-child(3n) {
+  margin-left: 4px;
+  margin-right: 12px;
+}
+.pile li[data-over="true"] {
+  filter: saturate(0.35);
+}
+.pile a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 27px 88px 18px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pile b {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+.pile a > span {
+  word-break: keep-all;
+  font-size: 14px;
+  letter-spacing: -0.03em;
+}
+.pile .due {
+  font-weight: 800;
+}
+.pile li > button {
+  position: absolute;
+  right: 4px;
+  bottom: 6px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fresh {
+  position: absolute;
+  right: 12px;
+  top: 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 11px 6px;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-big);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  rotate: 5deg;
+  box-shadow: 0 2px 3px rgb(50 25 5 / 0.4);
+}
+.fresh small {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+}
+.warn {
+  margin: 0 0 14px;
+}
+.warn button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

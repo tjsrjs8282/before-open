@@ -1,0 +1,311 @@
+"use client";
+
+// 상자 속 — 뜯어도 되는 까닭(법), 돌려보낼 수 있는 날, 켜기 전에 볼 것, 뗀 말, 그리고 결정.
+
+import Link from "next/link";
+import { type ReactNode, useState } from "react";
+import { BIG } from "@/lib/big";
+import { AI, type AiId } from "@/lib/daman/ai";
+import type { Box, Quiet, Saying, Seen, View } from "@/lib/daman/box";
+import { TOPICS } from "@/lib/daman/topics";
+import { addDays, type Day, monthDay, monthDayWeek, nextSunday } from "@/lib/dates";
+import { calendar } from "@/lib/ics";
+import { type Article, LAW } from "@/lib/law/articles";
+import { leftUntil, returnDeadline } from "@/lib/law/deadline";
+import { putSaved } from "@/lib/saved";
+import { genrank } from "@/lib/site";
+import { josa, pickedText, returnLetter, sourceText } from "@/lib/words";
+import { useCanShare, useMedia, useSaved, writeSaved } from "./browser";
+import s from "./inside.module.css";
+import { OutLink, TopicMark } from "./Marks";
+
+interface Props {
+  box: Box;
+  goods: { key: string; name: string };
+  checks: Saying[];
+  ai: AiId | null;
+  /** 권하기만 하고 아무도 '다만'을 적지 않은 제품이면 누가 몇 번 권했나 */
+  quiet: Quiet | null;
+  view: View;
+  day: Day | null;
+  today: Day | null;
+  week: Day;
+  onShut: () => void;
+  onDay: () => void;
+}
+
+const Out = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a href={href} target="_blank" rel="noopener" className={s.out}>
+    {children}
+    <OutLink />
+  </a>
+);
+
+/** 앞 문장들의 근거가 되는 조문 — 읽는 것을 끊지 않게 문장 밖에 모아 적는다 */
+const Basis = ({ laws }: { laws: Article[] }) => (
+  <p className={s.basis}>
+    {laws.map((a) => (
+      <Out key={a.at} href={a.url}>
+        {a.at}
+      </Out>
+    ))}
+  </p>
+);
+
+export const Inside = ({ box, goods, checks, ai, quiet, view, day, today, week, onShut, onDay }: Props) => (
+  <div className={s.box}>
+    <header className={s.top}>
+      <p>{box.name}</p>
+      <button type="button" onClick={onShut}>
+        겉면 다시 보기
+      </button>
+    </header>
+    <div className={s.floor}>
+      <div className={s.main}>
+        <LawSlip />
+        <DueDate box={box} day={day} today={today} onDay={onDay} />
+      </div>
+      <div className={s.side}>
+        <Checks box={box} goods={goods} common={checks} />
+        <Decide box={box} ai={ai} quiet={quiet} missed={ai !== null && view.stickers.some((x) => x.heard === "never") && view.picked > 0} day={day} week={week} />
+        <Said view={view} ai={ai} quiet={quiet} />
+      </div>
+    </div>
+  </div>
+);
+
+const LawSlip = () => (
+  <section className={s.law}>
+    <h2>법에도 ‘다만’이 있습니다. 이번 것은 산 사람 편입니다.</h2>
+    <blockquote cite={LAW.openIsFine.url}>“{LAW.openIsFine.text}”</blockquote>
+    <Basis laws={[LAW.openIsFine]} />
+    <p className={s.fine}>{BIG.fine}</p>
+    <p>물건이 상하면 반품이 막히지만, 속을 보려고 포장을 뜯은 것은 빼 준다는 뜻입니다. ‘뜯으면 반품 불가’라고 적혀 있어도, 이 법보다 불리한 약속은 효력이 없습니다.</p>
+    <p>막히는 것은 써서 값어치가 뚝 떨어졌을 때입니다. 그러니 뜯어서 보고, 켜기 전에 정하세요.</p>
+    <p className={s.small}>온라인이나 전화로 산 물건 이야기입니다. 매장에서 산 것과 개인에게 산 중고는 이 법의 반품 대상이 아닙니다.</p>
+    <Basis laws={[LAW.used, LAW.noDeal]} />
+  </section>
+);
+
+const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today: Day | null; onDay: () => void }) => {
+  if (!day || !today) {
+    return (
+      <section className={s.due}>
+        <h2>돌려보낼 수 있는 날</h2>
+        <p>받은 날부터 7일입니다. 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
+        <button type="button" className={s.ink} onClick={onDay}>
+          받은 날 고르기
+        </button>
+      </section>
+    );
+  }
+  const due = returnDeadline(day);
+  const left = leftUntil(due.day, today);
+  const again = nextSunday(today);
+  const over = left.state === "over";
+
+  const save = () => {
+    const url = new URL(window.location.href);
+    url.hash = "";
+    const items = [
+      ...(again <= due.day ? [{ uid: `${box.slug}-${again}@before-open`, day: addDays(again, 1), title: `${box.name}: 새 ‘다만’이 붙었는지 보기`, note: "GenRank.com이 AI들에게 같은 것을 다시 물은 다음 날입니다.", url: url.href }] : []),
+      { uid: `${box.slug}-${due.day}@before-open`, day: addDays(due.day, -1), title: `${box.name}: 반품 마감이 내일입니다`, note: `${monthDayWeek(due.day)}까지 판매자에게 알리면 됩니다.`, url: url.href },
+    ].filter((i) => i.day >= today);
+    const file = new Blob([calendar(items, `${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`)], { type: "text/calendar" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "before-open.ics";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+  };
+
+  return (
+    <section className={s.due}>
+      <h2>돌려보낼 수 있는 마지막 날</h2>
+      <p className={s.big} data-over={over}>
+        <b>{`${Number(due.day.slice(5, 7))}.${Number(due.day.slice(8, 10))}`}</b>
+        <span>{over ? BIG.over : left.state === "last" ? BIG.last : `${left.days}${BIG.days}`}</span>
+      </p>
+      <p>
+        {monthDay(day)}에 받았으니 그날은 빼고 7일을 셉니다.
+        {due.moved.length > 0 && ` 7일째인 ${monthDay(due.seventh)}이 ${josa(due.moved[0]!.why, "이라", "라")} ${monthDayWeek(due.day)}까지로 밀립니다.`}
+      </p>
+      {over ? (
+        <p>7일은 지났어도, 물건이 광고나 계약과 다르면 받은 날부터 석 달 안에는 돌려보낼 수 있습니다. 다르다는 것을 안 날부터는 30일입니다.</p>
+      ) : (
+        again <= due.day && (
+          <p>
+            그 전에 {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 ‘다만’이 나오면 <Link href="/my">내 상자</Link>에 붙습니다.
+          </p>
+        )
+      )}
+      <Basis laws={[LAW.sevenDays, LAW.firstDay, ...(due.moved.length > 0 ? [LAW.lastDay] : []), ...(over ? [LAW.differs] : [])]} />
+      <p className={s.row}>
+        {!over && (
+          <button type="button" className={s.ink} onClick={save}>
+            달력에 넣기
+          </button>
+        )}
+        <button type="button" className={s.line} onClick={onDay}>
+          받은 날 바꾸기
+        </button>
+      </p>
+    </section>
+  );
+};
+
+const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; common: Saying[] }) => {
+  const all = [...box.checks, ...common.filter((c) => !box.checks.some((b) => b.quote === c.quote))].slice(0, 6);
+  if (all.length === 0) return null;
+  return (
+    <section className={s.checks}>
+      <h2>켜기 전에 볼 것</h2>
+      <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다.</p>
+      <ul>
+        {all.map((c) => (
+          <li key={`${c.ai}${c.quote}`}>
+            <label>
+              <input type="checkbox" />
+              <span>
+                “{c.cut ? "… " : ""}
+                {c.quote}”
+              </span>
+            </label>
+            <Out href={genrank.question(c.q)}>{sourceText(c.ai, c.week)}</Out>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const Said = ({ view, ai, quiet }: { view: View; ai: AiId | null; quiet: Quiet | null }) => {
+  const rows: Seen[] = [...view.stickers, ...view.heard];
+  if (rows.length === 0 && !quiet) return null;
+  return (
+    <section className={s.said}>
+      <h2>{rows.length > 0 ? `붙어 있던 말 ${rows.length}가지` : "붙어 있던 빈칸"}</h2>
+      {quiet && <p className={s.quiet}>이 제품은 {pickedText(quiet)} 권하면서 ‘다만’이 한 번도 없었습니다.{rows.length > 0 && " 아래는 제품을 가리지 않고 한 말입니다."}</p>}
+      <ul>
+        {rows.map(({ daman, heard }) => (
+          <li key={daman.id}>
+            <span className={s.stamp}>
+              <TopicMark topic={daman.topic} />
+              <small>{TOPICS[daman.topic].label}</small>
+            </span>
+            <div>
+              <p className={s.words}>
+                “{daman.lead.cut ? "… " : ""}
+                {daman.lead.quote}”
+              </p>
+              <p className={s.who}>
+                {[daman.lead, ...daman.others.filter((o) => o.ai !== daman.lead.ai)].map((o) => (
+                  <Out key={o.ai} href={genrank.question(o.q)}>
+                    {sourceText(o.ai, o.week)}
+                  </Out>
+                ))}
+                {ai && view.picked > 0 && <em>{heard === "never" ? `${AI[ai].name}${AI[ai].josa} 하지 않은 말` : `${AI[ai].name}도 한 말`}</em>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className={s.note}>AI가 한 말을 글자 그대로 옮겼습니다. 틀릴 수 있고, 제품이 나쁘다는 뜻이 아닙니다.</p>
+    </section>
+  );
+};
+
+interface DecideProps {
+  box: Box;
+  ai: AiId | null;
+  quiet: Quiet | null;
+  /** 물어본 AI 가 빼놓은 말이 있나 */
+  missed: boolean;
+  day: Day | null;
+  week: Day;
+}
+
+const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
+  const saved = useSaved();
+  const share = useCanShare();
+  const phone = useMedia("(pointer: coarse)");
+  const mine = saved?.find((b) => b.slug === box.slug);
+  const decided = mine?.decided ?? null;
+  const [letter, setLetter] = useState<string | null>(null);
+  const [told, setTold] = useState("");
+  const text = letter ?? returnLetter(box.name, day);
+
+  const decide = (to: "keep" | "back") => {
+    setTold("");
+    writeSaved((now) => putSaved(now, { slug: box.slug, name: box.name, ai, day, week: mine?.week ?? week, decided: to }));
+  };
+  const copy = async (what: string, done: string) => {
+    try {
+      await navigator.clipboard.writeText(what);
+      setTold(done);
+    } catch {
+      setTold("복사가 막혀 있습니다. 글을 길게 눌러 복사해 주세요.");
+    }
+  };
+  const send = async () => {
+    const url = `${window.location.origin}/b/${box.slug}${ai ? `?ai=${ai}` : ""}`;
+    const title = `${box.name}, 뜯기 전에`;
+    if (!share) return copy(url, "주소를 복사했습니다.");
+    try {
+      const why = missed && ai ? `${AI[ai].name}${AI[ai].subject} 빼놓은 ‘다만’이 붙어 있습니다.` : quiet ? `${pickedText(quiet)} 권하면서 ‘다만’은 아무도 적지 않았습니다.` : "뜯기 전에 볼 말이 붙어 있습니다.";
+      await navigator.share({ title, text: why, url });
+    } catch {
+      // 보내기를 그만둔 것
+    }
+  };
+
+  return (
+    <section className={s.decide}>
+      <h2>어떻게 할까요?</h2>
+      <div className={s.two}>
+        <button type="button" data-to="back" aria-pressed={decided === "back"} onClick={() => decide("back")}>
+          {BIG.back}
+        </button>
+        <button type="button" data-to="keep" aria-pressed={decided === "keep"} onClick={() => decide("keep")}>
+          {BIG.keep}
+        </button>
+      </div>
+      {decided === "back" && (
+        <div className={s.after}>
+          <label>
+            판매자에게 보낼 글입니다. 사실과 다른 줄은 고쳐서 보내세요.
+            <textarea value={text} rows={9} onChange={(e) => setLetter(e.target.value)} />
+          </label>
+          <p className={s.row}>
+            <button type="button" className={s.ink} onClick={() => copy(text, "글을 복사했습니다. 주문 화면의 문의 칸에 붙여 넣으세요.")}>
+              글 복사하기
+            </button>
+            {phone && (
+              <a className={s.line} href={`sms:?&body=${encodeURIComponent(text)}`}>
+                문자로 보내기
+              </a>
+            )}
+          </p>
+          <p>반품 배송비는 마음이 바뀐 것이면 산 사람이 내고, 광고나 계약과 다른 물건이면 판매자가 냅니다. 물건을 돌려받은 판매자는 3영업일 안에 돈을 돌려줘야 합니다.</p>
+          <Basis laws={[LAW.costMine, LAW.costTheirs, LAW.refund]} />
+        </div>
+      )}
+      {decided === "keep" && (
+        <div className={s.after}>
+          <p>좋습니다. 이 상자는 내 상자에 두었습니다. 마감 전까지 새 ‘다만’이 나오면 거기에 붙습니다.</p>
+          <p className={s.row}>
+            <button type="button" className={s.ink} onClick={send}>
+              같은 걸 산 사람에게 보내기
+            </button>
+            <Link className={s.line} href="/my">
+              내 상자 보기
+            </Link>
+          </p>
+        </div>
+      )}
+      <p role="status" className={s.told}>
+        {told}
+      </p>
+    </section>
+  );
+};

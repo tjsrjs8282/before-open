@@ -1,0 +1,56 @@
+// 목록 · 내 상자 · 센 방법 화면이 같이 쓰는 머리와 발.
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { BIG } from "@/lib/big";
+import { monthDay } from "@/lib/dates";
+import { genrank } from "@/lib/site";
+import { store } from "@/lib/store";
+import { goodsByKey } from "@/lib/goods";
+import s from "./pages.module.css";
+
+export const Shell = ({ children, here }: { children: ReactNode; here?: "list" | "my" | "how" }) => (
+  <div className={s.shell}>
+    <header className={s.head}>
+      <Link href="/" className={s.word}>
+        {BIG.name}
+      </Link>
+      <nav aria-label="다른 화면">
+        <Link href="/k" aria-current={here === "list" ? "page" : undefined}>
+          물건 목록
+        </Link>
+        <Link href="/my" aria-current={here === "my" ? "page" : undefined}>
+          내 상자
+        </Link>
+      </nav>
+    </header>
+    <main id="main" className={s.main}>
+      {children}
+    </main>
+    <Foot />
+  </div>
+);
+
+export const Foot = () => {
+  const { kinds, facts } = store();
+  return (
+    <footer className={s.foot}>
+      <div className={s.footIn}>
+        <h2>다른 물건도 봅니다</h2>
+        <ul>
+          {[...kinds.values()].map((k) => (
+            <li key={k.key}>
+              <Link href={`/k/${k.key}`}>{goodsByKey(k.key)?.name ?? k.key}</Link>
+            </li>
+          ))}
+        </ul>
+        <p>
+          AI들이 한 말은 <a href={genrank.home}>출처: GenRank.com</a>, {facts.weeks[0] ? `${monthDay(facts.weeks[0])}에 잰 답까지` : ""} 담았습니다. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
+        </p>
+        <p>
+          <Link href="/how">무엇을 어떻게 셌나</Link>
+        </p>
+      </div>
+    </footer>
+  );
+};

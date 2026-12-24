@@ -1,0 +1,88 @@
+// 페이지가 화면 조각에 넘길 것을 한데 모은다.
+
+import type { ParcelProps } from "@/components/Parcel";
+import { barcodePath } from "./barcode";
+import type { AiId } from "./daman/ai";
+import { type Box, quietest, type Seen, timesOf, viewFor } from "./daman/box";
+import type { Kind } from "./daman/merge";
+import { goodsByKey } from "./goods";
+import { genrank } from "./site";
+import { store } from "./store";
+
+/** 목록에 없는 제품이 왔을 때 여는 상자 — 주소는 any--<물건> */
+const ANY = "any--";
+const anyBox = (kind: Kind): Box => ({
+  slug: `${ANY}${kind.key}`,
+  name: goodsByKey(kind.key)?.name ?? kind.key,
+  goods: kind.key,
+  questions: kind.questions.map((q) => q.slug),
+  picked: {},
+  damans: [],
+  checks: [],
+});
+export const isAny = (box: Box): boolean => box.slug.startsWith(ANY);
+export const anyBoxes = (): Box[] => [...store().kinds.values()].map(anyBox);
+
+export const parcelOf = (box: Box, ai?: AiId | null): ParcelProps => {
+  const { kinds, facts } = store();
+  const kind = kinds.get(box.goods);
+  const week = facts.weeks[0] ?? "2026-12-20";
+  return {
+    box,
+    source: isAny(box) ? genrank.question(box.questions[0] ?? "") : genrank.entity(box.slug),
+    goods: { key: box.goods, name: goodsByKey(box.goods)?.name ?? box.goods },
+    // 제품에 붙은 말이 있으면 그것만 붙인다
+    common: box.damans.length === 0 ? (kind?.damans ?? []) : [],
+    checks: kind?.checks ?? [],
+    ai: ai === undefined ? quietest(box) : ai,
+    week,
+    barcode: barcodePath(week.replaceAll("-", ""), 24),
+  };
+};
+
+/** 주소 조각은 한글이 퍼센트로 올 수도, 그대로 올 수도 있다 */
+export const boxAt = (slug: string): Box | undefined => {
+  const { boxes, kinds } = store();
+  const plain = boxes.get(slug);
+  if (plain) return plain;
+  const kind = slug.startsWith(ANY) ? kinds.get(slug.slice(ANY.length)) : undefined;
+  if (kind) return anyBox(kind);
+  try {
+    return boxes.get(decodeURIComponent(slug));
+  } catch {
+    return undefined;
+  }
+};
+
+export const allBoxes = (): Box[] => [...store().boxes.values()];
+/** 저마다 붙은 말이 있는 상자 */
+export const loudBoxes = (): Box[] => allBoxes().filter((b) => b.damans.length > 0);
+
+/** 공유 그림을 따로 그려 두는 상자 — 많이 권해진 것부터. 나머지는 물건 그림을 쓴다 */
+const CARDS_MAX = 400;
+export const cardBoxes = (): Box[] => loudBoxes().sort((a, b) => timesOf(b) - timesOf(a)).slice(0, CARDS_MAX);
+export const cardOf = (box: Box): string => {
+  const own = cardBoxes().some((b) => b.slug === box.slug);
+  // 주가 바뀌면 그림도 바뀐다 — 받아 간 쪽이 옛 그림을 붙들지 않게 주소에 주를 적는다
+  return own ? `/b/${encodeURIComponent(box.slug)}/card.jpg?w=${store().facts.weeks[0]}` : `/k/${box.goods}/opengraph-image`;
+};
+
+/** 공유 그림에 붙일 스티커 한 장 */
+export interface Face {
+  seen: Seen;
+  ai: AiId | null;
+  picked: number;
+}
+
+export const faceOf = (box: Box, ai: AiId | null = quietest(box)): Face => {
+  const view = viewFor(box, ai);
+  return { seen: (view.stickers[0] ?? view.heard[0])!, ai, picked: view.picked };
+};
+
+/** 말이 가장 많이 붙은 상자의 첫 장. 제품 이름이 나온 적 없는 물건이면 물건 전체에 붙은 말 */
+export const faceOfKind = (kind: Kind): Face => {
+  const box = kind.boxes.map((slug) => store().boxes.get(slug)!).sort((a, b) => b.damans.length - a.damans.length)[0];
+  if (box) return faceOf(box);
+  const lead = (kind.damans[0]?.lead ?? kind.checks[0])!;
+  return { seen: { heard: "never", said: 0, daman: { id: kind.key, topic: "etc", lead, others: [], said: { [lead.ai]: [lead.week] }, first: lead.week } }, ai: null, picked: 0 };
+};

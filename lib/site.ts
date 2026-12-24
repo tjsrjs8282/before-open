@@ -1,0 +1,30 @@
+// 사이트 이름과 주소. 주소는 배포할 때 정해진다 — 정해 두지 않으면 Vercel 이 알려 주는 운영 주소를 쓴다.
+
+const host = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3060");
+
+export const SITE = {
+  name: "뜯기 전에",
+  url: host.replace(/\/$/, ""),
+  line: "AI한테 묻고 산 물건이 왔다면, 그 AI가 말하지 않은 ‘다만’부터 떼어 보세요.",
+  about: "ChatGPT · Claude · Gemini · 네이버 · 구글의 AI가 권한 제품마다, 물어본 AI는 말하지 않았고 다른 AI는 말한 ‘다만’을 스티커로 붙여 보여 줍니다. 반품할 수 있는 날도 함께 셉니다.",
+} as const;
+
+const GENRANK = "https://www.genrank.com/ko-kr";
+export const genrank = {
+  home: "https://www.genrank.com",
+  question: (slug: string) => `${GENRANK}/q/${encodeURIComponent(slug)}`,
+  entity: (slug: string) => `${GENRANK}/e/${encodeURIComponent(slug)}`,
+};
+
+/** 공유 카드에 적을 것 한 벌. 화면마다 일부만 적으면 바깥 틀에서 정한 것(사이트 이름 · 그림)이 통째로 사라져, 늘 다 적는다.
+ *  그림은 그 주소의 opengraph-image 가 있으면 그것이 쓰이고, 없는 화면만 image 를 넘긴다 */
+const CARD_ALT = "‘다만’이라고 크게 적힌 스티커와 송장이 붙은 택배 상자";
+export const shareCard = (url: string, title: string, description: string, image?: string) => ({
+  type: "website" as const,
+  locale: "ko_KR",
+  siteName: SITE.name,
+  url,
+  title,
+  description,
+  ...(image ? { images: [{ url: image, width: 1200, height: 630, type: "image/jpeg", alt: CARD_ALT }] } : {}),
+});

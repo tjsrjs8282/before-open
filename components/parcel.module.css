@@ -1,0 +1,651 @@
+/* 상자 겉면. 좁은 화면에서는 화면 전체가 상자 윗면이고, 넓은 화면에서는 왼쪽에 송장 · 오른쪽에 스티커가 흩어진다. */
+
+.world {
+  --tall: calc(100svh - var(--band, 0px));
+  position: relative;
+  min-height: var(--tall);
+}
+
+.lid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--tall);
+  padding: 0 16px;
+  overflow: clip;
+  background: #cba370 url(/kraft.webp) 0 0 / 384px;
+  box-shadow: inset 0 0 0 1px rgb(90 55 20 / 0.3);
+}
+/* 모서리가 닳은 자국과 옆면의 그늘 */
+.lid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% 0, rgb(255 236 200 / 0.3), transparent 60%),
+    linear-gradient(90deg, rgb(80 46 14 / 0.26), transparent 5%, transparent 95%, rgb(80 46 14 / 0.26));
+}
+.lid > * {
+  position: relative;
+}
+.lid[hidden],
+.inside[hidden] {
+  display: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: max(4px, env(safe-area-inset-top));
+}
+.word {
+  color: var(--ink);
+  font-family: var(--font-big);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  mix-blend-mode: multiply;
+}
+.head nav {
+  display: flex;
+  gap: 4px;
+  margin-right: -10px;
+}
+.head nav a {
+  padding: 13px 10px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .head nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.say {
+  margin: 3px 0 11px;
+  word-break: keep-all;
+  color: var(--ink);
+  font-size: clamp(16px, 5vw, 21px);
+  font-weight: 800;
+  line-height: 1.36;
+  letter-spacing: -0.045em;
+  mix-blend-mode: multiply;
+}
+
+/* 송장 */
+.bill {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--black);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 2px 5px rgb(60 35 10 / 0.35);
+}
+.bill button {
+  display: grid;
+  grid-template-columns: 1fr 14px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 6px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 10px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.asked,
+.received {
+  border-top: 1.5px solid var(--black) !important;
+}
+.received {
+  border-left: 1.5px solid var(--black) !important;
+}
+.product {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+}
+.bill .product button {
+  width: 100%;
+  min-height: 52px;
+}
+.bill button > span {
+  grid-column: 1 / -1;
+  color: var(--ink-dim);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.bill button b {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bill .product b {
+  font-size: 18.5px;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.bill .product [data-long="true"] {
+  font-size: 15.5px;
+}
+.bill button svg {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) {
+  .bill button:hover {
+    background: #ffe9a3;
+  }
+}
+
+.foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-top: 1.5px solid var(--black);
+}
+.foot svg {
+  flex: none;
+  width: 92px;
+  height: 32px;
+  color: var(--black);
+}
+.foot p {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+.foot b {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.foot span {
+  color: var(--ink-dim);
+  font-size: 12px;
+  letter-spacing: -0.03em;
+}
+.foot a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.stale {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 10px 9px;
+  background: var(--black);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+
+@media (max-width: 350px) {
+  .foot {
+    gap: 9px;
+  }
+  .foot svg {
+    width: 58px;
+  }
+  .foot b {
+    font-size: 14px;
+  }
+  .foot span {
+    font-size: 11.5px;
+    letter-spacing: -0.05em;
+  }
+}
+
+/* 스티커가 붙는 자리 */
+.board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 0 9px;
+}
+.stack {
+  position: relative;
+  width: min(100%, 400px);
+  height: clamp(232px, 35svh, 310px);
+}
+.place {
+  container-type: size;
+}
+.place {
+  position: absolute;
+  inset: 0;
+}
+.place[data-depth="1"] {
+  transform: translate(3px, 5px);
+}
+.place[data-depth="2"] {
+  transform: translate(-4px, 8px);
+}
+.place[data-depth="3"] {
+  transform: translate(2px, 11px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .place {
+    animation: slap 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--at) * 55ms) backwards;
+  }
+  @keyframes slap {
+    from {
+      opacity: 0;
+      scale: 1.22;
+      rotate: 7deg;
+    }
+  }
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 34px;
+  margin: 15px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.count button {
+  flex: none;
+  min-height: 34px;
+  padding: 5px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 스티커를 뗀 자리 — 겉종이가 같이 뜯겨 밝은 속살이 보인다 */
+.torn {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--tilt));
+  background: linear-gradient(120deg, rgb(255 238 205 / 0.62), rgb(255 238 205 / 0.34) 55%, rgb(255 238 205 / 0.56)), url(/kraft.webp) 130px 70px / 250px;
+}
+.torn[data-cut="0"] {
+  clip-path: polygon(1.9% 8.7%, 10.6% 1.5%, 14.1% 0.1%, 22.6% 8.2%, 26.3% 1.0%, 33.5% 3.0%, 38.1% 2.9%, 44.0% 1.3%, 51.4% 0.3%, 57.9% 0.8%, 61.6% 0.2%, 68.1% 2.2%, 74.0% 6.6%, 79.8% 0.5%, 85.3% 2.7%, 89.8% 8.8%, 96.6% 7.9%, 98.9% 2.3%, 99.8% 13.0%, 100.0% 20.4%, 98.4% 30.3%, 97.1% 37.8%, 99.2% 45.1%, 99.4% 56.1%, 95.1% 64.2%, 99.7% 73.1%, 98.2% 81.8%, 99.0% 84.9%, 99.4% 97.4%, 96.0% 99.4%, 91.8% 98.5%, 86.5% 96.3%, 79.7% 99.1%, 74.2% 99.3%, 67.8% 95.9%, 60.6% 98.8%, 55.5% 98.7%, 48.7% 96.0%, 45.9% 97.0%, 36.2% 93.8%, 33.3% 96.1%, 24.5% 94.8%, 19.0% 98.3%, 15.8% 90.0%, 8.2% 97.1%, 4.2% 100.0%, 1.5% 98.0%, 1.2% 88.3%, 2.3% 81.0%, 0.1% 71.4%, 0.5% 61.5%, 2.7% 56.0%, 1.1% 46.2%, 1.7% 39.9%, 0.8% 27.2%, 0.4% 21.1%, 0.0% 11.4%, 2.4% 2.5%);
+}
+.torn[data-cut="1"] {
+  clip-path: polygon(1.9% 9.4%, 9.1% 1.3%, 14.0% 0.8%, 20.6% 9.0%, 26.2% 1.1%, 31.5% 0.1%, 38.7% 9.6%, 43.1% 4.2%, 52.1% 3.3%, 56.8% 3.5%, 61.0% 8.0%, 66.8% 1.2%, 72.7% 1.4%, 77.5% 3.1%, 83.8% 1.5%, 89.6% 0.5%, 97.0% 4.3%, 99.6% 1.3%, 97.5% 12.3%, 97.9% 19.5%, 99.9% 27.2%, 99.0% 36.8%, 99.2% 44.9%, 99.8% 53.3%, 98.8% 61.3%, 97.1% 72.5%, 99.1% 78.0%, 97.8% 87.7%, 97.0% 98.2%, 98.4% 99.9%, 90.8% 99.8%, 86.5% 99.4%, 80.9% 98.7%, 75.0% 97.7%, 67.5% 98.3%, 60.3% 99.2%, 56.2% 91.9%, 49.3% 99.1%, 42.2% 98.8%, 40.2% 95.6%, 30.5% 99.1%, 27.9% 90.0%, 18.9% 97.1%, 16.0% 97.9%, 7.1% 99.2%, 3.0% 96.8%, 0.8% 97.4%, 0.8% 85.3%, 5.0% 76.3%, 0.3% 68.3%, 5.0% 61.5%, 0.4% 56.3%, 0.6% 44.3%, 0.0% 34.8%, 5.6% 29.0%, 1.1% 21.3%, 1.1% 11.5%, 2.4% 6.9%);
+}
+.torn[data-cut="2"] {
+  clip-path: polygon(2.3% 2.7%, 10.4% 0.3%, 16.6% 1.1%, 22.6% 0.4%, 26.9% 0.3%, 33.3% 1.6%, 39.7% 1.6%, 42.4% 1.7%, 50.3% 1.0%, 54.0% 2.4%, 61.3% 0.4%, 66.1% 0.4%, 72.1% 0.4%, 81.3% 1.1%, 83.9% 0.1%, 92.8% 0.4%, 97.3% 3.0%, 99.7% 5.3%, 99.0% 11.0%, 97.0% 21.0%, 100.0% 27.4%, 97.4% 37.6%, 99.3% 45.7%, 98.9% 53.5%, 93.1% 60.0%, 94.7% 70.5%, 97.3% 78.0%, 98.8% 87.1%, 97.6% 93.7%, 95.8% 92.5%, 92.7% 99.1%, 84.6% 96.0%, 78.1% 93.6%, 74.3% 96.8%, 69.5% 97.0%, 59.9% 97.4%, 55.0% 96.5%, 50.4% 97.9%, 45.3% 99.0%, 37.8% 97.2%, 32.3% 99.7%, 24.8% 98.4%, 21.0% 98.4%, 15.3% 99.2%, 9.6% 99.9%, 3.5% 95.7%, 0.9% 97.5%, 6.8% 86.0%, 0.7% 78.7%, 0.3% 71.4%, 0.5% 63.1%, 0.6% 56.4%, 0.8% 46.6%, 4.2% 39.1%, 0.1% 31.8%, 6.9% 22.1%, 6.8% 10.0%, 6.3% 1.8%);
+}
+@media (max-width: 1179px) {
+  .torn ~ .torn {
+    display: none;
+  }
+}
+
+.done {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  text-align: center;
+  mix-blend-mode: multiply;
+}
+.done b {
+  font-family: var(--font-big);
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.done span {
+  max-width: 17em;
+  font-weight: 800;
+}
+.done svg {
+  width: 52px;
+  height: 52px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .done svg {
+    animation: point 0.9s ease-in-out 3 alternate;
+  }
+  @keyframes point {
+    to {
+      translate: 0 12px;
+    }
+  }
+}
+
+.marks {
+  display: none;
+  width: 176px;
+  color: var(--ink);
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+}
+@media (min-height: 830px) and (max-width: 1179px) {
+  .marks {
+    display: block;
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+}
+
+/* 키가 작은 휴대폰 — 칼까지 첫 화면에 */
+@media (max-width: 599px) and (max-height: 700px) {
+  .say {
+    margin-bottom: 8px;
+  }
+  .board {
+    padding: 11px 0 3px;
+  }
+  .count {
+    min-height: 28px;
+    margin-top: 11px;
+  }
+  .tape {
+    margin-bottom: 10px;
+  }
+}
+
+/* 태블릿 — 상자는 화면을 채우고, 읽을 것은 가운데로 모은다 */
+@media (min-width: 600px) and (max-width: 1179px) {
+  .lid > :not(.tape) {
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+  .head {
+    padding-top: 18px;
+  }
+  .word {
+    font-size: 32px;
+  }
+  .say {
+    margin-block: 18px 20px;
+    font-size: 27px;
+  }
+  .stack {
+    width: 100%;
+    height: clamp(260px, 32svh, 360px);
+  }
+}
+
+/* 테이프 */
+.tape {
+  position: relative;
+  flex: none;
+  height: 60px;
+  margin: 0 -16px max(16px, env(safe-area-inset-bottom));
+}
+.tapeFilm {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.05) 16%, transparent 42%, rgb(70 38 8 / 0.16) 88%, rgb(255 255 255 / 0.18)),
+    repeating-linear-gradient(92deg, rgb(255 255 255 / 0.05) 0 3px, transparent 3px 11px),
+    rgb(166 113 52 / 0.93);
+  box-shadow: 0 1px 2px rgb(60 35 10 / 0.5), 0 -1px 1px rgb(255 240 210 / 0.35);
+}
+.tapeCut {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 7px;
+  translate: 0 -50%;
+  background: linear-gradient(#1d1007, #3a2412);
+  clip-path: polygon(0 20%, 12% 0, 23% 26%, 37% 6%, 52% 22%, 66% 0, 80% 24%, 97% 30%, 100% 50%, 96% 72%, 82% 100%, 69% 78%, 55% 100%, 41% 76%, 26% 100%, 13% 78%, 0 100%);
+}
+.tapeTrack {
+  position: absolute;
+  inset: 0 8px;
+}
+.tapeWord {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-left: 72px;
+  color: #fffaf0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgb(60 30 5 / 0.7);
+  pointer-events: none;
+}
+.knife {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+.knife:active {
+  cursor: grabbing;
+}
+.knife svg {
+  width: 100px;
+  height: 44px;
+  filter: drop-shadow(0 3px 3px rgb(40 20 5 / 0.45));
+}
+
+/* 속 */
+.inside:focus {
+  outline: none;
+}
+
+@media (min-width: 1180px) {
+  .world {
+    --side: max(44px, calc((100vw - 1440px) / 2));
+  }
+  .lid {
+    display: grid;
+    grid-template: "head head" auto "say board" auto "bill board" auto ". board" 1fr "tape tape" auto / clamp(350px, 30vw, 440px) minmax(0, 1fr);
+    column-gap: 40px;
+    min-height: max(var(--tall), 640px);
+    padding: 0 var(--side);
+  }
+  .head {
+    grid-area: head;
+    padding-top: 14px;
+  }
+  .word {
+    font-size: 34px;
+  }
+  .head nav a {
+    font-size: 16px;
+  }
+  .say {
+    grid-area: say;
+    margin: 34px 0 26px;
+    font-size: clamp(24px, 2.040vw, 29px);
+    line-height: 1.42;
+    white-space: nowrap;
+  }
+  .bill {
+    grid-area: bill;
+    rotate: -0.7deg;
+  }
+  .bill button {
+    min-height: 58px;
+    padding: 8px 14px 9px;
+  }
+  .bill .product button {
+    min-height: 72px;
+  }
+  .bill .product b {
+    font-size: 24px;
+  }
+  .bill .product [data-long="true"] {
+    font-size: 19px;
+  }
+  .foot {
+    padding: 12px 14px;
+  }
+  .foot svg {
+    width: 118px;
+    height: 44px;
+  }
+  .foot b {
+    font-size: 17px;
+  }
+  .foot span {
+    font-size: 13px;
+  }
+  .board {
+    grid-area: board;
+    justify-content: stretch;
+    padding: 8px 0 10px;
+  }
+  .stack {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 500px;
+  }
+  .stack {
+    --w: clamp(320px, 25vw, 400px);
+    --h: clamp(212px, 29svh, 300px);
+  }
+  /* 한두 장뿐이면 크게 — 빈 상자에 작은 딱지 하나로 보이지 않게 */
+  .stack[data-n="1"] {
+    --w: clamp(450px, 38vw, 600px);
+    --h: clamp(310px, 43svh, 410px);
+  }
+  .stack[data-n="2"] {
+    --w: clamp(360px, 28vw, 440px);
+    --h: clamp(276px, 35svh, 330px);
+  }
+  .stack[data-n="5"],
+  .stack[data-n="6"] {
+    --w: clamp(226px, 20.400vw, 306px);
+    --h: clamp(208px, 27svh, 272px);
+  }
+  .stack .place,
+  .stack .torn {
+    inset: auto;
+    left: calc(var(--x) - var(--w) / 2);
+    top: calc(var(--y) - var(--h) / 2);
+    width: var(--w);
+    height: var(--h);
+  }
+  .stack .place {
+    transform: none;
+  }
+  .done b {
+    font-size: 58px;
+  }
+  .marks {
+    position: absolute;
+    right: calc(100% + 40px + clamp(350px, 30vw, 440px) - 234px);
+    bottom: 26px;
+    width: 230px;
+  }
+  .tape {
+    grid-area: tape;
+    height: 76px;
+    margin: 0 calc(-1 * var(--side)) 44px;
+  }
+  .tapeTrack {
+    inset: 0 calc(var(--side) - 8px);
+  }
+  .knife {
+    width: 140px;
+    height: 76px;
+  }
+  .knife svg {
+    width: 130px;
+    height: 57px;
+  }
+  .tapeWord {
+    font-size: 25px;
+  }
+}
+@media (min-width: 1180px) and (max-width: 1339px) {
+  .foot svg {
+    width: 90px;
+  }
+}
+@media (min-width: 1180px) and (max-height: 760px) {
+  .head {
+    padding-top: 4px;
+  }
+  .stack {
+    --h: 212px;
+    min-height: 436px;
+  }
+  .stack[data-n="1"],
+  .stack[data-n="2"] {
+    --h: 262px;
+  }
+  .stack[data-n="1"] {
+    --w: 450px;
+  }
+  .stack[data-n="5"],
+  .stack[data-n="6"] {
+    --h: 208px;
+  }
+  .count {
+    margin-top: 4px;
+  }
+  .tape {
+    height: 62px;
+    margin-bottom: 26px;
+  }
+  .knife {
+    height: 62px;
+  }
+  .say {
+    margin: 14px 0 18px;
+    font-size: 24px;
+  }
+  .marks {
+    display: none;
+  }
+}
+@media (min-width: 1180px) and (min-height: 761px) {
+  .marks {
+    display: block;
+  }
+}
