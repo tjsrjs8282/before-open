@@ -1,0 +1,44 @@
+{
+  "name": "before-open",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "뜯기 전에 — AI가 권해서 산 물건에, 그 AI가 말하지 않은 '다만'을 붙여 드립니다. 자료 출처: GenRank.com",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev -p 3060",
+    "build": "next build",
+    "start": "next start -p 3060",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run lint && npm run test",
+    "test:e2e": "playwright test",
+    "sync": "node scripts/sync.ts",
+    "data": "node scripts/data.ts && node scripts/fonts.ts",
+    "sample": "node scripts/data.ts --sample && node scripts/fonts.ts",
+    "fonts": "node scripts/fonts.ts"
+  },
+  "dependencies": {
+    "@fontsource/gasoek-one": "5.3.1",
+    "@fontsource/gothic-a1": "5.3.1",
+    "@fontsource/nanum-gothic-coding": "5.3.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "subset-font": "2.10.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
