@@ -1,0 +1,61 @@
+# GenRank.com 은 일요일 0시(한국)에 새로 재기 시작한다. 언제 끝날지는 주마다 달라 아침저녁으로 들여다본다.
+# 새것이 없으면 API 를 한 번만 부르고 끝난다. 새 주가 다 재졌으면 받아서 커밋하고, 배포는 그 커밋이 부른다.
+name: 새로 잰 답 가져오기
+
+on:
+  schedule:
+    - cron: "20 22 * * *" # 한국 아침 7시 20분
+    - cron: "20 10 * * *" # 한국 저녁 7시 20분
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  # 키를 넣지 않은 저장소(복사해 간 곳)에서 날마다 실패로 끝나지 않게
+  key:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.look.outputs.ready }}
+    steps:
+      - id: look
+        run: echo "ready=${{ secrets.GENRANK_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: key
+    if: needs.key.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: 답 받기
+        run: npm run sync -- --weeks 1
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - name: 말 뽑기
+        run: npm run data
+      - name: 달라진 것이 있으면 확인하고 올리기
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git add data app/fonts
+          if git diff --cached --quiet; then
+            echo "새로 잰 답이 없습니다."
+            exit 0
+          fi
+          npm run verify
+          npm run build
+          git config user.name "$OWNER"
+          git config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
+          git commit -m "새로 잰 답 담기"
+          git push
