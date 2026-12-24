@@ -63,7 +63,7 @@ const phone = async () => {
   await page.getByRole("button", { name: "상자 뜯기" }).click();
   await page.getByRole("region", { name: "상자 속" }).waitFor();
   // 뚜껑이 젖혀지는 동안 베껴 둔 겉면이 남아 있다
-  await page.locator("body > div[inert]").waitFor({ state: "detached" });
+  await page.locator("[data-still]").waitFor({ state: "detached" });
   await rest(page);
   await save(page, "3-open");
 

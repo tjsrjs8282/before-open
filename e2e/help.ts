@@ -16,7 +16,7 @@ export const cut = async (page: Page) => {
   await page.getByRole("button", { name: "상자 뜯기" }).click();
   await expect(inside(page)).toBeVisible();
   // 뚜껑이 젖혀지는 동안 베껴 둔 겉면이 남아 있다
-  await expect(page.locator("body > div[inert]")).toHaveCount(0);
+  await expect(page.locator("[data-still]")).toHaveCount(0);
 };
 
 /** 스티커가 다 내려앉을 때까지 — 움직이는 동안 잰 자리는 틀린다 */

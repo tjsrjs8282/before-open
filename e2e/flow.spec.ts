@@ -71,23 +71,32 @@ test("칼을 끝까지 밀면 열린다. 가르다 만 테이프는 그대로 �
   await expect(inside(page)).toBeVisible();
 });
 
-test("뚜껑이 열리는 첫 순간에도 남은 스티커가 그대로 붙어 있다", async ({ page }) => {
+test("뚜껑이 열리는 첫 순간의 겉면은 열기 전과 똑같다", async ({ page }) => {
   await page.goto("/");
   await settle(page);
-  // 베껴 둔 겉면이 붙는 바로 그때의 모습을 적어 둔다
-  await page.evaluate(() => {
-    const seen: string[] = [];
+  const before = await page.evaluate(() => {
+    const spots = (root: ParentNode) =>
+      [...root.querySelectorAll("h1, nav, [data-sticker]")].map((el) => {
+        const r = (el.matches("[data-sticker]") ? el.parentElement! : el).getBoundingClientRect();
+        return [r.left, r.top, r.width].map(Math.round);
+      });
+    // 베껴 둔 겉면이 붙는 바로 그때의 모습을 적어 둔다
+    const seen: { spots: number[][]; faint: number }[] = [];
     Object.assign(window, { seen });
     new MutationObserver(() => {
-      const copy = document.querySelector("body > div[inert]");
+      const copy = document.querySelector("[data-still] [data-lid]");
       if (!copy || seen.length > 0) return;
-      for (const el of copy.querySelectorAll("[data-sticker]")) seen.push(getComputedStyle(el.parentElement!).opacity);
-    }).observe(document.body, { childList: true });
+      const faint = [...copy.querySelectorAll("[data-sticker]")].filter((el) => getComputedStyle(el.parentElement!).opacity !== "1").length;
+      seen.push({ spots: spots(copy), faint });
+    }).observe(document.body, { childList: true, subtree: true });
+    return spots(document.querySelector("[data-lid]")!);
   });
   await cut(page);
-  const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
-  expect(seen.length).toBeGreaterThan(0);
-  expect(new Set(seen)).toEqual(new Set(["1"]));
+  const [first] = await page.evaluate(() => (window as unknown as { seen: { spots: number[][]; faint: number }[] }).seen);
+  expect(before.length).toBeGreaterThan(3);
+  expect(first!.faint).toBe(0);
+  expect(first!.spots.length).toBe(before.length);
+  first!.spots.forEach((at, i) => at.forEach((v, k) => expect(Math.abs(v - before[i]![k]!), `${i}번째 자리`).toBeLessThanOrEqual(2)));
 });
 
 test("속에는 법과 마감이 있고, 뒤로 가기는 상자를 닫는다", async ({ page }) => {

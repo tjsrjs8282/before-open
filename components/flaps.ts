@@ -35,7 +35,8 @@ export const openFlaps = async (lid: HTMLElement, seam: HTMLElement, reveal: () 
     return leaf;
   });
 
-  document.body.append(stage);
+  // 겉면 옆에 붙인다 — body 밑에 두면 여백을 정하는 값(--side)이 닿지 않아, 넓은 화면에서 첫 순간에 통째로 옆으로 튄다
+  (lid.parentElement ?? document.body).append(stage);
   reveal();
   try {
     await Promise.all(
