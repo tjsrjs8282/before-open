@@ -14,6 +14,9 @@ export const josa = (word: string, withBatchim: string, without: string): string
 
 const names = (d: Daman): string[] => (Object.keys(d.said) as AiId[]).map((ai) => AI[ai].name);
 
+/** 그 AI 도 한 말 — 또렷하게 뽑지 못한 답만 있으면 '비슷하게' 라고 적는다 */
+export const alsoText = (seen: Seen, ai: AiId): string => `${AI[ai].name}도 ${seen.said > 0 ? "" : "비슷하게 "}한 말`;
+
 /** 스티커 위 띠 — 물어본 AI 가 이 말을 했는지 */
 export const bandText = (seen: Seen, ai: AiId | null, picked: number): string => {
   if (!ai || picked === 0) {
@@ -22,12 +25,19 @@ export const bandText = (seen: Seen, ai: AiId | null, picked: number): string =>
   }
   const me = `${AI[ai].name}${AI[ai].subject}`;
   if (seen.heard === "never") return picked === 1 ? `${me} 권하면서 안 한 말` : `${me} ${picked}번 권하면서 안 한 말`;
-  if (seen.heard === "sometimes") return `${me} ${picked}번 권하면서 ${seen.said}번만 한 말`;
-  return `${AI[ai].name}도 한 말`;
+  if (seen.heard === "sometimes") return `${me} ${picked}번 권하면서 ${seen.missed}번은 안 한 말`;
+  return alsoText(seen, ai);
 };
 
 /** 누가 몇 번 권했나 — '3곳이 12번' · 'ChatGPT가 4번' */
 export const pickedText = ({ ais, times }: Quiet): string => `${ais.length === 1 ? `${AI[ais[0]!].name}${AI[ais[0]!].subject}` : `${ais.length}곳이`} ${times}번`;
+
+/** 정말 한마디도 없었나 — 아니면 또렷한 말을 찾지 못한 것뿐이다 */
+export const isBlank = (q: Quiet): boolean => q.silent >= q.times;
+
+/** '다만'이 없는 상자에 적는 말 */
+export const quietText = (q: Quiet): string =>
+  isBlank(q) ? `${pickedText(q)} 권하면서 ‘다만’을 한 번도 적지 않았습니다.` : `${pickedText(q)} 권했는데, 또렷한 ‘다만’은 찾지 못했습니다.${q.silent > 0 ? ` 적어도 ${q.silent}번은 한마디도 없었습니다.` : ""}`;
 
 const TIMES = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"] as const;
 /** 열 번에 몇 번꼴인가 — 말로 */

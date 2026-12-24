@@ -14,7 +14,7 @@ import { type Article, LAW } from "@/lib/law/articles";
 import { leftUntil, returnDeadline } from "@/lib/law/deadline";
 import { putSaved } from "@/lib/saved";
 import { genrank } from "@/lib/site";
-import { josa, pickedText, returnLetter, sourceText } from "@/lib/words";
+import { alsoText, josa, quietText, returnLetter, sourceText } from "@/lib/words";
 import { useCanShare, useMedia, useSaved, writeSaved } from "./browser";
 import s from "./inside.module.css";
 import { OutLink, TopicMark } from "./Marks";
@@ -25,7 +25,7 @@ interface Props {
   goods: { key: string; name: string };
   checks: Saying[];
   ai: AiId | null;
-  /** 권하기만 하고 아무도 '다만'을 적지 않은 제품이면 누가 몇 번 권했나 */
+  /** '다만'을 찾지 못한 제품이면 누가 몇 번 권했나 */
   quiet: Quiet | null;
   view: View;
   day: Day | null;
@@ -186,26 +186,31 @@ const Said = ({ view, ai, quiet }: { view: View; ai: AiId | null; quiet: Quiet |
   return (
     <section className={s.said}>
       <h2>{rows.length > 0 ? `붙어 있던 말 ${rows.length}가지` : "붙어 있던 빈칸"}</h2>
-      {quiet && <p className={s.quiet}>이 제품은 {pickedText(quiet)} 권하면서 <Q>‘다만’이</Q> 한 번도 없었습니다.{rows.length > 0 && " 아래는 제품을 가리지 않고 한 말입니다."}</p>}
+      {quiet && (
+        <p className={s.quiet}>
+          {quietText(quiet)}
+          {rows.length > 0 && " 아래는 제품을 가리지 않고 한 말입니다."}
+        </p>
+      )}
       <ul>
-        {rows.map(({ daman, heard }) => (
-          <li key={daman.id}>
+        {rows.map((seen) => (
+          <li key={seen.daman.id}>
             <span className={s.stamp}>
-              <TopicMark topic={daman.topic} />
-              <small>{TOPICS[daman.topic].label}</small>
+              <TopicMark topic={seen.daman.topic} />
+              <small>{TOPICS[seen.daman.topic].label}</small>
             </span>
             <div>
               <p className={s.words}>
-                “{daman.lead.cut ? "… " : ""}
-                {daman.lead.quote}”
+                “{seen.daman.lead.cut ? "… " : ""}
+                {seen.daman.lead.quote}”
               </p>
               <p className={s.who}>
-                {[daman.lead, ...daman.others.filter((o) => o.ai !== daman.lead.ai)].map((o) => (
+                {[seen.daman.lead, ...seen.daman.others.filter((o) => o.ai !== seen.daman.lead.ai)].map((o) => (
                   <Out key={o.ai} href={genrank.question(o.q)}>
                     {sourceText(o.ai, o.week)}
                   </Out>
                 ))}
-                {ai && view.picked > 0 && <em>{heard === "never" ? `${AI[ai].name}${AI[ai].josa} 하지 않은 말` : `${AI[ai].name}도 한 말`}</em>}
+                {ai && view.picked > 0 && <em>{seen.heard === "never" ? `${AI[ai].name}${AI[ai].josa} 하지 않은 말` : alsoText(seen, ai)}</em>}
               </p>
             </div>
           </li>
@@ -253,7 +258,7 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
     const title = `${box.name}, 뜯기 전에`;
     if (!share) return copy(url, "주소를 복사했습니다.");
     try {
-      const why = missed && ai ? `${AI[ai].name}${AI[ai].subject} 빼놓은 ‘다만’이 붙어 있습니다.` : quiet ? `${pickedText(quiet)} 권하면서 ‘다만’은 아무도 적지 않았습니다.` : "뜯기 전에 볼 말이 붙어 있습니다.";
+      const why = missed && ai ? `${AI[ai].name}${AI[ai].subject} 빼놓은 ‘다만’이 붙어 있습니다.` : quiet ? `AI ${quietText(quiet)}` : "뜯기 전에 볼 말이 붙어 있습니다.";
       await navigator.share({ title, text: why, url });
     } catch {
       // 보내기를 그만둔 것

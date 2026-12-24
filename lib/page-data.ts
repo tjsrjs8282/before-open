@@ -84,5 +84,5 @@ export const faceOfKind = (kind: Kind): Face => {
   const box = kind.boxes.map((slug) => store().boxes.get(slug)!).sort((a, b) => b.damans.length - a.damans.length)[0];
   if (box) return faceOf(box);
   const lead = (kind.damans[0]?.lead ?? kind.checks[0])!;
-  return { seen: { heard: "never", said: 0, daman: { id: kind.key, topic: "etc", lead, others: [], said: { [lead.ai]: [lead.week] }, first: lead.week } }, ai: null, picked: 0 };
+  return { seen: { heard: "never", said: 0, missed: 0, daman: { id: kind.key, topic: "etc", lead, others: [], said: { [lead.ai]: [lead.week] }, first: lead.week } }, ai: null, picked: 0 };
 };

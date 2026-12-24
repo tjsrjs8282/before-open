@@ -7,7 +7,7 @@ import { TOPICS } from "@/lib/daman/topics";
 import { goodsByKey } from "@/lib/goods";
 import { allBoxes, anyBoxes, boxAt, cardOf, isAny, parcelOf } from "@/lib/page-data";
 import { genrank, shareCard, SITE } from "@/lib/site";
-import { josa, pickedText, sourceText } from "@/lib/words";
+import { josa, quietText, sourceText } from "@/lib/words";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => [...allBoxes(), ...anyBoxes()].map((b) => ({ slug: b.slug }));
@@ -22,7 +22,7 @@ export const generateMetadata = async ({ params }: PageProps<"/b/[slug]">): Prom
     const quiet = quietOf(box);
     return {
       ...(quiet
-        ? card(`${box.name}, ‘다만’ 칸이 빈 상자`, `AI ${pickedText(quiet)} 권하면서 ‘다만’은 한 번도 적지 않았습니다. 뜯기 전에 볼 것과 반품할 수 있는 마지막 날을 모았습니다.`)
+        ? card(`${box.name}, ‘다만’ 칸이 빈 상자`, `AI ${quietText(quiet)} 뜯기 전에 볼 것과 반품할 수 있는 마지막 날을 모았습니다.`)
         : card(`${box.name}, 뜯기 전에`, `어느 ${josa(box.name, "이든", "든")} 상자를 뜯기 전에 볼 말과, 반품할 수 있는 마지막 날입니다.`)),
       alternates: { canonical: `/k/${box.goods}` },
       robots: { index: false, follow: true },

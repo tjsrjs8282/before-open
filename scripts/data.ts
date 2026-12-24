@@ -22,7 +22,21 @@ const save = async (file: string, value: unknown) => {
   await writeFile(file, `${JSON.stringify(value, null, 1)}\n`, "utf8");
 };
 
+/** 규칙이 뽑았지만 읽어 보니 맞지 않아 뺀 말 — 다른 제품 이야기이거나 흠이 아니었다. 까닭을 같이 적어 둔다 */
+interface Dropped {
+  week: string;
+  q: string;
+  ai: string;
+  quote: string;
+  why: string;
+}
+const idOf = (d: Omit<Dropped, "why">): string => [d.week, d.q, d.ai, d.quote].join("\n");
+const dropped = new Set(sample ? [] : ((await json(path.join(OUT, "dropped.json")).catch(() => [])) as Dropped[]).map(idOf));
+
 const order = (slug: string) => QUESTIONS.indexOf(slug);
+
+/** 다루지 않는 AI — 이름마다 한 번만 알린다 */
+const skipped = new Set<string>();
 
 /** 받아 둔 답이 있는 주는 새 규칙으로 다시 뽑고, 저장소에만 있는 질문은 그대로 둔다 */
 const weekFromCache = async (week: string, known: WeekFile | null): Promise<WeekFile> => {
@@ -32,7 +46,8 @@ const weekFromCache = async (week: string, known: WeekFile | null): Promise<Week
     if (!file.endsWith(".json")) continue;
     const raw = await json(path.join(dir, file));
     if (raw === null) continue; // 그 주에 재지 않은 질문
-    const q = readQuestion(parseResults(raw, `${week}/${file}`), (line) => console.warn(line));
+    const q = readQuestion(parseResults(raw, `${week}/${file}`), (model) => skipped.add(model));
+    for (const a of q.answers) a.notes = a.notes.filter((n) => !dropped.has(idOf({ week, q: q.slug, ai: a.ai, quote: n.quote })));
     questions.set(q.slug, q);
   }
   return { week, rules: RULES, questions: [...questions.values()].sort((a, b) => order(a.slug) - order(b.slug)) };
@@ -63,7 +78,8 @@ await save(path.join(OUT, "boxes.json"), boxes);
 await save(path.join(OUT, "kinds.json"), kinds);
 await save(path.join(OUT, "facts.json"), { sample, ...facts });
 
+if (skipped.size > 0) console.log(`다루지 않는 AI 의 답은 건너뛰었습니다: ${[...skipped].join(", ")}`);
 const withDaman = boxes.filter((b) => b.damans.length > 0).length;
 console.log(`${full.length}주 · 답 ${facts.answers}개 · 제품 ${boxes.length}개(다만이 있는 것 ${withDaman}개) → ${path.relative(ROOT, OUT)}`);
-console.log(`권한 ${facts.picks}번 가운데 다만이 붙은 것 ${facts.withBut}번 · 두 곳 이상이 권한 ${facts.shared}번 가운데 말이 갈린 것 ${facts.split}번`);
+console.log(`권한 ${facts.picks}번 가운데 다만이 한마디도 없던 것 ${facts.silent}번 · 두 곳 이상이 권한 ${facts.shared}번 가운데 말이 갈린 것 ${facts.split}번`);
 if (facts.lead) console.log(`첫 화면: ${boxes.find((b) => b.slug === facts.lead!.slug)?.name} — ${facts.lead.ai} 에게 물어본 경우`);

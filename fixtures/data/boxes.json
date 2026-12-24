@@ -21,7 +21,8 @@
    ]
   },
   "damans": [],
-  "checks": []
+  "checks": [],
+  "silent": 6
  },
  {
   "slug": "sample-가나다-뷰-27q",
@@ -50,6 +51,23 @@
   },
   "damans": [
    {
+    "id": "fit-stand",
+    "topic": "fit",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "electronics-tvs-best-general-3",
+     "quote": "받침대 높이 조절이 되지 않습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
     "id": "etc-115qoqs",
     "topic": "etc",
     "lead": {
@@ -65,23 +83,6 @@
      ]
     },
     "first": "2026-12-13"
-   },
-   {
-    "id": "size-height",
-    "topic": "size",
-    "lead": {
-     "ai": "google-overview",
-     "week": "2026-12-20",
-     "q": "electronics-tvs-best-general-3",
-     "quote": "받침대 높이 조절이 되지 않습니다."
-    },
-    "others": [],
-    "said": {
-     "google-overview": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
    }
   ],
   "checks": []
@@ -174,7 +175,7 @@
   },
   "damans": [
    {
-    "id": "perform-quiet",
+    "id": "perform-quietly",
     "topic": "perform",
     "lead": {
      "ai": "google-overview",
@@ -228,8 +229,8 @@
   },
   "damans": [
    {
-    "id": "etc-lgot9w",
-    "topic": "etc",
+    "id": "perform-memory",
+    "topic": "perform",
     "lead": {
      "ai": "naver-briefing",
      "week": "2026-12-13",
@@ -334,6 +335,11 @@
       "2026-12-20"
      ]
     },
+    "maybe": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
     "first": "2026-12-20"
    },
    {
@@ -367,6 +373,11 @@
     "said": {
      "claude": [
       "2026-12-06"
+     ]
+    },
+    "maybe": {
+     "naver-briefing": [
+      "2026-12-20"
      ]
     },
     "first": "2026-12-06"
@@ -508,6 +519,11 @@
       "2026-12-20"
      ]
     },
+    "maybe": {
+     "gemini": [
+      "2026-12-13"
+     ]
+    },
     "first": "2026-12-20"
    },
    {
@@ -578,24 +594,6 @@
   },
   "damans": [
    {
-    "id": "care-wash",
-    "topic": "care",
-    "lead": {
-     "ai": "google-overview",
-     "week": "2026-12-20",
-     "q": "home-coffee-machines-best-fully-automatic",
-     "quote": "우유 관을 쓸 때마다 분해해 씻어야 해 번거롭습니다."
-    },
-    "others": [],
-    "said": {
-     "google-overview": [
-      "2026-12-20",
-      "2026-12-13"
-     ]
-    },
-    "first": "2026-12-13"
-   },
-   {
     "id": "noise",
     "topic": "noise",
     "lead": {
@@ -611,6 +609,24 @@
      ]
     },
     "first": "2026-12-20"
+   },
+   {
+    "id": "perform-milk",
+    "topic": "perform",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-coffee-machines-best-fully-automatic",
+     "quote": "우유 관을 쓸 때마다 분해해 씻어야 해 번거롭습니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20",
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
    }
   ],
   "checks": []
@@ -721,6 +737,23 @@
   },
   "damans": [
    {
+    "id": "power-life",
+    "topic": "power",
+    "lead": {
+     "ai": "naver-briefing",
+     "week": "2026-12-20",
+     "q": "electronics-audio-best-general",
+     "quote": "배터리를 갈 수 없어 2년쯤 지나면 사용 시간이 줄어듭니다."
+    },
+    "others": [],
+    "said": {
+     "naver-briefing": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
     "id": "body-fit",
     "topic": "body",
     "lead": {
@@ -740,6 +773,28 @@
     "first": "2026-12-06"
    },
    {
+    "id": "perform-call",
+    "topic": "perform",
+    "lead": {
+     "ai": "gemini",
+     "week": "2026-12-20",
+     "q": "electronics-audio-best-general",
+     "quote": "바람이 불면 통화 음질이 떨어집니다."
+    },
+    "others": [],
+    "said": {
+     "gemini": [
+      "2026-12-20"
+     ]
+    },
+    "maybe": {
+     "chatgpt": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
     "id": "fit-phone",
     "topic": "fit",
     "lead": {
@@ -755,40 +810,6 @@
      ]
     },
     "first": "2026-12-13"
-   },
-   {
-    "id": "perform-call",
-    "topic": "perform",
-    "lead": {
-     "ai": "gemini",
-     "week": "2026-12-20",
-     "q": "electronics-audio-best-general",
-     "quote": "바람이 불면 통화 음질이 떨어집니다."
-    },
-    "others": [],
-    "said": {
-     "gemini": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
-   },
-   {
-    "id": "power-life",
-    "topic": "power",
-    "lead": {
-     "ai": "naver-briefing",
-     "week": "2026-12-20",
-     "q": "electronics-audio-best-general",
-     "quote": "배터리를 갈 수 없어 2년쯤 지나면 사용 시간이 줄어듭니다."
-    },
-    "others": [],
-    "said": {
-     "naver-briefing": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
    }
   ],
   "checks": []
@@ -985,6 +1006,23 @@
     "first": "2026-12-13"
    },
    {
+    "id": "care-tank",
+    "topic": "care",
+    "lead": {
+     "ai": "google-overview",
+     "week": "2026-12-20",
+     "q": "home-vacuums-best-cordless-stick",
+     "quote": "먼지통이 작아 자주 비워야 합니다."
+    },
+    "others": [],
+    "said": {
+     "google-overview": [
+      "2026-12-20"
+     ]
+    },
+    "first": "2026-12-20"
+   },
+   {
     "id": "weight",
     "topic": "weight",
     "lead": {
@@ -1001,23 +1039,6 @@
      ]
     },
     "first": "2026-12-06"
-   },
-   {
-    "id": "care-tank",
-    "topic": "care",
-    "lead": {
-     "ai": "google-overview",
-     "week": "2026-12-20",
-     "q": "home-vacuums-best-cordless-stick",
-     "quote": "먼지통이 작아 자주 비워야 합니다."
-    },
-    "others": [],
-    "said": {
-     "google-overview": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
    }
   ],
   "checks": []
@@ -1057,24 +1078,6 @@
   },
   "damans": [
    {
-    "id": "perform-bright",
-    "topic": "perform",
-    "lead": {
-     "ai": "chatgpt",
-     "week": "2026-12-20",
-     "q": "electronics-projectors-best-general",
-     "quote": "밝기가 400안시라 낮에는 커튼을 쳐도 흐릿합니다."
-    },
-    "others": [],
-    "said": {
-     "chatgpt": [
-      "2026-12-20",
-      "2026-12-13"
-     ]
-    },
-    "first": "2026-12-13"
-   },
-   {
     "id": "noise",
     "topic": "noise",
     "lead": {
@@ -1092,17 +1095,18 @@
     "first": "2026-12-20"
    },
    {
-    "id": "fit-15d6ped",
-    "topic": "fit",
+    "id": "perform-bright",
+    "topic": "perform",
     "lead": {
-     "ai": "naver-tab",
-     "week": "2026-12-13",
+     "ai": "chatgpt",
+     "week": "2026-12-20",
      "q": "electronics-projectors-best-general",
-     "quote": "일부 영상 앱은 정식으로 지원하지 않습니다."
+     "quote": "밝기가 400안시라 낮에는 커튼을 쳐도 흐릿합니다."
     },
     "others": [],
     "said": {
-     "naver-tab": [
+     "chatgpt": [
+      "2026-12-20",
       "2026-12-13"
      ]
     },
@@ -1124,6 +1128,23 @@
      ]
     },
     "first": "2026-12-20"
+   },
+   {
+    "id": "fit-15d6ped",
+    "topic": "fit",
+    "lead": {
+     "ai": "naver-tab",
+     "week": "2026-12-13",
+     "q": "electronics-projectors-best-general",
+     "quote": "일부 영상 앱은 정식으로 지원하지 않습니다."
+    },
+    "others": [],
+    "said": {
+     "naver-tab": [
+      "2026-12-13"
+     ]
+    },
+    "first": "2026-12-13"
    }
   ],
   "checks": []
@@ -1240,24 +1261,6 @@
   },
   "damans": [
    {
-    "id": "durable-coating",
-    "topic": "durable",
-    "lead": {
-     "ai": "naver-briefing",
-     "week": "2026-12-20",
-     "q": "home-cookware-best-frying-pan-2",
-     "quote": "센 불에 빈 팬을 올리면 코팅 수명이 크게 줄어듭니다."
-    },
-    "others": [],
-    "said": {
-     "naver-briefing": [
-      "2026-12-20",
-      "2026-12-13"
-     ]
-    },
-    "first": "2026-12-13"
-   },
-   {
     "id": "weight",
     "topic": "weight",
     "lead": {
@@ -1311,23 +1314,6 @@
     "others": [],
     "said": {
      "gemini": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
-   },
-   {
-    "id": "fit-mount",
-    "topic": "fit",
-    "lead": {
-     "ai": "naver-tab",
-     "week": "2026-12-20",
-     "q": "home-vacuums-best-cordless-stick",
-     "quote": "거치대를 벽에 뚫어 설치해야 합니다."
-    },
-    "others": [],
-    "said": {
-     "naver-tab": [
       "2026-12-20"
      ]
     },
@@ -1492,23 +1478,6 @@
      ]
     },
     "first": "2026-12-13"
-   },
-   {
-    "id": "body-hard",
-    "topic": "body",
-    "lead": {
-     "ai": "claude",
-     "week": "2026-12-20",
-     "q": "home-furniture-best-office-chair",
-     "quote": "좌판이 단단해 처음 몇 주는 엉덩이가 배길 수 있습니다."
-    },
-    "others": [],
-    "said": {
-     "claude": [
-      "2026-12-20"
-     ]
-    },
-    "first": "2026-12-20"
    }
   ],
   "checks": []

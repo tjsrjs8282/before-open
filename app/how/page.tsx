@@ -25,7 +25,7 @@ const How = () => {
   const { facts, boxes } = store();
   const last = facts.weeks[0];
   const first = facts.weeks.at(-1);
-  const silent = facts.picks - facts.withBut;
+  const { silent } = facts;
   return (
     <Shell here="how">
       <h1 className={s.name}>무엇을 어떻게 셌나</h1>

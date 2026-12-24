@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { aiOf } from "@/lib/daman/ai";
 import { createMatcher } from "@/lib/daman/match";
 import { readAnswer } from "@/lib/daman/notes";
-import { pick } from "@/lib/daman/pick";
+import { type Label, pick } from "@/lib/daman/pick";
 import { blocksOf, plain, sentencesOf } from "@/lib/daman/text";
-import { topicOf } from "@/lib/daman/topics";
+import { facetOf, facetsIn, topicOf, touches } from "@/lib/daman/topics";
 import type { Answer } from "@/lib/genrank/types";
 
 const R10 = { slug: "gyeonbon-r10-pro-ultra", name: "견본전자 R10 Pro Ultra" };
@@ -19,8 +19,8 @@ const answer = (response_text: string, entities = [R10, V7, H3]): Answer => ({
   entities,
   status: "ok",
 });
-const buts = (text: string, entities?: (typeof R10)[]) => readAnswer(answer(text, entities), "로봇청소기").notes.filter((n) => n.kind === "but").map((n) => [n.entity, n.quote]);
-const checks = (text: string) => readAnswer(answer(text), "로봇청소기").notes.filter((n) => n.kind === "check").map((n) => [n.entity, n.quote]);
+const buts = (text: string, entities?: (typeof R10)[]) => readAnswer(answer(text, entities), ["로봇청소기", "로봇 청소기"]).notes.filter((n) => n.kind === "but").map((n) => [n.entity, n.quote]);
+const checks = (text: string) => readAnswer(answer(text), ["로봇청소기", "로봇 청소기"]).notes.filter((n) => n.kind === "check").map((n) => [n.entity, n.quote]);
 
 describe("글 다듬기", () => {
   it("각주 · 주소 · 꾸밈만 걷고 글자는 그대로 둔다", () => {
@@ -73,8 +73,8 @@ describe("제품 짝짓기", () => {
 });
 
 describe("문장 고르기", () => {
-  const q = (s: string, label: "but" | "check" | null = null) => pick(s, label)?.quote ?? null;
-  const k = (s: string, label: "but" | "check" | null = null) => pick(s, label)?.kind ?? null;
+  const q = (s: string, label: Label | null = null) => pick(s, label)?.quote ?? null;
+  const k = (s: string, label: Label | null = null) => pick(s, label)?.kind ?? null;
 
   it("'다만' 뒤의 말을 글자 그대로 남긴다", () => {
     expect(q("다만, 카펫 먼지 흡입은 약하다는 시험이 있어 카펫이 많다면 다른 모델을 권해요.")).toBe("카펫 먼지 흡입은 약하다는 시험이 있어 카펫이 많다면 다른 모델을 권해요.");
@@ -124,9 +124,9 @@ describe("문장 고르기", () => {
   });
 
   it("표의 '참고할 점' 칸은 서술어가 순해도 받는다", () => {
-    expect(q("도크가 높아 둘 자리부터 재야 함", "but")).toBe("도크가 높아 둘 자리부터 재야 함");
-    expect(q("없음", "but")).toBeNull();
-    expect(q("-", "but")).toBeNull();
+    expect(q("도크가 높아 둘 자리부터 재야 함", "note")).toBe("도크가 높아 둘 자리부터 재야 함");
+    expect(q("없음", "note")).toBeNull();
+    expect(q("-", "note")).toBeNull();
   });
 });
 
@@ -267,8 +267,11 @@ describe("여섯 AI 의 꼴", () => {
   it("견주는 상대는 주인이 아니다", () => {
     const said = "견본전자 R10 Pro Ultra보다 소음이 큰 편입니다.";
     expect(buts(`### 보기가전 스톰 V7\n- 값이 쌉니다. 다만 ${said}`)).toEqual([[V7.slug, said]]);
-    expect(buts(`### 보기가전 스톰 V7\n- ${said}`)).toEqual([[V7.slug, said]]);
     expect(buts(said)).toEqual([]);
+    // '다만' 도 '단점' 도 없이 적힌 말은 스티커로 붙이지 않고, 소음 이야기를 했다는 것만 적어 둔다
+    const read = readAnswer(answer(`### 보기가전 스톰 V7\n- ${said}`));
+    expect(read.notes).toEqual([]);
+    expect(read.near[V7.slug]).toEqual(["noise"]);
   });
 
   it("이름을 못 알아본 제품의 말은 누구에게도 붙이지 않는다", () => {
@@ -305,6 +308,104 @@ describe("여섯 AI 의 꼴", () => {
   });
 });
 
+describe("버린 말도 적어 둔다 — '하지 않았다' 고 잘못 말하지 않으려고", () => {
+  const near = (text: string, entities?: (typeof R10)[]) => readAnswer(answer(text, entities), ["로봇청소기"]).near;
+
+  it("흠이 한마디도 없으면 비어 있다", () => {
+    expect(near("### 보기가전 스톰 V7\n- 가볍고 조용합니다. 소음 걱정이 없습니다.")).toEqual({});
+  });
+
+  it("물건 모두를 두고 한 말과, 누구 이야기인지 모르는 말을 나눈다", () => {
+    expect(near("### 구매 전 체크포인트\n- 문턱이 높으면 로봇청소기가 넘지 못할 수 있습니다.")).toEqual({ "*": ["fit-sill"] });
+    expect(near("- 이름모를 X20: 저렴합니다. 다만 소음이 큽니다.")).toEqual({ "?": ["noise"] });
+  });
+
+  it("값 이야기라 버린 '다만' 도, '단점' 칸에 적힌 순한 말도 흔적은 남긴다", () => {
+    expect(near("### 보기가전 스톰 V7\n- 가볍습니다. 다만 가격은 판매처에 따라 달라질 수 있습니다.")).toHaveProperty(V7.slug);
+    expect(near("### 보기가전 스톰 V7\n- **단점:** 색이 한 가지")).toHaveProperty(V7.slug);
+  });
+
+  it("나란히 적힌 제품에게는 모두 적는다", () => {
+    const text = "* **보기가전 스톰 V7 / 예시하우스 H3** (8만 원대)\n  * **장점**: 가벼움\n  * **단점**: 소음이 큼";
+    expect(Object.keys(near(text))).toEqual(expect.arrayContaining([V7.slug, H3.slug]));
+    expect(buts(text)).toEqual([]);
+  });
+
+  it("글에서 이름을 찾지 못한 제품을 따로 적는다", () => {
+    expect(readAnswer(answer("보기가전 스톰 V7을 권합니다.")).unread).toEqual([R10.slug, H3.slug]);
+  });
+});
+
+describe("물건 모두를 두고 한 말", () => {
+  const wide = (text: string) => readAnswer(answer(text), ["로봇청소기"]).notes.filter((n) => n.entity === null).map((n) => n.quote);
+
+  it("이름을 부르지 않았을 뿐 어느 한 제품을 두고 한 말은 받지 않는다", () => {
+    for (const s of ["약 2.4kg이라 들고 다니기에는 무거우니 확인하세요.", "검색 결과에서 높이가 확인되지 않아 구매 전에 문턱 높이를 확인하는 편이 좋습니다.", "이런 제품은 내구성에 한계가 있을 수 있습니다.", "물에 강한 로봇청소기는 아닙니다.", "샤오미 로봇청소기는 앱이 불편합니다."])
+      expect([s, wide(s)]).toEqual([s, []]);
+  });
+
+  it("고르는 법으로 이르는 말은 받는다", () => {
+    for (const s of ["저가 제품은 앱이 불편합니다.", "일부 제품은 표시된 흡입력이 서로 달라 비교하기 불편합니다.", "카펫이 많다면 로봇청소기는 흡입력이 부족할 수 있습니다."]) expect([s, wide(s)]).toEqual([s, [s]]);
+  });
+});
+
+describe("실제 답을 읽다가 걸린 것", () => {
+  const q = (s: string, label: Label | null = null) => pick(s, label)?.quote ?? null;
+
+  it("낱말 속에 숨은 글자에 속지 않는다", () => {
+    for (const s of ["다만 기능을 집약해 한 대로 끝납니다.", "다만 아파트에서 쓰기 좋습니다."]) expect([s, q(s)]).toEqual([s, null]);
+    // '아쉽습니다' 속의 '쉽습니다' 는 칭찬이 아니다
+    expect(q("화질은 좋습니다. 하지만 배터리가 아쉽습니다.".split(". ")[1]!)).toBe("배터리가 아쉽습니다.");
+  });
+
+  it("겉만 나쁜 말 — 모자라서 좋은 것들", () => {
+    for (const s of ["다만 필터 지출이 거의 없습니다.", "다만 노즐 막힘(오래 두면 잉크가 마르는 일)이 없습니다.", "다만 자리는 적게 차지합니다.", "다만 비싼 제품과 차이를 모를 정도입니다."]) expect([s, q(s)]).toEqual([s, null]);
+  });
+
+  it("사람을 꾸미는 말은 그 사람의 사정이다", () => {
+    expect(q("하지만 큰 제품의 가격이 부담스러운 입문자.")).toBeNull();
+  });
+
+  it("같은 값의 다른 제품을 두고 한 말은 버린다", () => {
+    expect(q("더 싼 제품도 있지만, 소음이 큰 편입니다.")).toBeNull();
+  });
+
+  it("다른 만든 곳이나 영문 약자로 연 말은 그 제품의 것이 아니다", () => {
+    const [GSB, GSR] = [{ slug: "gsb", name: "보기공구 KSB 120" }, { slug: "gsr", name: "보기공구 KSR 180" }];
+    expect(buts("### 보기공구 KSB 120\n- 벽도 뚫습니다. 다만 KSR은 해머 기능이 없어 콘크리트가 힘듭니다.", [GSB, GSR])).toEqual([]);
+    expect(buts("### 보기가전 스톰 V7\n- 다만 견본전자가 더 무겁습니다.", [V7, R10])).toEqual([]);
+  });
+
+  it("칭찬을 옮긴 '단점' 줄 다음의 말은 흠이 아니다", () => {
+    expect(q("이 값에서는 가성비 끝판왕입니다.", "flaw")).toBeNull();
+  });
+});
+
+describe("이름을 부르는 여러 꼴", () => {
+  const finds = (name: string, text: string) => createMatcher([{ slug: "d", name }]).find(text).map((h) => text.slice(h.start, h.end));
+
+  it("뒤에 이어지는 숫자가 이름인지 값인지 가린다", () => {
+    expect(finds("보기가전 V17", "보기가전 V17 : 10만 원대")).toEqual(["보기가전 V17"]);
+    expect(finds("보기가전 V17", "보기가전 V175는")).toEqual([]);
+  });
+
+  it("'256GB' 는 이름이 아니다", () => {
+    expect(finds("견본전자 북 16 라이젠5 16GB 256GB 대학생 노트북", "저장공간이 256GB라 부족합니다")).toEqual([]);
+  });
+
+  it("모델 번호 · 가운데 물건 이름 · 브랜드 뒤의 이름만으로도 부른다", () => {
+    expect(finds("보기욕실 콤팩트 비데 KD-N330T", "KD-N330T는 건조가 없습니다")).toEqual(["KD-N330T"]);
+    expect(finds("보기가전 담은 에어프라이어 3.9L", "보기가전 담은 3.9L는 다이얼식")).toEqual(["보기가전 담은 3.9L"]);
+    expect(finds("앤커 네뷸라 견본 3", "네뷸라 견본 3은 밝기가")).toEqual(["네뷸라 견본 3"]);
+  });
+
+  it("아주 긴 이름도 금방 읽는다", () => {
+    const from = performance.now();
+    finds("견본전자 북 16 라이젠5 16GB 256GB AMD 포토샵 대학생 인강용 사무용 업무용 가벼운 고성능 게이밍 영상편집 노트북 추천 정품", "노트북을 고르세요");
+    expect(performance.now() - from).toBeLessThan(200);
+  });
+});
+
 describe("갈래와 AI 이름", () => {
   it("무엇에 대한 말인지", () => {
     expect(topicOf("흡입할 때 소음이 큰 편입니다")).toBe("noise");
@@ -313,6 +414,23 @@ describe("갈래와 AI 이름", () => {
     expect(topicOf("앱 한국어가 어색합니다")).toBe("app");
     expect(topicOf("코팅이 벗겨질 수 있습니다")).toBe("durable");
     expect(topicOf("카펫 먼지 흡입은 약합니다")).toBe("perform");
+  });
+
+  it("같은 이야기는 어느 낱말로 해도 같은 이름을 받는다", () => {
+    const id = (text: string) => facetOf(topicOf(text), text);
+    expect(["국내 서점 앱 이용이 어렵습니다", "교보문고 앱을 설치할 수 없는 폐쇄형입니다", "안드로이드가 아니라 전자책 앱 설치가 불가합니다"].map(id)).toEqual(["app-store", "app-store", "app-store"]);
+    expect(["무게가 1.3킬로그램이라 무겁습니다", "들고 다니기에는 무겁습니다"].map(id)).toEqual(["weight", "weight"]);
+    expect(id("상하 각도 조절만 됩니다")).toBe("fit-stand");
+  });
+
+  it("넓게 적어 둔 이야기와 견준다", () => {
+    expect(facetsIn("밝은 낮에는 흐리고 배터리도 짧습니다")).toEqual(expect.arrayContaining(["perform-bright", "power-life"]));
+    expect(facetsIn("그냥 그렇습니다")).toEqual(["etc-?"]);
+    // 갈래를 가르지 못한 흔적은 같은 갈래의 모든 말과 겹칠 수 있다
+    expect(touches(new Set(["perform-?"]), "perform-zoom", "perform")).toBe(true);
+    expect(touches(new Set(["perform-bright"]), "perform-zoom", "perform")).toBe(false);
+    expect(touches(new Set(["perform-bright"]), "perform-1x2y3z", "perform")).toBe(true);
+    expect(touches(new Set(["noise"]), "price", "price")).toBe(false);
   });
 
   it("모델 이름이 바뀌어도 어느 AI 인지 안다", () => {
@@ -324,5 +442,24 @@ describe("갈래와 AI 이름", () => {
     expect(of("naver/ai-briefing", "네이버 AI 브리핑", "naver")).toBe("naver-briefing");
     expect(of("naver/ai-tab", "네이버 AI탭", "naver")).toBe("naver-tab");
     expect(of("x/unknown")).toBeNull();
+  });
+
+  it("GenRank.com 이 적어 주는 이름 그대로 — 여섯 곳만 받고, 그만둔 두 곳은 건너뛴다", () => {
+    const of = (line: string) => {
+      const [model_id = "", name = "", provider = ""] = line.split(" | ");
+      return aiOf({ model_id, name, provider });
+    };
+    expect(
+      [
+        "anthropic/claude-haiku-5.5 | Claude Haiku 5.5 | Anthropic",
+        "google/gemini-3.5-flash-lite | Gemini 3.5 Flash-Lite | Google",
+        "openai/gpt-6-luna | GPT-6 Luna | OpenAI",
+        "serpapi/google-ai-overview | Google AI Overviews | Google",
+        "serpapi/naver-ai-mode | Naver AI Tab | Naver",
+        "serpapi/naver-ai-overview | Naver AI Briefing | Naver",
+        "serpapi/google-ai-mode | Google AI Mode | Google",
+        "serpapi/bing-copilot | Bing Copilot | Microsoft",
+      ].map(of),
+    ).toEqual(["claude", "gemini", "chatgpt", "google-overview", "naver-tab", "naver-briefing", null, null]);
   });
 });

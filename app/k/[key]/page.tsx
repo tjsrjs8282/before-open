@@ -91,7 +91,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
         <section className={`${s.part} ${s.split}`}>
           <div>
             <h2>‘다만’ 칸이 빈 제품</h2>
-            <p>세 번 이상 권해졌는데 <Q>‘다만’이</Q> 한 번도 없던 것입니다. 흠이 없다는 뜻은 아닙니다.</p>
+            <p>세 번 이상 권해졌는데 또렷한 <Q>‘다만’을</Q> 찾지 못한 것입니다. 흠이 없다는 뜻은 아닙니다.</p>
           </div>
           <ul className={s.quiet}>
             {quiet.map((b) => (

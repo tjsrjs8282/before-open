@@ -1,6 +1,6 @@
 {
  "week": "2026-12-13",
- "rules": 1,
+ "rules": 2,
  "questions": [
   {
    "slug": "home-vacuums-best-robot-vacuum",
@@ -25,7 +25,7 @@
        "kind": "but",
        "topic": "perform",
        "quote": "카펫 먼지 흡입은 약하다는 시험이 있어 카펫이 많다면 다른 모델을 권합니다.",
-       "weight": 5
+       "weight": 4
       },
       {
        "kind": "check",
@@ -33,7 +33,13 @@
        "quote": "구매 전에는 문턱 높이와 도크를 둘 자리를 꼭 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-견본전자-클린봇-r10-ultra": [
+       "perform-carpet",
+       "perform-suction"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -96,7 +102,15 @@
        "quote": "급배수형은 싱크대 배관에 연결할 수 있는지 미리 점검하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "fit-sill"
+      ],
+      "sample-견본전자-클린봇-r10-ultra": [
+       "size-height"
+      ]
+     }
     },
     {
      "ai": "google-overview",
@@ -112,7 +126,12 @@
        "quote": "앱 한국어가 어색해 구역 설정이 번거롭습니다.",
        "weight": 5
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-스윕-s7-max": [
+       "app"
+      ]
+     }
     },
     {
      "ai": "naver-tab",
@@ -126,7 +145,7 @@
        "kind": "but",
        "topic": "perform",
        "quote": "긴 머리카락이 솔에 감겨 한 달에 한 번은 손으로 떼어 내야 합니다.",
-       "weight": 1
+       "weight": 3
       },
       {
        "on": "sample-모형기술-닦이-m3",
@@ -135,7 +154,15 @@
        "quote": "장애물 인식이 약해 양말이나 전선에 걸릴 수 있습니다.",
        "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "sample-견본전자-클린봇-r10-ultra": [
+       "perform-hair"
+      ],
+      "sample-모형기술-닦이-m3": [
+       "perform-object"
+      ]
+     }
     }
    ]
   },
@@ -201,7 +228,7 @@
        "kind": "but",
        "topic": "power",
        "quote": "강한 모드에서는 사용 시간이 8분 남짓으로 짧습니다.",
-       "weight": 4
+       "weight": 6
       },
       {
        "kind": "check",
@@ -209,7 +236,12 @@
        "quote": "배터리를 따로 살 수 있는지, 값은 얼마인지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-스톰-v7": [
+       "power-life"
+      ]
+     }
     },
     {
      "ai": "naver-tab",
@@ -240,7 +272,7 @@
        "kind": "but",
        "topic": "fit",
        "quote": "안드로이드 휴대폰에서는 기능 절반이 되지 않습니다.",
-       "weight": 5
+       "weight": 4
       },
       {
        "kind": "check",
@@ -248,7 +280,13 @@
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-모형기술-이어-x5-pro": [
+       "fit-phone",
+       "perform-?"
+      ]
+     }
     },
     {
      "ai": "naver-briefing",
@@ -306,7 +344,13 @@
        "quote": "귀가 작은 사람은 오래 끼면 통증이 있을 수 있습니다.",
        "weight": 5
       }
-     ]
+     ],
+     "near": {
+      "sample-모형기술-이어-x5-pro": [
+       "body-ear",
+       "body-fit"
+      ]
+     }
     }
    ]
   },
@@ -372,7 +416,12 @@
        "quote": "가격이 높은 편이라 부담이 될 수 있습니다.",
        "weight": 5
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-콰이어트-q900": [
+       "price"
+      ]
+     }
     }
    ]
   },
@@ -393,7 +442,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
@@ -408,17 +457,22 @@
       {
        "on": "sample-견본전자-북-14-air",
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리가 메인보드에 붙어 있어 나중에 늘릴 수 없습니다.",
        "weight": 6
       },
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-견본전자-북-14-air": [
+       "perform-memory"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -428,7 +482,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
@@ -450,11 +504,16 @@
       },
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-게임북-g16": [
+       "noise"
+      ]
+     }
     },
     {
      "ai": "naver-tab",
@@ -483,29 +542,21 @@
        "kind": "but",
        "topic": "etc",
        "quote": "스피커가 없어 소리를 들으려면 따로 구매해야 합니다.",
-       "weight": 5
-      },
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "책상 깊이가 60cm는 되는지 재 보세요.",
-       "weight": 2
+       "weight": 4
       }
-     ]
+     ],
+     "near": {
+      "sample-가나다-뷰-27q": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "claude",
      "named": [
       "sample-가나다-뷰-27q"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "책상 깊이가 60cm는 되는지 재 보세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "google-overview",
@@ -602,7 +653,12 @@
        "quote": "바퀴가 마루에 자국을 남기지 않는지 살펴보세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형": [
+       "body-fit"
+      ]
+     }
     },
     {
      "ai": "google-overview",
@@ -632,42 +688,21 @@
      "named": [
       "sample-보기가전-오븐프라이-12l"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "naver-briefing",
      "named": [
       "sample-보기가전-오븐프라이-12l"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "claude",
      "named": [
       "sample-보기가전-오븐프라이-12l"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "gemini",
@@ -681,14 +716,13 @@
        "topic": "care",
        "quote": "기름이 유리문 안쪽에 튀어 세척이 번거롭습니다.",
        "weight": 5
-      },
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-오븐프라이-12l": [
+       "care-wash"
+      ]
+     }
     }
    ]
   },
@@ -709,9 +743,14 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 1
+       "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -723,9 +762,14 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 1
+       "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "gemini",
@@ -737,9 +781,14 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 1
+       "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "google-overview",
@@ -750,11 +799,17 @@
       {
        "on": "sample-모형기술-바리스타-e3",
        "kind": "but",
-       "topic": "care",
+       "topic": "perform",
        "quote": "우유 관을 쓸 때마다 분해해 씻어야 해 번거롭습니다.",
        "weight": 5
       }
-     ]
+     ],
+     "near": {
+      "sample-모형기술-바리스타-e3": [
+       "care-wash",
+       "perform-milk"
+      ]
+     }
     }
    ]
   },
@@ -806,7 +861,12 @@
        "quote": "무게가 480g이라 주머니에 넣고 다니기에는 무겁습니다.",
        "weight": 4
       }
-     ]
+     ],
+     "near": {
+      "sample-가나다-파워-20k": [
+       "weight"
+      ]
+     }
     }
    ]
   },
@@ -858,29 +918,21 @@
        "kind": "but",
        "topic": "perform",
        "quote": "밝기가 400안시라 낮에는 커튼을 쳐도 흐릿합니다.",
-       "weight": 6
-      },
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "벽까지 거리가 얼마나 되는지 재 보세요.",
-       "weight": 1
+       "weight": 5
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-시네마-미니-2": [
+       "perform-bright"
+      ]
+     }
     },
     {
      "ai": "claude",
      "named": [
       "sample-보기가전-시네마-미니-2"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "벽까지 거리가 얼마나 되는지 재 보세요.",
-       "weight": 1
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "gemini",
@@ -916,7 +968,13 @@
        "quote": "일부 영상 앱은 정식으로 지원하지 않습니다.",
        "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-시네마-미니-2": [
+       "app",
+       "fit-?"
+      ]
+     }
     }
    ]
   },
@@ -997,7 +1055,12 @@
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-단단팬-28": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "naver-briefing",
@@ -1006,19 +1069,18 @@
      ],
      "notes": [
       {
-       "on": "sample-예시하우스-단단팬-28",
-       "kind": "but",
-       "topic": "durable",
-       "quote": "센 불에 빈 팬을 올리면 코팅 수명이 크게 줄어듭니다.",
-       "weight": 4
-      },
-      {
        "kind": "check",
        "topic": "fit",
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-단단팬-28": [
+       "durable-coating",
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -1032,7 +1094,12 @@
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-단단팬-28": [
+       "etc-?"
+      ]
+     }
     }
    ]
   }

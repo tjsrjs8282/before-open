@@ -8,7 +8,7 @@ import { TOPICS } from "@/lib/daman/topics";
 import { BIG } from "@/lib/big";
 import type { Shape } from "@/lib/peel";
 import { genrank } from "@/lib/site";
-import { bandText, pickedText, sourceText } from "@/lib/words";
+import { bandText, isBlank, pickedText, sourceText } from "@/lib/words";
 import { OutLink, TopicMark } from "./Marks";
 import { createPeeler, type Peeler } from "./peeler";
 import s from "./sticker.module.css";
@@ -136,10 +136,10 @@ export const Sticker = ({ seen, ai, picked, band, isNew, ...paper }: Props) => {
   );
 };
 
-/** 여럿이 권하면서 아무도 '다만'을 적지 않은 제품에 붙는 빈칸 */
+/** 여럿이 권했는데 '다만'이 없는 제품에 붙는 빈칸 */
 export const BlankSticker = ({ quiet, week, source, ...paper }: Omit<PaperProps, "id" | "name"> & { quiet: Quiet; week: Day; source: string }) => (
   <Paper id="blank" name="빈" {...paper}>
-    <p className={s.band}>{pickedText(quiet)} 권하면서 비워 둔 칸</p>
+    <p className={s.band}>{isBlank(quiet) ? `${pickedText(quiet)} 권하면서 비워 둔 칸` : `${pickedText(quiet)} 권했지만 또렷한 말이 없는 칸`}</p>
     <div className={s.head}>
       <b className={s.but}>{BIG.but}</b>
     </div>
@@ -147,7 +147,7 @@ export const BlankSticker = ({ quiet, week, source, ...paper }: Omit<PaperProps,
       <i />
       <i />
       <p>
-        아무도 적지 않았습니다.
+        {isBlank(quiet) ? "아무도 적지 않았습니다." : quiet.silent > 0 ? `적어도 ${quiet.silent}번은 한마디도 없었습니다.` : "또렷하게 적은 답을 찾지 못했습니다."}
         <br />흠이 없다는 뜻은 아닙니다.
       </p>
     </div>

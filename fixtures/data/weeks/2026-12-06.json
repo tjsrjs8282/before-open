@@ -1,6 +1,6 @@
 {
  "week": "2026-12-06",
- "rules": 1,
+ "rules": 2,
  "questions": [
   {
    "slug": "home-vacuums-best-robot-vacuum",
@@ -80,7 +80,12 @@
        "quote": "걸레 세제와 먼지봉투 값이 한 해에 얼마인지 살펴보세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-견본전자-클린봇-r10-ultra": [
+       "price"
+      ]
+     }
     },
     {
      "ai": "gemini",
@@ -120,7 +125,15 @@
        "quote": "급배수형은 싱크대 배관에 연결할 수 있는지 미리 점검하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "fit-sill"
+      ],
+      "sample-견본전자-클린봇-r10-ultra": [
+       "size-height"
+      ]
+     }
     },
     {
      "ai": "google-overview",
@@ -142,7 +155,12 @@
        "quote": "수리를 맡기면 2주 넘게 걸린다는 후기가 있어 A/S는 아쉽습니다.",
        "weight": 4
       }
-     ]
+     ],
+     "near": {
+      "sample-모형기술-닦이-m3": [
+       "service"
+      ]
+     }
     }
    ]
   },
@@ -165,7 +183,7 @@
        "kind": "but",
        "topic": "weight",
        "quote": "본체 무게가 2.9kg이라 오래 들면 손목이 아플 수 있습니다.",
-       "weight": 4
+       "weight": 5
       },
       {
        "kind": "check",
@@ -173,7 +191,13 @@
        "quote": "배터리를 따로 살 수 있는지, 값은 얼마인지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-스톰-v7": [
+       "body-wrist",
+       "weight"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -281,7 +305,13 @@
        "quote": "귀가 작은 사람은 오래 끼면 통증이 있을 수 있습니다.",
        "weight": 5
       }
-     ]
+     ],
+     "near": {
+      "sample-모형기술-이어-x5-pro": [
+       "body-ear",
+       "body-fit"
+      ]
+     }
     }
    ]
   },
@@ -346,7 +376,13 @@
        "quote": "안경을 쓴다면 안경다리가 눌리지 않는지 살펴보세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-콰이어트-q900": [
+       "body-ear",
+       "body-sweat"
+      ]
+     }
     }
    ]
   },
@@ -366,7 +402,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
@@ -381,17 +417,22 @@
       {
        "on": "sample-견본전자-북-14-air",
        "kind": "but",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리가 메인보드에 붙어 있어 나중에 늘릴 수 없습니다.",
        "weight": 6
       },
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-견본전자-북-14-air": [
+       "perform-memory"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -401,7 +442,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
@@ -415,7 +456,7 @@
      "notes": [
       {
        "kind": "check",
-       "topic": "etc",
+       "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
        "weight": 1
       }
@@ -442,14 +483,7 @@
      "named": [
       "sample-가나다-뷰-27q"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "책상 깊이가 60cm는 되는지 재 보세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     }
    ]
   },
@@ -535,14 +569,7 @@
      "named": [
       "sample-보기가전-오븐프라이-12l"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "naver-briefing",
@@ -556,28 +583,20 @@
        "topic": "size",
        "quote": "크기가 커서 좁은 조리대에는 올리기 어렵습니다.",
        "weight": 6
-      },
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
       }
-     ]
+     ],
+     "near": {
+      "sample-보기가전-오븐프라이-12l": [
+       "size-space"
+      ]
+     }
     },
     {
      "ai": "gemini",
      "named": [
       "sample-보기가전-오븐프라이-12l"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "fit",
-       "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요.",
-       "weight": 2
-      }
-     ]
+     "notes": []
     }
    ]
   },
@@ -598,9 +617,14 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 1
+       "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "gemini",
@@ -612,9 +636,14 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 1
+       "weight": 3
       }
-     ]
+     ],
+     "near": {
+      "*": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "google-overview",
@@ -687,28 +716,14 @@
      "named": [
       "sample-보기가전-시네마-미니-2"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "벽까지 거리가 얼마나 되는지 재 보세요.",
-       "weight": 1
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "claude",
      "named": [
       "sample-보기가전-시네마-미니-2"
      ],
-     "notes": [
-      {
-       "kind": "check",
-       "topic": "etc",
-       "quote": "벽까지 거리가 얼마나 되는지 재 보세요.",
-       "weight": 1
-      }
-     ]
+     "notes": []
     },
     {
      "ai": "gemini",
@@ -787,7 +802,13 @@
        "quote": "물통을 비우러 가는 길이 멀지 않은지 살펴보세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-모형기술-보송-d16": [
+       "heat",
+       "perform-wind"
+      ]
+     }
     }
    ]
   },
@@ -810,7 +831,12 @@
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-단단팬-28": [
+       "etc-?"
+      ]
+     }
     },
     {
      "ai": "claude",
@@ -824,7 +850,12 @@
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
        "weight": 1
       }
-     ]
+     ],
+     "near": {
+      "sample-예시하우스-단단팬-28": [
+       "etc-?"
+      ]
+     }
     }
    ]
   }

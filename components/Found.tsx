@@ -16,7 +16,7 @@ const PLACES = [1, 8, 4, 5, 3, 7, 0, 9, 2, 6];
 export const Found = () => {
   const { facts } = store();
   if (facts.picks === 0) return null;
-  const silent = facts.picks - facts.withBut;
+  const { silent } = facts;
   const blank = Math.round((silent / facts.picks) * 10);
   const said = new Set(PLACES.slice(0, 10 - blank));
   const n = (v: number) => v.toLocaleString("ko-KR");

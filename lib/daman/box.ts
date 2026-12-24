@@ -23,6 +23,8 @@ export interface Daman {
   others: Saying[];
   /** 이 말을 한 주: AI → 주 목록(새것부터) */
   said: Partial<Record<AiId, Day[]>>;
+  /** 또렷하게 뽑지는 못했지만 비슷한 이야기를 했을 수 있는 주 — 이 주에는 '하지 않았다' 고 하지 않는다 */
+  maybe?: Partial<Record<AiId, Day[]>>;
   /** 처음 나온 주 */
   first: Day;
 }
@@ -37,8 +39,11 @@ export interface Box {
   picked: Partial<Record<AiId, Day[]>>;
   damans: Daman[];
   checks: Saying[];
+  /** '다만' 을 찾지 못한 상자에서, 한마디도 없던 것이 확실한 추천의 수 — 권한 횟수와 같아야 '아무도 적지 않았다' 고 한다 */
+  silent?: number;
 }
 
+/** never 권하면서 한 번도 안 했다 · sometimes 안 한 적이 있다 · always 안 한 적이 없다 */
 export type Heard = "never" | "sometimes" | "always";
 
 export interface Seen {
@@ -46,6 +51,8 @@ export interface Seen {
   heard: Heard;
   /** 그 AI 가 이 말을 한 주의 수 */
   said: number;
+  /** 권하면서 이 말을 하지 않은 것이 확실한 주의 수 */
+  missed: number;
 }
 
 export interface View {
@@ -53,7 +60,7 @@ export interface View {
   picked: number;
   /** 스티커로 붙일 것: 한 번도 안 한 말 → 했다 안 했다 한 말 */
   stickers: Seen[];
-  /** 그 AI 가 권할 때마다 한 말 */
+  /** 그 AI 가 권할 때마다 한 말 — 비슷하게만 했을 수도 있다 */
   heard: Seen[];
 }
 
@@ -67,8 +74,10 @@ export const viewFor = (box: Box, ai: AiId | null, since: Day | null = null): Vi
   const picked = ai ? (box.picked[ai]?.length ?? 0) : 0;
   const all: Seen[] = box.damans.map((daman) => {
     const said = ai ? (daman.said[ai]?.length ?? 0) : 0;
-    const heard: Heard = said === 0 ? "never" : said >= picked ? "always" : "sometimes";
-    return { daman, heard, said };
+    const missed = Math.max(0, picked - said - (ai ? (daman.maybe?.[ai]?.length ?? 0) : 0));
+    // 권한 적이 없는 AI 와 '모르겠다' 는 모두 처음 듣는 말로 붙인다
+    const heard: Heard = missed === picked && said === 0 ? "never" : missed > 0 ? "sometimes" : "always";
+    return { daman, heard, said, missed };
   });
   const order: Record<Heard, number> = { never: 0, sometimes: 1, always: 2 };
   const sorted = all
@@ -94,14 +103,15 @@ export const quietest = (box: Box): AiId | null => {
 /** 이 제품을 권한 횟수 — AI 하나가 한 주에 한 번 */
 export const timesOf = (box: Pick<Box, "picked">): number => Object.values(box.picked).reduce((n, weeks) => n + weeks.length, 0);
 
-/** 권하기만 하고 아무도 '다만'을 적지 않은 제품 — 누가 몇 번 권했나 */
+/** '다만'을 찾지 못한 제품 — 누가 몇 번 권했고, 그 가운데 몇 번이 한마디도 없던 것이 확실한가 */
 export interface Quiet {
   ais: AiId[];
   times: number;
+  silent: number;
 }
 export const quietOf = (box: Box): Quiet | null => {
   const times = timesOf(box);
-  return box.damans.length > 0 || times === 0 ? null : { ais: AI_IDS.filter((ai) => box.picked[ai]), times };
+  return box.damans.length > 0 || times === 0 ? null : { ais: AI_IDS.filter((ai) => box.picked[ai]), times, silent: box.silent ?? 0 };
 };
 
 /** 가장 새로 잰 주 */

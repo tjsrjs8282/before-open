@@ -1,0 +1,464 @@
+[
+ {
+  "week": "2026-12-20",
+  "q": "e-readers-overall-ko",
+  "ai": "naver-tab",
+  "quote": "킨들 도서를 주로 읽는다면, 화면 크기와 저장 공간을 기준으로 GO7과 비교해 보세요.",
+  "why": "확인하라는 말이 아니다"
+ },
+ {
+  "week": "2026-12-20",
+  "q": "electronics-drones-best-general",
+  "ai": "naver-tab",
+  "quote": "두 제품 중 어느 쪽이 더 잘 맞는지 고를 때는 자동복귀와 원키 이착륙을 지원하는지, 충전 시간이 얼마나 중요한지를 기준으로 비교해 보세요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-12-20",
+  "q": "home-appliances-small-best-food-disposer",
+  "ai": "gemini",
+  "quote": "구매 전 거주 지역 동사무소나 지자체 공고 확인 필수",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-20",
+  "q": "home-bath-fixtures-best-general-3",
+  "ai": "chatgpt",
+  "quote": "리필 필터가 디클린 전용이라, 기존 헤드에 끼우려면 호환 여부를 확인하세요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-12-20",
+  "q": "home-furniture-best-office-chair",
+  "ai": "chatgpt",
+  "quote": "구매 전에는 이렇게 확인해 보세요.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-20",
+  "q": "home-garden-best-indoor-gardening",
+  "ai": "chatgpt",
+  "quote": "큰 LG 틔운 오브제컬렉션은 공식 제품 페이지에서 단종으로 표시되어 있어, 새 제품을 찾는다면 판매 상태와 보증 여부를 먼저 확인하세요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-12-20",
+  "q": "home-tableware-best-tumbler",
+  "ai": "claude",
+  "quote": "실사용 후기나 독립 테스트 결과를 함께 확인하시는 것이 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-13",
+  "q": "budget-friendly-vacuum-cleaners-ko",
+  "ai": "claude",
+  "quote": "특정 모델을 사기 전에 실제 구매 후기를 한 번 더 확인하시길 권합니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-13",
+  "q": "e-readers-overall-ko",
+  "ai": "naver-tab",
+  "quote": "아마존에서 책을 주로 구매한다면 같은 크기의 GO6와 비교해 보세요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-12-13",
+  "q": "electronics-wearables-best-general-4",
+  "ai": "naver-tab",
+  "quote": "혈중산소 농도 측정이 필요하다면 액티브보다 이쪽이 적합해요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-12-13",
+  "q": "home-vacuums-best-cordless-stick",
+  "ai": "gemini",
+  "quote": "흡입력이 좋으면서도 실사용 만족도가 높은 무선청소기는 단순히 스펙상의 수치(W나 Pa)만 높다고 해서 정답이 되지 않습니다.",
+  "why": "흠을 말한 것이 아니다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "electronics-computers-best-general",
+  "ai": "naver-tab",
+  "quote": "운영체제가 포함되지 않은 모델이므로, 구매 전에 윈도우 설치 비용과 방법을 확인하는 편이 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "electronics-tvs-best-general-3",
+  "ai": "claude",
+  "quote": "크기: 사무용은 24~27인치 FHD(또는 QHD)가 가성비 구간입니다.",
+  "why": "확인하라는 말이 아니다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "home-bedding-best-pillow",
+  "ai": "chatgpt",
+  "quote": "베개 높이가 다양하게 설계됐지만 매장에서 직접 누워볼 수 있으면 확인해 보세요.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "home-bedding-best-pillow",
+  "ai": "claude",
+  "quote": "실제 리뷰 수와 평점도 함께 확인하는 것이 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "home-grills-best-charcoal-grill-2",
+  "ai": "chatgpt",
+  "quote": "약 8kg으로 무거운 편이고, 고기 구울 그릴은 별도 확인이 필요해요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "home-mattresses-best-topper",
+  "ai": "google-overview",
+  "quote": "실사용 비교와 후기에서는 바닥용일수록 두께와 폼 밀도에 따른 배김·꺼짐 차이가 크게 체감된다고 짚습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "home-tools-best-cordless-drill",
+  "ai": "claude",
+  "quote": "브랜드별 내구성 정보가 충분하지 않아 리뷰를 꼭 확인하는 게 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "home-tools-best-cordless-drill",
+  "ai": "google-overview",
+  "quote": "일반 드릴 드라이버 모델이므로 잦은 콘크리트 타공 시에는 해머 기능이 있는 상위 라인업 확인이 필요합니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-12-06",
+  "q": "mattresses-overall-ko",
+  "ai": "chatgpt",
+  "quote": "모두에게 가장 좋은 매트리스는 없어요.",
+  "why": "흠을 말한 것이 아니다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "electronics-audio-best-general-2",
+  "ai": "naver-tab",
+  "quote": "오픈형 착용감이 중요하다면 QCY AIR나 블라우풍트 제품을 비교하고, 최종 선택 전에는 판매 페이지의 최신 가격과 구성품도 확인하는 편이 좋아요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "electronics-computers-best-general-2",
+  "ai": "google-overview",
+  "quote": "직접 윈도우를 설치해야 하므로, 초보자라면 윈도우 포함 여부를 확인하세요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "electronics-tvs-best-general-3",
+  "ai": "naver-tab",
+  "quote": "75Hz 주사율과 다양한 색역 지원을 갖췄지만, 상하 기울기만 지원하므로 장시간 업무 환경에서는 거치대의 높이 조절 기능을 살펴보는 것이 중요해요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "home-coffee-machines-best-fully-automatic",
+  "ai": "naver-tab",
+  "quote": "별도 관리 방법 확인 필요",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "home-furniture-best-office-chair",
+  "ai": "chatgpt",
+  "quote": "높이 조절 요추받침과 다양한 조절 기능을 갖춘 모델이며, 공식몰에는 할인 적용 전후로 가격이 표시돼 있어 구매 시점에 확인이 필요합니다.",
+  "why": "값 이야기다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "home-grills-best-gas-grill",
+  "ai": "google-overview",
+  "quote": "무게가 나가므로 차박·오토캠핑인지 백패킹·미니멀 캠핑인지에 맞춰 크기를 고르는 것이 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-29",
+  "q": "home-mattresses-best-topper",
+  "ai": "chatgpt",
+  "quote": "공식몰에 판매 중인 제품으로 나와 있으니, 구매 전 두께와 사이즈, 커버 분리·세탁 여부를 확인하세요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "electronics-drones-best-general",
+  "ai": "claude",
+  "quote": "국내 규정은 별도로 확인하시는 것이 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "electronics-projectors-best-general",
+  "ai": "google-overview",
+  "quote": "내장 배터리가 없어 전원 연결이 필요하며, 기본 제공 OTT 앱 구성이나 자동 보정 범위는 사전에 확인하는 것이 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "electronics-speakers-best-general",
+  "ai": "claude",
+  "quote": "가격은 자료마다 다르며, 한 곳에서는 6만 원대 휴대용 모델이라고 소개하지만 다른 곳에서는 11만 원대 최저가로 표시되어 있어 확인이 필요합니다.",
+  "why": "값 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "electronics-wearables-best-general",
+  "ai": "naver-tab",
+  "quote": "가민 포러너 265는 안드로이드와 iOS를 모두 지원하지만, 나머지 제품은 운영체제 호환 범위가 서로 달라 구매 전에 사용하는 휴대폰 버전을 확인하는 편이 좋습니다.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "home-cookware-best-kitchen-knife",
+  "ai": "naver-tab",
+  "quote": "기본적인 식재료 손질용으로 살펴볼 만하지만, 세트의 정확한 구성품은 판매 페이지에서 확인해야 해요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "home-cookware-transactional-stainless-cookware",
+  "ai": "naver-tab",
+  "quote": "초기 비용을 낮추려면 2만 ~ 4만 원대를, 다양한 크기와 기능을 원하면 6만 원대의 3종 구성을 살펴보는 편이 좋아요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "home-tableware-best-tumbler",
+  "ai": "naver-tab",
+  "quote": "본체만 가능한지, 뚜껑까지 가능한지는 구매 전에 판매처 안내를 확인하는 것이 안전합니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-22",
+  "q": "portable-mini-projectors-camping-travel-ko",
+  "ai": "naver-tab",
+  "quote": "밝기 수치가 명확한 네뷸라 캡슐3와 비교할 때는 같은 측정 기준인지 살펴봐야 합니다.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "air-purifiers-offer-value-money-ko",
+  "ai": "claude",
+  "quote": "유지비는 낮지만 헤파 필터 방식과 정화 원리가 달라 미세먼지 제거 성능을 따로 확인하는 게 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "electronics-wearables-best-general-3",
+  "ai": "naver-tab",
+  "quote": "갤럭시 워치9과 티렉스 3 프로는 제공된 판매 정보에서 방수 등급이 확인되지 않으므로, 수영이나 샤워 등 물 접촉이 잦다면 제조사의 공식 규격을 확인하는 편이 안전합니다.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "home-appliances-small-best-food-disposer",
+  "ai": "claude",
+  "quote": "사용량과 지역 요금에 따라 차이가 큽니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "home-bidets-best-general-3",
+  "ai": "chatgpt",
+  "quote": "구매 전에 딱 세 가지만 확인하세요.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "home-coffee-machines-best-fully-automatic",
+  "ai": "naver-tab",
+  "quote": "세부 관리 기능 확인 필요",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "home-coffee-machines-best-fully-automatic",
+  "ai": "naver-tab",
+  "quote": "세부 조작 정보 확인 필요",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "home-cookware-best-frying-pan-2",
+  "ai": "chatgpt",
+  "quote": "시험은 2023년 당시 판매된 24cm 모델 대상이라, 살 때 제품명이 같은지 확인해 주세요.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "home-tableware-best-tumbler",
+  "ai": "naver-tab",
+  "quote": "900밀리리터 제품은 지름이 10센티미터이므로 차량 컵홀더 호환 여부를 구매 전에 확인하는 편이 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "mattresses-overall-ko",
+  "ai": "claude",
+  "quote": "한국에서는 구매할 수 없는 모델도 많으니, 같은 등급(하이브리드, 메모리폼 등)의 국내 제품을 찾아보시는 것이 좋습니다.",
+  "why": "제품 이야기가 아니다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "printers-have-lowest-ink-running-costs-ko",
+  "ai": "gemini",
+  "quote": "컬러 인쇄가 불가능하거나, 컬러 레이저 프린터의 경우 컬러 토너 교체 비용이 꽤 비싸므로 처음부터 흑백만 출력할 용도로 구매하는 것이 유지비를 아끼는 지름길입니다.",
+  "why": "다른 제품 이야기가 섞였다"
+ },
+ {
+  "week": "2026-11-15",
+  "q": "smartphones-available-today-ko",
+  "ai": "naver-tab",
+  "quote": "실제 지속 시간은 별도 확인 필요",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "action-cameras-vlogging-sports-ko",
+  "ai": "naver-tab",
+  "quote": "나머지 제품은 20 ~ 30미터 수준이므로 잠수 깊이를 먼저 확인하는 편이 좋아요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "beginner-cameras-learning-photography-ko",
+  "ai": "gemini",
+  "quote": "카메라는 무조건 가벼운 것이 최고: 아무리 좋은 카메라라도 무거우면 집에 두고 안 들고 나가게 됩니다.",
+  "why": "확인하라는 말이 아니다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "electronics-phones-best-general-2",
+  "ai": "google-overview",
+  "quote": "10만 원~20만 원대 예산에서 최고의 성능을 내지만 배터리 상태 확인이 필수적입니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "electronics-smarthome-best-general-3",
+  "ai": "claude",
+  "quote": "실제 사용 후기나 독립 테스트 결과와 함께 확인하시는 편이 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "home-appliances-small-best-air-fryer",
+  "ai": "chatgpt",
+  "quote": "두 형태는 용량 표기가 서로 직접 비교되진 않으니, 구매 전 실제 바스켓이나 트레이 크기도 확인해 보세요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "home-bidets-transactional-general",
+  "ai": "naver-tab",
+  "quote": "제품명에 표시된 방수 등급과 실제 상세 사양의 방수 등급이 서로 달라 보이므로 구매 전에 최종 사양을 확인하는 것이 좋습니다.",
+  "why": "어느 한 제품 이야기다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "home-furniture-best-office-chair",
+  "ai": "claude",
+  "quote": "정형외과나 재활의학과에서 상태를 확인해 보세요.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "home-grills-best-charcoal-grill-2",
+  "ai": "claude",
+  "quote": "구매 전 리뷰를 따로 확인하시는 게 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-08",
+  "q": "home-grills-best-griddle",
+  "ai": "claude",
+  "quote": "크기와 수납: 소규모 캠핑이면 작고 가벼운 제품이, 여럿이 쓰면 큰 제품이 낫습니다.",
+  "why": "흠을 말한 것이 아니다"
+ },
+ {
+  "week": "2026-11-01",
+  "q": "e-readers-pdfs-note-taking-ko",
+  "ai": "claude",
+  "quote": "구매 전 직접 확인하세요.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-01",
+  "q": "home-appliances-small-transactional-air-fryer",
+  "ai": "naver-tab",
+  "quote": "평점은 일부 평가단의 의견이므로, 최종 선택 전에는 배송비와 반품 조건을 포함한 결제 금액을 확인하는 편이 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-01",
+  "q": "home-coffee-machines-best-fully-automatic",
+  "ai": "claude",
+  "quote": "국내 A/S 네트워크가 잘 갖춰져 있다는 평가도 있습니다(블로그 기준이므로 구매 전 확인 권장).",
+  "why": "확인하라는 말이 아니다"
+ },
+ {
+  "week": "2026-11-01",
+  "q": "home-cookware-transactional-stainless-cookware",
+  "ai": "claude",
+  "quote": "실제 리뷰 수와 평점을 함께 확인하시면 좋겠습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-11-01",
+  "q": "home-storage-best-gap-storage",
+  "ai": "claude",
+  "quote": "한 사용 후기는 냉장고 열 때문에 옆면과는 1~2cm 간격을 뒀고라고 적고 있습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-10-25",
+  "q": "budget-friendly-vacuum-cleaners-ko",
+  "ai": "claude",
+  "quote": "집 크기: 30평 이상이면 로봇청소기와 무선청소기를 함께 쓰는 조합이 효율적이라는 의견이 있습니다.",
+  "why": "확인하라는 말이 아니다"
+ },
+ {
+  "week": "2026-10-25",
+  "q": "electronics-wearables-best-general-3",
+  "ai": "naver-tab",
+  "quote": "실제 사양과 구성품 확인 필요",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-10-25",
+  "q": "home-furniture-best-office-chair",
+  "ai": "naver-tab",
+  "quote": "저가형에서는 허리 받침대의 유무뿐 아니라 등판 높이와 기울기 조절 여부를 함께 살펴보는 편이 좋아요.",
+  "why": "다른 제품 이야기다"
+ },
+ {
+  "week": "2026-10-25",
+  "q": "home-garden-best-indoor-gardening",
+  "ai": "claude",
+  "quote": "207,610원으로 표시되어 있었지만 해당 글이 약 1년 전 것이라 지금 가격은 확인이 필요합니다.",
+  "why": "값 이야기다"
+ },
+ {
+  "week": "2026-10-25",
+  "q": "home-lighting-best-mood-light",
+  "ai": "naver-tab",
+  "quote": "구매 전 실제 설치 모습과 소재감을 판매 페이지에서 확인하는 편이 좋습니다.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ },
+ {
+  "week": "2026-10-25",
+  "q": "wi-fi-routers-overall-ko",
+  "ai": "naver-tab",
+  "quote": "구매 전 판매 페이지에서 최종 조건을 다시 확인하는 편이 좋아요.",
+  "why": "앞뒤가 없어 뜻이 없다"
+ }
+]

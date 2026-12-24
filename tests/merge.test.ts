@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { SAMPLE_WEEKS, sampleResults } from "@/fixtures/sample";
 import { type Box, isNew, quietest, quietOf, viewFor } from "@/lib/daman/box";
-import { isProduct, merge, QUIET_MIN } from "@/lib/daman/merge";
+import { merge, QUIET_MIN } from "@/lib/daman/merge";
+import { isProduct, isThing } from "@/lib/daman/names";
+import { facetOf, topicOf } from "@/lib/daman/topics";
 import { readQuestion, RULES, type WeekAnswer, type WeekFile } from "@/lib/daman/week";
 import { doneWeeks, planSync } from "@/lib/genrank/plan";
 import { GOODS, GROUPS, QUESTIONS } from "@/lib/goods";
@@ -38,6 +40,13 @@ describe("합치기", () => {
     expect(isProduct("시몬스")).toBe(false);
     expect(isProduct("견본전자 클린봇")).toBe(true);
     expect(isProduct("X5")).toBe(true);
+    // 괄호 안은 설명이고, 회사 이름은 제품이 아니다
+    expect(["시몬스 (침대 브랜드 1위)", "Samsung Electronics", "LG전자 코리아", "샤오미 (Xiaomi 2010)"].map(isProduct)).toEqual([false, false, false, false]);
+  });
+
+  it("앱 · 가게 · 게임 · 부품은 산 물건이 아니다", () => {
+    for (const name of ["밀리의 서재", "넷플릭스", "Google Play", "쿠팡", "네이버 쇼핑", "오버워치2", "RTX 5060", "NVIDIA GeForce RTX 4070", "M4 칩", "Windows 11", "안드로이드 14"]) expect([name, isThing(name)]).toEqual([name, false]);
+    for (const name of ["견본전자 M4", "구글 픽셀 10a", "Google Nest Wifi Pro", "애플워치 SE 3", "아마존 킨들 스크라이브", "Windows 노트북 견본 14"]) expect([name, isThing(name)]).toEqual([name, true]);
   });
 
   it("제품을 가리지 않는 말은 갈래에 둔다", () => {
@@ -57,7 +66,7 @@ describe("합치기", () => {
     expect(named(QUIET_MIN - 1)).toMatchObject({ boxes: [], kinds: [] });
     const { boxes: all, kinds: [kind] } = named(QUIET_MIN);
     expect(kind).toMatchObject({ boxes: [], quiet: ["r10"] });
-    expect(quietOf(all[0]!)).toEqual({ ais: ["gemini"], times: QUIET_MIN });
+    expect(quietOf(all[0]!)).toEqual({ ais: ["gemini"], times: QUIET_MIN, silent: QUIET_MIN });
     // 말이 하나라도 있으면 빈 상자가 아니다
     expect(quietOf(box)).toBeNull();
   });
@@ -73,9 +82,63 @@ describe("합치기", () => {
   });
 
   it("센 숫자", () => {
-    // 권한 것: 13일 둘(브랜드는 빼고), 20일 셋 · 다만이 붙은 것: 넷
-    expect(facts).toMatchObject({ answers: 5, picks: 5, withBut: 4, shared: 2, split: 1, weeks: ["2026-12-20", "2026-12-13"] });
+    // 권한 것: 13일 둘(브랜드는 빼고), 20일 셋 · 한마디도 없던 것: 13일의 Claude 하나
+    expect(facts).toMatchObject({ answers: 5, picks: 5, silent: 1, shared: 2, split: 1, weeks: ["2026-12-20", "2026-12-13"] });
     expect(facts.topics).toEqual({ all: 4, one: (2 + 1 + 1) / 3, boxes: 1 });
+  });
+
+  describe("또렷하게 뽑지 못한 말이 있으면 '하지 않았다' 고 하지 않는다", () => {
+    const names = { r10: "견본전자 R10", v7: "보기가전 V7" };
+    const claude = (rest: Partial<WeekAnswer>): WeekAnswer => ({ ai: "claude", named: ["r10"], notes: [], ...rest });
+    const said: WeekAnswer = { ai: "chatgpt", named: ["r10"], notes: [but("r10", "소음이 큽니다.", "noise")] };
+    const look = (rest: Partial<WeekAnswer>) => {
+      const all = merge([week("2026-12-20", [said, claude(rest)], names)]);
+      const seen = viewFor(all.boxes.find((b) => b.slug === "r10")!, "claude");
+      return { heard: [...seen.stickers, ...seen.heard][0]!.heard, silent: all.facts.silent, split: all.facts.split };
+    };
+
+    it("아무 흔적이 없을 때만 안 한 말이다", () => expect(look({})).toEqual({ heard: "never", silent: 1, split: 1 }));
+    it("이 제품을 두고 비슷한 이야기를 건드렸다", () => expect(look({ near: { r10: ["noise"] } })).toEqual({ heard: "always", silent: 0, split: 0 }));
+    it("누구 이야기인지 모르는 말이 있다", () => expect(look({ near: { "?": ["noise"] } })).toEqual({ heard: "always", silent: 0, split: 0 }));
+    it("다른 이야기를 건드렸으면 이 말은 하지 않은 것이다", () => expect(look({ near: { r10: ["price"] } })).toEqual({ heard: "never", silent: 0, split: 0 }));
+    it("물건 모두를 두고 한 말은 이 제품의 '다만' 이 아니지만, 그 이야기를 안 한 것도 아니다", () => expect(look({ near: { "*": ["noise"] } })).toEqual({ heard: "always", silent: 1, split: 1 }));
+    it("글에서 이름을 찾지 못한 제품은 그 답의 어느 말이 제 이야기인지 모른다", () => {
+      expect(look({ named: ["r10", "v7"], unread: ["r10"], near: { v7: ["noise"] } })).toMatchObject({ heard: "always", split: 0 });
+      expect(look({ named: ["r10", "v7"], near: { v7: ["noise"] } })).toMatchObject({ heard: "never", split: 1 });
+    });
+    it("비슷한 말이 섞인 제품의 빈 상자는 한마디도 없었다고 하지 않는다", () => {
+      const all = merge(["2026-12-06", "2026-12-13", "2026-12-20"].map((d, i) => week(d, [claude(i === 0 ? { near: { r10: ["price"] } } : {})])));
+      expect(quietOf(all.boxes[0]!)).toEqual({ ais: ["claude"], times: 3, silent: 2 });
+    });
+  });
+
+  it("한 주에 두 질문으로 권했으면 두 답 모두 말이 없어야 그 주가 비어 있다", () => {
+    const [first = "", second = ""] = GOODS.find((g) => g.key === "stick-vacuum")!.questions;
+    const asked = (day: string, slugs: string[], near?: WeekAnswer["near"]): WeekFile => ({
+      week: day,
+      rules: RULES,
+      questions: slugs.map((slug, i) => ({ slug, text: slug, names: { r10: "견본전자 R10" }, answers: [{ ai: "gemini", named: ["r10"], notes: [], ...(near && i === 1 && { near }) }] })),
+    });
+    const all = (near?: WeekAnswer["near"]) => merge([asked("2026-12-20", [first, second], near), asked("2026-12-13", [first]), asked("2026-12-06", [first])]);
+    expect(quietOf(all().boxes[0]!)).toEqual({ ais: ["gemini"], times: 3, silent: 3 });
+    expect(quietOf(all({ r10: ["price"] }).boxes[0]!)).toEqual({ ais: ["gemini"], times: 3, silent: 2 });
+    // 모두에게 보이는 숫자는 답마다 센다
+    expect(all({ r10: ["price"] }).facts).toMatchObject({ picks: 4, silent: 3 });
+  });
+
+  it("같은 이야기를 다른 낱말로 해도 한 장이다", () => {
+    const one = (quotes: [string, WeekAnswer["notes"][number]["topic"]][]) => merge([week("2026-12-20", [{ ai: "gemini", named: ["r10"], notes: quotes.map(([quote, topic]) => but("r10", quote, topic)) }])]).boxes[0]!.damans.length;
+    expect(one([["물통이 1L라 여러 포기를 키우기에는 부족합니다.", "size"], ["한 번에 키우는 포기가 적어 물통도 자주 채웁니다.", "size"]])).toBe(1);
+    expect(one([["블루투스는 없습니다.", topicOf("블루투스는 없습니다.")], ["블루투스가 없고 선으로만 이어집니다.", topicOf("블루투스가 없고 선으로만 이어집니다.")]])).toBe(1);
+    expect(one([["줌이 없어 멀리 있는 것은 담기 어렵습니다.", topicOf("줌이 없어")], ["뷰파인더가 없습니다.", topicOf("뷰파인더가 없습니다.")]])).toBe(2);
+  });
+
+  it("갈래가 갈려도 말이 거의 같으면 한 장이다. 한마디라도 다른 이야기가 섞인 묶음은 합치지 않는다", () => {
+    const papers = (quotes: string[]) => merge([week("2026-12-20", [{ ai: "gemini", named: ["r10"], notes: quotes.map((quote) => but("r10", quote, topicOf(quote))) }])]).boxes[0]!.damans.map((d) => [d.lead, ...d.others].map((x) => x.quote));
+    const same = ["단독 해머 기능은 없어 콘크리트 벽 타공용은 아닙니다.", "해머 기능은 없어서 콘크리트 벽 구멍 뚫기용은 아닙니다."];
+    expect(new Set(same.map((q) => facetOf(topicOf(q), q) ?? topicOf(q))).size).toBe(2);
+    expect(papers(same)).toHaveLength(1);
+    expect(papers(["배터리가 하루를 못 버팁니다.", "러닝 분석이 가민보다 얕고 배터리도 짧다는 평이 많습니다.", "러닝 분석이 가민보다 얕다는 평이 많습니다."])).toHaveLength(2);
   });
 
   it("물어본 AI 에 따라 스티커가 달라진다", () => {

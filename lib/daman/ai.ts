@@ -17,17 +17,16 @@ export const AI: Record<AiId, { name: string; josa: "은" | "는"; subject: "이
 
 export const isAiId = (v: unknown): v is AiId => typeof v === "string" && (AI_IDS as readonly string[]).includes(v);
 
-// 차례가 뜻이 있다 — 구글 AI 개요와 Gemini 는 만든 곳이 같아 좁은 것부터 본다
-const RULES: [AiId, RegExp][] = [
-  ["google-overview", /overview|\baio\b|ai\s*개요/i],
-  ["naver-tab", /ai[\s_-]*(tab|탭)/i],
-  ["naver-briefing", /brief|브리핑|naver/i],
-  ["gemini", /gemini/i],
-  ["claude", /claude|anthropic/i],
-  ["chatgpt", /gpt|openai/i],
-];
-
+/**
+ * 회사부터 보고 그 안에서 가른다 — 네이버도 구글도 제 답을 'overview' 라고 부른다.
+ * 여섯 곳이 아니면 null: 2026년 11월까지는 구글 AI 모드와 코파일럿도 쟀다.
+ */
 export const aiOf = (model: Model): AiId | null => {
-  const all = `${model.model_id} ${model.name} ${model.provider}`;
-  return RULES.find(([, pattern]) => pattern.test(all))?.[0] ?? null;
+  const all = `${model.model_id} ${model.name} ${model.provider}`.toLowerCase();
+  if (/naver|네이버/.test(all)) return /overview|brief|브리핑/.test(all) ? "naver-briefing" : /mode|\btab\b|탭/.test(all) ? "naver-tab" : null;
+  if (/copilot|bing/.test(all)) return null;
+  if (/claude|anthropic/.test(all)) return "claude";
+  if (/gemini/.test(all)) return "gemini";
+  if (/google|구글/.test(all)) return /overview|개요/.test(all) ? "google-overview" : null;
+  return /gpt|openai/.test(all) ? "chatgpt" : null;
 };

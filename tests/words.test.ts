@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { Daman, Seen } from "@/lib/daman/box";
+import type { Daman, Quiet, Seen } from "@/lib/daman/box";
 import { calendar, foldLine } from "@/lib/ics";
 import { dropSaved, parseSaved, putSaved, type SavedBox } from "@/lib/saved";
-import { bandText, inTen, josa, pickedText, returnLetter } from "@/lib/words";
+import { alsoText, bandText, inTen, isBlank, josa, pickedText, quietText, returnLetter } from "@/lib/words";
 
 const daman: Daman = { id: "noise", topic: "noise", lead: { ai: "gemini", week: "2026-12-20", q: "q", quote: "소음이 큽니다." }, others: [], said: { gemini: ["2026-12-20"] }, first: "2026-12-20" };
-const seen = (heard: Seen["heard"], said = 0): Seen => ({ daman, heard, said });
+const seen = (heard: Seen["heard"], said = 0, missed = 0): Seen => ({ daman, heard, said, missed });
 
 describe("문장", () => {
   it("몇 번꼴인지 말로 적는다", () => {
@@ -16,14 +16,29 @@ describe("문장", () => {
   it("띠에는 물어본 AI 가 그 말을 했는지만 적는다", () => {
     expect(bandText(seen("never"), "chatgpt", 3)).toBe("ChatGPT가 3번 권하면서 안 한 말");
     expect(bandText(seen("never"), "naver-briefing", 1)).toBe("네이버 AI 브리핑이 권하면서 안 한 말");
-    expect(bandText(seen("sometimes", 1), "claude", 4)).toBe("Claude가 4번 권하면서 1번만 한 말");
+    expect(bandText(seen("sometimes", 1, 3), "claude", 4)).toBe("Claude가 4번 권하면서 3번은 안 한 말");
+    // 네 번 권하면서 한 번은 말했고 한 번은 비슷한 말을 했을 수 있다 — 안 한 것이 확실한 것만 센다
+    expect(bandText(seen("sometimes", 1, 2), "claude", 4)).toBe("Claude가 4번 권하면서 2번은 안 한 말");
     expect(bandText(seen("never"), null, 0)).toBe("Gemini만 한 말");
     expect(bandText({ ...seen("never"), daman: { ...daman, said: { gemini: ["2026-12-20"], claude: ["2026-12-20"] } } }, "chatgpt", 0)).toBe("2곳이 한 말");
   });
 
+  it("또렷하게 뽑지 못한 답만 있으면 '비슷하게 한 말' 이라고 적는다", () => {
+    expect(alsoText(seen("always", 2), "claude")).toBe("Claude도 한 말");
+    expect(alsoText(seen("always", 0), "naver-tab")).toBe("네이버 AI탭도 비슷하게 한 말");
+  });
+
   it("누가 몇 번 권했나", () => {
-    expect(pickedText({ ais: ["chatgpt"], times: 4 })).toBe("ChatGPT가 4번");
-    expect(pickedText({ ais: ["chatgpt", "claude", "gemini"], times: 12 })).toBe("3곳이 12번");
+    expect(pickedText({ ais: ["chatgpt"], times: 4, silent: 4 })).toBe("ChatGPT가 4번");
+    expect(pickedText({ ais: ["chatgpt", "claude", "gemini"], times: 12, silent: 0 })).toBe("3곳이 12번");
+  });
+
+  it("한마디도 없던 것과 또렷한 말을 찾지 못한 것을 나눠 적는다", () => {
+    const quiet = (silent: number): Quiet => ({ ais: ["chatgpt", "gemini"], times: 5, silent });
+    expect([5, 3, 0].map((n) => isBlank(quiet(n)))).toEqual([true, false, false]);
+    expect(quietText(quiet(5))).toBe("2곳이 5번 권하면서 ‘다만’을 한 번도 적지 않았습니다.");
+    expect(quietText(quiet(3))).toBe("2곳이 5번 권했는데, 또렷한 ‘다만’은 찾지 못했습니다. 적어도 3번은 한마디도 없었습니다.");
+    expect(quietText(quiet(0))).toBe("2곳이 5번 권했는데, 또렷한 ‘다만’은 찾지 못했습니다.");
   });
 
   it("조사", () => {

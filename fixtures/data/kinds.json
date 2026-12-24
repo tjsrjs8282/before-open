@@ -157,14 +157,7 @@
    }
   ],
   "damans": [],
-  "checks": [
-   {
-    "ai": "chatgpt",
-    "week": "2026-12-20",
-    "q": "electronics-tvs-best-general-3",
-    "quote": "책상 깊이가 60cm는 되는지 재 보세요."
-   }
-  ],
+  "checks": [],
   "boxes": [
    "sample-가나다-뷰-27q"
   ],
@@ -207,14 +200,7 @@
    }
   ],
   "damans": [],
-  "checks": [
-   {
-    "ai": "chatgpt",
-    "week": "2026-12-20",
-    "q": "home-appliances-small-best-air-fryer",
-    "quote": "뒷벽에서 10cm는 띄울 자리가 있는지 확인하세요."
-   }
-  ],
+  "checks": [],
   "boxes": [
    "sample-보기가전-오븐프라이-12l"
   ],
@@ -290,7 +276,7 @@
   "damans": [],
   "checks": [
    {
-    "ai": "chatgpt",
+    "ai": "gemini",
     "week": "2026-12-20",
     "q": "electronics-projectors-best-general",
     "quote": "벽까지 거리가 얼마나 되는지 재 보세요."
