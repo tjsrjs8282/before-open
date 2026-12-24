@@ -241,6 +241,13 @@
   position: absolute;
   inset: 0;
 }
+/* 촘촘한 화면(휴대폰)에서는 맨 위 장이 놓인 칸을 따로 그려 둔다 — 그 장이 움직일 때 밑의 장까지 다시 그리지 않는다.
+   1배 화면에서는 기울어진 글씨가 흐려져서 두지 않는다. */
+@media (min-resolution: 1.5dppx) {
+  .place[data-depth="0"] {
+    will-change: transform;
+  }
+}
 .place[data-depth="1"] {
   transform: translate(3px, 5px);
 }

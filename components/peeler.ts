@@ -1,9 +1,11 @@
 // 스티커 한 장을 떼는 손놀림. 끄는 동안 React 를 거치지 않고 요소의 모양만 바꾼다.
 
-import { cssPolygon, foldAt, outline, type Pt, type Shape, wayOff } from "@/lib/peel";
+import { cssPolygon, foldAt, half, outline, type Pt, type Shape, wayOff } from "@/lib/peel";
 
 export interface Sheet {
   host: HTMLElement;
+  /** 바닥에 지는 그림자 */
+  cast: HTMLElement;
   front: HTMLElement;
   back: HTMLElement;
   /** 접힌 선 옆 그늘(앞면) */
@@ -29,6 +31,8 @@ export interface Peeler {
 /** 이만큼 들리면 놓아도 마저 떨어진다 */
 const ENOUGH = 0.3;
 const REST: Pt = [-38, -30];
+/** 그림자가 스티커 밖으로 번지는 폭 */
+const SPREAD = 32;
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const out = (t: number) => 1 - (1 - t) ** 3;
 const inOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
@@ -41,7 +45,7 @@ const buzz = (ms: number) => {
 };
 
 export const createPeeler = (sheet: Sheet, shape: Shape, tilt: number, onOff: () => void): Peeler => {
-  const { host, front, back, shade, shine } = sheet;
+  const { host, cast, front, back, shade, shine } = sheet;
   let w = 0;
   let h = 0;
   let poly: Pt[] = [];
@@ -65,11 +69,14 @@ export const createPeeler = (sheet: Sheet, shape: Shape, tilt: number, onOff: ()
     lifted = fold?.off ?? 0;
     if (!fold || fold.lifted.length < 3) {
       front.style.clipPath = cssPolygon(poly);
+      cast.style.clipPath = "none";
       back.style.visibility = "hidden";
       shade.style.opacity = "0";
       return;
     }
     front.style.clipPath = cssPolygon(fold.front);
+    // 그림자는 스티커 밖으로 번지니 넉넉한 네모에서 들린 쪽만 잘라 낸다
+    cast.style.clipPath = cssPolygon(half([[-SPREAD, -SPREAD], [w + SPREAD, -SPREAD], [w + SPREAD, h + SPREAD], [-SPREAD, h + SPREAD]], fold.mid, fold.toward));
     back.style.visibility = "visible";
     back.style.clipPath = cssPolygon(fold.lifted);
     back.style.transform = `matrix(${fold.matrix.map((v) => v.toFixed(5)).join(",")})`;

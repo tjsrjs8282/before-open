@@ -496,6 +496,14 @@
   text-underline-offset: 4px;
   text-decoration-color: rgb(233 214 182 / 0.5);
 }
+.foot .more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.more a {
+  padding: 4px 0;
+}
 .foot p {
   max-width: 44em;
   margin: 0 0 10px;

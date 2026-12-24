@@ -45,6 +45,7 @@ interface PaperProps {
 /** 떼어 낼 수 있는 종이 한 장. 무엇이 적혀 있는지는 모른다 */
 const Paper = ({ id, name, look, live, nudge, onOff, children }: PaperProps & { children: ReactNode }) => {
   const host = useRef<HTMLElement>(null);
+  const cast = useRef<HTMLElement>(null);
   const front = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLElement>(null);
@@ -57,8 +58,8 @@ const Paper = ({ id, name, look, live, nudge, onOff, children }: PaperProps & { 
     done.current = onOff;
   });
   useEffect(() => {
-    if (!host.current || !front.current || !back.current || !shade.current || !shine.current) return;
-    const made = createPeeler({ host: host.current, front: front.current, back: back.current, shade: shade.current, shine: shine.current }, shape, tilt, () => done.current());
+    if (!host.current || !cast.current || !front.current || !back.current || !shade.current || !shine.current) return;
+    const made = createPeeler({ host: host.current, cast: cast.current, front: front.current, back: back.current, shade: shade.current, shine: shine.current }, shape, tilt, () => done.current());
     peeler.current = made;
     return () => {
       made.stop();
@@ -83,6 +84,7 @@ const Paper = ({ id, name, look, live, nudge, onOff, children }: PaperProps & { 
       onPointerUp={(e) => peeler.current?.up(e)}
       onPointerCancel={(e) => peeler.current?.cancel(e)}
     >
+      <i ref={cast} className={s.cast} />
       <div ref={front} className={s.front}>
         {children}
         <i ref={shade} className={s.shade} />

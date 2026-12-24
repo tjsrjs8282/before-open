@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BIG } from "@/lib/big";
 import { monthDay } from "@/lib/dates";
-import { genrank } from "@/lib/site";
+import { genrank, REPO } from "@/lib/site";
 import { store } from "@/lib/store";
 import { goodsByKey } from "@/lib/goods";
 import s from "./pages.module.css";
@@ -48,8 +48,11 @@ export const Foot = ({ wide = false }: { wide?: boolean }) => {
         <p>
           AI들이 한 말은 <a href={genrank.home}>출처: GenRank.com</a>, {facts.weeks[0] ? `${monthDay(facts.weeks[0])}에 잰 답까지` : ""} 담았습니다. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
         </p>
-        <p>
+        <p className={s.more}>
           <Link href="/how">무엇을 어떻게 셌나</Link>
+          <a href={REPO} target="_blank" rel="noopener">
+            깃허브에서 코드 보기
+          </a>
         </p>
       </div>
     </footer>
