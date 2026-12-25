@@ -1,13 +1,15 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import { useOffline } from "next/offline";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { AI, AI_IDS, type AiId } from "@/lib/daman/ai";
 import type { Box } from "@/lib/daman/box";
 import { addDays, type Day, isDay, monthDayWeek } from "@/lib/dates";
 import { GROUPS, type GroupId } from "@/lib/goods";
-import { type IndexFile, narrow } from "@/lib/index-file";
+import { narrow } from "@/lib/index-file";
+import { TROUBLE } from "@/lib/trouble";
 import s from "./pickers.module.css";
+import { useIndex } from "./useIndex";
 
 /** 송장 칸을 누르면 아래에서 올라오는 종이 한 장 */
 const Sheet = ({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) => {
@@ -87,67 +89,34 @@ export const DayPicker = ({ day, today, onPick, onClose }: { day: Day | null; to
   );
 };
 
-type Load = { state: "loading" | "slow" | "error" } | { state: "ready"; file: IndexFile };
+interface GoodsPickerProps {
+  goods: string;
+  /** 고른 AI 와 받은 날 — 다음 상자까지 데려간다 */
+  query: string;
+  onGo: (path: string, name: string) => void;
+  onClose: () => void;
+}
 
-let kept: IndexFile | null = null;
-
-export const useIndex = (): [Load, () => void] => {
-  const [load, setLoad] = useState<Load>(kept ? { state: "ready", file: kept } : { state: "loading" });
-  const [turn, setTurn] = useState(0);
-  useEffect(() => {
-    if (kept) return;
-    const stop = new AbortController();
-    const slow = setTimeout(() => setLoad((l) => (l.state === "loading" ? { state: "slow" } : l)), 4_000);
-    fetch("/data/index.json", { signal: stop.signal })
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json() as Promise<IndexFile>;
-      })
-      .then((file) => {
-        kept = file;
-        setLoad({ state: "ready", file });
-      })
-      .catch(() => {
-        if (!stop.signal.aborted) setLoad({ state: "error" });
-      })
-      .finally(() => clearTimeout(slow));
-    return () => {
-      stop.abort();
-      clearTimeout(slow);
-    };
-  }, [turn]);
-  const again = useCallback(() => {
-    setLoad({ state: "loading" });
-    setTurn((n) => n + 1);
-  }, []);
-  return [load, again];
-};
-
-export const GoodsPicker = ({ goods, query, onClose }: { goods: string; query: string; onClose: () => void }) => {
+export const GoodsPicker = ({ goods, query, onGo, onClose }: GoodsPickerProps) => {
   const [load, again] = useIndex();
+  const off = useOffline();
   const [typed, setTyped] = useState("");
   const [open, setOpen] = useState<string | null>(goods);
-  const router = useRouter();
-
-  const go = (path: string) => {
-    onClose();
-    router.push(path);
-  };
 
   let body: ReactNode;
   if (load.state === "error") {
     body = (
       <div className={s.state} role="alert">
-        <p>물건 목록을 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.</p>
+        <p>{off ? TROUBLE.offlineList : TROUBLE.listFail}</p>
         <button type="button" onClick={again}>
-          다시 가져오기
+          {TROUBLE.listAgain}
         </button>
       </div>
     );
   } else if (load.state !== "ready") {
     body = (
       <p className={s.state} role="status">
-        {load.state === "slow" ? "연결이 느립니다. 조금만 더 기다려 주세요." : "물건 목록을 가져오는 중입니다."}
+        {off ? TROUBLE.offlineList : load.state === "slow" ? TROUBLE.slow : TROUBLE.listWait}
       </p>
     );
   } else {
@@ -159,7 +128,7 @@ export const GoodsPicker = ({ goods, query, onClose }: { goods: string; query: s
         <ul className={s.products}>
           {found.slice(0, 60).map((b) => (
             <li key={b.s}>
-              <button type="button" onClick={() => go(`/b/${b.s}${query}`)}>
+              <button type="button" onClick={() => onGo(`/b/${b.s}${query}`, b.n)}>
                 {b.n}
                 <span>{b.f.length > 0 ? `${b.f.length}장` : "빈칸"}</span>
               </button>
@@ -167,8 +136,8 @@ export const GoodsPicker = ({ goods, query, onClose }: { goods: string; query: s
           ))}
         </ul>
       ) : (
-        <p className={s.state}>
-          ‘{typed.trim()}’에 맞는 제품이 없습니다. 이름을 줄여 보거나, 글자를 지우고 물건 종류에서 골라 보세요.
+        <p className={s.state} role="status">
+          {TROUBLE.noName(typed.trim())}
         </p>
       )
     ) : (
@@ -193,14 +162,14 @@ export const GoodsPicker = ({ goods, query, onClose }: { goods: string; query: s
                     .filter((b) => b.g === shown.key)
                     .map((b) => (
                       <li key={b.s}>
-                        <button type="button" onClick={() => go(`/b/${b.s}${query}`)}>
+                        <button type="button" onClick={() => onGo(`/b/${b.s}${query}`, b.n)}>
                           {b.n}
                           <span>{b.f.length > 0 ? `${b.f.length}장` : "빈칸"}</span>
                         </button>
                       </li>
                     ))}
                   <li>
-                    <button type="button" className={s.none} onClick={() => go(`/b/any--${shown.key}${query}`)}>
+                    <button type="button" className={s.none} onClick={() => onGo(`/b/any--${shown.key}${query}`, shown.name)}>
                       여기 없는 {shown.name}입니다
                     </button>
                   </li>

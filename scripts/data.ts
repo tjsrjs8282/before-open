@@ -5,6 +5,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { SAMPLE_WEEKS, sampleResults } from "../fixtures/sample.ts";
+import { askedOf } from "../lib/daman/asked.ts";
 import { merge } from "../lib/daman/merge.ts";
 import { readQuestion, RULES, type WeekFile } from "../lib/daman/week.ts";
 import { parseResults } from "../lib/genrank/parse.ts";
@@ -77,6 +78,7 @@ const { boxes, kinds, facts } = merge(full);
 await save(path.join(OUT, "boxes.json"), boxes);
 await save(path.join(OUT, "kinds.json"), kinds);
 await save(path.join(OUT, "facts.json"), { sample, ...facts });
+await save(path.join(OUT, "asked.json"), askedOf(full));
 
 if (skipped.size > 0) console.log(`다루지 않는 AI 의 답은 건너뛰었습니다: ${[...skipped].join(", ")}`);
 const withDaman = boxes.filter((b) => b.damans.length > 0).length;

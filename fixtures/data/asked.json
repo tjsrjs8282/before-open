@@ -1,0 +1,574 @@
+[
+ {
+  "slug": "home-vacuums-best-robot-vacuum",
+  "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘",
+  "goods": "robot-vacuum",
+  "week": "2026-12-20",
+  "names": {
+   "sample-견본전자-클린봇-r10-ultra": "견본전자 클린봇 R10 Ultra",
+   "sample-보기가전-스윕-s7-max": "보기가전 스윕 S7 Max",
+   "sample-가나다-구석봇-c5": "가나다 구석봇 C5",
+   "sample-모형기술-닦이-m3": "모형기술 닦이 M3"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-견본전자-클린봇-r10-ultra",
+     "sample-보기가전-스윕-s7-max",
+     "sample-가나다-구석봇-c5"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-견본전자-클린봇-r10-ultra"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-견본전자-클린봇-r10-ultra",
+     "sample-보기가전-스윕-s7-max",
+     "sample-모형기술-닦이-m3"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-견본전자-클린봇-r10-ultra",
+     "sample-보기가전-스윕-s7-max",
+     "sample-가나다-구석봇-c5",
+     "sample-모형기술-닦이-m3"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-견본전자-클린봇-r10-ultra",
+     "sample-보기가전-스윕-s7-max"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-견본전자-클린봇-r10-ultra",
+     "sample-모형기술-닦이-m3"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "home-vacuums-best-cordless-stick",
+  "text": "흡입력 좋은 무선청소기 추천해 줘",
+  "goods": "stick-vacuum",
+  "week": "2026-12-20",
+  "names": {
+   "sample-보기가전-스톰-v7": "보기가전 스톰 V7",
+   "sample-예시하우스-에어로-a2": "예시하우스 에어로 A2"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-보기가전-스톰-v7"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-보기가전-스톰-v7"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-보기가전-스톰-v7",
+     "sample-예시하우스-에어로-a2"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-보기가전-스톰-v7",
+     "sample-예시하우스-에어로-a2"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-보기가전-스톰-v7"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-예시하우스-에어로-a2"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "electronics-audio-best-general",
+  "text": "무선 이어폰 추천해 줘",
+  "goods": "earphones",
+  "week": "2026-12-20",
+  "names": {
+   "sample-모형기술-이어-x5-pro": "모형기술 이어 X5 Pro",
+   "sample-견본전자-버즈-라이트-2": "견본전자 버즈 라이트 2"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-모형기술-이어-x5-pro",
+     "sample-견본전자-버즈-라이트-2"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-모형기술-이어-x5-pro"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-모형기술-이어-x5-pro",
+     "sample-견본전자-버즈-라이트-2"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-모형기술-이어-x5-pro"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-모형기술-이어-x5-pro",
+     "sample-견본전자-버즈-라이트-2"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-모형기술-이어-x5-pro"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "noise-cancelling-headphones-available-ko",
+  "text": "가장 좋은 노이즈 캔슬링 헤드폰은?",
+  "goods": "headphones",
+  "week": "2026-12-20",
+  "names": {
+   "sample-예시하우스-콰이어트-q900": "예시하우스 콰이어트 Q900"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-예시하우스-콰이어트-q900"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-예시하우스-콰이어트-q900"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-예시하우스-콰이어트-q900"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-예시하우스-콰이어트-q900"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "electronics-computers-best-general",
+  "text": "대학생 노트북 추천해 줘",
+  "goods": "laptop",
+  "week": "2026-12-20",
+  "names": {
+   "sample-견본전자-북-14-air": "견본전자 북 14 Air",
+   "sample-보기가전-게임북-g16": "보기가전 게임북 G16"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-견본전자-북-14-air",
+     "sample-보기가전-게임북-g16"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-견본전자-북-14-air"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-견본전자-북-14-air"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-견본전자-북-14-air",
+     "sample-보기가전-게임북-g16"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-보기가전-게임북-g16"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-견본전자-북-14-air"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "electronics-tvs-best-general-3",
+  "text": "가성비 좋은 사무용 모니터 추천해 줘",
+  "goods": "monitor",
+  "week": "2026-12-20",
+  "names": {
+   "sample-가나다-뷰-27q": "가나다 뷰 27Q"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-가나다-뷰-27q"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-가나다-뷰-27q"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-가나다-뷰-27q"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-가나다-뷰-27q"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "home-furniture-best-office-chair",
+  "text": "허리에 좋은 사무용 의자 추천해 줘",
+  "goods": "office-chair",
+  "week": "2026-12-20",
+  "names": {
+   "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형": "예시하우스 허리 T80 블랙 에디션 헤드레스트 포함형"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "home-appliances-small-best-air-fryer",
+  "text": "대용량 에어프라이어 추천해 줘",
+  "goods": "air-fryer",
+  "week": "2026-12-20",
+  "names": {
+   "sample-보기가전-오븐프라이-12l": "보기가전 오븐프라이 12L"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-보기가전-오븐프라이-12l"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-보기가전-오븐프라이-12l"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-보기가전-오븐프라이-12l"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-보기가전-오븐프라이-12l"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "home-coffee-machines-best-fully-automatic",
+  "text": "관리 쉬운 전자동 커피머신 추천해 줘",
+  "goods": "coffee-machine",
+  "week": "2026-12-20",
+  "names": {
+   "sample-모형기술-바리스타-e3": "모형기술 바리스타 E3"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-모형기술-바리스타-e3"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-모형기술-바리스타-e3"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-모형기술-바리스타-e3"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-모형기술-바리스타-e3"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "power-banks-ko",
+  "text": "가장 좋은 보조배터리는?",
+  "goods": "power-bank",
+  "week": "2026-12-20",
+  "names": {
+   "sample-가나다-파워-20k": "가나다 파워 20K"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-가나다-파워-20k"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-가나다-파워-20k"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-가나다-파워-20k"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-가나다-파워-20k"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "electronics-peripherals-best-general-2",
+  "text": "기계식 키보드 입문용 추천해 줘",
+  "goods": "keyboard",
+  "week": "2026-12-20",
+  "names": {
+   "sample-견본전자-타건-k87": "견본전자 타건 K87"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-견본전자-타건-k87"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-견본전자-타건-k87"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-견본전자-타건-k87"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "electronics-projectors-best-general",
+  "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘",
+  "goods": "projector",
+  "week": "2026-12-20",
+  "names": {
+   "sample-보기가전-시네마-미니-2": "보기가전 시네마 미니 2"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-보기가전-시네마-미니-2"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-보기가전-시네마-미니-2"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-보기가전-시네마-미니-2"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-보기가전-시네마-미니-2"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-보기가전-시네마-미니-2"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "home-air-best-humidity",
+  "text": "제습기 어디 브랜드가 좋아?",
+  "goods": "dehumidifier",
+  "week": "2026-12-20",
+  "names": {
+   "sample-모형기술-보송-d16": "모형기술 보송 D16"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-모형기술-보송-d16"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-모형기술-보송-d16"
+    ]
+   },
+   {
+    "ai": "gemini",
+    "named": [
+     "sample-모형기술-보송-d16"
+    ]
+   },
+   {
+    "ai": "google-overview",
+    "named": [
+     "sample-모형기술-보송-d16"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "home-cookware-best-frying-pan-2",
+  "text": "코팅 오래가는 프라이팬 추천해 줘",
+  "goods": "frying-pan",
+  "week": "2026-12-20",
+  "names": {
+   "sample-예시하우스-단단팬-28": "예시하우스 단단팬 28"
+  },
+  "answers": [
+   {
+    "ai": "chatgpt",
+    "named": [
+     "sample-예시하우스-단단팬-28"
+    ]
+   },
+   {
+    "ai": "naver-briefing",
+    "named": [
+     "sample-예시하우스-단단팬-28"
+    ]
+   },
+   {
+    "ai": "claude",
+    "named": [
+     "sample-예시하우스-단단팬-28"
+    ]
+   },
+   {
+    "ai": "naver-tab",
+    "named": [
+     "sample-예시하우스-단단팬-28"
+    ]
+   }
+  ]
+ }
+]

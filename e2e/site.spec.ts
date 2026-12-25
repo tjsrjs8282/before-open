@@ -3,7 +3,7 @@ import { at, LEAD, on } from "./help";
 
 test("화면마다 제목 · 설명 · 정식 주소 · 공유 그림이 따로 있다", async ({ page, request }) => {
   const seen = { title: new Set<string>(), description: new Set<string>(), image: new Set<string>() };
-  const paths = ["/", at(LEAD), at("sample-모형기술-닦이-m3"), "/k/robot-vacuum", "/k/earphones", "/how"];
+  const paths = ["/", at(LEAD), at("sample-모형기술-닦이-m3"), "/k/robot-vacuum", "/k/earphones", "/q/home-vacuums-best-robot-vacuum", "/how"];
   for (const path of paths) {
     await page.goto(path);
     seen.title.add(await page.title());
@@ -47,7 +47,9 @@ test("견본 자료로 도는 화면은 검색에 싣지 않고, 견본이라고
   await expect(page.getByRole("note")).toContainText("견본 자료입니다.");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("/k/robot-vacuum");
+  const map = await (await request.get("/sitemap.xml")).text();
+  expect(map).toContain("/k/robot-vacuum");
+  expect(map).toContain("/q/home-vacuums-best-robot-vacuum");
 });
 
 test("브라우저는 이 서버하고만 통신하고, 오류가 없다", async ({ page, baseURL }) => {
@@ -59,7 +61,7 @@ test("브라우저는 이 서버하고만 통신하고, 오류가 없다", async
   });
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(String(e)));
-  for (const path of ["/", at(LEAD), "/k", "/k/robot-vacuum", "/how", "/my"]) {
+  for (const path of ["/", at(LEAD), "/k", "/k/robot-vacuum", "/q/home-vacuums-best-robot-vacuum", "/how", "/my"]) {
     const res = await page.goto(path, { waitUntil: "networkidle" });
     expect(res!.headers()["content-security-policy"]).toContain("connect-src 'self'");
   }
@@ -71,7 +73,7 @@ test("브라우저는 이 서버하고만 통신하고, 오류가 없다", async
 });
 
 test("글자가 모두 우리가 실은 글꼴로 그려진다", async ({ page }) => {
-  for (const path of ["/", "/how", "/k/robot-vacuum"]) {
+  for (const path of ["/", "/how", "/k/robot-vacuum", "/q/home-vacuums-best-robot-vacuum"]) {
     await page.goto(path);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("DOM.enable");

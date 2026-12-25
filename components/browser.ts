@@ -3,7 +3,7 @@
 // 브라우저에만 있는 것(주소 · 오늘 날짜 · 저장 칸 · 화면 폭)을 읽는 훅.
 // 서버가 그린 첫 화면과 어긋나지 않게 모두 useSyncExternalStore 로 읽는다.
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { type Day, todayInKorea } from "@/lib/dates";
 import { KEY, parseSaved, type SavedBox } from "@/lib/saved";
 
@@ -109,5 +109,18 @@ export const useMedia = (query: string): boolean =>
     () => false,
   );
 
-export const useCanShare = (): boolean => useSyncExternalStore(none, () => typeof navigator.share === "function", () => false);
+/** on 이 된 지 ms 가 지났나 — 금방 끝나는 일까지 알리지 않으려고 */
+export const useLate = (on: boolean, ms: number): boolean => {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (!on) return;
+    const timer = setTimeout(() => setLate(true), ms);
+    return () => {
+      clearTimeout(timer);
+      setLate(false);
+    };
+  }, [on, ms]);
+  return on && late;
+};
 
+export const useCanShare = (): boolean => useSyncExternalStore(none, () => typeof navigator.share === "function", () => false);

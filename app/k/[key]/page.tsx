@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Going } from "@/components/Going";
 import { TopicMark } from "@/components/Marks";
 import { Q } from "@/components/Q";
 import { Shell } from "@/components/Shell";
@@ -26,6 +27,7 @@ const QuietRow = ({ box }: { box: Box }) => (
     <Link href={`/b/${encodeURIComponent(box.slug)}`} prefetch={false}>
       <b>{box.name}</b>
       <span>{pickedText(quietOf(box)!)} 권함</span>
+      <Going />
     </Link>
   </li>
 );
@@ -45,7 +47,7 @@ export const generateMetadata = async ({ params }: PageProps<"/k/[key]">): Promi
 
 const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
   const { key } = await params;
-  const { kinds, boxes, facts } = store();
+  const { kinds, boxes, asked, facts } = store();
   const goods = goodsByKey(key);
   const kind = kinds.get(key);
   if (!goods || !kind) notFound();
@@ -154,11 +156,14 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
       )}
 
       <section className={`${s.part} ${s.split}`}>
-        <h2>AI들에게 이렇게 물었습니다</h2>
+        <div>
+          <h2>AI들에게 이렇게 물었습니다</h2>
+          <p>물어본 말이 기억나면 질문을 누르세요. 어디가 무엇을 권했는지 나옵니다.</p>
+        </div>
         <ul className={s.quotes}>
           {kind.questions.map((q) => (
             <li key={q.slug}>
-              <b>{q.text}</b>
+              <b>{asked.has(q.slug) ? <Link href={`/q/${q.slug}`}>{q.text}</Link> : q.text}</b>
               <a href={genrank.question(q.slug)} target="_blank" rel="noopener">
                 {facts.weeks[0] ? `${monthDay(facts.weeks[0])}에 잰 답까지, ` : ""}출처: GenRank.com
               </a>

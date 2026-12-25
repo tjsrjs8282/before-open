@@ -14,7 +14,7 @@ const SIZES = [
   [1440, 900],
   [1920, 1080],
 ] as const;
-const PAGES = ["/", at(LONG), "/k", "/k/robot-vacuum", "/how", "/my"];
+const PAGES = ["/", at(LONG), "/k", "/k/robot-vacuum", "/q/home-vacuums-best-robot-vacuum", "/how", "/my"];
 
 for (const [width, height] of SIZES) {
   test(`${width}×${height} 에서 옆으로 넘치지 않는다`, async ({ page }) => {
@@ -122,7 +122,7 @@ test("닫는 따옴표와 뒤에 붙은 토씨가 다른 줄로 갈라지지 않
     });
   for (const width of [320, 344, 360, 375, 390, 430, 540, 768, 820, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/k", "/how", "/"]) {
+    for (const path of ["/k", "/q/home-vacuums-best-robot-vacuum", "/how", "/"]) {
       await page.goto(path);
       expect(await split(), `${path} ${width}`).toEqual([]);
     }

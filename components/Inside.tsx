@@ -13,7 +13,9 @@ import { calendar } from "@/lib/ics";
 import { type Article, LAW } from "@/lib/law/articles";
 import { leftUntil, returnDeadline } from "@/lib/law/deadline";
 import { putSaved } from "@/lib/saved";
+import { SHOPS } from "@/lib/shops";
 import { genrank } from "@/lib/site";
+import { TROUBLE } from "@/lib/trouble";
 import { alsoText, josa, quietText, returnLetter, sourceText } from "@/lib/words";
 import { useCanShare, useMedia, useSaved, writeSaved } from "./browser";
 import s from "./inside.module.css";
@@ -250,7 +252,7 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
       await navigator.clipboard.writeText(what);
       setTold(done);
     } catch {
-      setTold("복사가 막혀 있습니다. 글을 길게 눌러 복사해 주세요.");
+      setTold(TROUBLE.noCopy);
     }
   };
   const send = async () => {
@@ -283,7 +285,7 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
             <textarea value={text} rows={9} onChange={(e) => setLetter(e.target.value)} />
           </label>
           <p className={s.row}>
-            <button type="button" className={s.ink} onClick={() => copy(text, "글을 복사했습니다. 주문 화면의 문의 칸에 붙여 넣으세요.")}>
+            <button type="button" className={s.ink} onClick={() => copy(text, "글을 복사했습니다. 산 곳의 주문 목록을 열어 까닭 칸에 붙여 넣으세요.")}>
               글 복사하기
             </button>
             {phone && (
@@ -292,6 +294,21 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
               </a>
             )}
           </p>
+          <div className={s.shops}>
+            <h3>산 곳에서 반품을 신청하세요</h3>
+            <p>주문 목록에서 이 물건을 찾아 반품 신청을 누르고, 까닭 칸에 위 글을 붙여 넣으면 됩니다.</p>
+            <ul>
+              {SHOPS.map((shop) => (
+                <li key={shop.name}>
+                  <a href={phone ? shop.phone : shop.wide} target="_blank" rel="noopener noreferrer" aria-label={`${shop.name} 주문 목록`}>
+                    {shop.name}
+                    <OutLink />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className={s.small}>다른 곳에서 샀으면 그곳의 주문 목록에서 신청하세요.</p>
+          </div>
           <p>반품 배송비는 마음이 바뀐 것이면 산 사람이 내고, 광고나 계약과 다른 물건이면 판매자가 냅니다. 물건을 돌려받은 판매자는 3영업일 안에 돈을 돌려줘야 합니다.</p>
           <Basis laws={[LAW.costMine, LAW.costTheirs, LAW.refund]} />
         </div>

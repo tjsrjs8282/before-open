@@ -22,6 +22,33 @@
   font-weight: 800;
 }
 
+/* 인터넷이 끊겼을 때 맨 위에 두르는 띠. 끊긴 동안에는 머리의 링크도 열리지 않으니 덮어도 된다 */
+.offline p {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  margin: 0;
+  padding: max(11px, env(safe-area-inset-top)) 16px 12px;
+  background: var(--black);
+  color: var(--paper);
+  font-size: 14.5px;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 누른 줄의 다음 화면이 늦을 때 */
+.going {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.going:empty {
+  display: none;
+}
+
 /* 내용이 짧아도 발은 화면 맨 아래에 */
 .shell {
   display: flex;
@@ -39,6 +66,9 @@
   padding: max(4px, env(safe-area-inset-top)) 16px 0;
 }
 .word {
+  /* 누르는 곳만 넓히고 자리는 그대로 */
+  margin: -4px 0;
+  padding: 4px 0;
   color: var(--ink);
   font-family: var(--font-big);
   font-size: 25px;
@@ -161,6 +191,65 @@
   }
 }
 
+/* 질문 화면 — 사람이 친 말이 제목이다 */
+.ask {
+  max-width: 20em;
+  margin: 0;
+  font-size: clamp(27px, 7.600vw, 50px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.055em;
+  word-break: keep-all;
+  text-wrap: balance;
+  mix-blend-mode: multiply;
+}
+.ask span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6em;
+  letter-spacing: -0.045em;
+}
+/* 물어본 곳으로 바로 */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  background: var(--black);
+  color: var(--paper);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .jump a:hover {
+    background: #3a2f24;
+  }
+}
+.hint {
+  max-width: 38em;
+  margin: 14px 0 0;
+  color: #4a3826;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.part[id] {
+  scroll-margin-top: 20px;
+}
+.quiet span[data-left] {
+  padding: 2px 8px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 800;
+}
+
 .other {
   margin: 18px 0 0;
   font-weight: 800;
@@ -245,7 +334,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  padding: 7px 0;
+  padding: 8px 0;
   color: var(--ink);
   font-size: 23px;
   font-weight: 800;
@@ -489,7 +578,7 @@
 }
 .foot li a {
   display: block;
-  padding: 7px 0;
+  padding: 10px 0;
 }
 .foot a {
   color: inherit;
@@ -502,7 +591,7 @@
   gap: 0 20px;
 }
 .more a {
-  padding: 4px 0;
+  padding: 11px 0;
 }
 .foot p {
   max-width: 44em;

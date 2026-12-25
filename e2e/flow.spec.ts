@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { at, cut, inside, LEAD, lid, live, on, settle, stickers } from "./help";
+import { at, cut, inside, LEAD, lid, live, on, ready, settle, stickers } from "./help";
 
 test.beforeEach(async ({ page }) => on(page, "2026-12-24"));
 
@@ -42,6 +42,7 @@ test("끌어서 뗀다. 조금만 들고 놓으면 도로 붙는다", async ({ p
 
 test("키보드로도 떼고 뜯는다", async ({ page }) => {
   await page.goto("/");
+  await ready(page);
   await live(page).getByRole("button").focus();
   await page.keyboard.press("Enter");
   await expect(stickers(page)).toHaveCount(5);
@@ -136,6 +137,12 @@ test("돌려보내기는 고쳐 쓸 글을, 그냥 쓰기는 보낼 길을 준�
   await page.getByRole("button", { name: "글 복사하기" }).click();
   await expect(page.getByRole("status").filter({ hasText: "글을 복사했습니다" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("고쳐 쓴 글");
+  // 다음에 할 일이 바로 밑에 있다 — 산 곳의 주문 목록
+  for (const [shop, host] of [["쿠팡", "mc.coupang.com"], ["네이버", "orders.pay.naver.com"], ["11번가", "buy.11st.co.kr"], ["SSG.COM", "pay.ssg.com"]] as const) {
+    const link = page.getByRole("link", { name: `${shop} 주문 목록` });
+    expect(new URL((await link.getAttribute("href"))!).host).toBe(host);
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
   await page.getByRole("button", { name: "그냥 쓰기" }).click();
   await expect(page.getByRole("button", { name: "같은 걸 산 사람에게 보내기" })).toBeVisible();
   await page.getByRole("link", { name: "내 상자 보기" }).click();

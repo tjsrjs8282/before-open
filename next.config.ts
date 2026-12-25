@@ -18,6 +18,8 @@ const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,
+  // 인터넷이 끊긴 사이에 고른 화면을 버리지 않고, 연결되면 이어서 연다. 끊긴 것을 알리는 띠는 components/Offline.tsx
+  experimental: { useOffline: true },
   headers: async () => [
     {
       source: "/:path*",

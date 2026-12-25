@@ -9,6 +9,7 @@ import { chromium, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { addDays } from "../lib/dates.ts";
 import { store } from "../lib/store.ts";
+import { TROUBLE } from "../lib/trouble.ts";
 import { ROOT } from "./glyphs.ts";
 
 const big = process.argv.indexOf("--big");
@@ -33,10 +34,16 @@ const rest = (page: Page) =>
     await document.fonts.ready;
     await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
   });
-const open = async (width: number, height: number, scale: number) => {
+/** 화면이 누를 수 있게 됐나 — 받은 날 단추는 오늘을 안 뒤에야 켜진다 */
+const ready = (page: Page) => page.getByRole("button", { name: /^받은 날/, disabled: false }).waitFor();
+const blank = async (width: number, height: number, scale: number) => {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, isMobile: width < 800, hasTouch: width < 800, locale: "ko-KR", timezoneId: "Asia/Seoul" });
   await page.clock.setFixedTime(new Date(`${today}T10:00:00+09:00`));
-  await page.goto(base, { waitUntil: "networkidle" });
+  return page;
+};
+const open = async (width: number, height: number, scale: number, at = "/") => {
+  const page = await blank(width, height, scale);
+  await page.goto(`${base}${at}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "nextjs-portal { display: none }" });
   // 모서리가 한 번 들썩이고 가라앉을 때까지
   await page.waitForTimeout(2_500);
@@ -60,6 +67,7 @@ const phone = async () => {
 
   await page.goto(base, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "nextjs-portal { display: none }" });
+  await ready(page);
   await page.getByRole("button", { name: "상자 뜯기" }).click();
   await page.getByRole("region", { name: "상자 속" }).waitFor();
   // 뚜껑이 젖혀지는 동안 베껴 둔 겉면이 남아 있다
@@ -77,5 +85,45 @@ const phone = async () => {
 };
 const wide = async () => save(await open(1440, 900, big > 0 ? 2 : 1), "wide");
 
-await Promise.all([phone(), wide()]);
+const scale = big > 0 ? 3 : 1.5;
+const question = async () => save(await open(390, 844, scale, "/q/home-vacuums-best-robot-vacuum"), "6-question");
+
+// 안 될 때 — 하나씩 정말로 일으켜 놓고 찍는다
+const goods = async (page: Page) => {
+  await ready(page);
+  await page.getByRole("button", { name: /품명/ }).click();
+};
+const slow = async () => {
+  const page = await blank(390, 844, scale);
+  await page.route("**/data/index.json", () => {}); // 답을 보내지 않는다
+  await page.goto(base);
+  await page.addStyleTag({ content: "nextjs-portal { display: none }" });
+  await goods(page);
+  await page.getByText(TROUBLE.slow).waitFor();
+  await rest(page);
+  await save(page, "7-slow");
+};
+const none = async () => {
+  const page = await open(390, 844, scale);
+  await goods(page);
+  await page.getByRole("dialog").getByRole("button", { name: "로봇청소기", exact: true }).waitFor();
+  await page.getByLabel("이름으로 좁히기").fill("김치냉장고");
+  await rest(page);
+  await save(page, "8-none");
+};
+const offline = async () => {
+  const page = await open(390, 844, scale);
+  await goods(page);
+  const list = page.getByRole("dialog");
+  await list.getByRole("button", { name: "로봇청소기", exact: true }).click();
+  const first = list.getByRole("listitem").getByRole("button").first();
+  await first.waitFor();
+  await page.context().setOffline(true);
+  await first.click();
+  await page.getByText(TROUBLE.offlineBox).waitFor();
+  await page.waitForTimeout(400);
+  await save(page, "9-offline");
+};
+
+await Promise.all([phone(), wide(), question(), slow(), none(), offline()]);
 await browser.close();

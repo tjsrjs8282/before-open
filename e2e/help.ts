@@ -12,6 +12,9 @@ export const inside = (page: Page) => page.getByRole("region", { name: "상자 �
 export const stickers = (page: Page) => page.locator("[data-sticker]");
 export const live = (page: Page) => page.locator('[data-sticker][data-live="true"]').first();
 
+/** 화면이 누를 수 있게 될 때까지 — 받은 날 단추는 오늘을 안 뒤에야 켜진다. 바쁜 컴퓨터에서는 그 전에 키가 먼저 눌린다 */
+export const ready = (page: Page) => page.getByRole("button", { name: /^받은 날/, disabled: false }).waitFor();
+
 export const cut = async (page: Page) => {
   await page.getByRole("button", { name: "상자 뜯기" }).click();
   await expect(inside(page)).toBeVisible();

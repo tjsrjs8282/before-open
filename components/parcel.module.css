@@ -41,6 +41,9 @@
   padding-top: max(4px, env(safe-area-inset-top));
 }
 .word {
+  /* 누르는 곳만 넓히고 자리는 그대로 */
+  margin: -4px 0;
+  padding: 4px 0;
   color: var(--ink);
   font-family: var(--font-big);
   font-size: 25px;
@@ -123,7 +126,7 @@
 .bill button > span {
   grid-column: 1 / -1;
   color: var(--ink-dim);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -202,6 +205,18 @@
   line-height: 1.45;
   letter-spacing: -0.03em;
   word-break: keep-all;
+}
+
+/* 고른 상자를 가져오는 동안 — 붙어 있는 것은 아직 앞 상자의 말이다 */
+.wait {
+  grid-column: 1 / -1;
+}
+.board,
+.tape {
+  transition: opacity 0.2s;
+}
+.lid[data-waiting] :is(.board, .tape) {
+  opacity: 0.28;
 }
 
 @media (max-width: 350px) {

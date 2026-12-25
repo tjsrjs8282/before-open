@@ -3,6 +3,7 @@
 import type { ParcelProps } from "@/components/Parcel";
 import { barcodePath } from "./barcode";
 import type { AiId } from "./daman/ai";
+import type { Asked } from "./daman/asked";
 import { type Box, quietest, type Seen, timesOf, viewFor } from "./daman/box";
 import type { Kind } from "./daman/merge";
 import { goodsByKey } from "./goods";
@@ -67,6 +68,26 @@ export const cardOf = (box: Box): string => {
   return own ? `/b/${encodeURIComponent(box.slug)}/card.jpg?w=${store().facts.weeks[0]}` : `/k/${box.goods}/opengraph-image`;
 };
 
+/** 질문 화면의 한 줄 — 그 AI 가 권한 제품 하나 */
+export interface AskedRow {
+  slug: string;
+  name: string;
+  /** 권하면서 빼놓은 말의 수. 누구도 또렷한 '다만'을 적지 않은 제품이면 null */
+  left: number | null;
+}
+
+/** 그 AI 가 이 질문에 권한 것 — 한두 번 스친 이름은 상자가 없어 이름만 따로 돌려준다 */
+export const rowsOf = (asked: Asked, ai: AiId): { rows: AskedRow[]; others: string[] } => {
+  const rows: AskedRow[] = [];
+  const others: string[] = [];
+  for (const slug of asked.answers.find((a) => a.ai === ai)?.named ?? []) {
+    const box = store().boxes.get(slug);
+    if (box) rows.push({ slug, name: box.name, left: box.damans.length === 0 ? null : viewFor(box, ai).stickers.length });
+    else others.push(asked.names[slug]!);
+  }
+  return { rows, others };
+};
+
 /** 공유 그림에 붙일 스티커 한 장 */
 export interface Face {
   seen: Seen;
@@ -77,6 +98,12 @@ export interface Face {
 export const faceOf = (box: Box, ai: AiId | null = quietest(box)): Face => {
   const view = viewFor(box, ai);
   return { seen: (view.stickers[0] ?? view.heard[0])!, ai, picked: view.picked };
+};
+
+/** 이 질문에 가장 말을 아낀 곳의 첫 장. 붙은 말이 없으면 물건 그림과 같다 */
+export const faceOfAsked = (asked: Asked): Face => {
+  const best = asked.answers.flatMap(({ ai }) => rowsOf(asked, ai).rows.map((row) => ({ ai, ...row }))).sort((a, b) => (b.left ?? 0) - (a.left ?? 0))[0];
+  return best?.left ? faceOf(store().boxes.get(best.slug)!, best.ai) : faceOfKind(store().kinds.get(asked.goods)!);
 };
 
 /** 말이 가장 많이 붙은 상자의 첫 장. 제품 이름이 나온 적 없는 물건이면 물건 전체에 붙은 말 */

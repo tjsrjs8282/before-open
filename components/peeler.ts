@@ -1,6 +1,7 @@
 // 스티커 한 장을 떼는 손놀림. 끄는 동안 React 를 거치지 않고 요소의 모양만 바꾼다.
 
 import { cssPolygon, foldAt, half, outline, type Pt, type Shape, wayOff } from "@/lib/peel";
+import { over } from "./over";
 
 export interface Sheet {
   host: HTMLElement;
@@ -58,6 +59,7 @@ export const createPeeler = (sheet: Sheet, shape: Shape, tilt: number, onOff: ()
   let live = false;
   let busy = false;
   let touched = false;
+  let stopped = false;
   let drag: { id: number; from: Pt; base: Pt; corner: boolean; on: boolean; last: Pt; time: number; speed: number } | null = null;
 
   const rest = (): Pt => [w + REST[0], h + REST[1]];
@@ -125,15 +127,19 @@ export const createPeeler = (sheet: Sheet, shape: Shape, tilt: number, onOff: ()
     const left = Math.max(0.25, 1 - lifted);
     run([w + n[0] * way, h + n[1] * way], 130 + 330 * left, inOut, () => {
       buzz(14);
-      host
-        .animate(
-          [
-            { transform: `rotate(${tilt}deg)`, opacity: 1 },
-            { transform: `translate(${n[0] * 150}px, ${n[1] * 170 - 30}px) rotate(${tilt - 16}deg)`, opacity: 0 },
-          ],
-          { duration: 210, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" },
-        )
-        .finished.then(onOff, () => {});
+      const fly = host.animate(
+        [
+          { transform: `rotate(${tilt}deg)`, opacity: 1 },
+          { transform: `translate(${n[0] * 150}px, ${n[1] * 170 - 30}px) rotate(${tilt - 16}deg)`, opacity: 0 },
+        ],
+        { duration: 210, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" },
+      );
+      over([fly], 500).then(
+        () => {
+          if (!stopped) onOff();
+        },
+        () => {},
+      );
     });
   };
 
@@ -219,6 +225,7 @@ export const createPeeler = (sheet: Sheet, shape: Shape, tilt: number, onOff: ()
     },
 
     stop: () => {
+      stopped = true;
       watch.disconnect();
       cancelAnimationFrame(raf);
       clearTimeout(timer);

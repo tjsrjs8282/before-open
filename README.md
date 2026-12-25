@@ -10,10 +10,8 @@ AI한테 묻고 산 물건이 도착했을 때, 상자를 뜯기 전에 여는 �
   <img src="docs/screens/1-outside.jpg" width="24%" alt="택배 상자 겉면. 송장에 제품과 물어본 AI와 받은 날이 적혀 있고, ‘다만’ 스티커가 여섯 장 붙어 있다">
   <img src="docs/screens/2-peel.jpg" width="24%" alt="스티커의 모서리를 잡고 반쯤 뗀 모습. 밑에 다음 스티커가 보인다">
   <img src="docs/screens/3-open.jpg" width="24%" alt="상자 속. ‘뜯어도 됩니다’라고 적힌 종이에 전자상거래법 조문이 있다">
-  <img src="docs/screens/5-back.jpg" width="24%" alt="‘돌려보내기’를 누르면 판매자에게 보낼 글이 나온다">
+  <img src="docs/screens/5-back.jpg" width="24%" alt="‘돌려보내기’를 누르면 판매자에게 보낼 글이 나오고, 그 밑에 쿠팡 · 네이버 · 11번가 · SSG.COM 주문 목록이 있다">
 </p>
-
-넓은 화면은 [이렇게](docs/screens/wide.jpg) 보입니다.
 
 자료는 [GenRank.com](https://www.genrank.com)이 일요일마다 AI 여섯 곳(ChatGPT, Claude, Gemini, 네이버 AI 브리핑, 네이버 AI탭, 구글 AI 개요)에 물어 남긴 답입니다. 출처: GenRank.com
 
@@ -23,6 +21,7 @@ AI한테 묻고 산 물건이 도착했을 때, 상자를 뜯기 전에 여는 �
 |---|---|---|
 | 상자 | `/`, `/b/[제품]` | 온 물건 · 물어본 AI · 받은 날을 고르면 스티커와 반품 마감이 바뀝니다. 스티커를 떼고 테이프를 가르면 속이 열립니다. 여러 번 권해졌는데 또렷한 '다만'을 찾지 못한 제품에는 빈 스티커가 붙습니다 |
 | 물건 목록 | `/k`, `/k/[물건]` | 물건 42가지마다 '다만'이 붙은 제품, 빈칸인 제품, 제품을 가리지 않는 확인할 것. 목록에 없는 제품도 물건 이름으로 상자를 엽니다 |
+| 물은 말 | `/q/[질문]` | "물걸레까지 되는 올인원 로봇청소기 추천해 줘"처럼 AI에게 물은 말마다, 여섯 곳이 저마다 무엇을 권했고 그 가운데 몇 개의 '다만'을 빼놓았는지. 물어본 곳에서 온 것을 고르면 그곳이 빼놓은 말부터 붙은 상자가 열립니다([그림](docs/screens/6-question.jpg)) |
 | 내 상자 | `/my` | 뜯은 상자가 저절로 쌓이고, 그 뒤 새로 나온 '다만'의 수와 남은 날을 알려 줍니다. 이 브라우저에만 저장합니다 |
 | 센 방법 | `/how` | '다만'을 고르는 규칙, 센 숫자, 이 숫자가 말하지 않는 것 |
 
@@ -40,22 +39,53 @@ AI한테 묻고 산 물건이 도착했을 때, 상자를 뜯기 전에 여는 �
 
 센 방법과 얼마나 맞는지는 `/how` 에 적었습니다.
 
+### 돌려보내기로 했을 때
+
+판매자에게 보낼 글이 받은 날까지 채워져 나옵니다. 복사하고 바로 밑의 쿠팡 · 네이버 · 11번가 · SSG.COM을 누르면 로그인 뒤에 그 쇼핑몰의 주문 목록이 열려, 거기서 반품을 신청하고 글을 붙여 넣습니다. 주소는 하나씩 열어 확인한 것만 적었습니다([`lib/shops.ts`](lib/shops.ts)).
+
 ### 안 될 때 보이는 것
 
-| 언제 | 화면 |
+말은 모두 [`lib/trouble.ts`](lib/trouble.ts) 한 곳에 있고, 하나씩 정말로 일으켜 화면에 나오는지 보는 시험이 [`e2e/trouble.spec.ts`](e2e/trouble.spec.ts)에 있습니다.
+
+<p>
+  <img src="docs/screens/7-slow.jpg" width="24%" alt="물건 목록이 늦게 올 때: “연결이 느립니다. 조금만 더 기다려 주세요.”">
+  <img src="docs/screens/8-none.jpg" width="24%" alt="찾는 이름이 없을 때: “‘김치냉장고’에 맞는 제품이 없습니다. 이름을 줄여 보거나, 글자를 지우고 물건 종류에서 골라 보세요.”">
+  <img src="docs/screens/9-offline.jpg" width="24%" alt="인터넷이 끊긴 채 다른 상자를 골랐을 때: 맨 위에 “인터넷이 끊겼습니다. 이 화면은 그대로 쓸 수 있습니다.”, 송장 밑에 “인터넷이 끊겼습니다. 연결되면 이 상자를 저절로 가져옵니다.” 앞 상자의 스티커는 흐려져 있다">
+</p>
+
+| | 언제 | 화면에 나오는 말 | 코드 |
+|---|---|---|---|
+| 느린 응답 | 물건 목록이 4초 넘게 안 올 때 | "연결이 느립니다. 조금만 더 기다려 주세요." 20초가 지나면 더 기다리게 두지 않고 '다시 가져오기'를 냅니다 | [`useIndex.ts`](components/useIndex.ts), [`Pickers.tsx`](components/Pickers.tsx) |
+| 느린 응답 | 고른 상자가 늦게 올 때 | 송장의 이름이 먼저 바뀌고 "이 상자를 가져오는 중입니다." 앞 상자의 스티커와 칼은 흐려져 눌리지 않습니다 | [`Parcel.tsx`](components/Parcel.tsx) |
+| 끊긴 인터넷 | 보고 있는데 끊겼을 때 | "인터넷이 끊겼습니다. 이 화면은 그대로 쓸 수 있습니다." 그사이에 고른 상자는 연결되면 저절로 열립니다 | [`Offline.tsx`](components/Offline.tsx), [`next.config.ts`](next.config.ts) |
+| 받기 실패 | 목록 요청이 오류로 끝났을 때 | "물건 목록을 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."와 '다시 가져오기' | [`useIndex.ts`](components/useIndex.ts), [`Pickers.tsx`](components/Pickers.tsx) |
+| API 오류 | GenRank.com API가 오류를 내거나 몫이 끝나 새 답을 아흐레 넘게 못 받았을 때 | "새로 잰 답을 아직 가져오지 못했습니다. 12월 20일에 잰 답까지만 붙어 있습니다." | [`Parcel.tsx`](components/Parcel.tsx), [`MyBoxes.tsx`](components/MyBoxes.tsx), 받는 쪽은 [`client.ts`](lib/genrank/client.ts) |
+| 빈 결과 | 찾는 이름이 없을 때 | "'김치냉장고'에 맞는 제품이 없습니다. 이름을 줄여 보거나, 글자를 지우고 물건 종류에서 골라 보세요." | [`Pickers.tsx`](components/Pickers.tsx) |
+| 빈 결과 | 목록에 없는 제품이 왔을 때 | '여기 없는 로봇청소기입니다'를 누르면 반품 날짜와 어느 제품에나 붙는 말 | [`Pickers.tsx`](components/Pickers.tsx), [`page-data.ts`](lib/page-data.ts) |
+| 빈 결과 | 물어본 AI가 그 제품을 권한 적이 없을 때 | "ChatGPT는 권한 기록이 없어 다른 곳의 말만 붙였습니다" | [`Parcel.tsx`](components/Parcel.tsx) |
+| 빈 결과 | 또렷한 '다만'이 없는 제품일 때 | 빈 스티커와 "흠이 없다는 뜻은 아닙니다." | [`Sticker.tsx`](components/Sticker.tsx) |
+| 빈 결과 | 뜯은 뒤에 새로 붙은 말이 없을 때 | "12월 20일에 잰 답까지 보니 새로 붙은 말은 없습니다." 찾는 중인 것, 못 찾은 것과 가려 적습니다 | [`MyBoxes.tsx`](components/MyBoxes.tsx) |
+| 막힌 브라우저 | 복사나 스크립트가 막혀 있을 때 | 손으로 복사하는 법을 말합니다. 스크립트가 막혔으면 상자 속까지 펴서 보여 줍니다 | [`Inside.tsx`](components/Inside.tsx), [`Parcel.tsx`](components/Parcel.tsx) |
+| 멈춤 | 없는 주소일 때, 화면이 멈췄을 때 | 목록으로 가는 길, '다시 해 보기'와 '처음으로' | [`not-found.tsx`](app/not-found.tsx), [`error.tsx`](app/error.tsx), [`global-error.tsx`](app/global-error.tsx) |
+
+### 휴대폰 화면
+
+택배를 뜯는 자리에서 한 손으로 여는 화면이라 휴대폰부터 짰습니다.
+
+| | |
 |---|---|
-| 물건 목록이 4초 넘게 안 올 때 | "연결이 느립니다. 조금만 더 기다려 주세요." |
-| 목록을 못 받았을 때 | 까닭과 '다시 가져오기' |
-| 찾는 이름이 없을 때 | 맞는 제품이 없다는 말과, 물건 종류에서 고르는 길 |
-| 목록에 없는 제품이 왔을 때 | '여기 없는 로봇청소기입니다'를 누르면 반품 날짜와 어느 제품에나 붙는 말 |
-| 물어본 AI가 그 제품을 권한 적이 없을 때 | 다른 곳의 말만 붙였다는 말 |
-| 또렷한 '다만'이 없는 제품일 때 | 빈 스티커와, 흠이 없다는 뜻은 아니라는 말 |
-| GenRank.com API 오류로 새 답을 아흐레 넘게 못 받았을 때 | 언제 잰 답까지 붙어 있는지 |
-| 없는 주소일 때, 화면이 멈췄을 때 | 목록으로 가는 길, '다시 해 보기' |
+| 차례 | 송장(무엇이 왔나, 어디에 물었나, 언제 받았나), 스티커, 칼. 폭 360부터 셋이 밀지 않고 첫 화면에 다 들어옵니다 |
+| 글꼴 | 상자에 크게 찍는 말은 가석 원, 읽을 것은 Gothic A1. 쓰는 글자만 추려 한글 두 굵기가 118KB입니다 |
+| 색 | 골판지 `#cba370`, 먹 `#2b1d12`, 종이 `#fbfaf5`, 경고 노랑 `#ffce1b`, 경고 빨강 `#cf2418` |
+| 여백 | 겉면은 옆 16, 속은 옆 20에 묶음 사이 40 |
+| 글자 | 본문은 15.5에서 17, 곁말과 출처는 13에서 14.5. 가장 작은 것이 12이고 폭 350 아래에서만 11.5입니다 |
+| 누르는 곳 | 단추와 목록 줄은 높이 44 이상, 여럿이 붙어 있는 출처는 28 이상 |
+| 대비 | 글자와 바탕이 4.5:1 이상, 큰 글자는 3:1 이상 |
+| 폭 | 320부터 한 줄로. 600부터 읽을 것을 가운데 540으로 모으고, 1180부터 왼쪽에 송장을 두고 오른쪽에 스티커를 흩어 붙입니다([그림](docs/screens/wide.jpg)) |
+| 손 | 스티커는 손가락을 따라 말리고, 조금만 들고 놓으면 도로 붙습니다. 눌러도, 키보드로도 떨어집니다. 뒤로 가기는 상자를 닫습니다 |
+| 움직임 | 움직임 줄이기를 켜면 떼고 뜯는 움직임 없이 바로 바뀝니다 |
 
-### 화면 크기
-
-320×568부터 1920×1080까지 열한 크기에서 옆으로 넘치지 않는지, 휴대폰부터 넓은 화면까지 열 크기에서 송장 · 스티커 · 칼이 첫 화면에 다 들어오는지 `e2e/layout.spec.ts` 가 잽니다. 움직임 줄이기를 켜면 떼고 뜯는 움직임 없이 바로 바뀝니다.
+누르는 크기와 글자 크기와 대비는 [`e2e/touch.spec.ts`](e2e/touch.spec.ts)가 여덟 화면을 폭 320과 390에서 잽니다. 320×568부터 1920×1080까지 열한 크기에서 옆으로 넘치지 않는지, 열 크기에서 송장과 스티커와 칼이 첫 화면에 다 들어오는지는 [`e2e/layout.spec.ts`](e2e/layout.spec.ts)가 봅니다. 꾸밈은 [`app/globals.css`](app/globals.css)와 `components/*.module.css` 에 있습니다.
 
 ## 돌리는 법
 
@@ -89,13 +119,13 @@ npm run shots                # 띄워 둔 앱에서 이 글의 그림을 다시 
 ```
 GenRank.com API  →  .cache/ (답 전문, 저장소에 올리지 않음)
                  →  data/weeks/<주>.json (짧은 인용과 어디서 왔는지)
-                 →  data/boxes.json · kinds.json · facts.json  →  화면(모두 미리 그림)
+                 →  data/boxes.json · kinds.json · asked.json · facts.json  →  화면(모두 미리 그림)
 ```
 
 - 부르는 API(v2): `GET /runs`, `GET /questions/results`, `GET /questions/{slug}/results`. 부르는 곳은 `lib/genrank/client.ts` 하나입니다.
 - 답 읽기는 네 파일입니다. `text.ts` 가 답을 제목 · 줄 · 표로 나누고, `pick.ts` 가 문장 하나가 '다만'인지 가리고, `notes.ts` 와 `who.ts` 가 그 말이 어느 제품 이야기인지 따라갑니다(모두 `lib/daman`). 글을 새로 쓰지 않습니다. "A보다 시끄럽다"는 말은 A에 붙이지 않고, 누구 이야기인지 또렷하지 않으면 버립니다.
 - `lib/daman/merge.ts` 가 주와 AI를 합쳐, 같은 이야기는 한 장으로 묶고 누가 언제 말했는지 적습니다.
-- 새 주를 다 재면 `.github/workflows/weekly.yml` 이 받아서 `data/` 를 커밋합니다. 저장소 비밀값 `GENRANK_API_KEY` 가 있어야 돕니다.
+- 새 주는 [`weekly.yml`](.github/workflows/weekly.yml)이 아침저녁으로 봅니다. `GET /runs` 로 다 잰 주를 묻고(`lib/genrank/plan.ts` 의 `doneWeeks`), 저장해 두지 않은 답만 받아(`planSync`) 다시 뽑은 `data/` 를 커밋하면 새 화면이 배포됩니다. 새것이 없으면 API를 한 번만 부르고 끝납니다. 저장소 비밀값 `GENRANK_API_KEY` 가 있어야 돕니다.
 - 새 답을 아흐레 넘게 못 가져오면 화면이 그렇다고 적습니다.
 
 ## 어디에 있나
@@ -110,7 +140,10 @@ GenRank.com API  →  .cache/ (답 전문, 저장소에 올리지 않음)
 | 반품 마감과 대체공휴일 | `lib/law/deadline.ts`, `lib/law/holidays.ts` |
 | 마감과 다시 볼 날을 달력에 넣기 | `lib/ics.ts` |
 | 뜯은 상자를 쌓고 새 '다만' 세기 | `lib/saved.ts`, `components/MyBoxes.tsx` |
-| 화면마다 제목 · 설명 · 공유 그림 | `app/b/[slug]`, `app/k/[key]`, `lib/og.tsx` |
+| 물은 말마다 AI들이 권한 것 | `lib/daman/asked.ts`, `app/q/[slug]` |
+| 판매자에게 보낼 글과 산 곳의 주문 목록 | `lib/words.ts` 의 `returnLetter`, `lib/shops.ts` |
+| 느릴 때 · 끊겼을 때 · 비었을 때 · 오류일 때의 말 | `lib/trouble.ts` |
+| 제품 · 물건 · 물은 말마다 제목 · 설명 · 공유 그림 | `app/b/[slug]`, `app/k/[key]`, `app/q/[slug]`, `lib/og.tsx` |
 | 인용 옆의 GenRank.com 링크와 잰 날 | `lib/site.ts` 의 `genrank`, `lib/words.ts` 의 `sourceText` |
 
 ## 지키는 것

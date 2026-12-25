@@ -3,13 +3,44 @@
 import Link from "next/link";
 import { BIG } from "@/lib/big";
 import { AI } from "@/lib/daman/ai";
-import { isStale, monthDay, monthDayWeek } from "@/lib/dates";
+import { isStale, monthDayWeek } from "@/lib/dates";
 import { leftUntil, returnDeadline } from "@/lib/law/deadline";
 import { dropSaved } from "@/lib/saved";
+import { TROUBLE } from "@/lib/trouble";
 import { useSaved, useToday, writeSaved } from "./browser";
 import s from "./my.module.css";
 import p from "./pages.module.css";
-import { useIndex } from "./Pickers";
+import { Q } from "./Q";
+import { type Load, useIndex } from "./useIndex";
+
+/** 새로 붙은 말을 찾아봤나 — 찾는 중인 것과 못 찾은 것과 없는 것은 다르다 */
+const News = ({ load, today, fresh, onAgain }: { load: Load; today: string; fresh: number; onAgain: () => void }) => {
+  if (load.state === "error") {
+    return (
+      <p className={s.news} role="alert">
+        {TROUBLE.newsFail}{" "}
+        <button type="button" onClick={onAgain}>
+          {TROUBLE.newsAgain}
+        </button>
+      </p>
+    );
+  }
+  return (
+    <p className={s.news} role="status">
+      {load.state !== "ready" ? (
+        load.state === "slow" ? TROUBLE.slow : TROUBLE.newsWait
+      ) : isStale(load.file.week, today) ? (
+        TROUBLE.newsStale(load.file.week)
+      ) : fresh > 0 ? (
+        <>
+          새로 붙은 <Q>‘다만’이</Q> {fresh}장 있습니다.
+        </>
+      ) : (
+        TROUBLE.noNews(load.file.week)
+      )}
+    </p>
+  );
+};
 
 /** 뜯은 상자를 쌓아 둔 자리. 새로 붙은 말의 수는 목록 자료와 견줘 센다. */
 export const MyBoxes = () => {
@@ -21,7 +52,7 @@ export const MyBoxes = () => {
   if (saved.length === 0) {
     return (
       <div className={p.empty}>
-        <p>아직 뜯은 상자가 없습니다. 상자를 뜯으면 여기에 저절로 쌓이고, 반품할 수 있는 날과 그 뒤에 새로 붙은 ‘다만’을 알려 드립니다.</p>
+        <p>{TROUBLE.noBoxes}</p>
         <Link href="/" className={p.go}>
           상자 보러 가기
         </Link>
@@ -29,28 +60,16 @@ export const MyBoxes = () => {
     );
   }
   const file = load.state === "ready" ? load.file : null;
+  const freshOf = (slug: string, since: string): number => file?.boxes.find((x) => x.s === slug)?.f.filter((week) => week > since).length ?? 0;
   return (
     <>
       <p className={p.lede}>이 브라우저에만 적어 둔 것입니다. 다른 기기에서는 보이지 않습니다.</p>
-      {load.state === "error" && (
-        <p className={s.warn} role="alert">
-          새로 붙은 말이 있는지 확인하지 못했습니다.{" "}
-          <button type="button" onClick={again}>
-            다시 확인하기
-          </button>
-        </p>
-      )}
-      {file && isStale(file.week, today) && (
-        <p className={s.warn} role="status">
-          새로 잰 답을 아직 가져오지 못했습니다. {monthDay(file.week)}에 잰 답까지 보고 알려 드립니다.
-        </p>
-      )}
+      <News load={load} today={today} fresh={saved.reduce((n, b) => n + freshOf(b.slug, b.week), 0)} onAgain={again} />
       <ul className={s.pile}>
         {saved.map((b) => {
           const due = b.day ? returnDeadline(b.day) : null;
           const left = due ? leftUntil(due.day, today) : null;
-          const now = file?.boxes.find((x) => x.s === b.slug);
-          const fresh = now ? now.f.filter((week) => week > b.week).length : 0;
+          const fresh = freshOf(b.slug, b.week);
           const to = `/b/${encodeURIComponent(b.slug)}?${new URLSearchParams({ ai: b.ai ?? "none", ...(b.day ? { d: b.day } : {}) })}`;
           return (
             <li key={b.slug} data-over={left?.state === "over"}>

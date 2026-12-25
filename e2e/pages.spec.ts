@@ -45,20 +45,28 @@ test("남이 고친 저장 칸이어도 멈추지 않는다", async ({ page }) =
   await expect(page.getByText("아직 뜯은 상자가 없습니다.")).toBeVisible();
 });
 
-test("새로 잰 답을 못 가져왔으면 그렇다고 적는다", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByText("새로 잰 답을 아직 가져오지 못했습니다.")).toHaveCount(0);
-  await on(page, "2027-01-05");
-  await page.goto("/");
-  await expect(page.getByText("새로 잰 답을 아직 가져오지 못했습니다. 12월 20일에 잰 답까지만 붙어 있습니다.")).toBeVisible();
-});
-
 test("물건 목록 → 물건 → 상자", async ({ page }) => {
   await page.goto("/k");
   await page.getByRole("main").getByRole("link", { name: /사무용 의자/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("사무용 의자");
   await page.getByRole("main").getByRole("link", { name: /허리 T80/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("예시하우스 허리 T80");
+});
+
+test("물은 말로 찾아, 물어본 곳에서 온 것을 고르면 그곳이 빼놓은 말부터 붙는다", async ({ page }) => {
+  await page.goto("/k/robot-vacuum");
+  await page.getByRole("link", { name: "물걸레까지 되는 올인원 로봇청소기 추천해 줘" }).click();
+  await expect(page).toHaveURL("/q/home-vacuums-best-robot-vacuum");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("“물걸레까지 되는 올인원 로봇청소기 추천해 줘” 라고 물었다면".replace("” ", "”"));
+  await page.getByRole("navigation", { name: "물어본 곳" }).getByRole("link", { name: "Gemini" }).click();
+  await expect(page).toHaveURL(/#gemini$/);
+  const part = page.locator("#gemini");
+  await expect(part).toContainText(/개를 권했습니다/);
+  const row = part.getByRole("link", { name: /견본전자 클린봇 R10 Ultra/ });
+  await expect(row).toContainText(/빼놓은 말 \d장/);
+  await row.click();
+  await expect(page).toHaveURL(/ai=gemini$/);
+  await expect(live(page)).toContainText("Gemini가 3번 권하면서 안 한 말");
 });
 
 test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async ({ page }) => {
@@ -69,12 +77,4 @@ test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async
   await expect(found.getByRole("link", { name: "출처: GenRank.com" })).toHaveAttribute("href", "https://www.genrank.com");
   await found.getByRole("link", { name: "무엇을 어떻게 셌나" }).click();
   await expect(page).toHaveURL("/how");
-});
-
-test("없는 주소는 목록으로 이어 준다", async ({ page }) => {
-  const res = await page.goto("/b/no-such-box");
-  expect(res!.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("주소가 잘못 적힌 상자입니다");
-  await page.getByRole("link", { name: "물건 목록에서 찾기" }).click();
-  await expect(page).toHaveURL("/k");
 });

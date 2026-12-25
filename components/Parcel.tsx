@@ -3,14 +3,17 @@
 // 상자 하나. 겉면(송장 · 스티커 · 테이프)과 속(법 · 마감 · 확인할 것 · 결정)이 한 화면 안에 있다.
 
 import Link from "next/link";
-import { type CSSProperties, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useOffline } from "next/offline";
+import { type CSSProperties, useRef, useState, useTransition } from "react";
 import { BIG } from "@/lib/big";
 import { AI, type AiId, isAiId } from "@/lib/daman/ai";
 import { type Box, type Daman, isNew, type Quiet, quietOf, type Saying, type Seen, viewFor } from "@/lib/daman/box";
 import { type Day, daysBetween, isDay, isStale, monthDay, monthDayWeek } from "@/lib/dates";
 import { returnDeadline } from "@/lib/law/deadline";
 import { putSaved } from "@/lib/saved";
-import { openBox, setSearch, shutBox, useMedia, useOpened, useSaved, useSearch, useToday, writeSaved } from "./browser";
+import { SLOW_MS, SOON_MS, TROUBLE } from "@/lib/trouble";
+import { openBox, setSearch, shutBox, useLate, useMedia, useOpened, useSaved, useSearch, useToday, writeSaved } from "./browser";
 import { openFlaps } from "./flaps";
 import { Inside } from "./Inside";
 import { ArrowDown, CareMarks } from "./Marks";
@@ -64,6 +67,19 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
   const here = useRef(false);
   const [gone, setGone] = useState<{ of: string; ids: string[] }>({ of: "", ids: [] });
 
+  // 다른 상자를 고르면 그 상자가 올 때까지 — 송장의 이름부터 바꾸고, 지금 붙은 스티커는 흐려 둔다
+  const router = useRouter();
+  const [moving, startMove] = useTransition();
+  const [next, setNext] = useState("");
+  const waiting = useLate(moving, SOON_MS);
+  const slow = useLate(moving, SLOW_MS);
+  const off = useOffline();
+  const go = (path: string, name: string) => {
+    setPicker(null);
+    setNext(name);
+    startMove(() => router.push(path));
+  };
+
   const mine = saved?.find((b) => b.slug === box.slug);
   const askedAi = query.get("ai");
   const ai: AiId | null = askedAi === "none" ? null : isAiId(askedAi) ? askedAi : mine ? mine.ai : first;
@@ -107,10 +123,16 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
 
   const dayText = !day || !today ? "날짜 고르기" : day === today ? "오늘" : daysBetween(day, today) === 1 ? "어제" : monthDay(day);
   const Name = home ? "div" : "h1";
+  const name = waiting ? next : box.name;
 
   return (
     <main id="main" className={s.world}>
-      <section ref={lid} className={s.lid} data-lid hidden={open} aria-label="상자 겉면">
+      {/* 스크립트가 막힌 브라우저에서는 뜯을 수 없으니 속까지 펴서 보여 준다 */}
+      <noscript>
+        <style>{"[data-inside]{display:block!important}"}</style>
+        <p className={s.stale}>{TROUBLE.noScript}</p>
+      </noscript>
+      <section ref={lid} className={s.lid} data-lid data-waiting={waiting || undefined} hidden={open} aria-label="상자 겉면">
         <header className={s.head}>
           {home ? <b className={s.word}>{BIG.name}</b> : <Link href="/" className={s.word}>{BIG.name}</Link>}
           <nav aria-label="다른 화면">
@@ -135,7 +157,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
           <Name className={s.product}>
             <button type="button" onClick={() => setPicker("goods")} aria-haspopup="dialog">
               <span>품명</span>
-              <b data-long={box.name.length > 24}>{box.name}</b>
+              <b data-long={name.length > 24}>{name}</b>
               <ArrowDown />
             </button>
           </Name>
@@ -162,12 +184,15 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
           </div>
           {today && isStale(week, today) && (
             <p className={s.stale} role="status">
-              새로 잰 답을 아직 가져오지 못했습니다. {monthDay(week)}에 잰 답까지만 붙어 있습니다.
+              {TROUBLE.stale(week)}
             </p>
           )}
+          <div className={s.wait} role="status">
+            {waiting && <p className={s.stale}>{off ? TROUBLE.offlineBox : slow ? TROUBLE.slow : TROUBLE.boxWait}</p>}
+          </div>
         </div>
 
-        <div className={s.board}>
+        <div className={s.board} inert={waiting}>
           <Stickers
             key={of}
             all={labels}
@@ -194,7 +219,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
                   ? "뜯고 나서 볼 것은 속에 있습니다"
                   : "다 뗐습니다"
                 : own && ai && view.picked === 0 && peeled.length === 0
-                  ? `${AI[ai].name}${AI[ai].josa} 권한 기록이 없어 다른 곳의 말만 붙였습니다`
+                  ? TROUBLE.noRecord(`${AI[ai].name}${AI[ai].josa}`)
                   : peeled.length === 0
                     ? `${left.length}장 붙어 있습니다. 모서리를 잡고 떼세요.`
                     : `${left.length}장 남았습니다`}
@@ -203,14 +228,14 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
           <CareMarks className={s.marks} />
         </div>
 
-        <Tape key={open ? "open" : "shut"} ref={seam} onCut={cut} />
+        <Tape key={open ? "open" : "shut"} ref={seam} still={waiting} onCut={cut} />
       </section>
 
       <section ref={inside} className={s.inside} data-inside hidden={!open} tabIndex={-1} aria-label="상자 속">
         <Inside box={box} goods={goods} checks={checks} ai={ai} quiet={quiet} view={view} day={day} today={today} week={week} onShut={shut} onDay={() => setPicker("day")} />
       </section>
 
-      {picker === "goods" && <GoodsPicker goods={goods.key} query={carry} onClose={() => setPicker(null)} />}
+      {picker === "goods" && <GoodsPicker goods={goods.key} query={carry} onGo={go} onClose={() => setPicker(null)} />}
       {picker === "ai" && (
         <AiPicker
           box={box}

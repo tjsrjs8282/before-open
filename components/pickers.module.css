@@ -67,7 +67,7 @@
 }
 .top button {
   margin-right: -10px;
-  padding: 10px;
+  padding: 11px 10px;
   border: 0;
   background: none;
   color: var(--ink);
@@ -222,6 +222,7 @@
   padding: 26px 4px 18px;
   font-size: 16px;
   line-height: 1.6;
+  word-break: keep-all;
 }
 .state p {
   margin: 0 0 14px;

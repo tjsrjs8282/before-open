@@ -2,6 +2,8 @@
 
 // 상자가 열리는 움직임. 겉면을 그대로 두 장 베껴 테이프 자리에서 위아래로 가르고, 저마다 바깥쪽으로 젖힌다.
 
+import { over } from "./over";
+
 const FLAP = "cubic-bezier(.5,.02,.3,1)";
 
 export const openFlaps = async (lid: HTMLElement, seam: HTMLElement, reveal: () => void): Promise<void> => {
@@ -39,17 +41,16 @@ export const openFlaps = async (lid: HTMLElement, seam: HTMLElement, reveal: () 
   (lid.parentElement ?? document.body).append(stage);
   reveal();
   try {
-    await Promise.all(
-      leaves.map((leaf, i) =>
-        leaf.animate(
-          [
-            { transform: "rotateX(0deg)", filter: "brightness(1)" },
-            { transform: `rotateX(${i === 0 ? 118 : -118}deg)`, filter: "brightness(.72)" },
-          ],
-          { duration: 880, delay: i * 70, easing: FLAP, fill: "forwards" },
-        ).finished,
+    const moves = leaves.map((leaf, i) =>
+      leaf.animate(
+        [
+          { transform: "rotateX(0deg)", filter: "brightness(1)" },
+          { transform: `rotateX(${i === 0 ? 118 : -118}deg)`, filter: "brightness(.72)" },
+        ],
+        { duration: 880, delay: i * 70, easing: FLAP, fill: "forwards" },
       ),
     );
+    await over(moves, 1600);
   } finally {
     stage.remove();
   }

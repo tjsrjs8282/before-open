@@ -22,8 +22,13 @@ describe("화면의 말", () => {
     expect(said).not.toMatch(/\p{Emoji_Presentation}/u);
   });
 
+  it("안 될 때 하는 말은 lib/trouble.ts 한 곳에만 적는다", () => {
+    const stray = files.filter((f) => /^(app|components)\/.*\.tsx?$/.test(f)).filter((f) => /가져오지 못했|확인하지 못했|연결이 느|인터넷이 끊|막혀 있|맞는 제품이 없/.test(bare(text(f))));
+    expect(stray).toEqual([]);
+  });
+
   it("답이 나온 화면마다 출처를 적는다", () => {
-    for (const file of ["components/Parcel.tsx", "components/Shell.tsx", "app/k/[key]/page.tsx", "app/how/page.tsx", "lib/og.tsx"]) expect(text(file), file).toContain("출처: GenRank.com");
+    for (const file of ["components/Parcel.tsx", "components/Shell.tsx", "app/k/[key]/page.tsx", "app/q/[slug]/page.tsx", "app/how/page.tsx", "lib/og.tsx"]) expect(text(file), file).toContain("출처: GenRank.com");
   });
 });
 

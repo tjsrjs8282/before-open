@@ -33,7 +33,7 @@
 .top button {
   flex: none;
   margin-right: -8px;
-  padding: 10px 8px;
+  padding: 11px 8px;
   border: 0;
   background: none;
   color: var(--yellow);
@@ -76,7 +76,10 @@
   margin-top: 8px;
 }
 
+/* 출처와 조문은 여럿이 붙어 있다 — 옆의 것을 잘못 누르지 않게 위아래를 넓힌다 */
 .out {
+  display: inline-block;
+  padding: 4px 0;
   color: inherit;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -90,8 +93,8 @@
 .box .basis {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 14px;
-  margin-top: 10px;
+  gap: 0 14px;
+  margin-top: 7px;
   font-size: 13px;
 }
 .basis .out {
@@ -265,9 +268,9 @@
   height: 32px;
 }
 .stamp small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.07em;
   line-height: 1.2;
   text-align: center;
 }
@@ -280,8 +283,9 @@
 .box .said .who {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 12px;
-  margin-top: 4px;
+  gap: 0 12px;
+  align-items: center;
+  margin-top: 1px;
   font-size: 13px;
 }
 .who em {
@@ -347,6 +351,49 @@
   word-break: keep-all;
   resize: vertical;
   field-sizing: content;
+}
+/* 산 곳의 주문 목록 — 다음에 누를 것이라 칸을 크게 */
+.shops {
+  margin: 24px 0 22px;
+}
+.shops h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+.shops ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.shops li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 50px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: rgb(255 246 224 / 0.55);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+.shops svg {
+  width: 13px;
+  height: 13px;
+}
+@media (hover: hover) {
+  .shops li a:hover {
+    background: var(--paper);
+  }
 }
 .box .decide .told {
   min-height: 1.6em;

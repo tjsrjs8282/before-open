@@ -8,7 +8,14 @@ import s from "./parcel.module.css";
 
 const DONE = 0.86;
 
-export const Tape = ({ ref, onCut }: { ref: Ref<HTMLDivElement>; onCut: () => void }) => {
+interface TapeProps {
+  ref: Ref<HTMLDivElement>;
+  /** 다른 상자를 가져오는 동안에는 뜯지 않는다 */
+  still: boolean;
+  onCut: () => void;
+}
+
+export const Tape = ({ ref, still, onCut }: TapeProps) => {
   const track = useRef<HTMLDivElement>(null);
   const knife = useRef<HTMLButtonElement>(null);
   const cut = useRef<HTMLDivElement>(null);
@@ -99,7 +106,7 @@ export const Tape = ({ ref, onCut }: { ref: Ref<HTMLDivElement>; onCut: () => vo
   };
 
   return (
-    <div ref={ref} className={s.tape} data-tape>
+    <div ref={ref} className={s.tape} data-tape inert={still}>
       <div className={s.tapeFilm} aria-hidden="true" />
       <div ref={cut} className={s.tapeCut} aria-hidden="true" />
       <div ref={track} className={s.tapeTrack}>
