@@ -40,8 +40,8 @@ describe("질문마다 무엇을 권했나", () => {
 
   it("설명에 권한 제품 이름을 적어, 수가 같은 질문끼리도 다르다", () => {
     const named = (names: Record<string, string>) => lineOf({ ...vacuum, names }, "로봇청소기");
-    expect(named({ r10: "견본전자 R10", x5: "보기가전 X5" })).toMatch(/^AI 2곳이 권한 로봇청소기 2개\(견본전자 R10, 보기가전 X5\)와, /);
-    expect(named({ r10: "견본전자 R10", x5: "보기가전 X5", z1: "시험가전 Z1" })).toContain("3개(견본전자 R10, 보기가전 X5 등)와");
+    expect(named({ r10: "견본전자 R10", x5: "보기가전 X5" })).toMatch(/^이렇게 묻고 산 로봇청소기가 왔다면, AI들이 권한 견본전자 R10, 보기가전 X5 2개 가운데 온 것을 고르세요\./);
+    expect(named({ r10: "견본전자 R10", x5: "보기가전 X5", z1: "시험가전 Z1" })).toContain("견본전자 R10, 보기가전 X5 등 3개 가운데");
     expect(named({ r10: "견본전자 R10" })).not.toBe(named({ x5: "보기가전 X5" }));
   });
 

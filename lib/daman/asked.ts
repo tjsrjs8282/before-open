@@ -3,6 +3,7 @@
 
 import type { Day } from "../dates.ts";
 import { GOODS } from "../goods.ts";
+import { josa } from "../words.ts";
 import { AI_IDS, type AiId } from "./ai.ts";
 import { isProduct } from "./names.ts";
 import type { WeekFile, WeekQuestion } from "./week.ts";
@@ -44,5 +45,5 @@ export const askedOf = (files: readonly WeekFile[]): Asked[] => {
 export const lineOf = (asked: Asked, goods: string): string => {
   const names = Object.values(asked.names);
   const some = names.slice(0, 2).join(", ") + (names.length > 2 ? " 등" : "");
-  return `AI ${asked.answers.length}곳이 권한 ${goods} ${names.length}개(${some})와, 곳마다 권하면서 빼놓은 ‘다만’입니다. 온 것을 고르면 반품할 수 있는 마지막 날까지 셉니다.`;
+  return `이렇게 묻고 산 ${josa(goods, "이", "가")} 왔다면, AI들이 권한 ${some} ${names.length}개 가운데 온 것을 고르세요. 물어본 AI가 빼놓은 ‘다만’과 반품할 수 있는 마지막 날이 나옵니다.`;
 };

@@ -158,7 +158,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
       <section className={`${s.part} ${s.split}`}>
         <div>
           <h2>AI들에게 이렇게 물었습니다</h2>
-          <p>물어본 말이 기억나면 질문을 누르세요. 어디가 무엇을 권했는지 나옵니다.</p>
+          <p>물어본 말이 기억나면 누르세요. 그 말에 AI들이 권한 것 가운데 온 것을 찾습니다.</p>
         </div>
         <ul className={s.quotes}>
           {kind.questions.map((q) => (

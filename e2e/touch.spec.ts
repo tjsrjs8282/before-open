@@ -20,7 +20,9 @@ const SCREENS: [string, string, ((page: Page) => Promise<void>)?][] = [
   ["물건 목록", "/k"],
   ["물건", "/k/robot-vacuum"],
   ["질문", LIST],
-  ["센 방법", "/how"],
+  ["센 방법", "/how", async (page) => {
+    for (const box of await page.locator("#asked summary").all()) await box.click();
+  }],
 ];
 
 for (const width of [320, 390]) {

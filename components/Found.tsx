@@ -5,7 +5,6 @@ import { BIG } from "@/lib/big";
 import { AI, AI_IDS } from "@/lib/daman/ai";
 import { dotted } from "@/lib/dates";
 import { atLeast, ofTen, quietOnSearch, silenceOf } from "@/lib/silence";
-import { genrank } from "@/lib/site";
 import { store } from "@/lib/store";
 import { inTen } from "@/lib/words";
 import s from "./found.module.css";
@@ -15,7 +14,7 @@ import { Q } from "./Q";
 const PLACES = [1, 8, 4, 5, 3, 7, 0, 9, 2, 6];
 
 export const Found = () => {
-  const { facts } = store();
+  const { facts, asked } = store();
   if (facts.picks === 0) return null;
   const blank = ofTen(facts.silent / facts.picks);
   const said = new Set(PLACES.slice(0, 10 - blank));
@@ -47,9 +46,7 @@ export const Found = () => {
           )}
           <p className={s.links}>
             <Link href="/how">무엇을 어떻게 셌나</Link>
-            <a href={genrank.home} target="_blank" rel="noopener">
-              출처: GenRank.com
-            </a>
+            <Link href="/how#asked">출처: GenRank.com의 질문 {asked.size}개</Link>
           </p>
         </div>
       </div>

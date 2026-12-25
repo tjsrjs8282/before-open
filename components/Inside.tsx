@@ -163,7 +163,7 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
   return (
     <section className={s.checks}>
       <h2>켜기 전에 볼 것</h2>
-      <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다.</p>
+      <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다. 날짜를 누르면 GenRank.com의 그 질문에서 원문을 봅니다.</p>
       <ul>
         {all.map((c) => (
           <li key={`${c.ai}${c.quote}`}>

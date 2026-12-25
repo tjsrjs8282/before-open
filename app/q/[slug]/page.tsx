@@ -50,7 +50,7 @@ const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
         <span>라고 물었다면</span>
       </h1>
       <p className={s.lede}>
-        {monthDay(asked.week)}에 AI {asked.answers.length}곳이 이 질문에 답하면서 권한 {goods.name}입니다. 물어본 곳에서 온 것을 고르면, 그곳이 빼놓은 <Q>‘다만’부터</Q> 붙습니다.{" "}
+        물어본 곳을 누르고 온 것을 고르세요. 그곳이 빼놓은 <Q>‘다만’부터</Q> 붙은 상자가 열립니다. {monthDay(asked.week)}에 AI {asked.answers.length}곳이 이 질문에 답하면서 권한 {goods.name}입니다.{" "}
         <a className="whole" href={genrank.question(slug)} target="_blank" rel="noopener">
           출처: GenRank.com
         </a>

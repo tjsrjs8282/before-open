@@ -129,7 +129,7 @@ export const Sticker = ({ seen, ai, picked, band, isNew, ...paper }: Props) => {
       </blockquote>
       <p className={s.source}>
         {sourceText(lead.ai, lead.week)}
-        <a href={genrank.question(lead.q)} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1}>
+        <a href={genrank.question(lead.q)} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1} aria-label="GenRank.com의 그 질문에서 원문 보기">
           원문
           <OutLink />
         </a>
@@ -155,7 +155,7 @@ export const BlankSticker = ({ quiet, week, source, ...paper }: Omit<PaperProps,
     </div>
     <p className={s.source}>
       {monthDay(week)}까지 잰 답
-      <a href={source} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1}>
+      <a href={source} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1} aria-label="GenRank.com의 이 제품 화면에서 원문 보기">
         원문
         <OutLink />
       </a>

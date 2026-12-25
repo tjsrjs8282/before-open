@@ -74,7 +74,15 @@ test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async
   const found = page.getByRole("region", { name: /AI가 제품을 권한 203번 가운데 적어도 120번은 ‘다만’이 한마디도 없었습니다/ });
   await expect(found.getByRole("img", { name: "스티커 열 장 가운데 6장이 빈칸" })).toBeVisible();
   await expect(found).toContainText("열 번에 여섯 번꼴입니다. 2026.12.06부터 2026.12.20까지 잰 AI 6곳의 답 170개에서 셌습니다.");
-  await expect(found.getByRole("link", { name: "출처: GenRank.com" })).toHaveAttribute("href", "https://www.genrank.com");
   await found.getByRole("link", { name: "무엇을 어떻게 셌나" }).click();
   await expect(page).toHaveURL("/how");
+  await page.goBack();
+  // 모아서 센 숫자의 출처는 읽은 질문들을 하나씩 이어 둔 곳으로 간다
+  await found.getByRole("link", { name: /^출처: GenRank\.com의 질문 \d+개$/ }).click();
+  await expect(page).toHaveURL(/\/how#asked$/);
+  const read = page.locator("#asked");
+  await expect(read.getByRole("heading", { level: 2 })).toHaveText(/^읽은 질문 \d+개$/);
+  await read.locator("summary").first().click();
+  await expect(read.getByRole("link", { name: "물걸레까지 되는 올인원 로봇청소기 추천해 줘" })).toHaveAttribute("href", "https://www.genrank.com/ko-kr/q/home-vacuums-best-robot-vacuum");
+  expect(await read.locator("a").count()).toBe(Number((await read.getByRole("heading", { level: 2 }).textContent())!.match(/\d+/)![0]));
 });

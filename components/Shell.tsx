@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BIG } from "@/lib/big";
 import { monthDay } from "@/lib/dates";
-import { genrank, REPO } from "@/lib/site";
+import { REPO } from "@/lib/site";
 import { store } from "@/lib/store";
 import { goodsByKey } from "@/lib/goods";
 import s from "./pages.module.css";
@@ -33,7 +33,7 @@ export const Shell = ({ children, here }: { children: ReactNode; here?: "list" |
 
 /** wide: 상자 화면 밑에 놓일 때 — 넓은 화면에서 상자와 왼쪽 줄을 맞춘다 */
 export const Foot = ({ wide = false }: { wide?: boolean }) => {
-  const { kinds, facts } = store();
+  const { kinds, facts, asked } = store();
   return (
     <footer className={s.foot} data-wide={wide}>
       <div className={s.footIn}>
@@ -46,7 +46,7 @@ export const Foot = ({ wide = false }: { wide?: boolean }) => {
           ))}
         </ul>
         <p>
-          AI들이 한 말은 <a href={genrank.home}>출처: GenRank.com</a>, {facts.weeks[0] ? `${monthDay(facts.weeks[0])}에 잰 답까지` : ""} 담았습니다. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
+          AI들이 한 말은 {facts.weeks[0] ? `${monthDay(facts.weeks[0])}까지 ` : ""}잰 답에서 글자 그대로 옮겼습니다. <Link href="/how#asked">출처: GenRank.com의 질문 {asked.size}개</Link>. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
         </p>
         <p className={s.more}>
           <Link href="/how">무엇을 어떻게 셌나</Link>

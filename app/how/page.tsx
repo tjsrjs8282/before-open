@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OutLink } from "@/components/Marks";
 import { Q } from "@/components/Q";
 import { Shell } from "@/components/Shell";
 import s from "@/components/pages.module.css";
 import { AI, AI_IDS } from "@/lib/daman/ai";
 import { dotted, monthDay } from "@/lib/dates";
-import { GOODS } from "@/lib/goods";
+import { GOODS, type GroupId, GROUPS } from "@/lib/goods";
 import { LAW, LAW_CHECKED } from "@/lib/law/articles";
 import { atLeast, ofTen, quietOnSearch, silenceOf } from "@/lib/silence";
 import { genrank, REPO, shareCard } from "@/lib/site";
@@ -26,7 +27,7 @@ const n = (v: number) => v.toLocaleString("ko-KR");
 const share = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 
 const How = () => {
-  const { facts, boxes } = store();
+  const { facts, boxes, asked } = store();
   const last = facts.weeks[0];
   const first = facts.weeks.at(-1);
   const places = silenceOf(facts);
@@ -36,9 +37,7 @@ const How = () => {
       <h1 className={s.name}>무엇을 어떻게 셌나</h1>
       <p className={s.lede}>
         {first && last && first !== last ? `${dotted(first)}부터 ${dotted(last)}까지 ${facts.weeks.length}주` : last ? `${dotted(last)}에 잰 한 주` : ""} 동안 AI {AI_IDS.length}곳이 물건을 권한 답 {n(facts.answers)}개를 읽었습니다.{" "}
-        <a href={genrank.home} target="_blank" rel="noopener">
-          출처: GenRank.com
-        </a>
+        <a href="#asked">출처: GenRank.com의 질문 {asked.size}개</a>
       </p>
 
       <div className={`${s.part} ${s.facts}`}>
@@ -142,6 +141,36 @@ const How = () => {
           <p>
             지금 담긴 것은 {last ? `${monthDay(last)}에 잰 답까지` : "아직 없습니다"}이고, 제품은 {n(boxes.size)}개입니다. 새 주를 다 재면 저절로 새 답이 더해집니다. 11월까지는 구글 AI 모드와 코파일럿에도 물었지만, 지금은 묻지 않아 넣지 않았습니다.
           </p>
+        </div>
+      </section>
+
+      <section id="asked" className={`${s.part} ${s.split}`}>
+        <div>
+          <h2>읽은 질문 {asked.size}개</h2>
+          <p>누르면 그 질문에 AI마다 뭐라고 답했는지 GenRank.com에서 원문을 봅니다.</p>
+        </div>
+        <div>
+          {(Object.keys(GROUPS) as GroupId[]).map((group) => {
+            const list = GOODS.filter((g) => g.group === group).flatMap((g) => g.questions.flatMap((slug) => asked.get(slug) ?? []));
+            if (list.length === 0) return null;
+            return (
+              <details key={group} className={s.more}>
+                <summary>
+                  {GROUPS[group]} {list.length}개
+                </summary>
+                <ul className={s.asks}>
+                  {list.map((q) => (
+                    <li key={q.slug}>
+                      <a href={genrank.question(q.slug)} target="_blank" rel="noopener">
+                        {q.text}
+                        <OutLink />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
         </div>
       </section>
 
