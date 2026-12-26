@@ -1,6 +1,7 @@
 {
  "sample": false,
  "weeks": [
+  "2026-12-27",
   "2026-12-20",
   "2026-12-13",
   "2026-12-06",
@@ -11,41 +12,41 @@
   "2026-11-01",
   "2026-10-25"
  ],
- "answers": 3711,
- "picks": 21463,
- "silent": 11443,
+ "answers": 4133,
+ "picks": 23839,
+ "silent": 12714,
  "byAi": {
   "claude": {
-   "picks": 4992,
-   "silent": 2636
+   "picks": 5583,
+   "silent": 2925
   },
   "gemini": {
-   "picks": 4700,
-   "silent": 1798
+   "picks": 5181,
+   "silent": 1991
   },
   "chatgpt": {
-   "picks": 1756,
-   "silent": 831
+   "picks": 1946,
+   "silent": 910
   },
   "google-overview": {
-   "picks": 2922,
-   "silent": 2101
+   "picks": 3281,
+   "silent": 2276
   },
   "naver-tab": {
-   "picks": 5076,
-   "silent": 2375
+   "picks": 5574,
+   "silent": 2709
   },
   "naver-briefing": {
-   "picks": 2017,
-   "silent": 1702
+   "picks": 2274,
+   "silent": 1903
   }
  },
  "uneven": {
-  "boxes": 362,
-  "missed": 228
+  "boxes": 397,
+  "missed": 247
  },
  "lead": {
-  "slug": "삼성-갤럭시-s26-울트라",
-  "ai": "chatgpt"
+  "slug": "후지필름-x100vi",
+  "ai": "google-overview"
  }
 }
