@@ -26,8 +26,8 @@ export const twins = (a: string, b: string): boolean => {
   return (same >= 3 && rate >= 0.5) || (same >= 2 && rate >= 0.75);
 };
 
-const MARK = "~";
 /** 뽑지 못한 말의 낱말만 적어 둔다. 갈래 이름과 섞이지 않게 앞에 표를 붙인다 */
+export const MARK = "~";
 export const traceOf = (text: string): string => MARK + [...stems(text)].join(" ");
 /** 적어 둔 낱말이 이 말과 겹치나 — '하지 않았다' 고 잘못 말하지 않으려는 것이라 둘만 겹쳐도 그렇다고 본다 */
 export const echoes = (trace: string, quote: string): boolean => {

@@ -1,0 +1,70 @@
+/* 벽에 거는 달력의 두어 줄. 표시는 색과 모양을 같이 쓴다 — 받은 날은 테두리, 다시 묻는 날은 노랑, 마지막 날은 빨강. */
+
+.calendar {
+  width: 100%;
+  margin: 18px 0 14px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.calendar caption,
+.calendar i {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.calendar th {
+  padding: 0 0 5px;
+  border-bottom: 1.5px solid var(--black);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.calendar td {
+  position: relative;
+  height: 52px;
+  padding: 11px 0 0;
+  color: var(--ink-dim);
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: center;
+}
+.calendar small {
+  position: absolute;
+  inset: 3px 0 auto;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.calendar th:first-child,
+.calendar td[data-rest] {
+  color: #b3190e;
+}
+.calendar td[data-mark] {
+  background: #f1e6d1;
+  color: var(--ink);
+  font-weight: 800;
+}
+.calendar td[data-mark][data-rest] {
+  color: #a5160c;
+}
+.calendar td[data-mark="from"] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+.calendar td[data-mark="again"] {
+  background: var(--yellow);
+  color: var(--black);
+}
+.calendar td[data-mark="to"] {
+  background: #c01f14;
+  color: #fff;
+}
+/* 지난 날은 달력에 긋듯이 */
+.calendar td[data-gone] {
+  background-image: linear-gradient(to top right, transparent calc(50% - 1px), rgb(23 19 15 / 0.55) calc(50% - 0.5px), rgb(23 19 15 / 0.55) calc(50% + 0.5px), transparent calc(50% + 1px));
+}

@@ -72,9 +72,9 @@ const drawBase = async (): Promise<Buffer> => {
 };
 let base: Promise<Buffer> | null = null;
 
-/** 낱말째 놓는다 — 그림을 그리는 쪽이 마침표만 다음 줄로 넘기는 일을 막는다 */
+/** 낱말째 놓는다 — 그림을 그리는 쪽이 마침표만 다음 줄로 넘기는 일을 막는다. 섭씨 기호는 글꼴에 없어 두 글자로 풀어 그린다 */
 const words = (text: string) =>
-  text.split(" ").map((w, i) => (
+  text.replaceAll("℃", "°C").split(" ").map((w, i) => (
     <span key={i} style={{ marginRight: "0.26em" }}>
       {w}
     </span>

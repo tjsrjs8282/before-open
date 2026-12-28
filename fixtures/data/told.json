@@ -1,0 +1,58 @@
+[
+ {
+  "n": 33,
+  "ai": "naver-briefing",
+  "week": "2026-12-20",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 34,
+  "ai": "claude",
+  "week": "2026-12-20",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 35,
+  "ai": "gemini",
+  "week": "2026-12-20",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 94,
+  "ai": "naver-briefing",
+  "week": "2026-12-13",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 95,
+  "ai": "claude",
+  "week": "2026-12-13",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 96,
+  "ai": "gemini",
+  "week": "2026-12-13",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 149,
+  "ai": "claude",
+  "week": "2026-12-06",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ },
+ {
+  "n": 150,
+  "ai": "gemini",
+  "week": "2026-12-06",
+  "q": "home-furniture-best-office-chair",
+  "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
+ }
+]

@@ -6,7 +6,7 @@ export const SITE = {
   name: "뜯기 전에",
   url: host.replace(/\/$/, ""),
   line: "AI한테 묻고 산 물건이 왔다면, 그 AI가 말하지 않은 ‘다만’부터 떼어 보세요.",
-  about: "ChatGPT · Claude · Gemini · 네이버 · 구글의 AI가 권한 제품마다, 물어본 AI는 말하지 않았고 다른 AI는 말한 ‘다만’을 스티커로 붙여 보여 줍니다. 반품할 수 있는 날도 함께 셉니다.",
+  about: "ChatGPT · Claude · Gemini · 네이버 · 구글의 AI한테 묻고 산 물건이 도착한 날 씁니다. 그 AI가 빼놓은 ‘다만’은 상자에 스티커로 붙어 있고, 뜯어도 되는 까닭과 돌려보낼 수 있는 마지막 날은 상자 안에 들어 있습니다.",
 } as const;
 
 /** 코드와 자료가 있는 곳 */

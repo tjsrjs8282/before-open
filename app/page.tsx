@@ -25,8 +25,8 @@ const Home = () => {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <Parcel {...parcelOf(box, facts.lead?.slug === box.slug ? facts.lead.ai : undefined)} home />
-      <Fresh />
       <Found />
+      <Fresh />
       <Foot wide />
     </>
   );

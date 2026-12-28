@@ -1,6 +1,8 @@
 :root {
   --ink: #2b1d12;
   --ink-dim: #5f5344;
+  /* 흰 종이 위의 가는 줄 */
+  --line: rgb(23 19 15 / 0.22);
   --black: #17130f;
   --paper: #fbfaf5;
   --red: #cf2418;
@@ -33,7 +35,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }

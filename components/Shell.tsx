@@ -31,6 +31,9 @@ export const Shell = ({ children, here }: { children: ReactNode; here?: "list" |
   </div>
 );
 
+/** 발에는 많이 묻는 것만 — 나머지는 물건 목록에 있다 */
+const SHOWN = 12;
+
 /** wide: 상자 화면 밑에 놓일 때 — 넓은 화면에서 상자와 왼쪽 줄을 맞춘다 */
 export const Foot = ({ wide = false }: { wide?: boolean }) => {
   const { kinds, facts, asked } = store();
@@ -39,16 +42,19 @@ export const Foot = ({ wide = false }: { wide?: boolean }) => {
       <div className={s.footIn}>
         <h2>다른 물건도 봅니다</h2>
         <ul>
-          {[...kinds.values()].map((k) => (
+          {[...kinds.values()].slice(0, SHOWN).map((k) => (
             <li key={k.key}>
               <Link href={`/k/${k.key}`}>{goodsByKey(k.key)?.name ?? k.key}</Link>
             </li>
           ))}
         </ul>
+        <p className={s.all}>
+          <Link href="/k">{kinds.size}가지 모두 보기</Link>
+        </p>
         <p>
           AI들이 한 말은 {facts.weeks[0] ? `${monthDay(facts.weeks[0])}까지 ` : ""}잰 답에서 글자 그대로 옮겼습니다. <Link href="/how#asked">출처: GenRank.com의 질문 {asked.size}개</Link>. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
         </p>
-        <p className={s.more}>
+        <p className={s.links}>
           <Link href="/how">무엇을 어떻게 셌나</Link>
           <a href={REPO} target="_blank" rel="noopener">
             깃허브에서 코드 보기

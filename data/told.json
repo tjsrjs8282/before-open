@@ -1,0 +1,461 @@
+[
+ {
+  "n": 26,
+  "ai": "google-overview",
+  "week": "2026-12-27",
+  "q": "electronics-audio-best-general-2",
+  "quote": "실사용 비용·AS: 초저가 직구·병행 제품은 초기 불량 교환이나 이어팁·케이스 단품 수급이 번거로울 수 있어 국내 정식 유통 여부와 판매처 반품 조건을 먼저 확인하는 편이 안전합니다."
+ },
+ {
+  "n": 240,
+  "ai": "claude",
+  "week": "2026-12-27",
+  "q": "mattresses-overall-ko",
+  "quote": "예산: 가성비를 원하면 가격 대비 평가가 좋은 제품부터 보시고, 고가 라인은 보증 기간과 체험 기간(trial)을 함께 확인하세요."
+ },
+ {
+  "n": 243,
+  "ai": "naver-tab",
+  "week": "2026-12-27",
+  "q": "mattresses-overall-ko",
+  "quote": "가능하다면 같은 자세로 누워보고, 구매 전에는 반품·교환 조건도 확인하는 편이 좋아요."
+ },
+ {
+  "n": 246,
+  "ai": "chatgpt",
+  "week": "2026-12-27",
+  "q": "affordable-mattresses-ko",
+  "quote": "가격이나 “하드” 표기만으로 고르기보다, 가능하면 매장에서 직접 누워보고 반품·교환 조건과 배송비도 확인하는 게 좋아요."
+ },
+ {
+  "n": 247,
+  "ai": "google-overview",
+  "week": "2026-12-27",
+  "q": "affordable-mattresses-ko",
+  "quote": "체험·반품 조건: 같은 \"미디엄\"이라도 브랜드마다 체감이 다르므로 쇼룸 체험이나 체험 기간 정책을 먼저 보는 게 좋습니다."
+ },
+ {
+  "n": 249,
+  "ai": "claude",
+  "week": "2026-12-27",
+  "q": "home-bedding-best-pillow",
+  "quote": "실제 체형과 맞는지는 사람마다 다르니, 가능하면 반품 기간이 있는 곳에서 구매하세요."
+ },
+ {
+  "n": 261,
+  "ai": "naver-tab",
+  "week": "2026-12-27",
+  "q": "budget-e-readers-ko",
+  "quote": "중고나 해외 구매품은 반품 조건과 수리처도 확인하는 편이 좋습니다."
+ },
+ {
+  "n": 659,
+  "ai": "claude",
+  "week": "2026-12-20",
+  "q": "mattresses-overall-ko",
+  "quote": "AARP 목록에도 365일 체험 기간과 평생 보증을 제공하는 제품이 소개되어 있습니다.",
+  "days": true
+ },
+ {
+  "n": 660,
+  "ai": "gemini",
+  "week": "2026-12-20",
+  "q": "mattresses-overall-ko",
+  "quote": "매트리스는 스펙만 보고 구매하기보다, 브랜드별 쇼룸(시몬스 맨션, 템퍼 매장 등)이나 30일 무료 체험 서비스가 제공되는 제품을 활용해 최소 15~20분 이상 직접 누워보고 고르는 것이 실패 확률을 가장 낮추는 방법입니다.",
+  "days": true
+ },
+ {
+  "n": 662,
+  "ai": "claude",
+  "week": "2026-12-20",
+  "q": "affordable-mattresses-ko",
+  "quote": "저가 브랜드는 장기 AS나 상세 스펙 정보가 제한적인 경우가 있어, 보증 기간과 반품 조건도 함께 살펴보시는 것이 좋습니다."
+ },
+ {
+  "n": 665,
+  "ai": "google-overview",
+  "week": "2026-12-20",
+  "q": "affordable-mattresses-ko",
+  "quote": "중고·이동: 매트리스는 감가와 위생·운반 부담이 크니 가능하면 새 제품·행사가를 노리는 편이 낫고, 반품·A/S 조건을 꼭 확인하세요."
+ },
+ {
+  "n": 1079,
+  "ai": "claude",
+  "week": "2026-12-13",
+  "q": "mattresses-overall-ko",
+  "quote": "예를 들어 AARP가 1위로 꼽은 제품은 365일 체험 기간과 평생 보증을 내세웁니다.",
+  "days": true
+ },
+ {
+  "n": 1080,
+  "ai": "google-overview",
+  "week": "2026-12-13",
+  "q": "mattresses-overall-ko",
+  "quote": "엠마 오리지널 매트리스: 열 배출과 체험 기간을 중시하는 후기에서 자주 비교되는 모델이에요."
+ },
+ {
+  "n": 1083,
+  "ai": "claude",
+  "week": "2026-12-13",
+  "q": "affordable-mattresses-ko",
+  "quote": "반품·교환 조건과 배송 방식(특히 압축 포장 여부)을 미리 확인하세요."
+ },
+ {
+  "n": 1089,
+  "ai": "claude",
+  "week": "2026-12-13",
+  "q": "home-bedding-best-pillow",
+  "quote": "높이가 맞지 않으면 오히려 목이 뻐근해질 수 있으니 가능하면 반품 정책이 있는 곳에서 사세요."
+ },
+ {
+  "n": 1104,
+  "ai": "chatgpt",
+  "week": "2026-12-13",
+  "q": "e-readers-pdfs-note-taking-ko",
+  "quote": "국내 판매가가 판매처에 따라 달라질 수 있으니 보증·반품 조건도 확인하세요."
+ },
+ {
+  "n": 1503,
+  "ai": "claude",
+  "week": "2026-12-06",
+  "q": "affordable-mattresses-ko",
+  "quote": "판매 페이지의 리뷰 수, 반품 조건, AS 여부를 함께 보는 것이 안전합니다."
+ },
+ {
+  "n": 1505,
+  "ai": "chatgpt",
+  "week": "2026-12-06",
+  "q": "affordable-mattresses-ko",
+  "quote": "예산 10만 원 안팎: 오늘의집 인기 상품 중 10만 원 전후 제품도 있지만, 두께·스프링 종류·배송·반품 조건을 꼭 비교하세요."
+ },
+ {
+  "n": 1517,
+  "ai": "gemini",
+  "week": "2026-12-06",
+  "q": "budget-e-readers-ko",
+  "quote": "(※ 구매 시 국내 정식 발송 제품인지, 중국 내수용(반품/AS 제한)인지 꼭 확인하는 것이 좋습니다.)"
+ },
+ {
+  "n": 1705,
+  "ai": "chatgpt",
+  "week": "2026-11-29",
+  "q": "electronics-audio-best-general-2",
+  "quote": "귀 모양에 따라 착용감 차이가 크니, 가능하면 반품 조건도 확인하고 구매하세요."
+ },
+ {
+  "n": 1761,
+  "ai": "naver-tab",
+  "week": "2026-11-29",
+  "q": "home-appliances-small-transactional-air-fryer",
+  "quote": "다만 리퍼 제품이므로 외관 상태와 반품 조건을 판매 페이지에서 확인하고, 무상 사후 서비스 기간도 함께 살펴보는 편이 좋습니다."
+ },
+ {
+  "n": 1781,
+  "ai": "google-overview",
+  "week": "2026-11-29",
+  "q": "power-banks-ko",
+  "quote": "무선 충전 특성상 발열이 생길 수 있고, 과거 표기 오류 환불 이슈 등 커뮤니티 내 호불호가 갈리는 편입니다."
+ },
+ {
+  "n": 1911,
+  "ai": "claude",
+  "week": "2026-11-29",
+  "q": "mattresses-overall-ko",
+  "quote": "대부분 미국 브랜드이므로 한국 배송, 교환·환불, 보증 조건을 먼저 확인하세요."
+ },
+ {
+  "n": 1914,
+  "ai": "naver-tab",
+  "week": "2026-11-29",
+  "q": "mattresses-overall-ko",
+  "quote": "정책을 계약 전에 확인하기: 체험 기간뿐 아니라 반품·환불 조건과 품질보증 기간을 함께 확인해야 합니다."
+ },
+ {
+  "n": 1917,
+  "ai": "chatgpt",
+  "week": "2026-11-29",
+  "q": "affordable-mattresses-ko",
+  "quote": "가능하면 매장에서 직접 누워 보고, 배송비와 반품 조건도 확인하세요."
+ },
+ {
+  "n": 1920,
+  "ai": "claude",
+  "week": "2026-11-29",
+  "q": "home-bedding-best-pillow",
+  "quote": "예산이 적다면 국내 메모리폼 경추베개(3~5만 원대)부터 시작하고, 반드시 교환·환불 기간을 확인하세요."
+ },
+ {
+  "n": 2302,
+  "ai": "naver-tab",
+  "week": "2026-11-22",
+  "q": "air-purifiers-offer-value-money-ko",
+  "quote": "다만 리퍼비시 제품은 새 제품과 상태 조건이 다를 수 있으므로 보증 기간과 반품 조건을 따로 확인해야 합니다."
+ },
+ {
+  "n": 2327,
+  "ai": "claude",
+  "week": "2026-11-22",
+  "q": "mattresses-overall-ko",
+  "quote": "시험 사용 기간과 반품 조건: 미국 브랜드 중 일부는 365일 시험 사용 기간을 제공하지만 반품 비용은 브랜드마다 다릅니다.",
+  "days": true
+ },
+ {
+  "n": 2328,
+  "ai": "naver-tab",
+  "week": "2026-11-22",
+  "q": "mattresses-overall-ko",
+  "quote": "배송과 반품 조건을 따로 확인하세요."
+ },
+ {
+  "n": 2332,
+  "ai": "claude",
+  "week": "2026-11-22",
+  "q": "home-bedding-best-pillow",
+  "quote": "베개 높이는 어깨 너비와 수면 자세에 따라 달라지므로, 가능하면 반품 정책이 있는 곳에서 구매하세요."
+ },
+ {
+  "n": 2333,
+  "ai": "gemini",
+  "week": "2026-11-22",
+  "q": "home-bedding-best-pillow",
+  "quote": "체험 후 결정할 수 있는 제도를 운영하는 등 소비자 만족도 관리가 잘 되는 편입니다."
+ },
+ {
+  "n": 2340,
+  "ai": "claude",
+  "week": "2026-11-22",
+  "q": "budget-e-readers-ko",
+  "quote": "구매 전에 리뷰 수와 반품 조건을 꼭 확인하세요."
+ },
+ {
+  "n": 2346,
+  "ai": "claude",
+  "week": "2026-11-22",
+  "q": "e-readers-pdfs-note-taking-ko",
+  "quote": "국내 A/S와 가격: 해외 브랜드는 국내 구매 시 AS와 환불 조건을 꼭 확인하세요."
+ },
+ {
+  "n": 2348,
+  "ai": "chatgpt",
+  "week": "2026-11-22",
+  "q": "e-readers-pdfs-note-taking-ko",
+  "quote": "한국에서 살 땐 판매처별 국내 A/S·반품 조건도 확인해 보세요."
+ },
+ {
+  "n": 2526,
+  "ai": "chatgpt",
+  "week": "2026-11-15",
+  "q": "electronics-audio-best-general-2",
+  "quote": "이어폰은 귀 모양에 따라 착용감이 크게 달라서, 가능하면 반품·교환 조건을 확인하고 정식 유통 제품을 고르세요."
+ },
+ {
+  "n": 2565,
+  "ai": "claude",
+  "week": "2026-11-15",
+  "q": "home-furniture-best-office-chair",
+  "quote": "가능하면 직접 앉아 보고, 반품 정책을 확인하세요."
+ },
+ {
+  "n": 2580,
+  "ai": "naver-tab",
+  "week": "2026-11-15",
+  "q": "home-appliances-small-transactional-air-fryer",
+  "quote": "다만 6L 모델은 ‘리퍼’ 상품이므로 새 제품과 동일한 품질인지, 반품·교환 조건이 어떻게 되는지 판매 페이지에서 확인하는 편이 좋습니다."
+ },
+ {
+  "n": 2735,
+  "ai": "claude",
+  "week": "2026-11-15",
+  "q": "mattresses-overall-ko",
+  "quote": "가능하면 직접 누워 보고 체험 기간이나 환불 정책을 확인하세요."
+ },
+ {
+  "n": 2736,
+  "ai": "naver-tab",
+  "week": "2026-11-15",
+  "q": "mattresses-overall-ko",
+  "quote": "특히 쿠션감이 명시되지 않은 제품은 반품 조건과 체험 기간을 확인하는 것이 중요해요."
+ },
+ {
+  "n": 2737,
+  "ai": "claude",
+  "week": "2026-11-15",
+  "q": "affordable-mattresses-ko",
+  "quote": "여기에 AS와 반품 조건까지 확인하면 실패를 줄일 수 있습니다."
+ },
+ {
+  "n": 2971,
+  "ai": "gemini",
+  "week": "2026-11-08",
+  "q": "electronics-gaming-best-general",
+  "quote": "특징: 뛰어난 마감 품질, 밝은 화면(HDR 600), 3년 무상 AS(불량 화소 교환 정책 우수)로 델 마니아층에게 호평받는 모델입니다."
+ },
+ {
+  "n": 2980,
+  "ai": "naver-tab",
+  "week": "2026-11-08",
+  "q": "home-furniture-best-office-chair",
+  "quote": "온라인 구매 전에는 제품 규격과 반품 조건을 확인하는 편이 좋습니다."
+ },
+ {
+  "n": 2990,
+  "ai": "chatgpt",
+  "week": "2026-11-08",
+  "q": "home-appliances-small-transactional-air-fryer",
+  "quote": "다만 판매처에 따라 가격이 달라질 수 있으니 주문 전 배송비·무상 A/S 기간·반품 조건을 확인하세요."
+ },
+ {
+  "n": 3142,
+  "ai": "claude",
+  "week": "2026-11-08",
+  "q": "mattresses-overall-ko",
+  "quote": "배송, 반품, 보증 조건을 꼭 확인하세요."
+ },
+ {
+  "n": 3143,
+  "ai": "naver-tab",
+  "week": "2026-11-08",
+  "q": "mattresses-overall-ko",
+  "quote": "온라인 구매라면 반품 조건을 미리 확인하고, 가능하다면 충분히 누워보는 편이 안전합니다."
+ },
+ {
+  "n": 3144,
+  "ai": "claude",
+  "week": "2026-11-08",
+  "q": "affordable-mattresses-ko",
+  "quote": "교환·반품 조건과 A/S 여부도 함께 비교하면 좋습니다."
+ },
+ {
+  "n": 3145,
+  "ai": "gemini",
+  "week": "2026-11-08",
+  "q": "affordable-mattresses-ko",
+  "quote": "100일 체험 제도 운영.",
+  "days": true
+ },
+ {
+  "n": 3150,
+  "ai": "claude",
+  "week": "2026-11-08",
+  "q": "home-bedding-best-pillow",
+  "quote": "환불 가능 기간이 365일로 길다는 점도 언급됩니다.",
+  "days": true
+ },
+ {
+  "n": 3152,
+  "ai": "chatgpt",
+  "week": "2026-11-08",
+  "q": "home-bedding-best-pillow",
+  "quote": "다만 모양이 목에 잘 맞는지는 개인차가 커서, 체험 후 고르는 편이 좋아요."
+ },
+ {
+  "n": 3337,
+  "ai": "claude",
+  "week": "2026-11-01",
+  "q": "electronics-audio-best-general-2",
+  "quote": "귀 모양: 같은 제품도 귀에 따라 착용감이 크게 다르니, 가능하면 직접 착용해 보거나 반품 정책을 확인하세요."
+ },
+ {
+  "n": 3380,
+  "ai": "gemini",
+  "week": "2026-11-01",
+  "q": "home-furniture-best-office-chair",
+  "quote": "(신뢰도 높은 환불 정책 보유)"
+ },
+ {
+  "n": 3394,
+  "ai": "naver-tab",
+  "week": "2026-11-01",
+  "q": "home-appliances-small-transactional-air-fryer",
+  "quote": "다만 평점은 일부 평가단의 의견이므로, 최종 선택 전에는 배송비와 반품 조건을 포함한 결제 금액을 확인하는 편이 좋습니다."
+ },
+ {
+  "n": 3507,
+  "ai": "chatgpt",
+  "week": "2026-11-01",
+  "q": "home-bidets-best-general-3",
+  "quote": "설치 전에 아래 세 가지만 확인하면 반품 위험을 줄일 수 있어요."
+ },
+ {
+  "n": 3545,
+  "ai": "claude",
+  "week": "2026-11-01",
+  "q": "mattresses-overall-ko",
+  "quote": "체험 기간과 보증: 해외 제품은 수면 체험 기간(예: 100일 이상)과 보증 조건을 꼭 확인하세요.",
+  "days": true
+ },
+ {
+  "n": 3550,
+  "ai": "gemini",
+  "week": "2026-11-01",
+  "q": "affordable-mattresses-ko",
+  "quote": "장점: 몸의 압력을 효과적으로 분산시켜 주며, 100일 무료 체험(환불 정책) 프로모션을 자주 진행합니다.",
+  "days": true
+ },
+ {
+  "n": 3551,
+  "ai": "chatgpt",
+  "week": "2026-11-01",
+  "q": "affordable-mattresses-ko",
+  "quote": "매트리스는 취향 차이가 커서 반품 가능 여부와 회수 비용을 꼭 확인하는 게 좋아요."
+ },
+ {
+  "n": 3557,
+  "ai": "naver-briefing",
+  "week": "2026-11-01",
+  "q": "home-bedding-best-pillow",
+  "quote": "90 초고밀도 메모리폼, 높이 조절 패드 제공, 14일 무료 체험",
+  "days": true
+ },
+ {
+  "n": 3779,
+  "ai": "chatgpt",
+  "week": "2026-10-25",
+  "q": "electronics-gaming-best-general",
+  "quote": "다만 최근 출시된 제품이라, 구매 전 초기 사용 후기와 불량화소·교환 조건을 확인하는 걸 권해요."
+ },
+ {
+  "n": 3783,
+  "ai": "claude",
+  "week": "2026-10-25",
+  "q": "home-furniture-best-office-chair",
+  "quote": "반품 정책: 직접 앉아보기 어려우니 30일 무료 반품이 되는 제품이 안전합니다.",
+  "days": true
+ },
+ {
+  "n": 3948,
+  "ai": "chatgpt",
+  "week": "2026-10-25",
+  "q": "home-mattresses-best-topper",
+  "quote": "다만 토퍼는 100일 체험 대상이 아니라고 안내되어 있으니 반품 조건은 구매 전에 확인하세요.",
+  "days": true
+ },
+ {
+  "n": 3955,
+  "ai": "claude",
+  "week": "2026-10-25",
+  "q": "affordable-mattresses-ko",
+  "quote": "반품·AS 조건 확인 (저가 제품일수록 중요)"
+ },
+ {
+  "n": 3957,
+  "ai": "chatgpt",
+  "week": "2026-10-25",
+  "q": "affordable-mattresses-ko",
+  "quote": "매트리스는 취향 차이가 커서, 가능하면 반품 조건을 확인하고 사세요."
+ },
+ {
+  "n": 3961,
+  "ai": "gemini",
+  "week": "2026-10-25",
+  "q": "home-bedding-best-pillow",
+  "quote": "체험 후 구매 권장"
+ },
+ {
+  "n": 3966,
+  "ai": "naver-tab",
+  "week": "2026-10-25",
+  "q": "e-readers-overall-ko",
+  "quote": "해외 발송 상품으로 소개돼 있으므로 배송 기간과 반품 조건을 결제 전에 확인하는 편이 좋습니다."
+ }
+]

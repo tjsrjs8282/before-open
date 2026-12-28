@@ -77,7 +77,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
       </p>
 
       {mine.length > 0 && (
-        <div className={s.sheet}>
+        <div className={s.paper}>
           <ul className={s.rows}>
             {mine.map((b) => (
               <li key={b.slug}>
@@ -106,7 +106,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
             <h2>‘다만’ 칸이 빈 제품</h2>
             <p>세 번 이상 권해졌는데 또렷한 <Q>‘다만’을</Q> 찾지 못한 것입니다. 흠이 없다는 뜻은 아닙니다.</p>
           </div>
-          <div>
+          <div className={s.paper}>
             <ul className={s.quiet}>
               {quiet.slice(0, SHOWN).map((b) => (
                 <QuietRow key={b.slug} box={b} />
@@ -139,7 +139,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
             <h2>어느 {josa(goods.name, "이든", "든")} 뜯기 전에 볼 것</h2>
             <p>제품을 가리지 않고 AI들이 붙인 말입니다. 목록에 없는 제품이 왔을 때도 봅니다.</p>
           </div>
-          <ul className={s.quotes}>
+          <ul className={`${s.quotes} ${s.paper}`}>
             {common.map((c) => (
               <li key={`${c.ai}${c.quote}`}>
                 <b>
@@ -160,7 +160,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
           <h2>AI들에게 이렇게 물었습니다</h2>
           <p>물어본 말이 기억나면 누르세요. 그 말에 AI들이 권한 것 가운데 온 것을 찾습니다.</p>
         </div>
-        <ul className={s.quotes}>
+        <ul className={`${s.quotes} ${s.paper}`}>
           {kind.questions.map((q) => (
             <li key={q.slug}>
               <b>{asked.has(q.slug) ? <Link href={`/q/${q.slug}`}>{q.text}</Link> : q.text}</b>

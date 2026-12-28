@@ -5,7 +5,9 @@ import { barcodePath } from "./barcode";
 import type { AiId } from "./daman/ai";
 import type { Asked } from "./daman/asked";
 import { type Box, quietest, type Seen, timesOf, viewFor } from "./daman/box";
+import { freshOf } from "./daman/fresh";
 import type { Kind } from "./daman/merge";
+import { addDays } from "./dates";
 import { goodsByKey } from "./goods";
 import { genrank } from "./site";
 import { store } from "./store";
@@ -24,10 +26,14 @@ const anyBox = (kind: Kind): Box => ({
 export const isAny = (box: Box): boolean => box.slug.startsWith(ANY);
 export const anyBoxes = (): Box[] => [...store().kinds.values()].map(anyBox);
 
+/** 이번 주에 새로 붙은 말의 수와, AI 들에게 다시 묻는 날. 상자마다 같아서 한 번만 센다 */
+let news: ParcelProps["news"] | undefined;
+
 export const parcelOf = (box: Box, ai?: AiId | null): ParcelProps => {
   const { kinds, facts } = store();
   const kind = kinds.get(box.goods);
   const week = facts.weeks[0] ?? "2026-12-20";
+  news ??= { n: freshOf(allBoxes(), week).length, next: addDays(week, 7) };
   return {
     box,
     source: isAny(box) ? genrank.question(box.questions[0] ?? "") : genrank.entity(box.slug),
@@ -37,6 +43,9 @@ export const parcelOf = (box: Box, ai?: AiId | null): ParcelProps => {
     checks: kind?.checks ?? [],
     ai: ai === undefined ? quietest(box) : ai,
     week,
+    news,
+    // 한 번이라도 나왔으면 말하지 않는다
+    untold: facts.back.seven === 0 && facts.back.answers > 0 ? facts.back.answers : null,
     barcode: barcodePath(week.replaceAll("-", ""), 24),
   };
 };

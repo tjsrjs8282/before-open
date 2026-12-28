@@ -105,8 +105,13 @@ test("속에는 법과 마감이 있고, 뒤로 가기는 상자를 닫는다", 
   await cut(page);
   await expect(inside(page)).toContainText("다만, 재화등의 내용을 확인하기 위하여 포장 등을 훼손한 경우는 제외한다.");
   await expect(inside(page)).toContainText("뜯어도 됩니다");
-  await expect(inside(page)).toContainText("12.31");
+  await expect(inside(page)).toContainText("12월 31일 목요일");
   await expect(inside(page)).toContainText("7일 남음");
+  // 달력에는 받은 날과, AI 들에게 다시 묻는 날과, 마지막 날이 표시돼 있다
+  const calendar = inside(page).getByRole("table", { name: "받은 날부터 마지막 날까지의 달력" });
+  await expect(calendar.getByRole("cell", { name: "24 받은 날" })).toBeVisible();
+  await expect(calendar.getByRole("cell", { name: "27 AI들에게 다시 묻는 날" })).toBeVisible();
+  await expect(calendar.getByRole("cell", { name: "31 마지막 날" })).toBeVisible();
   await expect(inside(page)).toContainText("붙어 있던 말 6가지");
   await page.goBack();
   await expect(lid(page)).toBeVisible();
@@ -121,6 +126,9 @@ test("마지막 날이 쉬는 날이면 밀리고, 지난 뒤에는 남은 길�
   await expect(lid(page)).toContainText("반품은 1월 4일(월)까지");
   await cut(page);
   await expect(inside(page)).toContainText("7일째인 1월 1일이 새해 첫날이라 1월 4일(월)까지로 밀립니다.");
+  // 밀린 만큼 달력도 한 줄 길어진다
+  await expect(inside(page).getByRole("table").getByRole("row")).toHaveCount(4);
+  await expect(inside(page).getByRole("cell", { name: "4 마지막 날" })).toBeVisible();
   await on(page, "2027-01-05");
   await page.reload();
   await expect(inside(page)).toContainText("지났습니다");

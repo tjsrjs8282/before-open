@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BIG } from "@/lib/big";
 import { AI } from "@/lib/daman/ai";
-import { isStale, monthDayWeek } from "@/lib/dates";
+import { isStale, monthDay } from "@/lib/dates";
 import { leftUntil, returnDeadline } from "@/lib/law/deadline";
 import { dropSaved } from "@/lib/saved";
 import { TROUBLE } from "@/lib/trouble";
@@ -81,7 +81,7 @@ export const MyBoxes = () => {
                 </span>
                 {due && left && (
                   <span className={s.due}>
-                    {left.state === "over" ? `${monthDayWeek(due.day)}에 반품 날짜가 지났습니다` : left.state === "last" ? "오늘까지 반품할 수 있습니다" : `${monthDayWeek(due.day)}까지 반품할 수 있습니다`}
+                    {left.state === "over" ? `반품은 ${monthDay(due.day)}까지였습니다` : left.state === "last" ? "반품은 오늘까지" : `반품은 ${monthDay(due.day)}까지, ${left.days}일 남음`}
                   </span>
                 )}
                 {fresh > 0 && (

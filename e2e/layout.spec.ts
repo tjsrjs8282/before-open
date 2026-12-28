@@ -159,3 +159,24 @@ test("스티커의 말이 칸 밖으로 넘치지 않는다", async ({ page }) =
     }
   }
 });
+
+test("첫 화면에 다음에 또 묻는 날이 찍혀 있고, 누르면 이번 주에 새로 붙은 말로 간다", async ({ page }) => {
+  await on(page, "2026-12-24");
+  await page.goto("/");
+  const news = page.getByRole("link", { name: /^일요일마다 새 말이 붙습니다/ });
+  await expect(news).toBeInViewport();
+  await expect(news).toContainText(/이번 주 \d+장, 다음은 12월 27일$/);
+  await news.click();
+  await expect(page.getByRole("heading", { name: /^12월 20일에 새로 붙은 ‘다만’ \d+장$/ })).toBeInViewport();
+});
+
+test("묻는 날이 지났으면 곧 붙는다고 하고, 오래 못 받았으면 말하지 않는다", async ({ page }) => {
+  await on(page, "2026-12-28");
+  await page.goto("/");
+  const news = page.getByRole("link", { name: /^일요일마다 새 말이 붙습니다/ });
+  await expect(news).toContainText("12월 27일 답이 곧 붙습니다");
+  await on(page, "2027-01-04");
+  await page.reload();
+  await expect(page.getByText("새로 잰 답을 아직 가져오지 못했습니다.").first()).toBeVisible();
+  await expect(news).toHaveCount(0);
+});

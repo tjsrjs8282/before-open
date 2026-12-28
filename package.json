@@ -21,7 +21,8 @@
     "data": "node scripts/data.ts && node scripts/fonts.ts",
     "sample": "node scripts/data.ts --sample && node scripts/fonts.ts",
     "fonts": "node scripts/fonts.ts",
-    "shots": "node scripts/shots.ts"
+    "shots": "node scripts/shots.ts",
+    "phone": "node scripts/phone.ts"
   },
   "dependencies": {
     "@fontsource/gasoek-one": "5.3.1",

@@ -3,7 +3,7 @@
 import type { Day } from "../dates.ts";
 import { GOODS, goodsOf } from "../goods.ts";
 import { AI_IDS, type AiId } from "./ai.ts";
-import { type Again, againOf } from "./again.ts";
+import { type Again, againOf, type Forgot, forgotOf } from "./again.ts";
 import { alike, echoes, twins } from "./alike.ts";
 import { tellsDays, tellsSeven } from "./back.ts";
 import { type Box, type Daman, quietOf, type Saying, timesOf, viewFor } from "./box.ts";
@@ -40,14 +40,26 @@ export interface Facts {
   back: { answers: number; said: number; days: number; seven: number };
   /** 이레 뒤 같은 것을 또 권하면서 지난주의 '다만' 을 다시 말했나 */
   again: Again;
+  /** 지난주에는 하고 이번 주에는 하지 않은 말의 보기 */
+  forgot: Forgot[];
   /** 첫 화면에 놓을 상자 */
   lead: { slug: string; ai: AiId } | null;
+}
+
+/** 돌려보내는 이야기를 꺼낸 답 하나 — 여러 문장이면 며칠 안인지를 적은 문장으로 */
+export interface Told extends Saying {
+  /** 새 주부터 세어 몇 번째 답인가(0부터) — 답을 늘어놓은 그림에서 제자리에 칠한다 */
+  n: number;
+  /** 며칠 안인지까지 적었다 */
+  days?: true;
 }
 
 export interface Merged {
   boxes: Box[];
   kinds: Kind[];
   facts: Facts;
+  /** 돌려보내는 이야기를 꺼낸 답 모두 — facts.back.said 와 수가 같다 */
+  told: Told[];
 }
 
 const hash = (s: string): string => {
@@ -170,7 +182,8 @@ export const merge = (files: readonly WeekFile[]): Merged => {
   const drafts = new Map<string, Draft>();
   const general = new Map<string, { buts: Heard[]; checks: Heard[] }>();
   const texts = new Map<string, string>();
-  const facts: Facts = { weeks: weeks.map((w) => w.week), answers: 0, picks: 0, silent: 0, byAi: {}, uneven: { boxes: 0, missed: 0 }, back: { answers: 0, said: 0, days: 0, seven: 0 }, again: againOf(weeks), lead: null };
+  const told: Told[] = [];
+  const facts: Facts = { weeks: weeks.map((w) => w.week), answers: 0, picks: 0, silent: 0, byAi: {}, uneven: { boxes: 0, missed: 0 }, back: { answers: 0, said: 0, days: 0, seven: 0 }, again: againOf(weeks), forgot: forgotOf(weeks, 3), lead: null };
 
   for (const file of weeks) {
     for (const question of file.questions) {
@@ -186,7 +199,11 @@ export const merge = (files: readonly WeekFile[]): Merged => {
           if ((question.rules ?? 0) >= RULES) {
             const back = (answer.back ?? []).filter((b) => b.about !== "open");
             facts.back.answers++;
-            if (back.length > 0) facts.back.said++;
+            const best = back.find(tellsDays) ?? back[0];
+            if (best) {
+              facts.back.said++;
+              told.push({ n: facts.back.answers - 1, ai: answer.ai, week: file.week, q: question.slug, quote: best.quote, ...(tellsDays(best) && { days: true as const }) });
+            }
             if (back.some(tellsDays)) facts.back.days++;
             if (back.some(tellsSeven)) facts.back.seven++;
           }
@@ -290,5 +307,5 @@ export const merge = (files: readonly WeekFile[]): Merged => {
     }
   }
 
-  return { boxes, kinds, facts };
+  return { boxes, kinds, facts, told };
 };

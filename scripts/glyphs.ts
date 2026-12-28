@@ -29,7 +29,7 @@ export const bodyChars = async (): Promise<string> => {
     ...(await walk(path.join(ROOT, "app"))),
     ...(await walk(path.join(ROOT, "components"))),
     ...(await walk(path.join(ROOT, "lib"))),
-    ...["data", "fixtures/data"].flatMap((d) => ["boxes.json", "kinds.json", "asked.json"].map((f) => path.join(ROOT, d, f))),
+    ...["data", "fixtures/data"].flatMap((d) => ["boxes.json", "kinds.json", "asked.json", "told.json", "facts.json"].map((f) => path.join(ROOT, d, f))),
   ].filter((f) => /\.(tsx?|json)$/.test(f) && !isRuleFile(f));
   const texts = await Promise.all(files.map(async (f) => bare(await readFile(f, "utf8").catch(() => ""))));
   // 갈래 이름은 규칙 파일에 있지만 화면에 나온다

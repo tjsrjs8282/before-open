@@ -13,7 +13,7 @@ test("뜯은 상자가 저절로 쌓인다", async ({ page }) => {
   await page.goto("/my");
   const box = page.getByRole("listitem").filter({ hasText: "견본전자 클린봇 R10 Ultra" });
   await expect(box).toContainText("네이버 AI탭에게 물어봄");
-  await expect(box).toContainText("12월 31일(목)까지 반품할 수 있습니다");
+  await expect(box).toContainText("반품은 12월 31일까지, 7일 남음");
   await expect(box).not.toContainText("새로");
   await box.getByRole("button", { name: "견본전자 클린봇 R10 Ultra 치우기" }).click();
   await expect(page.getByText("아직 뜯은 상자가 없습니다.")).toBeVisible();
@@ -30,7 +30,7 @@ test("뜯은 뒤에 새로 나온 말의 수를 알려 준다", async ({ page })
   await page.goto("/my");
   await expect(page.getByRole("listitem").filter({ hasText: "클린봇" })).toContainText("새로 2장");
   const old = page.getByRole("listitem").filter({ hasText: "허리 T80" });
-  await expect(old).toContainText("12월 17일(목)에 반품 날짜가 지났습니다");
+  await expect(old).toContainText("반품은 12월 17일까지였습니다");
   await expect(old).toContainText("돌려보내기로 함");
   await page.getByRole("link", { name: /클린봇/ }).click();
   await expect(page).toHaveURL(/ai=chatgpt&d=2026-12-24/);
@@ -71,12 +71,30 @@ test("물은 말로 찾아, 물어본 곳에서 온 것을 고르면 그곳이 �
 
 test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async ({ page }) => {
   await page.goto("/");
-  const found = page.getByRole("region", { name: /AI가 제품을 권한 203번 가운데 적어도 120번은 ‘다만’이 한마디도 없었습니다/ });
+  const found = page.getByRole("region", { name: "답 170개를 세어 보고 안 것" });
+  await expect(found).toContainText("2026.12.06부터 2026.12.20까지 AI 6곳");
+  await expect(found.getByRole("heading", { level: 3 })).toHaveText([
+    "AI가 제품을 권한 답 170개 가운데, 받고 7일 안에 돌려보낼 수 있다고 알려 준 답은 하나도 없었습니다.",
+    "같은 AI가 한 주 뒤 같은 제품을 또 권할 때, 28번 가운데 적어도 11번은 지난번에 한 ‘다만’이 사라졌습니다.",
+    "AI가 제품을 권한 203번 가운데 적어도 120번은 ‘다만’이 한마디도 없었습니다.",
+  ]);
+  await expect(found.getByRole("img", { name: /^답 170개를 한 칸씩 늘어놓은 그림/ })).toBeVisible();
+  await expect(found.getByRole("listitem")).toHaveText([/권한 답 170$/, /꺼낸 답 8$/, /적은 답 0$/, /7일이라고 적은 답 0$/]);
   await expect(found.getByRole("img", { name: "스티커 열 장 가운데 6장이 빈칸" })).toBeVisible();
-  await expect(found).toContainText("열 번에 여섯 번꼴입니다. 2026.12.06부터 2026.12.20까지 잰 AI 6곳의 답 170개에서 셌습니다.");
+  await expect(found).toContainText("열 번에 여섯 번꼴입니다.");
   await found.getByRole("link", { name: "무엇을 어떻게 셌나" }).click();
   await expect(page).toHaveURL("/how");
   await page.goBack();
+  // 센 답은 문장까지 다 읽어 볼 수 있다 — 문장마다 원문이 있는 곳으로 간다
+  await found.getByRole("link", { name: "그 답 8개 다 읽기" }).click();
+  await expect(page).toHaveURL(/\/how#back$/);
+  const back = page.locator("#back");
+  await back.getByText("반품 이야기를 꺼낸 답 8개").click();
+  await expect(back.getByRole("link")).toHaveCount(8);
+  await expect(back.getByRole("link").first()).toHaveAttribute("href", /^https:\/\/www\.genrank\.com\/ko-kr\/q\//);
+  await page.goBack();
+  // 지난주에 한 말이 이번 주에 없던 제품은 그 상자로 이어진다
+  await expect(found.getByRole("link", { name: "가나다 뷰 27Q" })).toHaveAttribute("href", /ai=chatgpt$/);
   // 모아서 센 숫자의 출처는 읽은 질문들을 하나씩 이어 둔 곳으로 간다
   await found.getByRole("link", { name: /^출처: GenRank\.com의 질문 \d+개$/ }).click();
   await expect(page).toHaveURL(/\/how#asked$/);

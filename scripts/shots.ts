@@ -125,5 +125,42 @@ const offline = async () => {
   await save(page, "9-offline");
 };
 
-await Promise.all([phone(), wide(), question(), slow(), none(), offline()]);
+/** 붙여 넣은 글에서 아는 제품을 찾지 못했을 때 */
+const noProduct = async () => {
+  const page = await open(390, 844, scale);
+  await page.getByRole("button", { name: "받은 답 넣어 보기" }).click();
+  await page.getByRole("dialog").getByRole("textbox").fill("냉장고는 용량이 넉넉한 것으로 고르시고, 설치할 자리를 먼저 재 보세요. 문이 열리는 쪽도 보셔야 합니다.");
+  await page.getByText(TROUBLE.noProduct).waitFor();
+  await rest(page);
+  await save(page, "10-noproduct");
+};
+/** 받은 답을 넣어 빠진 말을 찾은 것 · 문 앞 사진에 붙인 것 · 답을 세어 보고 안 것 */
+const paste = async () => {
+  const page = await open(390, 844, scale);
+  await page.getByRole("button", { name: "받은 답 넣어 보기" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "받은 답이 없으면 보기 글로" }).click();
+  await page.getByRole("dialog").getByRole("heading", { level: 3 }).waitFor();
+  await page.waitForTimeout(600);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await save(page, "11-paste");
+};
+const photo = async () => {
+  const page = await open(390, 844, scale);
+  await page.getByRole("button", { name: "내 상자에 붙이기" }).click();
+  await page.waitForTimeout(1_500);
+  await save(page, "12-photo");
+};
+const found = async () => {
+  const page = await open(390, 844, scale);
+  await page.locator("#found").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 30));
+  await save(page, "13-found");
+};
+const foundWide = async () => {
+  const page = await open(1440, 900, big > 0 ? 2 : 1);
+  await page.locator("#found").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 40));
+  await save(page, "wide-found");
+};
+
+await Promise.all([phone(), wide(), question(), slow(), none()]);
+await Promise.all([offline(), noProduct(), paste(), photo(), found(), foundWide()]);
 await browser.close();

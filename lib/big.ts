@@ -7,9 +7,4 @@ export const BIG = {
   open: "이제 뜯으세요",
   clean: "붙은 말이 없습니다",
   mine: "내 상자",
-  back: "돌려보내기",
-  keep: "그냥 쓰기",
-  days: "일 남음",
-  last: "오늘까지",
-  over: "지났습니다",
 } as const;

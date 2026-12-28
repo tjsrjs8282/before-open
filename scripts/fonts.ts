@@ -23,9 +23,9 @@ await mkdir(OUT, { recursive: true });
 await Promise.all([
   make("big-ko", from("gasoek-one", "gasoek-one-korean-400-normal.woff"), big),
   make("big-latin", from("gasoek-one", "gasoek-one-latin-400-normal.woff"), "0123456789,.!?·%+-()"),
-  make("body-ko-600", from("gothic-a1", "gothic-a1-korean-600-normal.woff"), body),
+  make("body-ko-500", from("gothic-a1", "gothic-a1-korean-500-normal.woff"), body),
   make("body-ko-800", from("gothic-a1", "gothic-a1-korean-800-normal.woff"), body),
-  make("body-latin-600", from("gothic-a1", "gothic-a1-latin-600-normal.woff"), latin + body),
+  make("body-latin-500", from("gothic-a1", "gothic-a1-latin-500-normal.woff"), latin + body),
   make("body-latin-800", from("gothic-a1", "gothic-a1-latin-800-normal.woff"), latin + body),
   // 공유 그림을 그리는 쪽은 woff2 를 읽지 못한다
   make("big-ko", from("gasoek-one", "gasoek-one-korean-400-normal.woff"), big, "woff"),

@@ -9,7 +9,7 @@ import { AI, type AiId } from "@/lib/daman/ai";
 import type { Box, Quiet, Saying, Seen, View } from "@/lib/daman/box";
 import type { Mine } from "@/lib/daman/mine";
 import { TOPICS } from "@/lib/daman/topics";
-import { addDays, type Day, monthDay, monthDayWeek, nextSunday } from "@/lib/dates";
+import { addDays, type Day, monthDay, monthDayWeek, nextSunday, weekdayName } from "@/lib/dates";
 import { calendar } from "@/lib/ics";
 import { type Article, LAW } from "@/lib/law/articles";
 import { leftUntil, returnDeadline } from "@/lib/law/deadline";
@@ -19,6 +19,7 @@ import { genrank } from "@/lib/site";
 import { TROUBLE } from "@/lib/trouble";
 import { alsoText, josa, quietText, returnLetter, sourceText } from "@/lib/words";
 import { useCanShare, useMedia, useSaved, writeSaved } from "./browser";
+import { Calendar } from "./Calendar";
 import s from "./inside.module.css";
 import { OutLink, TopicMark } from "./Marks";
 import { Q } from "./Q";
@@ -39,6 +40,8 @@ interface Props {
   day: Day | null;
   today: Day | null;
   week: Day;
+  /** 받고 7일 안에 돌려보낼 수 있다는 말이 어디에도 없던 답의 수 */
+  untold: number | null;
   onShut: () => void;
   onDay: () => void;
 }
@@ -64,7 +67,7 @@ const Basis = ({ laws }: { laws: Article[] }) => (
 /** 켜기 전에 볼 것 — 제품에 붙은 말부터, 물건 모두에 대한 말까지 */
 export const checksOf = (box: Box, common: Saying[]): Saying[] => [...box.checks, ...common.filter((c) => !box.checks.some((b) => b.quote === c.quote))].slice(0, 6);
 
-export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today, week, onShut, onDay }: Props) => (
+export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today, week, untold, onShut, onDay }: Props) => (
   <div className={s.box}>
     <header className={s.top}>
       <p>{box.name}</p>
@@ -75,7 +78,7 @@ export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today,
     <div className={s.floor}>
       <div className={s.main}>
         <LawSlip />
-        <DueDate box={box} day={day} today={today} unsaid={given !== null && !given.back} onDay={onDay} />
+        <DueDate box={box} day={day} today={today} unsaid={given !== null && !given.back} untold={untold} onDay={onDay} />
       </div>
       <div className={s.side}>
         <Checks box={box} goods={goods} common={checks} />
@@ -88,10 +91,14 @@ export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today,
 
 const LawSlip = () => (
   <section id="law" className={s.law}>
-    <h2>법에도 <Q>‘다만’이</Q> 있습니다. 이번 것은 산 사람 편입니다.</h2>
-    <blockquote cite={LAW.openIsFine.url}>“{LAW.openIsFine.text}”</blockquote>
-    <Basis laws={[LAW.openIsFine]} />
-    <p className={s.fine}>{BIG.fine}</p>
+    <h2 className={s.fine}>{BIG.fine}</h2>
+    <p className={s.point}>법에도 <Q>‘다만’이</Q> 있습니다. 이번 것은 산 사람 편입니다.</p>
+    <figure>
+      <blockquote cite={LAW.openIsFine.url}>“{LAW.openIsFine.text}”</blockquote>
+      <figcaption>
+        <Basis laws={[LAW.openIsFine]} />
+      </figcaption>
+    </figure>
     <p>물건이 상하면 반품이 막히지만, 속을 보려고 포장을 뜯은 것은 빼 준다는 뜻입니다. ‘뜯으면 반품 <Q>불가’라고</Q> 적혀 있어도, 이 법보다 불리한 약속은 효력이 없습니다.</p>
     <p>막히는 것은 써서 값어치가 뚝 떨어졌을 때입니다. 그러니 뜯어서 보고, 켜기 전에 정하세요.</p>
     <p className={s.small}>온라인이나 전화로 산 물건 이야기입니다. 매장에서 산 것과 개인에게 산 중고는 이 법의 반품 대상이 아닙니다.</p>
@@ -100,15 +107,18 @@ const LawSlip = () => (
 );
 
 /** unsaid — 붙여 넣은 답에 반품 이야기가 없었다 */
-const DueDate = ({ box, day, today, unsaid, onDay }: { box: Box; day: Day | null; today: Day | null; unsaid: boolean; onDay: () => void }) => {
+const DueDate = ({ box, day, today, unsaid, untold, onDay }: { box: Box; day: Day | null; today: Day | null; unsaid: boolean; untold: number | null; onDay: () => void }) => {
+  const nowhere = untold ? ` AI가 제품을 권한 답 ${untold.toLocaleString("ko-KR")}개 어디에도 없던 이야기입니다.` : "";
   if (!day || !today) {
     return (
-      <section id="due" className={s.due}>
+      <section id="due" className={`${s.sheet} ${s.due}`}>
         <h2>돌려보낼 수 있는 날</h2>
-        <p>받은 날부터 7일입니다. 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
-        <button type="button" className={s.ink} onClick={onDay}>
-          받은 날 고르기
-        </button>
+        <p>받은 날부터 7일입니다.{nowhere} 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
+        <p className={s.row}>
+          <button type="button" className={s.ink} onClick={onDay}>
+            받은 날 고르기
+          </button>
+        </p>
       </section>
     );
   }
@@ -116,12 +126,13 @@ const DueDate = ({ box, day, today, unsaid, onDay }: { box: Box; day: Day | null
   const left = leftUntil(due.day, today);
   const again = nextSunday(today);
   const over = left.state === "over";
+  const asks = !over && again <= due.day;
 
   const save = () => {
     const url = new URL(window.location.href);
     url.hash = "";
     const items = [
-      ...(again <= due.day ? [{ uid: `${box.slug}-${again}@before-open`, day: addDays(again, 1), title: `${box.name}: 새 ‘다만’이 붙었는지 보기`, note: "GenRank.com이 AI들에게 같은 것을 다시 물은 다음 날입니다.", url: url.href }] : []),
+      ...(asks ? [{ uid: `${box.slug}-${again}@before-open`, day: addDays(again, 1), title: `${box.name}: 새 ‘다만’이 붙었는지 보기`, note: "GenRank.com이 AI들에게 같은 것을 다시 물은 다음 날입니다.", url: url.href }] : []),
       { uid: `${box.slug}-${due.day}@before-open`, day: addDays(due.day, -1), title: `${box.name}: 반품 마감이 내일입니다`, note: `${monthDayWeek(due.day)}까지 판매자에게 알리면 됩니다.`, url: url.href },
     ].filter((i) => i.day >= today);
     const file = new Blob([calendar(items, `${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`)], { type: "text/calendar" });
@@ -133,26 +144,34 @@ const DueDate = ({ box, day, today, unsaid, onDay }: { box: Box; day: Day | null
   };
 
   return (
-    <section id="due" className={s.due}>
+    <section id="due" className={`${s.sheet} ${s.due}`}>
       <h2>돌려보낼 수 있는 마지막 날</h2>
-      <p className={s.big} data-over={over}>
-        <b>{`${Number(due.day.slice(5, 7))}.${Number(due.day.slice(8, 10))}`}</b>
-        <span>{over ? BIG.over : left.state === "last" ? BIG.last : `${left.days}${BIG.days}`}</span>
-      </p>
-      <p>
-        {monthDay(day)}에 받았으니 그날은 빼고 7일을 셉니다.
-        {unsaid && " 받은 답에는 없던 이야기입니다."}
-        {due.moved.length > 0 && ` 7일째인 ${monthDay(due.seventh)}이 ${josa(due.moved[0]!.why, "이라", "라")} ${monthDayWeek(due.day)}까지로 밀립니다.`}
+      <p className={s.day} data-left={left.state}>
+        <b>
+          {monthDay(due.day)} {weekdayName(due.day)}요일
+        </b>
+        <span>{over ? "지났습니다" : left.state === "last" ? "오늘까지" : `${left.days}일 남음`}</span>
       </p>
       {over ? (
         <p>7일은 지났어도, 물건이 광고나 계약과 다르면 받은 날부터 석 달 안에는 돌려보낼 수 있습니다. 다르다는 것을 안 날부터는 30일입니다.</p>
       ) : (
-        again <= due.day && (
-          <p>
-            그 전에 {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 <Q>‘다만’이</Q> 나오면 <Link href="/my" className="whole">내 상자</Link>에 붙습니다.
-          </p>
-        )
+        (unsaid || nowhere) && <p>{unsaid ? "받은 답에는 없던 이야기입니다." : nowhere.trim()}</p>
       )}
+      <Calendar from={day} to={due.day} again={asks ? again : null} today={today} />
+      <ul className={s.marks}>
+        <li data-mark="from">{monthDay(day)}에 받았으니 그날은 빼고 7일을 셉니다.</li>
+        {asks && (
+          <li data-mark="again">
+            {monthDayWeek(again)}에 GenRank.com이 AI들에게 같은 것을 다시 묻습니다. 새 <Q>‘다만’이</Q> 나오면 <Link href="/my" className="whole">내 상자</Link>에 붙습니다.
+          </li>
+        )}
+        {(!over || due.moved.length > 0) && (
+          <li data-mark="to">
+            {!over && `${monthDayWeek(due.day)}까지 판매자에게 알리면 됩니다.`}
+            {due.moved.length > 0 && ` 7일째인 ${monthDay(due.seventh)}이 ${josa(due.moved[0]!.why, "이라", "라")} ${monthDayWeek(due.day)}까지로 밀립니다.`}
+          </li>
+        )}
+      </ul>
       <Basis laws={[LAW.sevenDays, LAW.firstDay, ...(due.moved.length > 0 ? [LAW.lastDay] : []), ...(over ? [LAW.differs] : [])]} />
       <p className={s.row}>
         {!over && (
@@ -172,7 +191,7 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
   const all = checksOf(box, common);
   if (all.length === 0) return null;
   return (
-    <section id="checks" className={s.checks}>
+    <section id="checks" className={`${s.sheet} ${s.checks}`}>
       <h2>켜기 전에 볼 것</h2>
       <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다. 날짜를 누르면 GenRank.com의 그 질문에서 원문을 봅니다.</p>
       <ul>
@@ -197,7 +216,7 @@ const Said = ({ view, ai, given, quiet }: { view: View; ai: AiId | null; given: 
   const rows: Seen[] = [...view.stickers, ...view.heard];
   if (rows.length === 0 && !quiet) return null;
   return (
-    <section className={s.said}>
+    <section className={`${s.sheet} ${s.said}`}>
       <h2>{rows.length > 0 ? `붙어 있던 말 ${rows.length}가지` : "붙어 있던 빈칸"}</h2>
       {quiet && (
         <p className={s.quiet}>
@@ -280,14 +299,14 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
   };
 
   return (
-    <section id="decide" className={s.decide}>
+    <section id="decide" className={`${s.sheet} ${s.decide}`}>
       <h2>어떻게 할까요?</h2>
       <div className={s.two}>
         <button type="button" data-to="back" aria-pressed={decided === "back"} onClick={() => decide("back")}>
-          {BIG.back}
+          돌려보내기
         </button>
         <button type="button" data-to="keep" aria-pressed={decided === "keep"} onClick={() => decide("keep")}>
-          {BIG.keep}
+          그냥 쓰기
         </button>
       </div>
       {/* 고르기 전에도 글에는 들어 있다 — 스크립트가 막힌 브라우저에서도 보낼 글과 주문 목록을 쓸 수 있게 */}

@@ -205,7 +205,7 @@
 }
 .foot span {
   color: var(--ink-dim);
-  font-size: 12px;
+  font-size: clamp(12px, 3.350vw, 13.5px);
   letter-spacing: -0.03em;
 }
 .foot a {
@@ -321,7 +321,8 @@
   min-height: 34px;
   margin: 15px 0 0;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 800;
   letter-spacing: -0.03em;
   text-align: center;
 }
@@ -332,7 +333,7 @@
   border: 0;
   background: none;
   color: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -434,23 +435,62 @@
   }
 }
 
-.marks {
+/* 취급 표시와, 다음에 또 묻는 날을 찍은 도장 */
+.care {
   display: none;
-  width: 176px;
+  align-items: center;
+  gap: 14px;
+}
+.marks {
+  flex: none;
+  width: 126px;
   color: var(--ink);
   opacity: 0.8;
   mix-blend-mode: multiply;
 }
+.news {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 5px 11px 6px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.news b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.news span {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+@media (hover: hover) {
+  .news:hover {
+    background: rgb(255 250 238 / 0.45);
+  }
+}
 @media (min-height: 830px) and (max-width: 1179px) {
-  .marks {
-    display: block;
+  .care {
+    display: flex;
     margin: 2px 0 12px;
+  }
+}
+@media (max-width: 389px) {
+  .marks {
+    display: none;
   }
 }
 
 /* 견본이라고 알리는 띠가 자리를 차지하면 뺀다 */
 @media (max-width: 1179px) {
-  :global(html[data-sample]) .marks {
+  :global(html[data-sample]) .care {
     display: none;
   }
 }
@@ -474,7 +514,7 @@
     padding: 11px 0 3px;
   }
   .stack {
-    height: clamp(212px, 33svh, 310px);
+    height: clamp(206px, calc(var(--tall) * 0.33), 310px);
   }
   .count {
     min-height: 28px;
@@ -490,13 +530,13 @@
 
 /* 태블릿 — 상자는 화면을 채우고, 읽을 것은 가운데로 모은다 */
 @media (min-width: 600px) and (max-width: 1179px) {
-  .lid > :not(.tape, .marks) {
+  .lid > :not(.tape) {
     width: 100%;
     max-width: 540px;
     margin-inline: auto;
   }
   .marks {
-    margin-left: calc((100% - 540px) / 2);
+    width: 176px;
   }
   .head {
     padding-top: 18px;
@@ -627,7 +667,6 @@
   }
   .bill {
     grid-area: bill;
-    rotate: -0.7deg;
   }
   .bill button {
     min-height: 58px;
@@ -653,7 +692,7 @@
     font-size: 17px;
   }
   .foot span {
-    font-size: 13px;
+    font-size: 14px;
   }
   .board {
     grid-area: board;
@@ -706,11 +745,13 @@
     min-height: 48px;
     font-size: 16px;
   }
-  .marks {
+  .care {
     grid-area: marks;
     align-self: end;
-    width: 230px;
     margin: 18px 0 26px 4px;
+  }
+  .marks {
+    width: 116px;
   }
   .tape {
     grid-area: tape;
@@ -770,12 +811,20 @@
     margin: 14px 0 18px;
     font-size: 24px;
   }
-  .marks {
+  .care {
     display: none;
   }
 }
 @media (min-width: 1180px) and (min-height: 761px) {
+  .care {
+    display: flex;
+  }
+}
+@media (min-width: 1360px) {
+  .care {
+    gap: 20px;
+  }
   .marks {
-    display: block;
+    width: 170px;
   }
 }

@@ -1,58 +1,247 @@
-/* 상자 앞면. 윗면보다 조금 어둡고, 모서리에서 그늘이 진다. */
+/* 상자 앞면에 붙은 종이 한 장. 읽을 것은 모두 흰 종이 위에 둔다 — 종이결 위의 작은 글씨는 흐려 보인다.
+   점선 네모는 이 종이 어디서나 '없던 말' 이라는 뜻이다. */
 
 .face {
+  padding: 34px 16px 46px;
   background:
     linear-gradient(rgb(50 26 6 / 0.5), rgb(50 26 6 / 0.12) 10px, rgb(50 26 6 / 0) 70px),
     linear-gradient(90deg, rgb(80 46 14 / 0.26), transparent 5%, transparent 95%, rgb(80 46 14 / 0.26)),
     linear-gradient(rgb(110 66 20 / 0.14), rgb(110 66 20 / 0.14)),
     var(--kraft) url(/kraft.webp) 0 0 / 384px;
 }
-.in {
-  padding: 40px 16px 46px;
+.sheet {
+  --gap: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--black);
+  box-shadow: 0 3px 9px rgb(50 28 8 / 0.42);
+}
+.sheet header {
+  padding: 13px var(--gap) 12px;
+  background: var(--black);
+  color: var(--paper);
+}
+.sheet h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+.sheet header p {
+  margin: 1px 0 0;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+}
+.grid {
+  display: grid;
+}
+.grid > * {
+  min-width: 0;
+  margin: 0;
+  padding: 26px var(--gap) 28px;
+}
+.grid > .fact {
+  border-top: 1.5px solid var(--black);
+}
+.grid > .lead {
+  padding-bottom: 6px;
+}
+.grid > .field {
+  padding-top: 14px;
 }
 
-/* 열 장 — 말이 적힌 것과 빈 것 */
+.sheet h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+/* 제목은 칸의 너비에 맞춘다 — 어느 화면에서나 '답 4,133개' 다음에서 줄이 바뀐다 */
+.lead {
+  container-type: inline-size;
+}
+.sheet .lead h3 {
+  font-size: 25px;
+  font-size: clamp(22px, 8.200cqi, 48px);
+  line-height: 1.4;
+}
+.sheet em {
+  color: #b3190e;
+  font-style: normal;
+}
+.grid p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.72;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.grid .go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  background: var(--black);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .grid .go:hover {
+    background: #3a2f24;
+  }
+}
+
+/* 답을 한 칸씩 늘어놓은 그림 */
+.field svg {
+  width: 100%;
+  height: auto;
+  shape-rendering: crispEdges;
+}
+.field path[data-told="said"] {
+  fill: var(--black);
+}
+.field path[data-told="days"] {
+  fill: var(--red);
+}
+.field ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.field li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15.5px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.field li::before {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 13px;
+  background: #dcc399;
+}
+.field li[data-told="said"]::before {
+  background: var(--black);
+}
+.field li[data-told="days"]::before {
+  background: var(--red);
+}
+.field li[data-told="seven"]::before {
+  border: 2px dashed #b3190e;
+  background: none;
+}
+.field b {
+  margin-left: auto;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.field li[data-told="seven"] {
+  font-weight: 800;
+}
+.field li[data-told="seven"] b {
+  color: #b3190e;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+/* 지난주에 붙은 말과, 이번 주에 비어 있는 그 자리 */
+.weeks {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.grid .weeks p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.weeks a {
+  display: inline-block;
+  padding: 11px 0;
+  text-underline-offset: 4px;
+}
+.weeks div {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.weeks b {
+  padding: 8px 12px 7px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.weeks span {
+  padding: 10px 12px 13px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+.weeks div[data-said="true"] {
+  background: var(--yellow);
+  color: var(--black);
+}
+.weeks div[data-said="true"] b {
+  background: var(--black);
+  color: var(--yellow);
+}
+.weeks div[data-said="false"] {
+  outline: 2px dashed #8d7a62;
+  outline-offset: -2px;
+}
+
+/* 열 장 — 말이 적힌 것과, 없어서 빈자리로 남은 것 */
 .ten {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 9px 8px;
-  max-width: 440px;
+  gap: 8px;
+  max-width: 460px;
+  margin-top: 18px;
 }
 .ten span {
   display: grid;
   place-items: center;
   aspect-ratio: 7 / 5;
-  background:
-    linear-gradient(rgb(43 29 18 / 0.3) 0 0) 50% 42% / 64% 2px no-repeat,
-    linear-gradient(rgb(43 29 18 / 0.3) 0 0) 50% 66% / 64% 2px no-repeat,
-    #fdfcf8;
-  box-shadow: 0 1px 0 rgb(60 35 10 / 0.45), 0 3px 6px rgb(60 35 10 / 0.28);
+  border: 2px dashed #8d7a62;
+  border-radius: 6px;
 }
 .ten span[data-said="true"] {
+  border: 0;
   background: var(--tone);
   color: var(--text);
   font-family: var(--font-big);
-  font-size: clamp(16px, 5.100vw, 24px);
+  font-size: clamp(17px, 5.200vw, 24px);
   line-height: 1;
-}
-.ten span:nth-child(3n + 1) {
-  rotate: -2.4deg;
-}
-.ten span:nth-child(3n + 2) {
-  rotate: 1.6deg;
-}
-.ten span:nth-child(3n) {
-  rotate: -0.8deg;
 }
 .ten span:nth-child(4n + 1) {
   --tone: #cf2418;
   --text: #fff;
-  border-radius: 10px;
 }
 .ten span:nth-child(4n + 2) {
   --tone: #ffce1b;
   --text: var(--black);
-  border-radius: 6px;
 }
 .ten span:nth-child(4n + 3) {
   --tone: #1a1611;
@@ -63,75 +252,135 @@
   --text: var(--black);
 }
 
-.words {
-  margin-top: 26px;
-}
-.words h2 {
-  max-width: 17em;
-  margin: 0;
-  font-size: clamp(23px, 6.300vw, 40px);
-  font-weight: 800;
-  line-height: 1.36;
-  letter-spacing: -0.05em;
-  word-break: keep-all;
-  text-wrap: balance;
-}
-.words em {
-  color: #a5170d;
-  font-family: var(--font-big);
-  font-size: 1.28em;
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.words p {
-  max-width: 34em;
-  margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 1.62;
-  letter-spacing: -0.025em;
-  word-break: keep-all;
-}
-.words .links {
+.sheet footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 18px;
-  margin-top: 8px;
+  gap: 0 22px;
+  padding: 6px var(--gap);
+  border-top: 1.5px solid var(--black);
 }
-.links a {
-  padding: 10px 0;
+.sheet footer a {
+  padding: 11px 0;
   color: inherit;
+  font-size: 16px;
   font-weight: 800;
+  letter-spacing: -0.03em;
   text-underline-offset: 4px;
 }
 
-@media (min-width: 720px) {
-  .in {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
-    align-items: center;
-    gap: 40px;
-    padding-block: 60px 66px;
+/* 두 칸 — 오른쪽 칸은 그림의 너비에 맞춘다. 한 칸이 4 · 5 · 6 · 7 화소로 딱 떨어지고, 아래 스티커 열 장과 끝이 맞는다 */
+@media (min-width: 760px) {
+  .face {
+    padding: 52px 16px 60px;
   }
-  .words {
-    order: -1;
-    margin: 0;
+  .sheet {
+    --gap: 26px;
+    --field: 320px;
   }
-  .words h2 {
-    font-size: clamp(26px, 3vw, 42px);
+  .sheet header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr) calc(var(--field) + 2 * var(--gap) + 2px);
+  }
+  .field svg {
+    width: var(--field);
+  }
+  .grid > * {
+    padding-block: 32px 34px;
+  }
+  .grid > :nth-child(even) {
+    border-left: 1.5px solid var(--black);
+  }
+  .ten {
+    max-width: none;
+  }
+}
+@media (min-width: 940px) {
+  .sheet {
+    --field: 400px;
   }
 }
 @media (min-width: 1180px) {
-  .in {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    gap: 80px;
-    padding-inline: max(44px, calc((100vw - 1440px) / 2));
+  .face {
+    padding: 64px max(44px, calc((100vw - 1440px) / 2)) 76px;
+  }
+  .sheet {
+    --gap: 44px;
+    --field: 480px;
+  }
+  .sheet header {
+    padding-block: 18px 17px;
+  }
+  .sheet h2 {
+    font-size: 24px;
+  }
+  .sheet header p {
+    font-size: 17px;
+  }
+  .grid > * {
+    padding-block: 46px 50px;
+  }
+  .grid > .lead {
+    padding-bottom: 50px;
+  }
+  .grid > .field {
+    padding-top: 46px;
+  }
+  .sheet h3 {
+    font-size: clamp(24px, 2vw, 28px);
+  }
+  .grid p {
+    margin-top: 18px;
+    font-size: 18px;
+  }
+  .grid .go {
+    min-height: 52px;
+    padding: 12px 20px;
+    font-size: 18px;
+  }
+  .field li {
+    padding: 8px 0;
+    font-size: 17px;
+  }
+  .field b {
+    font-size: 19px;
+  }
+  .field li[data-told="seven"] b {
+    font-size: 26px;
+  }
+  .weeks {
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .weeks b {
+    padding-inline: 16px;
+    font-size: 15.5px;
+  }
+  .weeks span {
+    padding: 13px 16px 17px;
+    font-size: 19px;
   }
   .ten {
-    gap: 16px 14px;
-    max-width: none;
+    gap: 12px;
+    margin-top: 26px;
   }
   .ten span[data-said="true"] {
-    font-size: 31px;
+    font-size: 30px;
+  }
+  .sheet footer {
+    gap: 0 34px;
+    padding-block: 10px;
+  }
+  .sheet footer a {
+    font-size: 17px;
+  }
+}
+@media (min-width: 1340px) {
+  .sheet {
+    --field: 560px;
   }
 }

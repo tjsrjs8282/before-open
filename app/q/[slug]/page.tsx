@@ -89,7 +89,7 @@ const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
                 )}
               </p>
             </div>
-            <div>
+            <div className={s.paper}>
               {rows.length > 0 && (
                 <ul className={s.quiet}>
                   {rows.map((row) => (
@@ -104,7 +104,7 @@ const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
                 </ul>
               )}
               {others.length > 0 && (
-                <p className={s.after}>
+                <p className={s.rest}>
                   {others.join(", ")}도 권했지만, 권해진 적이 적어 아직 상자가 없습니다.{" "}
                   <Link href={`/b/any--${goods.key}?ai=${ai}`} prefetch={false}>
                     반품 날짜만 셈해 보기

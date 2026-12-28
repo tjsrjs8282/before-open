@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const My = () => (
   <Shell here="my">
-    <h1 className={s.big}>{BIG.mine}</h1>
+    <h1 className={s.name}>{BIG.mine}</h1>
     <MyBoxes />
   </Shell>
 );

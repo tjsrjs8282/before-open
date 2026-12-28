@@ -74,10 +74,11 @@ if (full.length === 0) {
 }
 
 for (const file of full) await save(path.join(OUT, "weeks", `${file.week}.json`), file);
-const { boxes, kinds, facts } = merge(full);
+const { boxes, kinds, facts, told } = merge(full);
 await save(path.join(OUT, "boxes.json"), boxes);
 await save(path.join(OUT, "kinds.json"), kinds);
 await save(path.join(OUT, "facts.json"), { sample, ...facts });
+await save(path.join(OUT, "told.json"), told);
 await save(path.join(OUT, "asked.json"), askedOf(full));
 
 if (skipped.size > 0) console.log(`다루지 않는 AI 의 답은 건너뛰었습니다: ${[...skipped].join(", ")}`);

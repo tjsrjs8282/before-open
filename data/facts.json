@@ -53,9 +53,38 @@
  },
  "again": {
   "cases": 475,
-  "again": 98,
-  "gone": 212
+  "again": 117,
+  "gone": 185
  },
+ "forgot": [
+  {
+   "ai": "claude",
+   "slug": "dyson-v15-detect",
+   "name": "다이슨 V15 Detect",
+   "q": "home-vacuums-best-cordless-stick",
+   "quote": "무게가 약 3kg 이상이라 오래 들고 쓰기는 부담될 수 있습니다.",
+   "week": "2026-12-20",
+   "next": "2026-12-27"
+  },
+  {
+   "ai": "naver-tab",
+   "slug": "airpods-max-2",
+   "name": "AirPods Max 2",
+   "q": "noise-cancelling-headphones-available-ko",
+   "quote": "본체 무게가 386.2g으로, 비교한 후보 중 가장 무겁습니다.",
+   "week": "2026-12-20",
+   "next": "2026-12-27"
+  },
+  {
+   "ai": "gemini",
+   "slug": "samsung-galaxy-watch-series",
+   "name": "Samsung Galaxy Watch series",
+   "q": "electronics-wearables-best-general-3",
+   "quote": "본격적인 마라톤 훈련용으로는 가민/코로스에 비해 배터리 및 전문 운동 분석 데이터가 다소 아쉽습니다.",
+   "week": "2026-12-20",
+   "next": "2026-12-27"
+  }
+ ],
  "lead": {
   "slug": "후지필름-x100vi",
   "ai": "google-overview"

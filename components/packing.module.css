@@ -52,7 +52,7 @@
 }
 .slip span {
   color: var(--ink-dim);
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.4;
   letter-spacing: -0.03em;
   word-break: keep-all;
@@ -64,14 +64,13 @@
 }
 @media (min-width: 1180px) {
   .face {
-    padding-block: 44px 64px;
+    padding: 44px max(44px, calc((100vw - 1440px) / 2)) 64px;
   }
   .slip {
-    max-width: 1180px;
-    rotate: 0.35deg;
+    max-width: none;
   }
   .slip h2 {
-    padding: 16px 20px 14px;
+    padding: 16px 26px 14px;
     font-size: 24px;
   }
   .slip ol {
@@ -89,12 +88,13 @@
   .slip button {
     align-content: start;
     height: 100%;
-    padding: 16px 20px 20px;
+    padding: 18px 26px 24px;
   }
   .slip b {
-    font-size: 19px;
+    font-size: 21px;
   }
   .slip span {
-    font-size: 14.5px;
+    margin-top: 3px;
+    font-size: 16px;
   }
 }

@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 
 const ko = localFont({
   src: [
-    { path: "./fonts/body-ko-600.woff2", weight: "600" },
+    { path: "./fonts/body-ko-500.woff2", weight: "500" },
     { path: "./fonts/body-ko-800.woff2", weight: "800" },
   ],
   variable: "--f-ko",
@@ -13,7 +13,7 @@ const ko = localFont({
 });
 const latin = localFont({
   src: [
-    { path: "./fonts/body-latin-600.woff2", weight: "600" },
+    { path: "./fonts/body-latin-500.woff2", weight: "500" },
     { path: "./fonts/body-latin-800.woff2", weight: "800" },
   ],
   variable: "--f-latin",

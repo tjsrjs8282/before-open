@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { at, LEAD, on } from "./help";
+import { at, LEAD, on, ready, settle } from "./help";
 
 test("화면마다 제목 · 설명 · 정식 주소 · 공유 그림이 따로 있다", async ({ page, request }) => {
   const seen = { title: new Set<string>(), description: new Set<string>(), image: new Set<string>() };
@@ -73,8 +73,11 @@ test("브라우저는 이 서버하고만 통신하고, 오류가 없다", async
 });
 
 test("글자가 모두 우리가 실은 글꼴로 그려진다", async ({ page }) => {
-  for (const path of ["/", "/how", "/k/robot-vacuum", "/q/home-vacuums-best-robot-vacuum"]) {
-    await page.goto(path);
+  for (const path of ["/", `${at(LEAD)}#in`, "/how", "/k/robot-vacuum", "/q/home-vacuums-best-robot-vacuum", "/my"]) {
+    // 오늘을 알고 나면 날짜 칸이 바뀐다. 그 뒤에 읽어야 읽는 사이에 사라지는 칸이 없다
+    await page.goto(path, { waitUntil: "networkidle" });
+    if (path === "/") await ready(page);
+    await settle(page);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("DOM.enable");
     await cdp.send("CSS.enable");

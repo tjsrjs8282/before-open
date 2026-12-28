@@ -44,6 +44,10 @@ export interface ParcelProps {
   ai: AiId | null;
   /** 가장 새로 잰 주 */
   week: Day;
+  /** 이번 주에 새로 붙은 말의 수와, AI 들에게 다시 묻는 날 */
+  news: { n: number; next: Day };
+  /** 읽은 답의 수 — 받고 7일 안에 돌려보낼 수 있다는 말이 그 어디에도 없었을 때만 */
+  untold: number | null;
   barcode: { d: string; width: number };
   /** 첫 화면인가 — 제품 이름 대신 이 서비스가 하는 일을 제목으로 */
   home?: boolean;
@@ -63,7 +67,7 @@ const SPOTS_MAX = 6;
 /** 겉면에 붙은 한 장 — AI 가 한 말이거나, 아무도 적지 않은 빈칸 */
 type Label = { id: string; seen: Seen; quiet?: undefined } | { id: string; seen?: undefined; quiet: Quiet };
 
-export const Parcel = ({ box, source, goods, common, checks, ai: first, week, barcode, home = false }: ParcelProps) => {
+export const Parcel = ({ box, source, goods, common, checks, ai: first, week, news, untold, barcode, home = false }: ParcelProps) => {
   const query = useSearch();
   const today = useToday();
   const saved = useSaved();
@@ -267,15 +271,28 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
           </button>
           <p role="status">{tool === "fail" ? TROUBLE.toolFail : tool === "wait" ? TROUBLE.toolWait : ""}</p>
         </div>
-        <CareMarks className={s.marks} />
+        <div className={s.care}>
+          <CareMarks className={s.marks} />
+          {/* 다시 올 까닭과 그날. 새 답을 오래 못 받았으면 송장이 그렇다고 말하니 여기서는 뺀다 */}
+          {!(today && isStale(week, today)) && (
+            <Link href="/#fresh" className={s.news}>
+              <b>일요일마다 새 말이 붙습니다</b>
+              <span>
+                {today && today >= news.next
+                  ? `${monthDay(news.next)} 답이 곧 붙습니다`
+                  : `${news.n > 0 ? `이번 주 ${news.n}장, ` : ""}다음은 ${monthDay(news.next)}`}
+              </span>
+            </Link>
+          )}
+        </div>
 
         <Tape key={open ? "open" : "shut"} ref={seam} still={waiting} onCut={() => cut()} />
       </section>
 
-      {!open && <Packing checks={checksOf(box, checks).length} deadline={deadline?.day ?? null} onGo={cut} />}
+      {!open && <Packing checks={checksOf(box, checks).length} deadline={deadline?.day ?? null} untold={untold} onGo={cut} />}
 
       <section ref={inside} className={s.inside} data-inside hidden={!open} tabIndex={-1} aria-label="상자 속">
-        <Inside box={box} goods={goods} checks={checks} ai={ai} given={given} quiet={quiet} view={view} day={day} today={today} week={week} onShut={shut} onDay={() => setPicker("day")} />
+        <Inside box={box} goods={goods} checks={checks} ai={ai} given={given} quiet={quiet} view={view} day={day} today={today} week={week} untold={untold} onShut={shut} onDay={() => setPicker("day")} />
       </section>
 
       {paste.tool.state === "open" && (

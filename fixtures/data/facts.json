@@ -49,6 +49,35 @@
   "again": 13,
   "gone": 11
  },
+ "forgot": [
+  {
+   "ai": "chatgpt",
+   "slug": "sample-가나다-뷰-27q",
+   "name": "가나다 뷰 27Q",
+   "q": "electronics-tvs-best-general-3",
+   "quote": "스피커가 없어 소리를 들으려면 따로 구매해야 합니다.",
+   "week": "2026-12-13",
+   "next": "2026-12-20"
+  },
+  {
+   "ai": "naver-tab",
+   "slug": "sample-견본전자-클린봇-r10-ultra",
+   "name": "견본전자 클린봇 R10 Ultra",
+   "q": "home-vacuums-best-robot-vacuum",
+   "quote": "긴 머리카락이 솔에 감겨 한 달에 한 번은 손으로 떼어 내야 합니다.",
+   "week": "2026-12-13",
+   "next": "2026-12-20"
+  },
+  {
+   "ai": "gemini",
+   "slug": "sample-예시하우스-콰이어트-q900",
+   "name": "예시하우스 콰이어트 Q900",
+   "q": "noise-cancelling-headphones-available-ko",
+   "quote": "통풍이 되지 않아 오래 쓰기 답답합니다.",
+   "week": "2026-12-06",
+   "next": "2026-12-13"
+  }
+ ],
  "lead": {
   "slug": "sample-견본전자-클린봇-r10-ultra",
   "ai": "naver-tab"
