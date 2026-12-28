@@ -1,10 +1,10 @@
 {
  "week": "2026-12-06",
- "rules": 2,
  "questions": [
   {
    "slug": "home-vacuums-best-robot-vacuum",
    "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-견본전자-클린봇-r10-ultra": "견본전자 클린봇 R10 Ultra",
     "sample-보기가전-스윕-s7-max": "보기가전 스윕 S7 Max",
@@ -24,7 +24,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "구매 전에는 문턱 높이와 도크를 둘 자리를 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 87
       }
      ]
     },
@@ -38,19 +39,22 @@
        "kind": "check",
        "topic": "fit",
        "quote": "구매 전에는 문턱 높이와 도크를 둘 자리를 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 41
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "걸레 세제와 먼지봉투 값이 한 해에 얼마인지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 61
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "급배수형은 싱크대 배관에 연결할 수 있는지 미리 점검하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 80
       }
      ]
     },
@@ -66,19 +70,22 @@
        "kind": "but",
        "topic": "price",
        "quote": "초기 가격이 높은 편입니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 38
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "구매 전에는 문턱 높이와 도크를 둘 자리를 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 66
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "걸레 세제와 먼지봉투 값이 한 해에 얼마인지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 84
       }
      ],
      "near": {
@@ -99,32 +106,37 @@
        "kind": "but",
        "topic": "fit",
        "quote": "로봇청소기는 문턱이 2cm를 넘으면 넘지 못할 수 있습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 0
       },
       {
        "on": "sample-견본전자-클린봇-r10-ultra",
        "kind": "but",
        "topic": "size",
        "quote": "도크 높이가 47cm라 싱크대 아래에는 들어가지 않습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 35
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "구매 전에는 문턱 높이와 도크를 둘 자리를 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 63
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "걸레 세제와 먼지봉투 값이 한 해에 얼마인지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 75
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "급배수형은 싱크대 배관에 연결할 수 있는지 미리 점검하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 88
       }
      ],
      "near": {
@@ -156,7 +168,8 @@
        "kind": "but",
        "topic": "service",
        "quote": "수리를 맡기면 2주 넘게 걸린다는 후기가 있어 A/S는 아쉽습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 37
       }
      ],
      "near": {
@@ -171,6 +184,7 @@
   {
    "slug": "home-vacuums-best-cordless-stick",
    "text": "흡입력 좋은 무선청소기 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-보기가전-스톰-v7": "보기가전 스톰 V7",
     "sample-예시하우스-에어로-a2": "예시하우스 에어로 A2"
@@ -187,13 +201,15 @@
        "kind": "but",
        "topic": "weight",
        "quote": "본체 무게가 2.9kg이라 오래 들면 손목이 아플 수 있습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 45
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "배터리를 따로 살 수 있는지, 값은 얼마인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 82
       }
      ],
      "near": {
@@ -214,7 +230,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "배터리를 따로 살 수 있는지, 값은 얼마인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 63
       }
      ]
     },
@@ -228,7 +245,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "배터리를 따로 살 수 있는지, 값은 얼마인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 62
       }
      ]
     }
@@ -237,6 +255,7 @@
   {
    "slug": "electronics-audio-best-general",
    "text": "무선 이어폰 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-모형기술-이어-x5-pro": "모형기술 이어 X5 Pro"
    },
@@ -251,7 +270,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 80
       }
      ]
     },
@@ -265,7 +285,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 65
       }
      ]
     },
@@ -279,7 +300,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 69
       }
      ]
     },
@@ -293,7 +315,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "쓰는 휴대폰이 고음질 코덱을 지원하는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 65
       }
      ]
     },
@@ -308,7 +331,8 @@
        "kind": "but",
        "topic": "body",
        "quote": "귀가 작은 사람은 오래 끼면 통증이 있을 수 있습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 67
       }
      ],
      "near": {
@@ -324,6 +348,7 @@
   {
    "slug": "noise-cancelling-headphones-available-ko",
    "text": "가장 좋은 노이즈 캔슬링 헤드폰은?",
+   "rules": 3,
    "names": {
     "sample-예시하우스-콰이어트-q900": "예시하우스 콰이어트 Q900"
    },
@@ -338,7 +363,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "안경을 쓴다면 안경다리가 눌리지 않는지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 79
       }
      ]
     },
@@ -352,7 +378,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "안경을 쓴다면 안경다리가 눌리지 않는지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 67
       }
      ]
     },
@@ -367,20 +394,23 @@
        "kind": "but",
        "topic": "body",
        "quote": "여름에는 귀에 땀이 찹니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 32
       },
       {
        "on": "sample-예시하우스-콰이어트-q900",
        "kind": "but",
        "topic": "body",
        "quote": "통풍이 되지 않아 오래 쓰기 답답합니다.",
-       "weight": 8
+       "weight": 8,
+       "at": 48
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "안경을 쓴다면 안경다리가 눌리지 않는지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 76
       }
      ],
      "near": {
@@ -397,6 +427,7 @@
   {
    "slug": "electronics-computers-best-general",
    "text": "대학생 노트북 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-견본전자-북-14-air": "견본전자 북 14 Air",
     "sample-보기가전-게임북-g16": "보기가전 게임북 G16"
@@ -412,7 +443,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 82
       }
      ]
     },
@@ -427,13 +459,15 @@
        "kind": "but",
        "topic": "perform",
        "quote": "메모리가 메인보드에 붙어 있어 나중에 늘릴 수 없습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 40
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 79
       }
      ],
      "near": {
@@ -453,7 +487,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 72
       }
      ]
     },
@@ -467,7 +502,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "메모리를 나중에 늘릴 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 66
       }
      ]
     },
@@ -483,6 +519,7 @@
   {
    "slug": "electronics-tvs-best-general-3",
    "text": "가성비 좋은 사무용 모니터 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-가나다-뷰-27q": "가나다 뷰 27Q"
    },
@@ -499,6 +536,7 @@
   {
    "slug": "home-furniture-best-office-chair",
    "text": "허리에 좋은 사무용 의자 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-예시하우스-허리-t80-블랙-에디션-헤드레스트-포함형": "예시하우스 허리 T80 블랙 에디션 헤드레스트 포함형"
    },
@@ -513,7 +551,8 @@
        "kind": "check",
        "topic": "body",
        "quote": "키와 체중에 맞는 크기인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 87
       }
      ]
     },
@@ -527,13 +566,27 @@
        "kind": "check",
        "topic": "body",
        "quote": "키와 체중에 맞는 크기인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 60
       },
       {
        "kind": "check",
-       "topic": "etc",
-       "quote": "바퀴가 마루에 자국을 남기지 않는지 살펴보세요.",
-       "weight": 1
+       "topic": "body",
+       "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요.",
+       "weight": 3,
+       "at": 78
+      }
+     ],
+     "near": {
+      "*": [
+       "body-?",
+       "~앉아 보고 사기 반품 조건 확인"
+      ]
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
       }
      ]
     },
@@ -547,13 +600,34 @@
        "kind": "check",
        "topic": "body",
        "quote": "키와 체중에 맞는 크기인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 46
+      },
+      {
+       "kind": "check",
+       "topic": "body",
+       "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요.",
+       "weight": 3,
+       "at": 61
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "바퀴가 마루에 자국을 남기지 않는지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 81
+      }
+     ],
+     "near": {
+      "*": [
+       "body-?",
+       "~앉아 보고 사기 반품 조건 확인"
+      ]
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "앉아 보고 사기 어렵다면 반품 조건을 확인하세요."
       }
      ]
     },
@@ -569,6 +643,7 @@
   {
    "slug": "home-appliances-small-best-air-fryer",
    "text": "대용량 에어프라이어 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-보기가전-오븐프라이-12l": "보기가전 오븐프라이 12L"
    },
@@ -591,7 +666,8 @@
        "kind": "but",
        "topic": "size",
        "quote": "크기가 커서 좁은 조리대에는 올리기 어렵습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 38
       }
      ],
      "near": {
@@ -613,6 +689,7 @@
   {
    "slug": "home-coffee-machines-best-fully-automatic",
    "text": "관리 쉬운 전자동 커피머신 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-모형기술-바리스타-e3": "모형기술 바리스타 E3"
    },
@@ -627,7 +704,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 66
       }
      ],
      "near": {
@@ -647,7 +725,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "석회 제거제를 얼마나 자주 넣어야 하는지 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 61
       }
      ],
      "near": {
@@ -669,6 +748,7 @@
   {
    "slug": "power-banks-ko",
    "text": "가장 좋은 보조배터리는?",
+   "rules": 3,
    "names": {
     "sample-가나다-파워-20k": "가나다 파워 20K"
    },
@@ -683,7 +763,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "비행기에 실을 수 있는 100Wh 이하인지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 75
       }
      ]
     },
@@ -697,7 +778,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "비행기에 실을 수 있는 100Wh 이하인지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 62
       }
      ]
     },
@@ -713,12 +795,14 @@
   {
    "slug": "electronics-peripherals-best-general-2",
    "text": "기계식 키보드 입문용 추천해 줘",
+   "rules": 3,
    "names": {},
    "answers": []
   },
   {
    "slug": "electronics-projectors-best-general",
    "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-보기가전-시네마-미니-2": "보기가전 시네마 미니 2"
    },
@@ -747,7 +831,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "벽까지 거리가 얼마나 되는지 재 보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 67
       }
      ]
     },
@@ -763,6 +848,7 @@
   {
    "slug": "home-air-best-humidity",
    "text": "제습기 어디 브랜드가 좋아?",
+   "rules": 3,
    "names": {
     "sample-모형기술-보송-d16": "모형기술 보송 D16"
    },
@@ -777,7 +863,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "물통을 비우러 가는 길이 멀지 않은지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 78
       }
      ]
     },
@@ -791,7 +878,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "물통을 비우러 가는 길이 멀지 않은지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 63
       }
      ]
     },
@@ -806,13 +894,15 @@
        "kind": "but",
        "topic": "heat",
        "quote": "뒤로 뜨거운 바람이 나와 여름에는 방 온도가 오릅니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 34
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "물통을 비우러 가는 길이 멀지 않은지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 74
       }
      ],
      "near": {
@@ -828,6 +918,7 @@
   {
    "slug": "home-cookware-best-frying-pan-2",
    "text": "코팅 오래가는 프라이팬 추천해 줘",
+   "rules": 3,
    "names": {
     "sample-예시하우스-단단팬-28": "예시하우스 단단팬 28"
    },
@@ -842,7 +933,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 70
       }
      ],
      "near": {
@@ -862,7 +954,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "인덕션에서 쓸 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 74
       }
      ],
      "near": {

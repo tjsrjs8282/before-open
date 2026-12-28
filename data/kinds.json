@@ -987,10 +987,10 @@
     "quote": "문서 작업 위주라면 27형 FHD IPS로 충분하고, 세로 문서가 많다면 피벗 지원 여부를 확인하세요."
    },
    {
-    "ai": "claude",
+    "ai": "naver-briefing",
     "week": "2026-12-27",
     "q": "electronics-tvs-best-general-3",
-    "quote": "A/S와 무결점 보증: 가격이 비슷하다면 국내 서비스망과 무결점 보증 여부를 확인하세요."
+    "quote": "장시간 사용 시 눈의 피로를 줄이기 위해 눈 보호 모드나 플리커 프리 기능 지원 여부를 확인하는 것이 유용합니다."
    }
   ],
   "boxes": [
@@ -4483,10 +4483,10 @@
     "quote": "필기 기능 사용 시, 원하는 방식(직접 쓰기, 주석 등)과 펜 지원 여부, 별도 구매 비용을 점검해야 합니다."
    },
    {
-    "ai": "google-overview",
+    "ai": "naver-tab",
     "week": "2026-12-27",
     "q": "e-readers-overall-ko",
-    "quote": "PDF·만화 여부: PDF나 만화 비중이 높다면 7~8인치 이상이나 태블릿 병행이 더 편한 경우가 많습니다."
+    "quote": "주로 읽는 책의 형식을 먼저 확인하세요."
    }
   ],
   "boxes": [
@@ -5034,16 +5034,16 @@
     "quote": "필수 기능: 복사·스캔·팩스가 필요하면 복합기 가운데 팩스 지원 여부를 따로 확인해야 해요."
    },
    {
-    "ai": "claude",
-    "week": "2026-12-27",
-    "q": "all-one-printers-home-offices-ko",
-    "quote": "Wi-Fi 지원 여부도 확인하세요."
-   },
-   {
     "ai": "chatgpt",
     "week": "2026-12-27",
     "q": "printers-have-lowest-ink-running-costs-ko",
     "quote": "레이저도 토너나 드럼 교체 비용은 확인해야 합니다."
+   },
+   {
+    "ai": "google-overview",
+    "week": "2026-12-27",
+    "q": "all-one-printers-home-offices-ko",
+    "quote": "여러 장 스캔하거나 양면 인쇄가 잦다면 기본 사양에 포함되는지 먼저 확인하는 게 좋습니다."
    }
   ],
   "boxes": [

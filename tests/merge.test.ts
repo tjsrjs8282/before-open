@@ -4,13 +4,13 @@ import { type Box, isNew, quietest, quietOf, viewFor } from "@/lib/daman/box";
 import { merge, QUIET_MIN } from "@/lib/daman/merge";
 import { isProduct, isThing } from "@/lib/daman/names";
 import { facetOf, topicOf } from "@/lib/daman/topics";
-import { readQuestion, RULES, type WeekAnswer, type WeekFile } from "@/lib/daman/week";
+import { readQuestion, type WeekAnswer, type WeekFile } from "@/lib/daman/week";
 import { doneWeeks, planSync } from "@/lib/genrank/plan";
 import { GOODS, GROUPS, QUESTIONS } from "@/lib/goods";
 
 const Q = "home-vacuums-best-robot-vacuum";
 const but = (on: string | undefined, quote: string, topic: WeekAnswer["notes"][number]["topic"], weight = 3): WeekAnswer["notes"][number] => ({ ...(on ? { on } : {}), kind: "but", topic, quote, weight });
-const week = (day: string, answers: WeekAnswer[], names: Record<string, string> = { r10: "견본전자 R10", brand: "견본전자" }): WeekFile => ({ week: day, rules: RULES, questions: [{ slug: Q, text: "로봇청소기 추천해 줘", names, answers }] });
+const week = (day: string, answers: WeekAnswer[], names: Record<string, string> = { r10: "견본전자 R10", brand: "견본전자" }): WeekFile => ({ week: day, questions: [{ slug: Q, text: "로봇청소기 추천해 줘", names, answers }] });
 
 describe("합치기", () => {
   const files = [
@@ -126,7 +126,6 @@ describe("합치기", () => {
     const [first = "", second = ""] = GOODS.find((g) => g.key === "stick-vacuum")!.questions;
     const asked = (day: string, slugs: string[], near?: WeekAnswer["near"]): WeekFile => ({
       week: day,
-      rules: RULES,
       questions: slugs.map((slug, i) => ({ slug, text: slug, names: { r10: "견본전자 R10" }, answers: [{ ai: "gemini", named: ["r10"], notes: [], ...(near && i === 1 && { near }) }] })),
     });
     const all = (near?: WeekAnswer["near"]) => merge([asked("2026-12-20", [first, second], near), asked("2026-12-13", [first]), asked("2026-12-06", [first])]);
@@ -182,7 +181,7 @@ describe("합치기", () => {
 });
 
 describe("견본 자료 — API 꼴에서 상자까지", () => {
-  const files = SAMPLE_WEEKS.map((w, i) => ({ week: w, rules: RULES, questions: sampleResults(i).map((r) => readQuestion(r)) }));
+  const files = SAMPLE_WEEKS.map((w, i) => ({ week: w, questions: sampleResults(i).map((r) => readQuestion(r)) }));
   const { boxes, facts } = merge(files);
 
   it("지어 넣은 '다만'을 하나도 놓치지 않고, 칭찬은 하나도 붙이지 않는다", () => {

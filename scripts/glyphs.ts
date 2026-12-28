@@ -6,7 +6,7 @@ import { BIG } from "../lib/big.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 /** AI 의 말을 알아보는 규칙이라 화면에 나오지 않는 파일 */
-export const isRuleFile = (file: string): boolean => /lib[\\/]daman[\\/](notes|pick|who|topics|text|match)\.ts$/.test(file);
+export const isRuleFile = (file: string): boolean => /lib[\\/]daman[\\/](notes|pick|who|topics|text|match|back)\.ts$/.test(file);
 
 const walk = async (dir: string): Promise<string[]> => {
   const out: string[] = [];

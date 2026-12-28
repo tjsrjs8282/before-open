@@ -45,6 +45,17 @@
   "boxes": 397,
   "missed": 247
  },
+ "back": {
+  "answers": 0,
+  "said": 0,
+  "days": 0,
+  "seven": 0
+ },
+ "again": {
+  "cases": 475,
+  "again": 98,
+  "gone": 212
+ },
  "lead": {
   "slug": "후지필름-x100vi",
   "ai": "google-overview"

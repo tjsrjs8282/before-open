@@ -38,6 +38,17 @@
   "boxes": 19,
   "missed": 13
  },
+ "back": {
+  "answers": 170,
+  "said": 8,
+  "days": 0,
+  "seven": 0
+ },
+ "again": {
+  "cases": 28,
+  "again": 13,
+  "gone": 11
+ },
  "lead": {
   "slug": "sample-견본전자-클린봇-r10-ultra",
   "ai": "naver-tab"

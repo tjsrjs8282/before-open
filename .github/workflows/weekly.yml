@@ -1,11 +1,15 @@
 # GenRank.com 은 일요일 0시(한국)에 새로 재기 시작한다. 언제 끝날지는 주마다 달라 아침저녁으로 들여다본다.
-# 새것이 없으면 API 를 한 번만 부르고 끝난다. 새 주가 다 재졌으면 받아서 커밋하고, 배포는 그 커밋이 부른다.
+# 새것이 없으면 API 를 두 번만 부르고 끝난다. 새 주가 다 재졌으면 받아서 커밋하고, 배포는 그 커밋이 부른다.
+# 뽑는 규칙(week.ts 의 RULES)을 올리면 담아 둔 주의 답도 다시 받아 새 규칙으로 뽑는다. 열 주면 이십오 분쯤 걸린다.
 name: 새로 잰 답 가져오기
 
 on:
   schedule:
     - cron: "20 22 * * *" # 한국 아침 7시 20분
     - cron: "20 10 * * *" # 한국 저녁 7시 20분
+  push:
+    branches: [main]
+    paths: [lib/daman/week.ts]
   workflow_dispatch:
 
 permissions:
@@ -29,7 +33,7 @@ jobs:
     needs: key
     if: needs.key.outputs.ready == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -38,7 +42,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: 답 받기
-        run: npm run sync -- --weeks 1
+        run: |
+          npm run sync -- --weeks 1
+          npm run sync -- --again
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
       - name: 말 뽑기
@@ -58,4 +64,6 @@ jobs:
           git config user.name "$OWNER"
           git config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
           git commit -m "새로 잰 답 담기"
+          # 도는 사이에 다른 커밋이 올라왔을 수 있다
+          git pull --rebase
           git push

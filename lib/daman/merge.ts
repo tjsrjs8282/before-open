@@ -3,12 +3,13 @@
 import type { Day } from "../dates.ts";
 import { GOODS, goodsOf } from "../goods.ts";
 import { AI_IDS, type AiId } from "./ai.ts";
-import { alike, echoes, traceOf, twins } from "./alike.ts";
+import { type Again, againOf } from "./again.ts";
+import { alike, echoes, twins } from "./alike.ts";
+import { tellsDays, tellsSeven } from "./back.ts";
 import { type Box, type Daman, quietOf, type Saying, timesOf, viewFor } from "./box.ts";
 import { isProduct } from "./names.ts";
-import { ANYONE, SOMEONE } from "./notes.ts";
-import { facetOf, facetsIn, type TopicId, touches } from "./topics.ts";
-import type { WeekFile, WeekNote } from "./week.ts";
+import { facetOf, type TopicId, touches } from "./topics.ts";
+import { RULES, tracesOf, type WeekFile, type WeekNote } from "./week.ts";
 
 export interface Kind {
   key: string;
@@ -34,6 +35,10 @@ export interface Facts {
   byAi: Partial<Record<AiId, { picks: number; silent: number }>>;
   /** 두 곳 이상이 권했고 '다만'이 적힌 제품의 수와, 그 가운데 그 말을 한 가지도 건드리지 않고 권한 곳이 있는 제품의 수 */
   uneven: { boxes: number; missed: number };
+  /** 산 물건을 돌려보내는 이야기 — 읽어 본 답, 그 이야기를 꺼낸 답, 며칠 안인지까지 적은 답, 법이 정한 7일을 적은 답 */
+  back: { answers: number; said: number; days: number; seven: number };
+  /** 이레 뒤 같은 것을 또 권하면서 지난주의 '다만' 을 다시 말했나 */
+  again: Again;
   /** 첫 화면에 놓을 상자 */
   lead: { slug: string; ai: AiId } | null;
 }
@@ -125,7 +130,7 @@ const damansOf = (heard: readonly Heard[], near: Near = new Map()): Daman[] => {
       score: Object.keys(said).length * 4 + lead.weight,
     });
   }
-  return out.sort((a, b) => b.score - a.score || a.daman.id.localeCompare(b.daman.id)).map((x) => x.daman);
+  return out.sort((a, b) => b.score - a.score || a.daman.id.localeCompare(b.daman.id, "ko")).map((x) => x.daman);
 };
 
 /** 확인하라는 말 — 갈래마다 하나, 새것부터 */
@@ -137,7 +142,7 @@ const checksOf = (heard: readonly Heard[], max: number): Saying[] => {
     if (!known || h.weight > known.weight || (h.weight === known.weight && h.saying.week > known.saying.week)) best.set(id, h);
   }
   return [...best.values()]
-    .sort((a, b) => b.weight - a.weight || byNew(a.saying.week, b.saying.week) || a.saying.quote.localeCompare(b.saying.quote))
+    .sort((a, b) => b.weight - a.weight || byNew(a.saying.week, b.saying.week) || a.saying.quote.localeCompare(b.saying.quote, "ko"))
     .slice(0, max)
     .map((h) => h.saying);
 };
@@ -164,7 +169,7 @@ export const merge = (files: readonly WeekFile[]): Merged => {
   const drafts = new Map<string, Draft>();
   const general = new Map<string, { buts: Heard[]; checks: Heard[] }>();
   const texts = new Map<string, string>();
-  const facts: Facts = { weeks: weeks.map((w) => w.week), answers: 0, picks: 0, silent: 0, byAi: {}, uneven: { boxes: 0, missed: 0 }, lead: null };
+  const facts: Facts = { weeks: weeks.map((w) => w.week), answers: 0, picks: 0, silent: 0, byAi: {}, uneven: { boxes: 0, missed: 0 }, back: { answers: 0, said: 0, days: 0, seven: 0 }, again: againOf(weeks), lead: null };
 
   for (const file of weeks) {
     for (const question of file.questions) {
@@ -174,7 +179,17 @@ export const merge = (files: readonly WeekFile[]): Merged => {
 
       for (const answer of question.answers) {
         const products = answer.named.filter((slug) => isProduct(question.names[slug] ?? ""));
-        if (products.length > 0) facts.answers++;
+        if (products.length > 0) {
+          facts.answers++;
+          // 옛 규칙으로 뽑아 둔 답은 돌려보내는 이야기를 아직 읽지 않은 것이다
+          if ((question.rules ?? 0) >= RULES) {
+            const back = (answer.back ?? []).filter((b) => b.about !== "open");
+            facts.back.answers++;
+            if (back.length > 0) facts.back.said++;
+            if (back.some(tellsDays)) facts.back.days++;
+            if (back.some(tellsSeven)) facts.back.seven++;
+          }
+        }
         const heardOf = (n: WeekNote): Heard => ({
           saying: { ai: answer.ai, week: file.week, q: question.slug, quote: n.quote, ...(n.cut ? { cut: true as const } : {}) },
           topic: n.topic,
@@ -194,11 +209,7 @@ export const merge = (files: readonly WeekFile[]): Merged => {
           d.buts.push(...buts.map(heardOf));
           d.checks.push(...mine.filter((n) => n.kind === "check").map(heardOf));
 
-          // 이름을 찾지 못한 제품은 그 답의 어느 말이 제 이야기인지 모른다
-          const own = answer.unread?.includes(slug) ? Object.values(answer.near ?? {}).flat() : [...(answer.near?.[slug] ?? []), ...(answer.near?.[SOMEONE] ?? [])];
-          // 확인하라고 이른 것도 그 이야기를 건드린 것이다 — '무게를 확인하세요' 라고 했으면 무게를 빼놓지는 않았다
-          const asked = answer.notes.filter((n) => n.kind === "check" && (!n.on || n.on === slug)).flatMap((n) => [...facetsIn(n.quote), traceOf(n.quote)]);
-          const traces = [...own, ...(answer.near?.[ANYONE] ?? []), ...asked];
+          const { own, all: traces } = tracesOf(answer, slug);
           if (traces.length > 0) {
             const weeksOf = d.near.get(answer.ai) ?? new Map<Day, Set<string>>();
             weeksOf.set(file.week, new Set([...(weeksOf.get(file.week) ?? []), ...traces]));

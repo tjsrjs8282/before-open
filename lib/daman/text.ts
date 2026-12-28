@@ -122,6 +122,9 @@ export const blocksOf = (raw: string): Block[] => {
   return out;
 };
 
+/** 덩이의 글만 차례대로 — 표는 칸마다 하나 */
+export const linesOf = (raw: string): string[] => blocksOf(raw).flatMap((b) => (b.kind === "row" ? b.cells : [b.text]));
+
 /** 문장으로 나눈다 — 4.5kg 의 점이나 (약 3.2kg) 안에서는 나누지 않는다 */
 export const sentencesOf = (text: string): string[] => text.split(/\n|\s[•▪◦‣✓✔]\s/).flatMap(split);
 

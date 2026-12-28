@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { askedOf, lineOf } from "@/lib/daman/asked";
-import { RULES, type WeekAnswer, type WeekFile } from "@/lib/daman/week";
+import { type WeekAnswer, type WeekFile } from "@/lib/daman/week";
 
 const VACUUM = "home-vacuums-best-robot-vacuum";
 const STICK = "home-vacuums-best-cordless-stick";
 const names = { r10: "견본전자 R10", x5: "보기가전 X5", brand: "견본전자" };
 const says = (ai: WeekAnswer["ai"], named: string[]): WeekAnswer => ({ ai, named, notes: [] });
-const week = (day: string, questions: [string, WeekAnswer[]][]): WeekFile => ({ week: day, rules: RULES, questions: questions.map(([slug, answers]) => ({ slug, text: `${slug} 추천해 줘`, names, answers })) });
+const week = (day: string, questions: [string, WeekAnswer[]][]): WeekFile => ({ week: day, questions: questions.map(([slug, answers]) => ({ slug, text: `${slug} 추천해 줘`, names, answers })) });
 
 describe("질문마다 무엇을 권했나", () => {
   const asked = askedOf([

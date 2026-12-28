@@ -1,13 +1,14 @@
 // GenRank.com 에서 새로 잰 주의 답을 받아 .cache/genrank/<주>/<질문>.json 에 둔다.
 //   npm run sync                 최근 9주 가운데 없는 것을 모두(몫이 끝나면 멈추고 다음에 잇는다)
 //   npm run sync -- --weeks 1    가장 새 주만
+//   npm run sync -- --again      저장소에 담긴 주 가운데 옛 규칙으로 뽑은 질문을 다시 — 규칙(week.ts 의 RULES)이 바뀌었을 때
 //
 // 답 전문은 저장소에 올리지 않는다(.gitignore). 이어서 npm run data 를 돌리면 짧은 인용만 뽑아 data/ 에 쓴다.
 
 import { existsSync } from "node:fs";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { WeekFile } from "../lib/daman/week.ts";
+import { RULES, type WeekFile } from "../lib/daman/week.ts";
 import { ApiError, createClient, QuotaError } from "../lib/genrank/client.ts";
 import { doneWeeks, planSync } from "../lib/genrank/plan.ts";
 import { QUESTIONS } from "../lib/goods.ts";
@@ -19,6 +20,9 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const at = process.argv.indexOf("--weeks");
 const WEEKS = at > 0 ? Math.max(1, Math.min(26, Number(process.argv[at + 1]) || 1)) : 9;
+const AGAIN = process.argv.includes("--again");
+
+const keptOf = (week: string) => path.join(ROOT, "data/weeks", `${week}.json`);
 
 const fileOf = (week: string, slug: string) => path.join(CACHE, week, `${slug}.json`);
 const store = async (week: string, slug: string, value: unknown) => {
@@ -36,7 +40,8 @@ const quotaLine = (error: QuotaError): string => {
 
 const main = async (): Promise<number> => {
   const client = createClient({ key: process.env.GENRANK_API_KEY ?? "", base: process.env.GENRANK_API_BASE || undefined, log: (line) => console.log(`  ${line}`) });
-  const weeks = doneWeeks(await client.runs(Math.min(26, WEEKS + 2))).slice(0, WEEKS);
+  const done = doneWeeks(await client.runs(AGAIN ? 26 : Math.min(26, WEEKS + 2)));
+  const weeks = AGAIN ? done.filter((week) => existsSync(keptOf(week))) : done.slice(0, WEEKS);
   if (weeks.length === 0) {
     console.log("다 잰 주가 아직 없습니다.");
     return 0;
@@ -44,12 +49,14 @@ const main = async (): Promise<number> => {
 
   // 전문은 없어도 이미 뽑아 둔 질문은 다시 받지 않는다 — 깃허브에서 도는 갱신은 .cache 없이 시작한다
   const kept = new Set<string>();
+  const old = new Set<string>();
   for (const week of weeks) {
-    const file = path.join(ROOT, "data/weeks", `${week}.json`);
-    if (!existsSync(file)) continue;
-    for (const q of (JSON.parse(await readFile(file, "utf8")) as WeekFile).questions) kept.add(`${week}/${q.slug}`);
+    if (!existsSync(keptOf(week))) continue;
+    for (const q of (JSON.parse(await readFile(keptOf(week), "utf8")) as WeekFile).questions) (AGAIN && q.rules !== RULES ? old : kept).add(`${week}/${q.slug}`);
   }
-  const steps = planSync(weeks, QUESTIONS, (week, slug) => kept.has(`${week}/${slug}`) || existsSync(fileOf(week, slug)));
+  // 다시 받을 때는 담겨 있던 것만 — 그 주에 재지 않은 질문까지 묻느라 몫을 쓰지 않는다
+  const has = (week: string, slug: string) => kept.has(`${week}/${slug}`) || existsSync(fileOf(week, slug)) || (AGAIN && !old.has(`${week}/${slug}`));
+  const steps = planSync(weeks, QUESTIONS, has, done[0]);
   const need = steps.reduce((n, s) => n + s.slugs.length, 0);
   console.log(`다 잰 주 ${weeks.length}개(${weeks.at(-1)} ~ ${weeks[0]}) · 받을 답 ${need}개`);
 

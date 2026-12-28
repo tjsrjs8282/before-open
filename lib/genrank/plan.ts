@@ -15,11 +15,12 @@ export interface Step {
 export const doneWeeks = (runs: readonly Run[]): Day[] =>
   [...new Set(runs.filter((r) => r.scope === "national" && r.status === "completed").map((r) => r.week_start))].sort().reverse();
 
-export const planSync = (weeks: readonly Day[], questions: readonly string[], has: (week: Day, slug: string) => boolean): Step[] => {
+/** newest — 다 잰 주 가운데 가장 새것. 이 주만 한 번에 받을 수 있다 */
+export const planSync = (weeks: readonly Day[], questions: readonly string[], has: (week: Day, slug: string) => boolean, newest: Day | undefined = weeks[0]): Step[] => {
   const steps: Step[] = [];
-  weeks.forEach((week, i) => {
+  weeks.forEach((week) => {
     const need = questions.filter((q) => !has(week, q));
-    if (i === 0) for (let at = 0; at < need.length; at += BULK_MAX) steps.push({ week, slugs: need.slice(at, at + BULK_MAX), bulk: true });
+    if (week === newest) for (let at = 0; at < need.length; at += BULK_MAX) steps.push({ week, slugs: need.slice(at, at + BULK_MAX), bulk: true });
     else for (const slug of need) steps.push({ week, slugs: [slug], bulk: false });
   });
   return steps;

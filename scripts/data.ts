@@ -7,7 +7,7 @@ import path from "node:path";
 import { SAMPLE_WEEKS, sampleResults } from "../fixtures/sample.ts";
 import { askedOf } from "../lib/daman/asked.ts";
 import { merge } from "../lib/daman/merge.ts";
-import { readQuestion, RULES, type WeekFile } from "../lib/daman/week.ts";
+import { readQuestion, type WeekFile } from "../lib/daman/week.ts";
 import { parseResults } from "../lib/genrank/parse.ts";
 import { QUESTIONS } from "../lib/goods.ts";
 
@@ -51,12 +51,12 @@ const weekFromCache = async (week: string, known: WeekFile | null): Promise<Week
     for (const a of q.answers) a.notes = a.notes.filter((n) => !dropped.has(idOf({ week, q: q.slug, ai: a.ai, quote: n.quote })));
     questions.set(q.slug, q);
   }
-  return { week, rules: RULES, questions: [...questions.values()].sort((a, b) => order(a.slug) - order(b.slug)) };
+  return { week, questions: [...questions.values()].sort((a, b) => order(a.slug) - order(b.slug)) };
 };
 
 const files: WeekFile[] = [];
 if (sample) {
-  for (const [i, week] of SAMPLE_WEEKS.entries()) files.push({ week, rules: RULES, questions: sampleResults(i).map((r) => readQuestion(r)) });
+  for (const [i, week] of SAMPLE_WEEKS.entries()) files.push({ week, questions: sampleResults(i).map((r) => readQuestion(r)) });
 } else {
   const kept = new Map<string, WeekFile>();
   for (const file of await names(path.join(OUT, "weeks"))) {
@@ -84,4 +84,6 @@ if (skipped.size > 0) console.log(`다루지 않는 AI 의 답은 건너뛰었�
 const withDaman = boxes.filter((b) => b.damans.length > 0).length;
 console.log(`${full.length}주 · 답 ${facts.answers}개 · 제품 ${boxes.length}개(다만이 있는 것 ${withDaman}개) → ${path.relative(ROOT, OUT)}`);
 console.log(`권한 ${facts.picks}번 가운데 다만이 한마디도 없던 것 ${facts.silent}번 · 두 곳 이상이 권했고 다만이 있는 제품 ${facts.uneven.boxes}개 가운데 말을 빼놓은 곳이 있는 것 ${facts.uneven.missed}개`);
+console.log(`돌려보내는 이야기: 읽은 답 ${facts.back.answers}개 가운데 꺼낸 답 ${facts.back.said}개 · 며칠 안인지까지 ${facts.back.days}개 · 7일이라고 ${facts.back.seven}개`);
+console.log(`이레 뒤 또 권한 제품의 다만 ${facts.again.cases}개 가운데 다시 말한 것 ${facts.again.again}개 · 비슷한 말조차 없던 것 ${facts.again.gone}개`);
 if (facts.lead) console.log(`첫 화면: ${boxes.find((b) => b.slug === facts.lead!.slug)?.name} — ${facts.lead.ai} 에게 물어본 경우`);
