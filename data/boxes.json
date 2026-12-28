@@ -31790,7 +31790,7 @@
     "cut": true
    }
   ],
-  "silent": 0
+  "silent": 1
  },
  {
   "slug": "애플-맥북-에어-m4",
@@ -45634,6 +45634,29 @@
   "damans": [],
   "checks": [],
   "silent": 5
+ },
+ {
+  "slug": "쿠쿠-인스퓨어-비데",
+  "name": "쿠쿠 인스퓨어 (비데)",
+  "goods": "bidet",
+  "questions": [
+   "home-bidets-best-general",
+   "home-bidets-transactional-general"
+  ],
+  "picked": {
+   "chatgpt": [
+    "2026-12-27"
+   ],
+   "gemini": [
+    "2026-11-29"
+   ],
+   "google-overview": [
+    "2026-11-15"
+   ]
+  },
+  "damans": [],
+  "checks": [],
+  "silent": 2
  },
  {
   "slug": "쿠쿠-인스퓨어-4care-방수-비데-cbt-l2132w",
@@ -80710,7 +80733,7 @@
     "quote": "갤럭시 워치9은 최대 40시간이지만 이는 특정 조건의 수치로 보이므로, 지도 사용 시 지속 시간과는 달라질 수 있습니다."
    }
   ],
-  "silent": 23
+  "silent": 24
  },
  {
   "slug": "samsung-hw-q600c",

@@ -14,7 +14,7 @@
  ],
  "answers": 4133,
  "picks": 23839,
- "silent": 12714,
+ "silent": 12715,
  "byAi": {
   "claude": {
    "picks": 5583,
@@ -22,7 +22,7 @@
   },
   "gemini": {
    "picks": 5181,
-   "silent": 1991
+   "silent": 1992
   },
   "chatgpt": {
    "picks": 1946,
@@ -30,11 +30,11 @@
   },
   "google-overview": {
    "picks": 3281,
-   "silent": 2276
+   "silent": 2275
   },
   "naver-tab": {
    "picks": 5574,
-   "silent": 2709
+   "silent": 2710
   },
   "naver-briefing": {
    "picks": 2274,
@@ -46,9 +46,9 @@
   "missed": 247
  },
  "back": {
-  "answers": 0,
-  "said": 0,
-  "days": 0,
+  "answers": 4133,
+  "said": 64,
+  "days": 11,
   "seven": 0
  },
  "again": {

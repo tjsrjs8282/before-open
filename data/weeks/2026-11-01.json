@@ -4,6 +4,7 @@
   {
    "slug": "home-vacuums-best-robot-vacuum",
    "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘",
+   "rules": 3,
    "names": {
     "로보락-s10-maxv-ultra": "로보락 S10 MaxV Ultra",
     "드리미-아쿠아10-울트라-롤러": "드리미 아쿠아10 울트라 롤러",
@@ -46,19 +47,22 @@
        "kind": "but",
        "topic": "size",
        "quote": "스테이션이 자리를 차지합니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 58
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "직배수 여부: 물통 물을 직접 채우기 귀찮다면 직배수 가능 모델을 고르세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 76
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "문턱 높이: 집에 문턱이 있다면 통과 높이를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 83
       }
      ],
      "unread": [
@@ -94,7 +98,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "모서리 확장 기능 유무: 모서리 사각지대까지 청소하기 위해 물걸레나 사이드 브러시가 바깥으로 뻗어 나가는 기능이 탑재되어 있는지 확인하세요.",
-       "weight": -1
+       "weight": -1,
+       "at": 90
       }
      ],
      "unread": [
@@ -139,14 +144,16 @@
        "kind": "check",
        "topic": "fit",
        "quote": "자동 급배수형은 설치 공간과 배관 연결 가능 여부를 확인해야 해요.",
-       "weight": 1
+       "weight": 1,
+       "at": 70
       },
       {
        "on": "로보락-s10-maxv-ultra",
        "kind": "check",
        "topic": "fit",
        "quote": "자동 급배수형은 물통을 직접 비우는 번거로움이 줄지만, 배관 설치가 가능한지 먼저 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 89
       }
      ],
      "unread": [
@@ -187,21 +194,24 @@
        "kind": "check",
        "topic": "fit",
        "quote": "직배수 모델은 물통을 자주 비우거나 채울 필요가 적지만, 실제 설치 가능 여부는 별도로 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 33
       },
       {
        "on": "삼성-비스포크-ai-스팀-울트라",
        "kind": "but",
        "topic": "noise",
        "quote": "표시된 소음이 87데시벨이므로 야간 청소보다는 낮 시간에 사용하는 쪽이 알맞아요.",
-       "weight": 5
+       "weight": 5,
+       "at": 45
       },
       {
        "on": "lg-코드제로-ai-오브제컬렉션-로보킹-b94ahb",
        "kind": "check",
        "topic": "power",
        "quote": "사용 시간은 1시간 50분으로 표시돼 있어 넓은 공간을 한 번에 청소한다면 충전 후 재작동 조건을 확인하는 편이 좋아요.",
-       "weight": 2
+       "weight": 2,
+       "at": 93
       }
      ],
      "near": {
@@ -224,13 +234,15 @@
        "kind": "check",
        "topic": "care",
        "quote": "도크의 세척 온도와 건조 온도, 세척 트레이 분리 가능 여부 확인 필요",
-       "weight": 2
+       "weight": 2,
+       "at": 28
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "물통형은 물 관리 필요, 수도/배수관 연결형은 설치 조건 확인 필요",
-       "weight": 2
+       "weight": 2,
+       "at": 44
       }
      ],
      "near": {
@@ -247,6 +259,7 @@
   {
    "slug": "home-vacuums-best-cordless-stick",
    "text": "흡입력 좋은 무선청소기 추천해 줘",
+   "rules": 3,
    "names": {
     "dyson-v15-detect": "다이슨 V15 Detect",
     "삼성-비스포크-ai-제트-시리즈": "삼성 비스포크 AI 제트 시리즈",
@@ -295,13 +308,15 @@
        "kind": "but",
        "topic": "weight",
        "quote": "3kg의 무게는 매일 사용하기에 다소 부담될 수 있다는 평가도 있어요.",
-       "weight": 7
+       "weight": 7,
+       "at": 17
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "여러 제품을 비교할 때는 같은 단위의 공식 사양을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 81
       }
      ],
      "unread": [
@@ -367,7 +382,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "반려동물이 있거나 카펫 청소가 많다면 펫 브러시 포함 여부도 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 82
       }
      ],
      "near": {
@@ -426,6 +442,7 @@
   {
    "slug": "budget-friendly-vacuum-cleaners-ko",
    "text": "가성비 좋은 청소기는?",
+   "rules": 3,
    "names": {
     "비브르-스톰파워-v50": "비브르 스톰파워 V50",
     "아이닉-i50-아이타워": "아이닉 i50 아이타워",
@@ -483,7 +500,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "반려동물이 있거나 미세먼지가 걱정이라면 HEPA 필터 여부를 확인하는 것이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 80
       }
      ],
      "near": {
@@ -525,7 +543,8 @@
        "kind": "check",
        "topic": "service",
        "quote": "직구/국내 정발 여부에 따라 앱 설정 환경 확인 필요",
-       "weight": 4
+       "weight": 4,
+       "at": 61
       }
      ],
      "unread": [
@@ -617,6 +636,7 @@
   {
    "slug": "electronics-audio-best-general",
    "text": "무선 이어폰 추천해 줘",
+   "rules": 3,
    "names": {
     "sony-wf-1000xm6-2": "Sony WF-1000XM6",
     "sennheiser-momentum-true-wireless-5": "Sennheiser Momentum True Wireless 5",
@@ -733,7 +753,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "조용한 환경이나 강한 차음이 우선이면 커널형이 더 잘 맞을 수 있어요.",
-       "weight": 4
+       "weight": 4,
+       "at": 81
       }
      ],
      "near": {
@@ -774,7 +795,8 @@
        "topic": "body",
        "quote": "커널형 착용감이 불편하다면 실제 착용감을 확인하는 것이 좋습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 36
       },
       {
        "on": "샥즈-오픈닷-2-e320-클립형-귀찌-오픈형-초경량-스포츠-귀안아픈-무선-블루투스-이어폰",
@@ -782,13 +804,15 @@
        "topic": "weight",
        "quote": "이어버드 무게가 51.6g이므로 오래 걸리는 운동 전에 착용감을 확인하는 편이 좋아요.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 51
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "부가 기능: 두 기기 동시 연결이 필요하면 멀티포인트, 빠른 충전이 중요하다면 급속 충전 지원 여부를 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 93
       }
      ],
      "near": {
@@ -838,6 +862,7 @@
   {
    "slug": "electronics-audio-best-general-2",
    "text": "가성비 좋은 블루투스 이어폰 추천해 줘",
+   "rules": 3,
    "names": {
     "anker-soundcore-space-a40-2": "Anker Soundcore Space A40",
     "앤커-사운드코어-리버티-4-nc": "앤커 사운드코어 리버티 4 NC",
@@ -890,13 +915,15 @@
        "kind": "but",
        "topic": "perform",
        "quote": "최신 모델에 비해 ANC와 멀티포인트 성능은 떨어진다는 평가가 있습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 64
       },
       {
        "kind": "check",
        "topic": "body",
        "quote": "땀과 물에 강한 IP 등급을 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 76
       }
      ],
      "unread": [
@@ -908,7 +935,13 @@
        "perform-quietly",
        "~최신 비해 an 멀티 성능 떨어"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "귀 모양: 같은 제품도 귀에 따라 착용감이 크게 다르니, 가능하면 직접 착용해 보거나 반품 정책을 확인하세요."
+      }
+     ]
     },
     {
      "ai": "gemini",
@@ -940,7 +973,8 @@
        "topic": "perform",
        "quote": "ANC는 보통 수준이었고 시끄러운 곳에서 통화품질은 아쉬웠습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 31
       },
       {
        "on": "샤오미-redmi-buds-6-lite",
@@ -948,7 +982,8 @@
        "topic": "perform",
        "quote": "소비자원 시험에서는 음향품질과 ANC 모두 QCY보다 낮은 등급이었습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 60
       }
      ],
      "near": {
@@ -1027,6 +1062,7 @@
   {
    "slug": "noise-cancelling-headphones-available-ko",
    "text": "가장 좋은 노이즈 캔슬링 헤드폰은?",
+   "rules": 3,
    "names": {
     "소니": "소니",
     "소니-wh-1000xm6": "소니 WH-1000XM6",
@@ -1127,7 +1163,8 @@
        "kind": "but",
        "topic": "weight",
        "quote": "상대적으로 무게가 무겁고(약 384g) 가격대가 높음",
-       "weight": 6
+       "weight": 6,
+       "at": 58
       }
      ],
      "unread": [
@@ -1213,7 +1250,8 @@
        "kind": "check",
        "topic": "noise",
        "quote": "실제 소음 차단 수준은 공개된 측정값이 없어, 이동 환경에서의 성능은 청음으로 확인하는 편이 안전합니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 38
       }
      ],
      "near": {
@@ -1258,6 +1296,7 @@
   {
    "slug": "electronics-computers-best-general",
    "text": "대학생 노트북 추천해 줘",
+   "rules": 3,
    "names": {
     "레노버-아이디어패드-slim-3-14인치-oled": "레노버 아이디어패드 Slim 3 (14인치 OLED)",
     "베이직북14": "베이직북14",
@@ -1362,7 +1401,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "윈도우 전용 프로그램(일부 공대 전공 프로그램, 특수 업무용 프로그램 등) 호환성 체크 필요.",
-       "weight": 3
+       "weight": 3,
+       "at": 56
       }
      ],
      "unread": [
@@ -1406,7 +1446,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "전공 프로그램이 macOS에서 잘 작동하는지 먼저 확인하세요.",
-       "weight": 4
+       "weight": 4,
+       "at": 49
       },
       {
        "on": "삼성-갤럭시북6-프로",
@@ -1414,7 +1455,8 @@
        "topic": "price",
        "quote": "260만 원부터라 일반적인 과제·인강용으로는 다소 비쌀 수 있어요.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 65
       }
      ],
      "near": {
@@ -1471,21 +1513,24 @@
        "kind": "but",
        "topic": "perform",
        "quote": "저전력 프로세서 기반이므로 영상 편집이나 고사양 게임보다는 문서 작성, 인터넷 강의, 발표 준비에 초점을 맞춘 선택입니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 14
       },
       {
        "on": "삼성전자-갤럭시북4-프로-nt940xgq-a51a",
        "kind": "check",
        "topic": "fit",
        "quote": "콘텐츠 제작이나 영상 감상을 중시하면서 이동 부담을 줄이고 싶을 때 유리하지만, 검색 결과의 운영체제가 리눅스로 표시돼 있으므로 실제 구매 페이지에서 윈도우 설치 여부를 확인하는 것이 안전합니다.",
-       "weight": -3
+       "weight": -3,
+       "at": 31
       },
       {
        "on": "갤럭시-북4-프로",
        "kind": "check",
        "topic": "fit",
        "quote": "윈도우가 꼭 필요하다면 설치 상태와 비용을 주문 전에 확인하는 편이 좋아요.",
-       "weight": 2
+       "weight": 2,
+       "at": 74
       }
      ],
      "unread": [
@@ -1522,7 +1567,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "휴대성: 매일 통학한다면 노트북의 무게를 먼저 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 10
       }
      ],
      "unread": [
@@ -1545,6 +1591,7 @@
   {
    "slug": "budget-laptops-strong-performance-ko",
    "text": "가성비 좋은 고성능 노트북은?",
+   "rules": 3,
    "names": {
     "레노버-loq-시리즈": "레노버 LOQ 시리즈",
     "asus-tuf-게이밍-a14": "ASUS TUF 게이밍 A14",
@@ -1605,14 +1652,16 @@
        "kind": "but",
        "topic": "perform",
        "quote": "512GB SSD가 금방 찬다는 단점이 있습니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 37
       },
       {
        "on": "lenovo-legion-pro-7i",
        "kind": "but",
        "topic": "price",
        "quote": "가격대가 상당히 높습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 60
       }
      ],
      "unread": [
@@ -1671,7 +1720,8 @@
        "topic": "fit",
        "quote": "판매 구성에 따라 윈도우가 없는 프리도스일 수 있어 구매 전에 확인해야 합니다.",
        "cut": true,
-       "weight": 3
+       "weight": 3,
+       "at": 43
       }
      ],
      "near": {
@@ -1699,7 +1749,8 @@
        "kind": "but",
        "topic": "noise",
        "quote": "무게(약 2.6kg 이상)와 팬 소음이 있으므로 휴대보다 '거치형 데스크톱 대용'으로 추천합니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 77
       }
      ],
      "near": {
@@ -1740,34 +1791,39 @@
        "topic": "fit",
        "quote": "운영체제가 없어 구매 비용 외 설치 부담을 고려해야 합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 17
       },
       {
        "on": "레노버-loq-15ahp11-83tn000lkr-지포스-rtx-5050-라이젠7-게이밍-노트북",
        "kind": "check",
        "topic": "perform",
        "quote": "에이서 제품보다 가격이 낮으면서 512GB 저장 공간을 갖췄지만, 전용 충전 단자를 사용하는 점은 이동 환경에서 확인하는 편이 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 25
       },
       {
        "on": "lg전자-2026-그램북-16인치-라이젠-ai-5-가성비-사무용-인강용-노트북-프리도스",
        "kind": "but",
        "topic": "fit",
        "quote": "운영체제가 포함되지 않아 초기 설정 비용을 따로 계산해야 해요.",
-       "weight": 6
+       "weight": 6,
+       "at": 43
       },
       {
        "on": "레노버-아이디어패드-슬림3-win11-업무용-노트북-가성비-amd-라이젠5-8640hs",
        "kind": "check",
        "topic": "perform",
        "quote": "램이 8GB이고 저장 공간도 256GB라서, 여러 프로그램을 동시에 실행하거나 대용량 파일을 자주 다룬다면 업그레이드 조건을 확인하는 편이 좋습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 50
       },
       {
        "kind": "check",
        "topic": "noise",
        "quote": "노트북은 사양만큼이나 실제 사용 환경에서의 발열이나 소음, 디스플레이 품질이 중요하므로 실사용자들의 평가를 확인해 보는 것이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 94
       }
      ],
      "near": {
@@ -1843,6 +1899,7 @@
   {
    "slug": "electronics-computers-best-general-2",
    "text": "게이밍 노트북 추천해 줘",
+   "rules": 3,
    "names": {
     "msi-소드-gf76-17-3인치": "MSI 소드 GF76 (17.3인치)",
     "hp-victus-15": "HP Victus 15",
@@ -1896,7 +1953,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "충전 방식: 본체는 가벼워도 어댑터가 큰 경우가 많으니 PD 충전 지원 여부를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 84
       }
      ],
      "unread": [
@@ -1950,7 +2008,8 @@
        "kind": "check",
        "topic": "price",
        "quote": "국내 검색에서 확인된 RTX 5070 Legion Pro 5 일부 구성은 339만 원대라, TUF와 가격이 크게 벌어지면 성능 대비 이득을 따져보는 게 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 57
       }
      ],
      "unread": [
@@ -2005,7 +2064,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "운영체제가 포함되지 않았으며 저장 공간이 256GB로 작아, 구매 전에 램과 저장 장치 업그레이드 조건을 확인하는 편이 좋습니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 15
       },
       {
        "on": "hp-오멘-16-ai7-rtx5060-사무용-게이밍-영상편집-노트북",
@@ -2013,7 +2073,8 @@
        "topic": "fit",
        "quote": "운영체제는 포함되지 않아 초기 설치 비용과 방법을 따로 고려해야 합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 47
       },
       {
        "on": "에이서-니트로-v16s-게이밍노트북-rtx5060-가성비-40-6cm-16인치-대학생-영상편집-오버워치2",
@@ -2021,7 +2082,8 @@
        "topic": "perform",
        "quote": "저장 공간이 256GB이므로, 여러 게임을 설치한다면 추가 저장 장치가 필요할 수 있습니다.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 67
       }
      ],
      "unread": [
@@ -2069,7 +2131,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "고사양 작업을 원한다면 램 용량(16GB 이상 권장)과 외장 그래픽카드 탑재 여부를 반드시 확인해야 합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 64
       }
      ],
      "unread": [
@@ -2095,6 +2158,7 @@
   {
    "slug": "electronics-tvs-best-general-3",
    "text": "가성비 좋은 사무용 모니터 추천해 줘",
+   "rules": 3,
    "names": {
     "삼성-22형-ls22c45k": "삼성 22형 LS22C45K",
     "msi-mp242l850": "MSI MP242L850",
@@ -2152,13 +2216,15 @@
        "kind": "check",
        "topic": "fit",
        "quote": "노트북을 연결한다면 USB-C 충전 지원 여부를 먼저 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 87
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "장시간 작업이 많다면 높이·기울기 조절이 되는 스탠드인지 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ]
     },
@@ -2189,7 +2255,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "노트북 충전까지 USB-C 한 케이블로 하려면 구매 전에 PD 충전 출력(W)을 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 30
       }
      ],
      "near": {
@@ -2231,7 +2298,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "27인치의 큰 화면과 상하 각도 조절을 지원하지만, IPS 패널보다 색 재현 범위가 좁게 표시되므로 그래픽 작업 비중이 크다면 실제 색감을 확인하는 편이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 59
       },
       {
        "on": "한성-tfg32q10p",
@@ -2239,7 +2307,8 @@
        "topic": "fit",
        "quote": "소비전력이 40W로 표시돼 있고, 상하 각도 조절만 지원하므로 설치 공간과 스탠드 기능을 함께 확인하는 편이 좋습니다.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 91
       }
      ],
      "near": {
@@ -2274,6 +2343,7 @@
   {
    "slug": "electronics-gaming-best-general",
    "text": "게이밍 모니터 추천해 줘",
+   "rules": 3,
    "names": {
     "msi-mpg-322ur-x24-qd-oled": "MSI MPG 322UR X24 QD-OLED",
     "asus-rog-swift-oled-pg27aqdp-2": "ASUS ROG Swift OLED PG27AQDP",
@@ -2423,34 +2493,39 @@
        "kind": "check",
        "topic": "fit",
        "quote": "응답 속도는 5밀리초이고 단자는 HDMI 2.0과 D-SUB라서, 그래픽카드의 출력 규격과 케이블 호환성을 구매 전에 확인하는 편이 좋습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 11
       },
       {
        "on": "lg-g4-27g411b",
        "kind": "check",
        "topic": "fit",
        "quote": "응답 속도가 1밀리초이고 엔비디아 지싱크 호환과 프리싱크를 지원하지만, 제품명에 표시된 해상도 값이 1920×1280으로 나와 있으므로 실제 QHD인지 판매 페이지에서 다시 확인하는 것이 안전합니다.",
-       "weight": -2
+       "weight": -2,
+       "at": 19
       },
       {
        "on": "삼성-오디세이-g4-ls27hg400",
        "kind": "check",
        "topic": "fit",
        "quote": "회전·높낮이·좌우·상하 조절 스탠드를 지원하지만 단자가 HDMI 2.0뿐이므로, 원하는 주사율을 출력하려면 그래픽카드 사양과 케이블 조건을 확인해야 해요.",
-       "weight": 0
+       "weight": 0,
+       "at": 43
       },
       {
        "on": "lg-울트라기어-27g810a",
        "kind": "check",
        "topic": "fit",
        "quote": "다양한 형태의 동기화 기술과 고휘도 디스플레이 HDR 400을 지원하지만, 360Hz 출력 조건은 그래픽카드와 포트 규격을 따로 확인하는 편이 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 58
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "경쟁 게임에서 프레임 방어를 우선하면 FHD 고주사율 쪽이 부담이 적고, 콘솔과 고사양 PC를 함께 쓰는 환경이라면 HDMI 2.1과 4K 지원 여부를 우선 살펴보는 편이 좋습니다.",
-       "weight": -2
+       "weight": -2,
+       "at": 81
       }
      ],
      "near": {
@@ -2486,6 +2561,7 @@
   {
    "slug": "home-furniture-best-office-chair",
    "text": "허리에 좋은 사무용 의자 추천해 줘",
+   "rules": 3,
    "names": {
     "허먼밀러-에어론": "허먼밀러 에어론",
     "리버노보-옴니-프로": "리버노보 옴니 프로",
@@ -2538,13 +2614,15 @@
        "kind": "but",
        "topic": "price",
        "quote": "가격이 약 148만 원으로 높습니다(1.리버노보 옴니 프로 다이나믹 인체공학 의자 · 1,488,000원).",
-       "weight": 7
+       "weight": 7,
+       "at": 17
       },
       {
        "kind": "check",
        "topic": "body",
        "quote": "요추 지지대 높이·깊이 조절: 허리 곡선에 맞출 수 있는지가 가장 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 73
       }
      ],
      "unread": [
@@ -2584,14 +2662,16 @@
        "topic": "body",
        "quote": "좌판 테두리가 단단해 얌전히 정자세로 앉아야 합니다 (양반다리 불가).",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 24
       },
       {
        "on": "sidiz-t50",
        "kind": "but",
        "topic": "body",
        "quote": "T50의 요추 지지대(Lumbar Support)는 사람에 따라 찌르는 듯한 불편함을 느낄 수 있으므로, 요추 지지대가 없는 모델(T50 air 등)이나 직접 앉아보고 구매하시는 것을 권장합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 69
       }
      ],
      "unread": [
@@ -2625,7 +2705,13 @@
        "body-?",
        "~가장 중요 아무 의자 시간 이상 연속 앉아 있으 허리 무리 갑니"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "(신뢰도 높은 환불 정책 보유)"
+      }
+     ]
     },
     {
      "ai": "chatgpt",
@@ -2639,13 +2725,15 @@
        "kind": "check",
        "topic": "body",
        "quote": "기능과 착석감은 옵션에 따라 다를 수 있으니 구매 전에 요추 받침과 좌판 조절 여부를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 36
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "고를 때는 브랜드보다 이 세 가지를 직접 확인하는 게 중요해요.",
-       "weight": 1
+       "weight": 1,
+       "at": 47
       }
      ]
     },
@@ -2681,28 +2769,32 @@
        "kind": "check",
        "topic": "body",
        "quote": "저렴한 제품은 일부 기능이 단순하므로, 구매 전에 실제 착석 자세와 몸 크기에 맞는지 확인하는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 28
       },
       {
        "on": "일해라의자-풀메쉬",
        "kind": "check",
        "topic": "body",
        "quote": "발받침대를 포함하지만 플라스틱 다리와 일체형 팔걸이를 사용하는 만큼, 긴 업무보다는 잠깐 쉬면서 쓰는 용도인지 먼저 살펴보는 편이 좋아요.",
-       "weight": -1
+       "weight": -1,
+       "at": 47
       },
       {
        "on": "노바디체어-k-55",
        "kind": "check",
        "topic": "body",
        "quote": "좌판 폭은 46센티미터이고 커버 세탁이 가능하다고 안내돼 있으므로, 체구가 큰 편이라면 앉았을 때 옆 공간을 확인하는 것이 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 54
       },
       {
        "on": "허먼밀러-에어론",
        "kind": "check",
        "topic": "body",
        "quote": "검색 정보에는 사이즈가 비엘 사이즈라고만 표시돼 있으므로, 신장과 체중에 맞는 규격을 판매 페이지에서 확인해야 합니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 77
       },
       {
        "on": "고쿠요-잉-클라우드",
@@ -2710,7 +2802,8 @@
        "topic": "fit",
        "quote": "목받침의 높이 조절 기능은 확인되지 않으므로, 목 지지가 중요하다면 이 부분을 따로 살펴보는 편이 좋습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 84
       }
      ],
      "near": {
@@ -2751,6 +2844,7 @@
   {
    "slug": "home-appliances-small-best-air-fryer",
    "text": "대용량 에어프라이어 추천해 줘",
+   "rules": 3,
    "names": {
     "쿠쿠-caf-e0810tw": "쿠쿠 CAF-E0810TW",
     "아이닉-대용량-올스텐-오븐형-16l-모델-ao-16ls": "아이닉 대용량 올스텐 오븐형 (16L+ 모델, AO-16LS)",
@@ -2850,7 +2944,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "본체가 약 43×46×34cm, 무게가 약 9.6kg이라 설치 공간을 먼저 확인하세요.",
-       "weight": 5
+       "weight": 5,
+       "at": 50
       }
      ],
      "near": {
@@ -2916,14 +3011,16 @@
        "topic": "perform",
        "quote": "최대 온도는 200도로 다른 오븐형보다 낮습니다.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 33
       },
       {
        "on": "오넬리-듀얼-스팀",
        "kind": "check",
        "topic": "weight",
        "quote": "무게가 12.5kg이고 제품 크기도 큰 편이므로 설치 공간과 이동 편의성을 미리 살펴보는 편이 좋습니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 44
       }
      ],
      "unread": [
@@ -2964,6 +3061,7 @@
   {
    "slug": "home-appliances-small-transactional-air-fryer",
    "text": "5만원 이하 가성비 에어프라이어 추천해 줘",
+   "rules": 3,
    "names": {
     "홈플래닛-af-201-1": "홈플래닛 AF-201-1",
     "키친아트-허브-글라스-kaf-ib535": "키친아트 허브 글라스 KAF-IB535",
@@ -3000,13 +3098,15 @@
        "kind": "but",
        "topic": "size",
        "quote": "한 번에 많은 양을 조리하기는 어려워요.",
-       "weight": 6
+       "weight": 6,
+       "at": 15
       },
       {
        "kind": "but",
        "topic": "perform",
        "quote": "너무 저가 제품은 열순환이 불균일해 조리 만족도가 낮습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 89
       }
      ],
      "unread": [
@@ -3103,7 +3203,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "조리 과정을 자주 확인하려면 투명창이나 내부 조명이 있는 제품이 편리하지만, 실제 설치 공간과 바스켓 크기도 함께 살펴보는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 60
       }
      ],
      "unread": [
@@ -3114,7 +3215,13 @@
        "etc-?",
        "~평점 최종 선택 전에 배송 반품 조건 포함 결제 금액 확인"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "다만 평점은 일부 평가단의 의견이므로, 최종 선택 전에는 배송비와 반품 조건을 포함한 결제 금액을 확인하는 편이 좋습니다."
+      }
+     ]
     },
     {
      "ai": "naver-briefing",
@@ -3136,6 +3243,7 @@
   {
    "slug": "home-coffee-machines-best-fully-automatic",
    "text": "관리 쉬운 전자동 커피머신 추천해 줘",
+   "rules": 3,
    "names": {
     "필립스-1200-시리즈": "필립스 1200 시리즈",
     "필립스-2200-시리즈": "필립스 2200 시리즈",
@@ -3232,14 +3340,16 @@
        "kind": "but",
        "topic": "perform",
        "quote": "수동 스팀 노즐을 사용하는 엔트리 모델의 경우, 라떼를 만들 때 직접 우유를 스팀하고 노즐을 행주로 닦아줘야 합니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 50
       },
       {
        "on": "유라-jura-시리즈",
        "kind": "but",
        "topic": "care",
        "quote": "머신 가격 및 전용 세제/필터 등 소모품 비용이 비쌉니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 78
       }
      ],
      "unread": [
@@ -3353,7 +3463,8 @@
        "topic": "perform",
        "quote": "우유 거품은 스팀봉으로 직접 만들어야 합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 64
       }
      ],
      "unread": [
@@ -3387,7 +3498,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "추출기 분리 세척 여부: 내부 브루 그룹이 분리되지 않는 일체형 머신은 내부에 곰팡이나 커피 찌꺼기가 쌓이기 쉬우므로, 분리 세척이 가능한 구조인지 꼭 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 64
       }
      ],
      "unread": [
@@ -3429,14 +3541,16 @@
        "topic": "perform",
        "quote": "우유 음료는 회전 스팀 노즐로 직접 준비해야 합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 39
       },
       {
        "on": "쿠쿠-전자동-커피머신-더크레마-에스프레소-루미브라운-ccm-cae2010lb",
        "kind": "check",
        "topic": "care",
        "quote": "구매 전 물탱크와 추출부 분리 구조, 세척 주기, 소모품 교체 방식을 공식 판매처에서 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 54
       }
      ],
      "unread": [
@@ -3476,7 +3590,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "사용 빈도가 높다면 물통형보다는 물을 자주 채우는 번거로움이 적은 직수형 연결 가능 여부를 확인하는 것이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 80
       }
      ],
      "unread": [
@@ -3488,6 +3603,7 @@
   {
    "slug": "coffee-machines-overall-ko",
    "text": "가장 좋은 커피머신은?",
+   "rules": 3,
    "names": {
     "profitec-go-2": "Profitec Go",
     "breville-barista-express-impress-2": "Breville Barista Express Impress",
@@ -3658,20 +3774,23 @@
        "kind": "but",
        "topic": "weight",
        "quote": "무게가 11킬로그램이고 크기도 상대적으로 커서, 편의성보다는 추출 과정을 직접 제어하려는 취향에 더 잘 맞아요.",
-       "weight": 5
+       "weight": 5,
+       "at": 62
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "운영 비용: 캡슐 전용 제품은 캡슐 호환 여부를 확인하고, 원두 제품은 원두 구입비를 함께 고려하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 81
       },
       {
        "on": "breville",
        "kind": "check",
        "topic": "weight",
        "quote": "브레빌은 33센티미터 너비와 11킬로그램 무게라서 주변 공간 확보가 중요합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 84
       }
      ],
      "unread": [
@@ -3716,7 +3835,8 @@
        "kind": "check",
        "topic": "service",
        "quote": "전자동 머신을 선택할 때는 세척 편의성, 자동 세척 기능 유무, 그리고 공식 판매처의 A/S 조건을 확인하는 것이 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 88
       }
      ],
      "unread": [
@@ -3738,6 +3858,7 @@
   {
    "slug": "budget-coffee-machines-ko",
    "text": "가성비 좋은 커피머신은?",
+   "rules": 3,
    "names": {
     "네스카페-돌체구스토-지니오s": "네스카페 돌체구스토 지니오S",
     "네스프레소-에센자-미니": "네스프레소 에센자 미니",
@@ -3876,14 +3997,16 @@
        "kind": "check",
        "topic": "perform",
        "quote": "반자동은 분쇄 원두와 스팀 기능을 갖췄는지, 전자동은 그라인더 단계와 자동 세척 여부를 살펴보는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 28
       },
       {
        "on": "쿠쿠-더크레마",
        "kind": "check",
        "topic": "app",
        "quote": "세부 설정 범위를 중시한다면 제조사 상품 페이지에서 나머지 사양을 확인하는 편이 안전합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 71
       }
      ],
      "unread": [
@@ -3928,6 +4051,7 @@
   {
    "slug": "power-banks-ko",
    "text": "가장 좋은 보조배터리는?",
+   "rules": 3,
    "names": {
     "anker-87w-20k-a1383": "Anker 87W 20K (A1383)",
     "anker-prime-27-650mah-250w": "Anker Prime 27,650mAh 250W",
@@ -3962,7 +4086,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "비행기에 가져가려면 보통 100Wh 이하여야 하고, 항공사별로 규정이 다를 수 있으니 탑승 전에 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 75
       }
      ],
      "near": {
@@ -4068,6 +4193,7 @@
   {
    "slug": "electronics-power-best-general",
    "text": "마그네틱 무선 보조배터리 추천해 줘",
+   "rules": 3,
    "names": {
     "삼성전자-25w-맥세이프-마그넷-무선-충전-배터리-eb-u2500": "삼성전자 25W 맥세이프 마그넷 무선 충전 배터리 EB-U2500",
     "벨킨-부스트차지-프로-qi2-15w-bpd006bt": "벨킨 부스트차지 프로 Qi2 15W BPD006bt",
@@ -4253,6 +4379,7 @@
   {
    "slug": "chargers-power-banks-offer-value-ko",
    "text": "가성비 좋은 충전기와 보조배터리는?",
+   "rules": 3,
    "names": {
     "toocki-gan-pps-67w-3포트-접지형-멀티충전기": "Toocki GaN PPS 67W 3포트 접지형 멀티충전기",
     "코드웨이-50w-충전기": "코드웨이 50W 충전기",
@@ -4313,7 +4440,8 @@
        "kind": "but",
        "topic": "price",
        "quote": "최저가가 37,800원으로, 위 67W 제품보다 비쌉니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 19
       }
      ],
      "unread": [
@@ -4365,7 +4493,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "제품 스펙에 PPS 및 PD 3.0 표기가 있는지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 84
       }
      ],
      "unread": [
@@ -4397,7 +4526,8 @@
        "topic": "power",
        "quote": "노트북이 더 높은 출력을 요구하면 속도가 느리거나 충전이 안 될 수 있어요.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 41
       }
      ],
      "unread": [
@@ -4456,20 +4586,23 @@
        "kind": "check",
        "topic": "fit",
        "quote": "PD와 PPS 규격은 확인되지 않아 최신 기기의 초고속 충전 호환 여부는 구매 전에 살펴보는 편이 좋아요.",
-       "weight": 6
+       "weight": 6,
+       "at": 14
       },
       {
        "on": "보바-고속충전-대용량-보조배터리-20000mah-22-5w-va-121",
        "kind": "check",
        "topic": "fit",
        "quote": "C타입과 라이트닝 입출력을 지원하지만 총출력은 18W로 표시돼 있으므로, 빠른 충전을 우선한다면 실제 기기별 출력 조건을 확인하는 편이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 42
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "집이나 사무실에서 빠르게 충전하려면 PD·PPS 지원 여부와 기기별 최고 출력을 먼저 확인하는 것이 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 86
       }
      ],
      "near": {
@@ -4500,6 +4633,7 @@
   {
    "slug": "electronics-wearables-best-general",
    "text": "스마트워치 추천해 줘",
+   "rules": 3,
    "names": {
     "애플-워치": "애플 워치",
     "갤럭시-워치": "갤럭시 워치",
@@ -4576,7 +4710,8 @@
        "kind": "but",
        "topic": "etc",
        "quote": "일상용으로는 불편하다는 의견도 있습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 52
       }
      ],
      "unread": [
@@ -4660,21 +4795,24 @@
        "kind": "check",
        "topic": "power",
        "quote": "제공된 상품 정보에는 배터리와 운동 측정 기능이 구체적으로 나와 있지 않으므로, 러닝 기록 목적이라면 상세 페이지에서 해당 사양을 확인하는 편이 좋아요.",
-       "weight": 2
+       "weight": 2,
+       "at": 42
       },
       {
        "on": "낫싱-cmf-워치3-프로-러닝-스마트워치-ip68-듀얼-gps-원격-촬영-통화-aod-런닝-조깅",
        "kind": "check",
        "topic": "fit",
        "quote": "아이폰 13.0 이상에서도 작동하지만, 아이폰 환경에서의 일부 기능 지원 여부는 구매 전에 확인하는 편이 안전해요.",
-       "weight": 2
+       "weight": 2,
+       "at": 67
       },
       {
        "on": "삼성-갤럭시워치8-강화유리-패키지",
        "kind": "check",
        "topic": "fit",
        "quote": "심전도와 부정맥 감지, 체성분 측정 등 건강 기능도 다양하지만 안드로이드 11 이상이 필요하므로 사용하는 스마트폰 버전을 먼저 확인해야 해요.",
-       "weight": 0
+       "weight": 0,
+       "at": 75
       }
      ],
      "unread": [
@@ -4708,6 +4846,7 @@
   {
    "slug": "electronics-wearables-best-general-3",
    "text": "러닝용 스마트워치 추천해 줘",
+   "rules": 3,
    "names": {
     "가민-포러너-garmin-forerunner-165": "가민 포러너 (Garmin Forerunner 165)",
     "coros-pace-3": "Coros PACE 3",
@@ -4768,13 +4907,15 @@
        "kind": "but",
        "topic": "power",
        "quote": "배터리는 짧은 편이라 장거리 러닝에는 불리할 수 있습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 64
       },
       {
        "kind": "but",
        "topic": "perform",
        "quote": "일상 겸용 스마트워치는 이런 부분에서 상대적으로 약할 수 있어요.",
-       "weight": 4
+       "weight": 4,
+       "at": 80
       }
      ],
      "unread": [
@@ -4821,14 +4962,16 @@
        "kind": "but",
        "topic": "power",
        "quote": "배터리가 1~2일 정도로 짧아 매일 충전이 필요합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 67
       },
       {
        "on": "갤럭시-워치-7",
        "kind": "but",
        "topic": "durable",
        "quote": "가민이나 코로스에 비해 배터리 수명(1~2일)이 짧습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 81
       }
      ],
      "unread": [
@@ -4895,7 +5038,8 @@
        "topic": "power",
        "quote": "가민이나 코로스에 비해 배터리 타임이 짧아 매일 충전이 필요합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 79
       }
      ],
      "unread": [
@@ -4941,7 +5085,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "51.9g으로 가민 포러너 165보다 무겁고, 러닝 특화 기능보다는 GPS 기반 생활형 스마트워치 성격이 강해요.",
-       "weight": 7
+       "weight": 7,
+       "at": 67
       }
      ],
      "unread": [
@@ -4995,6 +5140,7 @@
   {
    "slug": "electronics-wearables-best-general-4",
    "text": "가성비 좋은 스마트밴드 추천해 줘",
+   "rules": 3,
    "names": {
     "pyho-패션-스마트밴드-m6": "PYHO 패션 스마트밴드 m6",
     "xiaomi-smart-band-11-active": "Xiaomi Smart Band 11 Active",
@@ -5031,7 +5177,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "운동이나 샤워를 자주 한다면 IP67 이상을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 70
       }
      ],
      "unread": [
@@ -5109,28 +5256,32 @@
        "kind": "check",
        "topic": "perform",
        "quote": "미밴드 시리즈는 이름이 비슷하지만 액티브와 일반 모델의 사양이 다르므로 구매 전에 화면 종류와 방수 조건을 확인하는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 24
       },
       {
        "on": "젤리타이거-젤리10",
        "kind": "but",
        "topic": "perform",
        "quote": "IP67 방수로 소개돼 수영보다는 일상적인 물 접촉 환경에 더 어울립니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 31
       },
       {
        "on": "qcy-gt-pro",
        "kind": "check",
        "topic": "perform",
        "quote": "운동 기록과 수면 측정 기능도 다양하지만, 생활 방수 등급은 IPX8로 표시돼 있으므로 실제 침수 보호 수준은 제조사의 자세한 안내를 확인하는 편이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 37
       },
       {
        "on": "샤오미-미밴드7",
        "kind": "but",
        "topic": "perform",
        "quote": "생활 방수 등급이 IPX5로 표시돼 있어 깊은 수심에서의 사용 목적이라면 주의가 필요합니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 75
       }
      ],
      "unread": [
@@ -5179,6 +5330,7 @@
   {
    "slug": "electronics-peripherals-best-general-2",
    "text": "기계식 키보드 입문용 추천해 줘",
+   "rules": 3,
    "names": {
     "한성컴퓨터-gk898b": "한성컴퓨터 GK898B",
     "한성-gk204": "한성 GK204",
@@ -5256,7 +5408,8 @@
        "kind": "but",
        "topic": "weight",
        "quote": "무게가 묵직해서 휴대용으로는 불가능, 직구 대기가 발생할 수 있음.",
-       "weight": 5
+       "weight": 5,
+       "at": 62
       }
      ],
      "unread": [
@@ -5299,14 +5452,16 @@
        "topic": "size",
        "quote": "숫자패드는 없어요.",
        "cut": true,
-       "weight": 2
+       "weight": 2,
+       "at": 19
       },
       {
        "on": "키크론-v1-pro-max",
        "kind": "check",
        "topic": "app",
        "quote": "공식몰 표기가는 18만 4천 원이며, 한글 각인이 필요하면 레트로·쉘 화이트 등 한영 각인 모델인지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 21
       }
      ],
      "near": {
@@ -5345,7 +5500,8 @@
        "kind": "check",
        "topic": "noise",
        "quote": "한글 각인이나 저소음 인증 여부는 확인되지 않으므로, 업무용으로 살 때는 입력 언어 조건을 먼저 살펴보는 편이 좋습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 76
       }
      ],
      "near": {
@@ -5374,7 +5530,8 @@
        "kind": "check",
        "topic": "noise",
        "quote": "키보드 선택 시에는 사용 목적과 환경에 맞는 소음 레벨을 고려하는 것이 중요하며, 향후 유지 관리를 위해 핫스왑 기능 지원 여부도 확인하는 것이 유용합니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 91
       }
      ],
      "near": {
@@ -5396,6 +5553,7 @@
   {
    "slug": "keyboards-mice-gaming-ko",
    "text": "게임용으로 좋은 키보드와 마우스는?",
+   "rules": 3,
    "names": {
     "우팅-80he": "우팅 80HE",
     "레이저-헌츠맨-v3-프로": "레이저 헌츠맨 V3 프로",
@@ -5555,7 +5713,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "키보드 배열: 숫자 패드가 없는 텐키리스(87배열)나 75% 배열을 고르면 마우스를 움직일 수 있는 책상 공간이 넓어집니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 75
       }
      ],
      "near": {
@@ -5610,6 +5769,7 @@
   {
    "slug": "budget-keyboards-mice-offer-value-ko",
    "text": "가성비 좋은 키보드와 마우스는?",
+   "rules": 3,
    "names": {
     "한성컴퓨터-officemaster-유무선-저소음-멤브레인": "한성컴퓨터 OfficeMaster 유무선 저소음 멤브레인",
     "corsair-k70-core-2": "Corsair K70 CORE",
@@ -5806,13 +5966,15 @@
        "kind": "check",
        "topic": "etc",
        "quote": "병행 벌크 상품이므로 국내 정식 사후 지원 조건은 구매 전에 판매 페이지에서 확인하는 편이 좋아요.",
-       "weight": 4
+       "weight": 4,
+       "at": 30
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "작업 환경: 카페나 공유 공간에서는 무소음·저소음 표기가 있는 제품이 유리하고, 음료를 자주 놓는 책상에서는 생활 방수 지원 여부를 살펴보는 편이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 75
       }
      ],
      "unread": [
@@ -5854,6 +6016,7 @@
   {
    "slug": "electronics-projectors-best-general",
    "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘",
+   "rules": 3,
    "names": {
     "ds-1080p-소형-빔프로젝터": "DS 1080P 소형 빔프로젝터",
     "misuko-미니-빔프로젝터": "Misuko 미니 빔프로젝터",
@@ -5903,7 +6066,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "저가형이라 밝기 기대치는 낮추는 게 좋습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 30
       }
      ],
      "near": {
@@ -5978,7 +6142,8 @@
        "topic": "perform",
        "quote": "밝은 낮에는 선명도가 아쉬울 수 있어요.",
        "cut": true,
-       "weight": 6
+       "weight": 6,
+       "at": 37
       }
      ],
      "unread": [
@@ -6009,7 +6174,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "투사 거리: 원룸은 벽과의 거리가 짧으므로, 짧은 거리에서도 큰 화면이 나오는 단초점 여부를 꼭 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 65
       }
      ],
      "near": {
@@ -6038,13 +6204,15 @@
        "kind": "check",
        "topic": "fit",
        "quote": "해상도가 낮고 주요 기능 정보가 부족하므로, 작은 방에서 간단히 영상을 즐길 목적이라면 구매 전에 밝기와 운영체제 탑재 여부를 판매처에 확인하는 것이 안전해요.",
-       "weight": 4
+       "weight": 4,
+       "at": 26
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "화질: 선명도를 우선하면 풀에이치디 이상인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 76
       }
      ],
      "near": {
@@ -6083,6 +6251,7 @@
   {
    "slug": "budget-projectors-ko",
    "text": "가성비 좋은 프로젝터는?",
+   "rules": 3,
    "names": {
     "viewsonic-pa503w": "ViewSonic PA503W",
     "dangbei-n2-mini": "Dangbei N2 Mini",
@@ -6200,7 +6369,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "낮에도 밝은 거실에서 볼 거라면 저가 프로젝터는 화면이 흐릿할 수 있어요.",
-       "weight": 6
+       "weight": 6,
+       "at": 70
       }
      ],
      "near": {
@@ -6248,7 +6418,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "제품 정보에는 포케이 해상도로 표시돼 있지만 실제 구매 전에는 판매 페이지의 최종 규격을 다시 확인하는 편이 안전합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 57
       },
       {
        "on": "제우스-x770",
@@ -6256,7 +6427,8 @@
        "topic": "perform",
        "quote": "해상도는 더블유브이기에 큰 화면에서의 선명도는 기대하기 어렵습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 74
       }
      ],
      "near": {
@@ -6290,7 +6462,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "설치 편의성을 중시한다면, 자동 키스톤이나 오토 포커스 기능이 지원되는 제품을 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 92
       }
      ]
     }
@@ -6299,6 +6472,7 @@
   {
    "slug": "portable-mini-projectors-camping-travel-ko",
    "text": "캠핑이나 여행에 들고 가기 좋은 미니 프로젝터는?",
+   "rules": 3,
    "names": {
     "lg-시네빔-ph550": "LG 시네빔 PH550",
     "benq-gv1-미니": "BenQ GV1 미니",
@@ -6353,7 +6527,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "일부 제품은 배터리로 동작하지 않고 전원 연결만 되는 경우도 있으니 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 21
       },
       {
        "on": "lg-시네빔-큐브-hu710pb",
@@ -6361,14 +6536,16 @@
        "topic": "price",
        "quote": "가격대가 높습니다.",
        "cut": true,
-       "weight": 2
+       "weight": 2,
+       "at": 60
       },
       {
        "on": "anker-nebula-mars-3-2",
        "kind": "but",
        "topic": "weight",
        "quote": "무겁고 가격이 높습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 72
       }
      ],
      "near": {
@@ -6408,14 +6585,16 @@
        "kind": "check",
        "topic": "weight",
        "quote": "캠핑이나 여행용 미니 프로젝터를 고를 때는 휴대성(무게·크기), 전원 공급 방식(내장 배터리 또는 보조배터리 지원), 설치 편의성(오토 키스톤/포커스), 자체 스마트 OS 탑재 여부를 우선적으로 확인해야 합니다.",
-       "weight": -3
+       "weight": -3,
+       "at": 0
       },
       {
        "on": "완보-t2-max",
        "kind": "but",
        "topic": "fit",
        "quote": "명암비나 자동 키스톤 정확도, 야외 스피커 출력이 프리미엄 기종에 비해 아쉬울 수 있어 삼각대나 외부 블루투스 스피커 연결을 추천합니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 81
       }
      ],
      "unread": [
@@ -6491,7 +6670,8 @@
        "kind": "but",
        "topic": "size",
        "quote": "100인치 투사 거리가 4미터로 긴 편이라 캠핑장에서 가까운 거리로 큰 화면을 만들기보다는 공간 확보가 가능한 환경에 더 알맞습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 34
       }
      ],
      "unread": [
@@ -6521,6 +6701,7 @@
   {
    "slug": "electronics-phones-best-general-2",
    "text": "가성비 좋은 스마트폰 추천해 줘",
+   "rules": 3,
    "names": {
     "삼성-갤럭시-a17": "삼성 갤럭시 A17",
     "moto-g-2026": "Moto G (2026)",
@@ -6573,14 +6754,16 @@
        "kind": "but",
        "topic": "power",
        "quote": "충전기가 박스에 없습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 15
       },
       {
        "on": "moto-g-2026",
        "kind": "but",
        "topic": "app",
        "quote": "업데이트 기간은 짧은 편이에요.",
-       "weight": 1
+       "weight": 1,
+       "at": 23
       }
      ],
      "unread": [
@@ -6638,7 +6821,8 @@
        "kind": "but",
        "topic": "price",
        "quote": "예산을 아끼는 게 우선이라면 A37 쪽이 더 적합해요.",
-       "weight": 5
+       "weight": 5,
+       "at": 61
       }
      ],
      "near": {
@@ -6686,7 +6870,8 @@
        "topic": "size",
        "quote": "많은 파일을 저장한다면 용량이 부족할 수 있습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 89
       }
      ],
      "unread": [
@@ -6730,6 +6915,7 @@
   {
    "slug": "electronics-phones-best-general-3",
    "text": "카메라 좋은 스마트폰 추천해 줘",
+   "rules": 3,
    "names": {
     "아이폰-17-프로-맥스": "아이폰 17 프로 맥스",
     "oppo-find-x9-ultra": "Oppo Find X9 Ultra",
@@ -6790,7 +6976,8 @@
        "kind": "but",
        "topic": "service",
        "quote": "국내에는 정식 출시되지 않았을 가능성이 높아 구매 가능 여부를 먼저 확인하셔야 합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 19
       }
      ],
      "near": {
@@ -6879,7 +7066,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "광학 확대는 2배 수준이고 방진 등급은 IP48이므로, 카메라 성능만큼 제품 보호 규격도 함께 고려하는 편이 좋아요.",
-       "weight": 5
+       "weight": 5,
+       "at": 59
       },
       {
        "on": "삼성-공식-갤럭시-s26-fe-256gb-자급제-sm-s741n",
@@ -6887,7 +7075,8 @@
        "topic": "perform",
        "quote": "전면 카메라는 1,200만 화소이며 줌과 영상 기능은 상위 모델보다 제한적이에요.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 84
       }
      ],
      "unread": [
@@ -6923,7 +7112,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "스마트폰 카메라 선택 시 화소(MP), 센서 크기, 야간 촬영 성능, 줌 기능, 영상 안정화 이 다섯 가지를 중점적으로 확인해야 합니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 54
       }
      ]
     }
@@ -6932,6 +7122,7 @@
   {
    "slug": "smartphones-available-today-ko",
    "text": "현재 가장 좋은 스마트폰은?",
+   "rules": 3,
    "names": {
     "아이폰": "아이폰",
     "삼성-갤럭시-s26-울트라": "삼성 갤럭시 S26 울트라",
@@ -7035,21 +7226,24 @@
        "topic": "weight",
        "quote": "무게는 214그램으로 부담이 될 수 있습니다.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 35
       },
       {
        "on": "z-폴드8",
        "kind": "check",
        "topic": "fit",
        "quote": "평소 사용하는 앱이 화면 분할을 제대로 지원하는지와 접었을 때의 사용감이 실제 만족도를 좌우하므로, 구매 전에 자주 쓰는 앱의 호환성을 살펴보는 편이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 53
       },
       {
        "on": "iphone-18-pro",
        "kind": "check",
        "topic": "fit",
        "quote": "아이폰18 프로는 전작 대비 혁신적인 변화가 크지 않았다는 평가가 있으므로, 현재 아이폰17 프로를 쓰고 있다면 변경 효과를 신중하게 따져보는 편이 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 84
       }
      ],
      "near": {
@@ -7096,6 +7290,7 @@
   {
    "slug": "home-bidets-best-general",
    "text": "비데 어디 제품이 좋아?",
+   "rules": 3,
    "names": {
     "코웨이": "코웨이",
     "더블케어-비데2": "더블케어 비데2",
@@ -7154,13 +7349,15 @@
        "kind": "but",
        "topic": "care",
        "quote": "필터를 주기적으로 교체해야 합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 61
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "설치 조건: 자가설치가 가능한지, 콘센트 위치는 괜찮은지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 76
       }
      ],
      "unread": [
@@ -7258,7 +7455,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "화장실 물청소를 편하게 하려면 IPX5 이상의 방수 등급을 확인하는 것이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 64
       }
      ],
      "unread": [
@@ -7286,13 +7484,15 @@
        "kind": "check",
        "topic": "perform",
        "quote": "욕실 물청소가 잦다면 방수 등급뿐 아니라 실제 설치 공간과 전기 콘센트 주변 환경도 함께 살펴보는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 60
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "일부 제품은 자가 설치형으로 표시돼 있으므로, 기존 변기 규격과 설치 공간, 급수 연결 상태를 주문 전에 확인하는 편이 안전해요.",
-       "weight": 4
+       "weight": 4,
+       "at": 87
       }
      ],
      "unread": [
@@ -7326,13 +7526,15 @@
        "kind": "check",
        "topic": "perform",
        "quote": "기능 비교: 세정 기능, 물 온도 조절, 변좌 온도 조절, 위생 관리 기능 등을 꼼꼼히 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 15
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "설치 및 관리: 셀프 설치 가능 여부, 변기 크기 및 급수 연결 상태 확인이 필요하며, 정기적인 필터 교체 및 위생 관리가 중요합니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 26
       }
      ],
      "near": {
@@ -7353,6 +7555,7 @@
   {
    "slug": "home-bidets-best-general-3",
    "text": "혼자 설치하기 쉬운 비데 추천해 줘",
+   "rules": 3,
    "names": {
     "블루밍-안심세척-방수비데": "블루밍 안심세척 방수비데",
     "대림바스-dds-s150a": "대림바스 DDS-S150A",
@@ -7397,19 +7600,22 @@
        "kind": "check",
        "topic": "perform",
        "quote": "같은 글 비교표에서는 방수 등급을 IPX4로 적어 두었으니, 방수 등급은 직접 확인하세요.",
-       "weight": 5
+       "weight": 5,
+       "at": 48
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "한 가이드도 방수 등급은 무조건 IPX5 이상이라고 강조합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 73
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "기존 콘센트 위치가 맞지 않으면 전기 공사가 필요할 수 있습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 83
       }
      ],
      "near": {
@@ -7458,7 +7664,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "급수 밸브를 잠근 뒤 설치하고, 물을 다시 틀었을 때 연결부에 누수가 없는지 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 81
       }
      ],
      "near": {
@@ -7471,7 +7678,13 @@
        "fit-mount",
        "~공구 쓰는 밸브 오래 돌아 기사 설치 안전"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "설치 전에 아래 세 가지만 확인하면 반품 위험을 줄일 수 있어요."
+      }
+     ]
     },
     {
      "ai": "google-overview",
@@ -7486,19 +7699,22 @@
        "kind": "check",
        "topic": "fit",
        "quote": "변기 규격 확인: 변기 커버 고정 홀 간격과 도기 사이즈가 제품과 호환되는지 미리 측정하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 73
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "수압 및 급수밸브 위치: 변기 옆 수도관에 T밸브를 연결할 수 있는 공간이 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 79
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "전원 유무: 전자식 비데라면 변기 주변 1m 이내에 방수 콘센트가 있는지 체크해야 합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 85
       }
      ],
      "near": {
@@ -7532,7 +7748,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "실제 작업 난도는 기존 비데 철거 과정에서도 달라질 수 있으므로, 새 제품뿐 아니라 기존 제품의 탈거 조건을 함께 살펴보는 편이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 42
       },
       {
        "on": "쿠쿠-인스퓨어-cbt-g1032mw",
@@ -7540,7 +7757,8 @@
        "topic": "fit",
        "quote": "기존 비데를 철거하는 데 어려움을 느꼈다는 사례도 있어요.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 52
       }
      ],
      "unread": [
@@ -7573,7 +7791,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "욕실 환경을 고려하여 최소 IPX4 등급 이상의 방수 기능이 있는 제품을 확인하는 것이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 90
       }
      ]
     }
@@ -7582,6 +7801,7 @@
   {
    "slug": "home-bidets-transactional-general",
    "text": "가성비 좋은 비데 뭐 있어?",
+   "rules": 3,
    "names": {
     "블루밍-비데-브랜드": "블루밍 (비데 브랜드)",
     "노비타-비데-브랜드": "노비타 (비데 브랜드)",
@@ -7628,13 +7848,15 @@
        "kind": "check",
        "topic": "perform",
        "quote": "물청소를 자주 한다면 물청소가 가능한 IPX5 이상 방수 등급을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 64
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "설치비가 추가되는지는 판매처에서 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 80
       }
      ],
      "near": {
@@ -7661,7 +7883,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "변기 사이즈 확인: 집 변기가 일반형인지, 세로 길이가 짧은 소형 도기인지 확인 후 호환 여부를 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 85
       }
      ],
      "near": {
@@ -7727,39 +7950,45 @@
        "kind": "check",
        "topic": "fit",
        "quote": "상품 페이지에는 설치비 별도로 표시돼 있으므로 실제 구매 비용은 결제 단계에서 확인하는 편이 좋아요.",
-       "weight": 4
+       "weight": 4,
+       "at": 17
       },
       {
        "on": "스마트비데-bl-1000",
        "kind": "check",
        "topic": "perform",
        "quote": "상품명에는 IPX8이라고 표시돼 있지만 사양란에는 IPX5로 기재돼 있어, 방수 수준은 제조사에 재확인하는 것이 안전합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 23
       },
       {
        "on": "계림바스-노필터-안심세척-방수비데-kbi-350",
        "kind": "check",
        "topic": "fit",
        "quote": "최근 구매 후기에는 방문 설치 사례와 설치비 3만 5,000원이 언급돼 있어, 총비용을 비교할 때 설치 조건을 따로 살펴보는 편이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 36
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "설치비 포함 여부를 확인하세요.",
-       "weight": -1
+       "weight": -1,
+       "at": 80
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "건조 기능 필요 여부를 먼저 결정하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 86
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "제품 규격을 맞춰야 해요.",
-       "weight": -1
+       "weight": -1,
+       "at": 93
       }
      ],
      "near": {
@@ -7804,13 +8033,15 @@
        "kind": "check",
        "topic": "care",
        "quote": "위생 관리를 위해 노즐 재질이 스테인리스인지, 자동 노즐 세척 기능이 있는지 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 40
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "방수 등급(IPX 등급)을 확인하여 화장실 청소 시 물 사용에 안전한지 점검해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 55
       }
      ]
     }
@@ -7819,6 +8050,7 @@
   {
    "slug": "home-air-best-humidity",
    "text": "제습기 어디 브랜드가 좋아?",
+   "rules": 3,
    "names": {
     "위닉스": "위닉스",
     "lg전자": "LG전자",
@@ -7848,7 +8080,8 @@
        "kind": "check",
        "topic": "noise",
        "quote": "소음과 전기요금: 침실에서 쓴다면 소음 수치를, 장시간 가동한다면 소비전력을 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 80
       }
      ],
      "unread": [
@@ -7888,14 +8121,16 @@
        "kind": "but",
        "topic": "noise",
        "quote": "LG 듀얼 인버터 대비 소음이나 디자인 측면에서 다소 아쉬울 수 있음 (인버터 모델도 출시됨).",
-       "weight": 5
+       "weight": 5,
+       "at": 43
       },
       {
        "on": "캐리어",
        "kind": "but",
        "topic": "noise",
        "quote": "정속형 컴프레서가 많아 소음이 다소 크거나 에너지 효율이 낮을 수 있음.",
-       "weight": 5
+       "weight": 5,
+       "at": 73
       }
      ],
      "unread": [
@@ -7972,25 +8207,29 @@
        "kind": "check",
        "topic": "perform",
        "quote": "일부 기능의 실제 효과는 제조사 설명 확인 필요",
-       "weight": 2
+       "weight": 2,
+       "at": 22
       },
       {
        "kind": "check",
        "topic": "noise",
        "quote": "모델별 등급과 소음 자료 확인 필요",
-       "weight": 2
+       "weight": 2,
+       "at": 27
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "장시간 사용하는 제품이므로 등급뿐 아니라 실제 소비전력도 함께 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 69
       },
       {
        "kind": "check",
        "topic": "noise",
        "quote": "소음과 수면 모드: 침실에서 쓸 제품은 저소음 모드, 수면 모드, 풍량 조절 여부를 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 73
       }
      ],
      "unread": [
@@ -8028,6 +8267,7 @@
   {
    "slug": "air-purifiers-offer-value-money-ko",
    "text": "가성비 좋은 공기청정기는?",
+   "rules": 3,
    "names": {
     "샤오미-스마트-공기청정기-4-lite": "샤오미 스마트 공기청정기 4 Lite",
     "샤오미-미에어-3c": "샤오미 미에어 3C",
@@ -8082,20 +8322,23 @@
        "topic": "price",
        "quote": "가격대가 34만 원 안팎이라 대형 거실이 아니라면 과할 수 있습니다.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 49
       },
       {
        "on": "levoit-core-300-2",
        "kind": "but",
        "topic": "service",
        "quote": "해외 제품이라 국내에서는 구하기 어렵거나 전압·AS 조건을 따져봐야 합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 58
       },
       {
        "kind": "but",
        "topic": "care",
        "quote": "필터를 자주 바꿔야 하는 제품은 장기적으로 비싸질 수 있습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 79
       }
      ],
      "near": {
@@ -8136,26 +8379,30 @@
        "kind": "but",
        "topic": "care",
        "quote": "전용 필터 가격이 샤오미 등에 비해서는 살짝 높습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 42
       },
       {
        "on": "lg전자-퓨리케어-360-힛-hit-as133mwha",
        "kind": "but",
        "topic": "price",
        "quote": "10만 원대 초반 제품들에 비해 가격이 다소 높습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 74
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "초미세먼지를 99.9% 이상 걸러주는 H13 등급(또는 동급의 집진 필터)인지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 83
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "교체 필터 비용이 2~4만 원 수준인지 사전에 체크하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 89
       }
      ],
      "unread": [
@@ -8214,13 +8461,15 @@
        "kind": "check",
        "topic": "care",
        "quote": "기본적으로 H13 등급 헤파필터가 탑재되었는지, 물세척 가능한 프리필터가 있는지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 70
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "센서 및 편의성: 초미세먼지를 감지하는 PM2.5 또는 PM10 센서와 가스(냄새) 센서, 취침 모드 유무를 체크하는 것이 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 77
       }
      ]
     },
@@ -8246,7 +8495,8 @@
        "kind": "but",
        "topic": "size",
        "quote": "실제 설치 공간은 제조사가 제시한 사용 면적보다 작을 수 있으므로, 벽과 가구로부터 충분히 떨어뜨려 놓는 편이 좋아요.",
-       "weight": 6
+       "weight": 6,
+       "at": 29
       }
      ],
      "unread": [
@@ -8281,7 +8531,8 @@
        "kind": "but",
        "topic": "price",
        "quote": "세 제품 중 가격대가 높은 편",
-       "weight": 2
+       "weight": 2,
+       "at": 59
       }
      ],
      "near": {
@@ -8296,6 +8547,7 @@
   {
    "slug": "home-air-best-fan",
    "text": "서큘레이터 추천해 줘",
+   "rules": 3,
    "names": {
     "일레드-접이식": "일레드 접이식",
     "블랙앤데커-bxef2102-a": "블랙앤데커 BXEF2102-A",
@@ -8376,7 +8628,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "청소 편의성: 서큘레이터는 먼지가 잘 쌓이므로 전면/후면망과 날개가 쉽게 분리·세척 가능한지 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 89
       }
      ],
      "unread": [
@@ -8423,14 +8676,16 @@
        "kind": "but",
        "topic": "fit",
        "quote": "높이 조절은 안 돼요.",
-       "weight": 4
+       "weight": 4,
+       "at": 37
       },
       {
        "on": "샤오미-미지아-6세대-bplds06dm",
        "kind": "check",
        "topic": "service",
        "quote": "샤오미 미지아 6세대 BPLDS06DM — 앱으로 세밀하게 조절할 수 있지만, 해외구매 제품이라 A/S 조건을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 48
       }
      ],
      "near": {
@@ -8458,7 +8713,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "사용 목적: 사람에게 직접 쐬는 선풍기 겸용인지, 에어컨과 함께 틀어 공기만 순환시킬지에 따라 높이 조절과 좌우 입체회전 유무를 확인하세요.",
-       "weight": -1
+       "weight": -1,
+       "at": 79
       }
      ]
     },
@@ -8481,7 +8737,8 @@
        "kind": "check",
        "topic": "service",
        "quote": "일부 제품은 전원 방식이나 보증 기간이 서로 다르므로, 설치 위치와 사후 관리에 관한 조건도 주문 전에 확인하는 것이 안전합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 92
       }
      ],
      "unread": [
@@ -8523,7 +8780,8 @@
        "kind": "check",
        "topic": "noise",
        "quote": "저소음 기능은 수면이나 조용한 환경에서 사용 시 중요한 고려 사항이며, BLDC 모터 탑재 여부를 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 68
       }
      ]
     }
@@ -8532,6 +8790,7 @@
   {
    "slug": "home-appliances-small-best-food-disposer",
    "text": "1인 가구용 음식물처리기 추천해 줘",
+   "rules": 3,
    "names": {
     "미닉스-더-플렌더-pro": "미닉스 더 플렌더 PRO",
     "아이닉-ifd01": "아이닉 iFD01",
@@ -8620,14 +8879,16 @@
        "kind": "but",
        "topic": "care",
        "quote": "초기 구매가가 건조분쇄형 대비 조금 높고, 미생물 관리를 위해 매운 양념이나 기름진 음식은 물에 살짝 헹궈 넣어줘야 합니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 64
       },
       {
        "on": "락앤락-음식물-쓰레기-냉장고-2세대",
        "kind": "but",
        "topic": "size",
        "quote": "음식물 부피 자체가 줄어들지는 않으므로 봉투가 차면 직접 나가서 버려야 합니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 85
       }
      ],
      "unread": [
@@ -8687,21 +8948,24 @@
        "kind": "but",
        "topic": "etc",
        "quote": "처리에는 음식물 양과 종류에 따라 평균 4~6시간이 걸릴 수 있어요.",
-       "weight": 5
+       "weight": 5,
+       "at": 30
       },
       {
        "on": "쿠쿠-에코웨일",
        "kind": "check",
        "topic": "care",
        "quote": "제품값뿐 아니라 탈취필터 교체 비용도 확인하는 게 좋습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 82
       },
       {
        "on": "스마트카라-400-pro2",
        "kind": "check",
        "topic": "etc",
        "quote": "건조·분쇄형 결과물은 지역별로 배출 방법이 다를 수 있으니, 구매 후에는 거주지 지자체 안내를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 93
       }
      ],
      "near": {
@@ -8762,14 +9026,16 @@
        "kind": "check",
        "topic": "weight",
        "quote": "무게 단위와 부피 단위가 서로 다르므로 실제 구매 전에는 하루 발생량뿐 아니라 제품 규격과 필터 비용도 함께 살펴보는 편이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 24
       },
       {
        "on": "미닉스-음식물-처리기-더플렌더-max-가정용-분쇄기-건조기-3l-mnfd-200g",
        "kind": "check",
        "topic": "power",
        "quote": "자동 세척과 절전 기능이 있지만 소비 전력은 900와트이므로, 좁은 공간에서 사용할 때는 작동 중 환기와 콘센트 여유를 함께 확인하는 편이 좋습니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 65
       }
      ],
      "unread": [
@@ -8803,6 +9069,7 @@
   {
    "slug": "home-cookware-best-frying-pan-2",
    "text": "코팅 오래가는 프라이팬 추천해 줘",
+   "rules": 3,
    "names": {
     "테팔-매직핸즈-티타늄-프로-세트": "테팔 매직핸즈 티타늄 프로 세트",
     "해피콜-레귤러쿡-다이아몬드-팬": "해피콜 레귤러쿡 다이아몬드 팬",
@@ -8869,7 +9136,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "인덕션을 쓴다면 IH 호환 여부를 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ],
      "near": {
@@ -8904,14 +9172,16 @@
        "kind": "but",
        "topic": "weight",
        "quote": "가격이 비싸고 다소 무게감이 있습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 21
       },
       {
        "on": "테팔-언리미티드-ih-tefal-unlimited-타이타늄-6x-코팅",
        "kind": "check",
        "topic": "durable",
        "quote": "구매 팁: 테팔 구매 시 제품 박스나 설명에 'Titanium 6X' 표기가 있는지 확인하는 것이 좋습니다 (하위 등급인 2X, 3X보다 6X의 내구성이 훨씬 뛰어남).",
-       "weight": 0
+       "weight": 0,
+       "at": 46
       }
      ],
      "near": {
@@ -8993,20 +9263,23 @@
        "kind": "check",
        "topic": "durable",
        "quote": "제품명에는 티타늄이 들어가지만 검색 정보상 코팅 종류는 논스틱으로 표시돼 있으므로 구매 전에 실제 코팅 사양을 확인하는 편이 좋아요.",
-       "weight": 2
+       "weight": 2,
+       "at": 20
       },
       {
        "on": "락앤락-가벼운-인덕션-겸용-후라이팬",
        "kind": "check",
        "topic": "durable",
        "quote": "식기세척기 사용도 지원하지만, 코팅 보호를 위해 세척 방법을 따로 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 28
       },
       {
        "kind": "check",
        "topic": "durable",
        "quote": "따라서 코팅 재료, 사용하는 열원, 크기, 세척 조건을 함께 비교하고, 최종 단계에서는 판매 페이지의 상세 사양을 확인하는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 92
       }
      ],
      "unread": [
@@ -9049,6 +9322,7 @@
   {
    "slug": "home-mattresses-best-topper",
    "text": "토퍼 매트리스 추천해 줘",
+   "rules": 3,
    "names": {
     "누잠-더블업-토퍼": "누잠 더블업 토퍼",
     "oyeah-토퍼": "OYEAH 토퍼",
@@ -9109,13 +9383,15 @@
        "kind": "check",
        "topic": "perform",
        "quote": "기존 침대의 쿠션이 꺼졌다면 얇은 메모리폼이나 극세사 토퍼가 높이와 비용 면에서 낫다는 의견도 있습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 79
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "커버를 분리해 세탁할 수 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 85
       }
      ],
      "unread": [
@@ -9166,14 +9442,16 @@
        "kind": "but",
        "topic": "etc",
        "quote": "매트리스가 실제로 꺼졌거나 기울었다면 토퍼로 해결하기 어렵습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 41
       },
       {
        "on": "라누베-버팀",
        "kind": "check",
        "topic": "size",
        "quote": "침대 위에 올릴 땐 토퍼 두께를 더한 뒤 시트가 맞는지도 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 83
       }
      ],
      "unread": [
@@ -9221,7 +9499,8 @@
        "topic": "size",
        "quote": "몸을 충분히 받쳐 주는 느낌을 중시한다면 5센티미터 두께가 부족하게 느껴질 수 있어요.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 46
       }
      ],
      "unread": [
@@ -9247,7 +9526,8 @@
        "kind": "check",
        "topic": "durable",
        "quote": "내구성: 장기간 사용 시 가운데 꺼짐 없이 탄성을 유지하는지 확인하는 것이 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 71
       }
      ],
      "near": {
@@ -9262,6 +9542,7 @@
   {
    "slug": "mattresses-overall-ko",
    "text": "가장 좋은 매트리스는?",
+   "rules": 3,
    "names": {
     "helix-midnight-luxe": "Helix Midnight Luxe",
     "nectar-classic-memory-foam": "Nectar Classic Memory Foam",
@@ -9325,7 +9606,17 @@
        "perform-memory",
        "~경도 소재 메모 몸을 감싸 느낌 강하 열이 빠지 않을"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "trial",
+       "quote": "체험 기간과 보증: 해외 제품은 수면 체험 기간(예: 100일 이상)과 보증 조건을 꼭 확인하세요."
+      },
+      {
+       "about": "back",
+       "quote": "국내 구매 시에는 교환·반품 조건도 봐야 합니다."
+      }
+     ]
     },
     {
      "ai": "gemini",
@@ -9344,7 +9635,8 @@
        "kind": "check",
        "topic": "service",
        "quote": "보증 기간 확인: 매트리스 꺼짐 현상에 대한 품질 보증 기간(보통 5년~10년)을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 88
       }
      ],
      "unread": [
@@ -9355,7 +9647,13 @@
        "body-?",
        "~허리 어깨 통증"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "100일 무료 체험 활용: 온라인 전용 브랜드(삼분의일, 퀵슬립, 지누스 등)에서 제공하는 '100일 체험 후 반품/환불' 제도를 적극 활용해 보세요."
+      }
+     ]
     },
     {
      "ai": "chatgpt",
@@ -9365,7 +9663,8 @@
        "kind": "check",
        "topic": "body",
        "quote": "브랜드보다 매장에서 평소 자세로 누워보고, 반품·교환 조건을 확인하는 게 중요해요.",
-       "weight": 1
+       "weight": 1,
+       "at": 72
       }
      ],
      "near": {
@@ -9373,7 +9672,13 @@
        "body-hard",
        "~만성 비특 허리 통증 성인 대상 연구 아주 단단 매트 중간 나은 결과 보였"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "브랜드보다 매장에서 평소 자세로 누워보고, 반품·교환 조건을 확인하는 게 중요해요."
+      }
+     ]
     },
     {
      "ai": "google-overview",
@@ -9387,7 +9692,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "메모리폼 (템퍼페딕 등): 체형에 맞게 부드럽게 감싸주지만, 땀이 많거나 더위를 탄다면 통기성을 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 34
       }
      ],
      "unread": [
@@ -9433,13 +9739,15 @@
        "kind": "check",
        "topic": "body",
        "quote": "‘허리에 좋다’는 표현만으로 치료 효과를 기대하기보다는, 실제 누웠을 때 허리와 매트리스 사이에 큰 빈틈이 생기지 않는지를 확인하는 편이 안전합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 35
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "한쪽 면만 사용하는 제품보다 관리 방식을 다양하게 가져갈 수 있지만, 구매 전에 어느 쪽을 위로 놓아야 하는지 제조사의 사용 방법을 확인하는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 43
       }
      ],
      "unread": [
@@ -9468,7 +9776,8 @@
        "kind": "check",
        "topic": "price",
        "quote": "매트리스를 선택할 때는 가격이나 브랜드보다는 직접 누워보고 몸에 맞는지 확인하는 것이 가장 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 88
       }
      ]
     }
@@ -9477,6 +9786,7 @@
   {
    "slug": "affordable-mattresses-ko",
    "text": "가성비 좋은 매트리스는?",
+   "rules": 3,
    "names": {
     "삼분의일": "삼분의일",
     "kurua": "KURUA",
@@ -9536,7 +9846,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "가성비 매트리스를 구매할 때는 로켓배송 여부와 독립스프링 구조, 20cm 이상의 충분한 두께를 확인하는 것이 중요합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 12
       }
      ],
      "unread": [
@@ -9590,7 +9901,13 @@
        "body-?",
        "~허리 자주 아프 평소 바닥 잤다 엘라 c4 같은 탄탄 안전"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "back",
+       "quote": "장점: 몸의 압력을 효과적으로 분산시켜 주며, 100일 무료 체험(환불 정책) 프로모션을 자주 진행합니다."
+      }
+     ]
     },
     {
      "ai": "chatgpt",
@@ -9603,17 +9920,25 @@
        "kind": "check",
        "topic": "size",
        "quote": "퀸이 약 15만 원대에 판매된 사례가 있지만, 모델별 두께가 달라 상세 사양을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 51
       },
       {
        "kind": "check",
        "topic": "price",
        "quote": "매트리스는 취향 차이가 커서 반품 가능 여부와 회수 비용을 꼭 확인하는 게 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 67
       }
      ],
      "unread": [
       "지누스-얼티마-에어-하이브리드-스프링-25cm"
+     ],
+     "back": [
+      {
+       "about": "back",
+       "quote": "매트리스는 취향 차이가 커서 반품 가능 여부와 회수 비용을 꼭 확인하는 게 좋아요."
+      }
      ]
     },
     {
@@ -9659,7 +9984,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "전기 매트나 온수 매트를 쓸 예정이라면 해당 사용 가능 여부를 확인하는 것이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 33
       }
      ],
      "unread": [
@@ -9690,6 +10016,7 @@
   {
    "slug": "home-bedding-best-pillow",
    "text": "목 편한 베개 브랜드 추천해 줘",
+   "rules": 3,
    "names": {
     "템퍼": "템퍼",
     "코멧-홈": "코멧 홈",
@@ -9731,7 +10058,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "메모리폼은 열이 잘 차는 편이라 통기성 좋은 벌집 원단이나 커버 세탁 가능 여부도 함께 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 90
       }
      ],
      "unread": [
@@ -9822,14 +10150,16 @@
        "kind": "but",
        "topic": "weight",
        "quote": "목화방 제품은 1500그램으로 닥터써클보다 무겁고, 몽웰은 손세탁만 지원하므로 관리 방식도 함께 비교해야 합니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 42
       },
       {
        "on": "코튼샤워",
        "kind": "check",
        "topic": "care",
        "quote": "알레르기 케어와 집먼지진드기 방지 기능이 있고 커버는 일체형이므로, 분리 세척을 선호한다면 이 부분을 특히 확인해야 해요.",
-       "weight": 1
+       "weight": 1,
+       "at": 80
       },
       {
        "on": "슬리필로우",
@@ -9837,7 +10167,8 @@
        "topic": "power",
        "quote": "충전재와 세탁 방법은 검색 결과에서 확인되지 않아 구매 전에 공식 판매처에서 확인하는 편이 좋아요.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 93
       }
      ],
      "unread": [
@@ -9879,20 +10210,33 @@
        "etc-?",
        "~비스 일반 경추 지지 목적 형태 따로 검토 하고 코튼 커버 일체"
       ]
-     }
+     },
+     "back": [
+      {
+       "about": "trial",
+       "quote": "7일 무료체험 이벤트 누보레 오가닉 경추베개 목디스크 거북목 일자목 아이보리, 일반형"
+      }
+     ]
     },
     {
      "ai": "naver-briefing",
      "named": [
       "수면21도"
      ],
-     "notes": []
+     "notes": [],
+     "back": [
+      {
+       "about": "trial",
+       "quote": "90 초고밀도 메모리폼, 높이 조절 패드 제공, 14일 무료 체험"
+      }
+     ]
     }
    ]
   },
   {
    "slug": "e-readers-overall-ko",
    "text": "가장 좋은 전자책 리더기는?",
+   "rules": 3,
    "names": {
     "kindle-paperwhite-2": "Kindle Paperwhite",
     "boox": "Boox",
@@ -9989,14 +10333,16 @@
        "kind": "but",
        "topic": "app",
        "quote": "안드로이드 앱 설치 불가 (밀리의 서재, 교보문고 등 국내 앱 이용 불가).",
-       "weight": 5
+       "weight": 5,
+       "at": 59
       },
       {
        "on": "kobo-libra-colour-2",
        "kind": "but",
        "topic": "etc",
        "quote": "흑백 텍스트 전용에 비해 배경 디스플레이가 약간 어두울 수 있음",
-       "weight": 4
+       "weight": 4,
+       "at": 75
       }
      ],
      "unread": [
@@ -10066,7 +10412,8 @@
        "kind": "but",
        "topic": "service",
        "quote": "해외 직구 제품이 많아 AS가 번거로울 수 있습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 32
       }
      ],
      "unread": [
@@ -10106,13 +10453,15 @@
        "kind": "check",
        "topic": "app",
        "quote": "킨들 애즈더블유, 이펍, PDF를 지원하지만 구매 전에 이용하려는 전자책 서비스와의 연동 여부를 확인하는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 26
       },
       {
        "kind": "check",
        "topic": "app",
        "quote": "일부 모델은 플레이스토어를 지원하지 않으므로, 원하는 앱의 설치 가능 여부를 구매 전에 확인하는 것이 중요합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 70
       }
      ],
      "unread": [
@@ -10158,6 +10507,7 @@
   {
    "slug": "budget-e-readers-ko",
    "text": "가성비 좋은 전자책 리더기는?",
+   "rules": 3,
    "names": {
     "onyx-boox-go-6": "ONYX BOOX GO 6",
     "kobo-clara-colour": "Kobo Clara Colour",
@@ -10197,13 +10547,15 @@
        "kind": "but",
        "topic": "durable",
        "quote": "단점으로는 잔상(고스팅)이 있다는 점이 언급됩니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 62
       },
       {
        "kind": "check",
        "topic": "app",
        "quote": "국내 서점이나 도서관 대출을 주로 쓴다면 EPUB 호환성을 먼저 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 82
       }
      ],
      "near": {
@@ -10243,14 +10595,16 @@
        "kind": "but",
        "topic": "fit",
        "quote": "초기 한글화 세팅 및 안드로이드 설정 작업이 약간 필요함 (네이버 카페 등에 가이드가 매우 잘 되어 있음).",
-       "weight": 3
+       "weight": 3,
+       "at": 28
       },
       {
        "on": "크레마-모티프-crema-motif",
        "kind": "but",
        "topic": "service",
        "quote": "성능 대비 직구 제품(미북/오닉스)보다 가격이 살짝 높은 편.",
-       "weight": 5
+       "weight": 5,
+       "at": 63
       }
      ],
      "unread": [
@@ -10342,14 +10696,16 @@
        "kind": "check",
        "topic": "fit",
        "quote": "일부 상품은 해외판이거나 판매처별 사양이 다르므로, 결제 전에 실제 저장 공간과 운영체제를 다시 확인하는 편이 좋습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 35
       },
       {
        "on": "kindle-paperwhite-2",
        "kind": "check",
        "topic": "app",
        "quote": "국내 서점 앱 활용도가 중요하다면 구매 전에 원하는 책을 아마존에서 구할 수 있는지 먼저 살펴보는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 63
       }
      ],
      "unread": [
@@ -10380,21 +10736,24 @@
        "kind": "but",
        "topic": "service",
        "quote": "해외 직구 필요, 초기 한글 설정 번거로울 수 있음",
-       "weight": 4
+       "weight": 4,
+       "at": 24
       },
       {
        "on": "하이센스-a5",
        "kind": "but",
        "topic": "app",
        "quote": "중국 내수 제품, 초기 설정 및 앱 사용 시 번거로움",
-       "weight": 4
+       "weight": 4,
+       "at": 37
       },
       {
        "on": "크레마-모티프-crema-motif",
        "kind": "but",
        "topic": "price",
        "quote": "오닉스 포크 5 대비 가격대가 높고 SD카드 슬롯 없음",
-       "weight": 5
+       "weight": 5,
+       "at": 61
       }
      ],
      "unread": [
@@ -10439,6 +10798,7 @@
   {
    "slug": "e-readers-pdfs-note-taking-ko",
    "text": "PDF 보기와 필기에 좋은 전자책 리더기는?",
+   "rules": 3,
    "names": {
     "remarkable-paper-pro": "reMarkable Paper Pro",
     "boox-note-air-계열": "BOOX Note Air 계열",
@@ -10488,27 +10848,31 @@
        "kind": "but",
        "topic": "size",
        "quote": "6인치 독서용 리더기는 PDF 본문을 읽기에 화면이 작아 불편합니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 3
       },
       {
        "on": "remarkable-paper-pro",
        "kind": "but",
        "topic": "price",
        "quote": "가격이 높고 펜은 별도 구매입니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 16
       },
       {
        "on": "kindle-scribe-colorsoft-2",
        "kind": "but",
        "topic": "etc",
        "quote": "아마존은 PDF 외에는 책 페이지에 직접 쓸 수 없고 스티커 메모 방식으로 필기해야 한다는 점은 감안하세요.",
-       "weight": 6
+       "weight": 6,
+       "at": 51
       },
       {
        "kind": "check",
        "topic": "app",
        "quote": "서점 호환성: 국내에서는 어떤 서점을 주로 쓰는지가 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 69
       }
      ],
      "near": {
@@ -10550,35 +10914,40 @@
        "kind": "but",
        "topic": "perform",
        "quote": "프론트라이트(화면 자체 조명)가 없어 어두운 곳에서는 스탠드가 필요합니다 (대신 화면과 글자 사이 거리가 좁아 종이책 같은 선명함 확보).",
-       "weight": 3
+       "weight": 3,
+       "at": 28
       },
       {
        "on": "note-air3",
        "kind": "but",
        "topic": "weight",
        "quote": "Go 10.3 대비 약간 더 두껍고 무게감이 있습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 48
       },
       {
        "on": "supernote-a5x2",
        "kind": "but",
        "topic": "app",
        "quote": "자체 OS 기반이라 오닉스처럼 다양한 안드로이드 앱을 자유롭게 설치하기 어렵습니다 (국내 서점 앱 사용에 제약).",
-       "weight": 5
+       "weight": 5,
+       "at": 59
       },
       {
        "on": "kindle-scribe",
        "kind": "but",
        "topic": "app",
        "quote": "킨들 전용 폐쇄형 OS이므로 리디/교보 등 국내 전자책 앱 설치 불가능.",
-       "weight": 5
+       "weight": 5,
+       "at": 74
       },
       {
        "on": "boox-tab-x",
        "kind": "but",
        "topic": "weight",
        "quote": "가격이 매우 고가이며 크기와 무게 때문에 휴대성이 떨어집니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 88
       }
      ],
      "near": {
@@ -10629,14 +10998,16 @@
        "kind": "but",
        "topic": "perform",
        "quote": "컬러 해상도는 150ppi로 흑백 300ppi보다 낮아, 작은 글씨 위주의 PDF라면 흑백 모델이 더 또렷할 수 있어요.",
-       "weight": 7
+       "weight": 7,
+       "at": 46
       },
       {
        "on": "boox-note-max",
        "kind": "but",
        "topic": "weight",
        "quote": "약 615g으로 더 무겁고 앞 조명이 없습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 66
       },
       {
        "on": "boox-note-air6-c",
@@ -10644,14 +11015,16 @@
        "topic": "perform",
        "quote": "화면 전환·스크롤이 태블릿보다 느립니다.",
        "cut": true,
-       "weight": 7
+       "weight": 7,
+       "at": 80
       },
       {
        "on": "boox-note-air6-c",
        "kind": "check",
        "topic": "app",
        "quote": "서점 앱에서 산 책은 PDF 파일처럼 자유롭게 주석을 달거나 내보내지 못할 수 있으니, 주로 쓰는 앱의 필기·주석 기능도 구매 전에 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 83
       }
      ],
      "near": {
@@ -10729,14 +11102,16 @@
        "kind": "check",
        "topic": "app",
        "quote": "평소 사용하는 전자책 서비스가 특정 운영체제에서만 작동하는지도 구매 전에 확인하는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 71
       },
       {
        "on": "boox-tab-x",
        "kind": "check",
        "topic": "perform",
        "quote": "128GB 저장 공간과 6GB 메모리로 사양이 높지만, PDF 열람에 초점을 맞춘 선택지이므로 실제 필기 경험과 펜 구성은 판매 페이지에서 따로 확인하는 편이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 83
       }
      ],
      "unread": [
@@ -10761,6 +11136,7 @@
   {
    "slug": "electronics-speakers-best-general",
    "text": "휴대용 블루투스 스피커 추천해 줘",
+   "rules": 3,
    "names": {
     "비파노-hb-01-생활방수-tws-스피커": "비파노 HB-01 생활방수 TWS 스피커",
     "tronsmart-t8": "Tronsmart T8",
@@ -10801,7 +11177,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "야외에서 쓴다면 방수 등급(IPX6~IPX7 이상)을 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 68
       }
      ],
      "near": {
@@ -10889,14 +11266,16 @@
        "kind": "check",
        "topic": "perform",
        "quote": "IP67 표기와 단순 생활 방수는 구분해야 하며, 물놀이에 가까운 환경이라면 방수 규격이 명시된 제품을 우선 살펴보는 편이 안전합니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 67
       },
       {
        "on": "jbl-charge-6",
        "kind": "but",
        "topic": "weight",
        "quote": "990g으로 나머지 후보보다 무겁다는 점을 고려해야 해요.",
-       "weight": 7
+       "weight": 7,
+       "at": 73
       }
      ],
      "near": {
@@ -10928,6 +11307,7 @@
   {
    "slug": "speakers-offer-sound-price-ko",
    "text": "가격 대비 음질이 좋은 스피커는?",
+   "rules": 3,
    "names": {
     "오아-아이브릭-oa-sp600": "오아 아이브릭 OA-SP600",
     "비파노-hb-01": "비파노 HB-01",
@@ -11013,7 +11393,8 @@
        "kind": "but",
        "topic": "size",
        "quote": "스피커 크기가 크고 앰프 화이트 노이즈가 약간 있을 수 있음",
-       "weight": 6
+       "weight": 6,
+       "at": 51
       }
      ],
      "near": {
@@ -11051,7 +11432,8 @@
        "kind": "but",
        "topic": "size",
        "quote": "유선 전용이고 크기가 제법 있어요.",
-       "weight": 4
+       "weight": 4,
+       "at": 34
       }
      ],
      "near": {
@@ -11128,6 +11510,7 @@
   {
    "slug": "soundbars-home-theater-setups-ko",
    "text": "홈시어터용으로 좋은 사운드바는?",
+   "rules": 3,
    "names": {
     "denon-dht-s216": "Denon DHT-S216",
     "야마하-sr-b20a": "야마하 SR-B20A",
@@ -11182,13 +11565,15 @@
        "kind": "check",
        "topic": "perform",
        "quote": "입체음향 지원: 돌비 애트모스나 DTS:X 지원 여부를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 14
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "TV와 연결할 때는 eARC(HDMI) 지원 여부를 꼭 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 84
       }
      ],
      "unread": [
@@ -11223,7 +11608,8 @@
        "kind": "but",
        "topic": "price",
        "quote": "개별 구매 시 삼성 패키지 대비 가격대가 훨씬 높음.",
-       "weight": 5
+       "weight": 5,
+       "at": 41
       }
      ],
      "unread": [
@@ -11312,27 +11698,31 @@
        "kind": "but",
        "topic": "fit",
        "quote": "별도 서브우퍼가 없는 제품이므로, 저역의 물리적 타격감보다 깔끔한 설치와 다양한 콘텐츠 재생 편의성을 중시할 때 살펴볼 만해요.",
-       "weight": 6
+       "weight": 6,
+       "at": 26
       },
       {
        "on": "jbl-bar-800-mk2",
        "kind": "but",
        "topic": "fit",
        "quote": "천장 방향 음향 미지원",
-       "weight": 3
+       "weight": 3,
+       "at": 83
       },
       {
        "on": "유맥스-mx80w",
        "kind": "but",
        "topic": "fit",
        "quote": "고급 입체 음향 규격 미지원",
-       "weight": 3
+       "weight": 3,
+       "at": 90
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "반대로 설치 공간이 좁다면 서브우퍼와 서라운드 스피커가 내장된 제품이 유리하지만, 가상 채널이나 레벨 조절 방식인지 확인해야 해요.",
-       "weight": 1
+       "weight": 1,
+       "at": 92
       }
      ],
      "near": {
@@ -11419,6 +11809,7 @@
   {
    "slug": "printers-overall-ko",
    "text": "가장 좋은 프린터는?",
+   "rules": 3,
    "names": {
     "brother-inkvestment-mfc-t780dw": "Brother INKvestment MFC-T780DW",
     "hp-officejet-pro-9125e": "HP OfficeJet Pro 9125e",
@@ -11479,7 +11870,8 @@
        "topic": "perform",
        "quote": "다른 리뷰는 HP Smart Tank 5105를 종합 1위로 꼽으면서도 사진 출력에는 색 정확도 문제로 추천하지 않는다고 적었습니다.",
        "cut": true,
-       "weight": 3
+       "weight": 3,
+       "at": 78
       }
      ],
      "near": {
@@ -11551,7 +11943,8 @@
        "topic": "etc",
        "quote": "자동 양면 인쇄는 안 됩니다.",
        "cut": true,
-       "weight": 2
+       "weight": 2,
+       "at": 64
       }
      ],
      "near": {
@@ -11588,7 +11981,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "컬러 인쇄 속도는 초당 4매로 흑백보다 느리며, 용지 공급량은 150매라서 대량 컬러 출력보다는 가정이나 소규모 사무실의 일반 문서에 알맞습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 36
       }
      ],
      "unread": [
@@ -11619,7 +12013,8 @@
        "kind": "check",
        "topic": "price",
        "quote": "레이저 프린터는 토너와 드럼이 분리되는 경우가 있으므로, 실제 유지비를 비교할 때는 토너뿐만 아니라 드럼 비용까지 확인해야 합니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 74
       }
      ]
     }
@@ -11628,6 +12023,7 @@
   {
    "slug": "all-one-printers-home-offices-ko",
    "text": "홈오피스에 좋은 복합기는?",
+   "rules": 3,
    "names": {
     "캐논-imageclass-mf445dw": "캐논 imageCLASS MF445dw",
     "삼성전자-sl-m2030": "삼성전자 SL-M2030",
@@ -11678,7 +12074,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "Wi-Fi 듀얼밴드나 자동 양면 인쇄 기능은 없고 USB 연결 중심이라는 점을 확인해야 합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 57
       }
      ],
      "near": {
@@ -11776,7 +12173,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "2018년 출시 제품이므로 구매 전 실제 판매 조건을 확인하는 편이 좋아요.",
-       "weight": 5
+       "weight": 5,
+       "at": 59
       },
       {
        "on": "엡손-스터디-메이트",
@@ -11784,7 +12182,8 @@
        "topic": "perform",
        "quote": "컬러와 흑백 출력 속도는 가장 느립니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 89
       }
      ],
      "unread": [
@@ -11832,6 +12231,7 @@
   {
    "slug": "printers-have-lowest-ink-running-costs-ko",
    "text": "잉크 등 유지비가 적게 드는 프린터는?",
+   "rules": 3,
    "names": {
     "epson-ecotank-et-2800-2": "Epson EcoTank ET-2800",
     "et-2400-2": "ET-2400",
@@ -11888,19 +12288,22 @@
        "kind": "but",
        "topic": "care",
        "quote": "잉크젯은 오래 안 쓰면 노즐이 막히거나 잉크가 굳을 수 있습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 54
       },
       {
        "kind": "but",
        "topic": "care",
        "quote": "잉크젯은 컬러·사진에 강하고 장당 인쇄비가 1~6원대로 저렴하지만 속도가 느리고 안 쓰면 노즐이 막힙니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 57
       },
       {
        "kind": "check",
        "topic": "price",
        "quote": "잉크탱크 방식이라도 가격이 저렴한 정품 잉크를 쓰는 것이 기본이며, 무한잉크 제품은 반드시 정품 여부를 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 91
       }
      ],
      "near": {
@@ -12034,21 +12437,24 @@
        "kind": "but",
        "topic": "size",
        "quote": "용지함이 100매 수준이므로 자주 많은 양을 뽑는다면 용지를 보충하는 빈도를 고려하는 편이 좋습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 24
       },
       {
        "on": "캐논-pixma-e4590-에코-복합기",
        "kind": "check",
        "topic": "price",
        "quote": "정품 무한잉크 내장형이 아닌 분리형 잉크 구성이므로 실제 유지비는 재생 잉크 사용 조건을 따로 확인해야 합니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 79
       },
       {
        "on": "캐논-pixma-e3490-에코-복합기-프린트-복사-스캔-저렴한-유지비",
        "kind": "check",
        "topic": "fit",
        "quote": "역시 정품 무한잉크 내장형이 아니라 유지비 목적이라면 잉크 규격과 예상 비용을 먼저 확인하는 편이 안전합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 85
       }
      ],
      "unread": [
@@ -12077,7 +12483,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "유지비 계산 시 소모품 가격을 제조사 표시 출력 매수로 나누어 장당 비용을 확인해야 하지만, 이는 시험 조건에 따른 참고값일 수 있습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 64
       }
      ],
      "near": {
@@ -12097,6 +12504,7 @@
   {
    "slug": "wi-fi-routers-overall-ko",
    "text": "가장 좋은 와이파이 공유기는?",
+   "rules": 3,
    "names": {
     "tp-link-archer-ax73": "TP-Link Archer AX73",
     "iptime-ax8004m": "ipTIME AX8004M",
@@ -12271,7 +12679,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "인터넷 요금제 속도가 공유기의 최대 속도를 결정하므로, 요금제 속도보다 낮은 공유기를 사용하면 최대 속도를 활용할 수 없습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 17
       }
      ],
      "near": {
@@ -12286,6 +12695,7 @@
   {
    "slug": "budget-friendly-wi-fi-routers-ko",
    "text": "가성비 좋은 와이파이 공유기는?",
+   "rules": 3,
    "names": {
     "tp-link-archer-ax73": "TP-Link Archer AX73",
     "iptime-ax8004m": "ipTIME AX8004M",
@@ -12336,7 +12746,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "인터넷 회선이 500Mbps라면 가입한 통신사에 2pair 회선인지 확인해 보세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 81
       }
      ],
      "near": {
@@ -12368,13 +12779,15 @@
        "topic": "perform",
        "quote": "공유기가 100Mbps(Fast Ethernet) 포트만 지원하는 저가형 모델이면 인터넷 속도를 다 쓸 수 없습니다.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 75
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "반드시 '기가비트(1Gbps/1000Mbps) 지원' 표기를 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 78
       }
      ],
      "unread": [
@@ -12420,7 +12833,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "AX3000SE와 달리 쉬운 메시 지원 여부는 제공된 정보에서 확인되지 않아, 확장 구성이 목적이라면 구매 전에 확인하는 편이 좋습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 69
       }
      ],
      "near": {
@@ -12470,6 +12884,7 @@
   {
    "slug": "electronics-networking-best-general",
    "text": "와이파이 증폭기 추천해 줘",
+   "rules": 3,
    "names": {
     "tp-link-re700x": "TP-Link RE700X",
     "tp-link-re715x": "TP-Link RE715X",
@@ -12511,19 +12926,22 @@
        "kind": "check",
        "topic": "fit",
        "quote": "익스텐더는 공유기보다 높은 Wi-Fi 규격을 지원해도 그 성능을 다 내지 못하는 경우가 많습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 69
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "공유기가 WiFi 6나 7이면 같은 규격의 익스텐더를 고르는 편이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 75
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "한 리뷰는 익스텐더 성능을 평가할 때 공유기에서 15m, 22m 떨어진 거리를 기준으로 시험했다고 밝혔습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 79
       }
      ],
      "near": {
@@ -12580,7 +12998,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "최대 지원 속도 확인: 사용 중인 인터넷 속도(예: 500메가 등)보다 증폭기 지원 속도가 낮으면 속도가 제한되므로, 공유기 등급에 맞춰 선택하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 54
       }
      ],
      "near": {
@@ -12608,13 +13027,15 @@
        "kind": "check",
        "topic": "fit",
        "quote": "공유기와의 호환성: 특히 메시 기능을 쓰려면 같은 제조사끼리 지원되는지 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 73
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "유선 포트 요구사항: 유선 기기를 연결하려면 기가비트 포트 여부를 살펴봐야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 84
       }
      ],
      "near": {
@@ -12638,7 +13059,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "와이파이 증폭기는 기존 신호를 재전송하는 장비이므로, 신호 자체가 매우 약한 환경에서는 속도 개선에 한계가 있을 수 있습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 91
       }
      ],
      "near": {
@@ -12654,6 +13076,7 @@
   {
    "slug": "beginner-cameras-learning-photography-ko",
    "text": "사진 입문용으로 가장 좋은 카메라는?",
+   "rules": 3,
    "names": {
     "canon-eos-r50-2": "Canon EOS R50",
     "canon-eos-r100-2": "Canon EOS R100",
@@ -12696,7 +13119,8 @@
        "kind": "but",
        "topic": "price",
        "quote": "R50보다 가격이 높습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 66
       }
      ],
      "near": {
@@ -12730,7 +13154,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "RF 마운트 크롭 렌즈 생태계가 타 브랜드에 비해 아직은 적은 편입니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 21
       }
      ],
      "near": {
@@ -12806,21 +13231,24 @@
        "kind": "but",
        "topic": "perform",
        "quote": "최대 연속 촬영이 초당 3.5장이고 감도 범위도 상대적으로 좁아, 움직이는 피사체를 자주 찍는다면 상위 모델이 더 유리해요.",
-       "weight": 7
+       "weight": 7,
+       "at": 17
       },
       {
        "on": "fujifilm-x-m5",
        "kind": "check",
        "topic": "perform",
        "quote": "최대 초당 30장 연사와 6.2K 영상도 지원하지만, 배터리를 제외한 무게가 307g이므로 휴대성과 조작감을 실제 제품에서 확인하는 것이 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 57
       },
       {
        "on": "canon-eos-r100-2",
        "kind": "but",
        "topic": "etc",
        "quote": "느린 연사, 좁은 감도 범위",
-       "weight": 3
+       "weight": 3,
+       "at": 67
       }
      ],
      "near": {
@@ -12861,6 +13289,7 @@
   {
    "slug": "electronics-cameras-best-general-2",
    "text": "여행 가서 쓰기 좋은 똑딱이 카메라 추천해 줘",
+   "rules": 3,
    "names": {
     "소니-zv-1-ii": "소니 ZV-1 II",
     "소니-rx100-vii": "소니 RX100 VII",
@@ -12901,7 +13330,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "줌이 없어서 발로 움직이며 찍는 스타일에 맞습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 40
       }
      ],
      "unread": [
@@ -12940,21 +13370,24 @@
        "kind": "but",
        "topic": "fit",
        "quote": "줌이 되지 않는 단렌즈(화각 고정), 틸트 액정 미지원.",
-       "weight": 5
+       "weight": 5,
+       "at": 22
       },
       {
        "on": "소니-rx100-vii",
        "kind": "but",
        "topic": "perform",
        "quote": "밝은 개방 조리개가 아니라 야간 촬영 시 다소 아쉬움, 소니 특유의 다소 사무적인 색감.",
-       "weight": 5
+       "weight": 5,
+       "at": 43
       },
       {
        "on": "후지필름-x100vi",
        "kind": "but",
        "topic": "price",
        "quote": "순수 똑딱이들에 비해 무게감이 있고 크기가 약간 큼, 품귀 현상으로 구하기 힘들고 가격대가 높음.",
-       "weight": 5
+       "weight": 5,
+       "at": 79
       }
      ],
      "unread": [
@@ -12998,7 +13431,8 @@
        "kind": "but",
        "topic": "price",
        "quote": "국내 공식 가격이 149만 9천 원이라 꽤 비싸요.",
-       "weight": 7
+       "weight": 7,
+       "at": 58
       }
      ],
      "unread": [
@@ -13092,6 +13526,7 @@
   {
    "slug": "action-cameras-vlogging-sports-ko",
    "text": "브이로그와 스포츠 촬영에 좋은 액션캠은?",
+   "rules": 3,
    "names": {
     "dji-osmo-action-6": "DJI Osmo Action 6",
     "dji-osmo-action-5-pro": "DJI Osmo Action 5 Pro",
@@ -13120,7 +13555,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "방수 성능, 내충격성, 마운트 종류를 우선 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 81
       }
      ],
      "near": {
@@ -13183,7 +13619,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "방수 케이스 필요",
-       "weight": 1
+       "weight": 1,
+       "at": 68
       }
      ],
      "near": {
@@ -13232,6 +13669,7 @@
   {
    "slug": "electronics-drones-best-general",
    "text": "입문용 드론 추천해 줘",
+   "rules": 3,
    "names": {
     "dji-neo": "DJI Neo",
     "dji-mini-4k": "DJI Mini 4K",
@@ -13277,7 +13715,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "입문자는 신고 부담이 적은 250g 미만 드론을 우선 보고, 비행 전 금지 구역과 법규를 꼭 확인하는 것이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 72
       }
      ],
      "near": {
@@ -13320,7 +13759,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "서울 시내 대부분이나 공항 주변, 휴전선 근처 등은 비행 금지/제한 구역입니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 86
       }
      ],
      "near": {
@@ -13352,14 +13792,16 @@
        "topic": "power",
        "quote": "최대 비행시간은 19분이라 야외 풍경을 오래 촬영하는 용도에는 아쉬울 수 있어요.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 47
       },
       {
        "on": "드론원스톱-비행가능지역",
        "kind": "check",
        "topic": "perform",
        "quote": "한국에서는 기체가 가벼워도 비행금지구역이나 공항 주변 등은 제한될 수 있으니, 날리기 전에 드론원스톱 비행가능지역을 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 75
       }
      ],
      "near": {
@@ -13402,7 +13844,8 @@
        "kind": "but",
        "topic": "power",
        "quote": "배터리 덮개가 제대로 고정되지 않았다는 후기가 있어, 수령 직후 외관과 작동 상태를 꼼꼼히 살펴보는 편이 좋습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 48
       },
       {
        "on": "kf100max",
@@ -13410,14 +13853,16 @@
        "topic": "power",
        "quote": "충전 시간이 300분으로 길어 준비 과정이 번거로울 수 있어요.",
        "cut": true,
-       "weight": 5
+       "weight": 5,
+       "at": 75
       },
       {
        "on": "kf101max-s",
        "kind": "check",
        "topic": "power",
        "quote": "최대 비행시간은 30분이지만 충전 시간이 300분이므로, 여분의 배터리와 충전기 구성인지 구매 전에 확인하는 편이 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 90
       }
      ],
      "near": {
@@ -13460,19 +13905,22 @@
        "kind": "check",
        "topic": "etc",
        "quote": "안전을 위해 프로펠러 가드 내장 여부 확인 필요",
-       "weight": 2
+       "weight": 2,
+       "at": 48
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "촬영 품질: 영상 흔들림을 방지하는 짐벌 기능이 있는지 확인하는 것이 중요하며, 가족/여행 기록용이라면 4K 영상이면 충분합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 76
       },
       {
        "kind": "check",
        "topic": "service",
        "quote": "저렴한 가격을 원한다면 해외 직구를 고려할 수 있으나, 수리 및 보증 여부를 반드시 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 91
       }
      ],
      "near": {
@@ -13487,6 +13935,7 @@
   {
    "slug": "reliable-external-ssds-hard-drives-ko",
    "text": "가장 믿을 만한 외장 SSD와 외장하드는?",
+   "rules": 3,
    "names": {
     "삼성-t9": "삼성 T9",
     "삼성-t7-shield": "삼성 T7 Shield",
@@ -13539,20 +13988,23 @@
        "kind": "but",
        "topic": "perform",
        "quote": "고속 포트(20Gbps 이상, 썬더볼트)로 옮기면 속도 여유가 부족할 수 있습니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 31
       },
       {
        "on": "seagate-expansion-desktop",
        "kind": "but",
        "topic": "power",
        "quote": "외부 전원이 필요합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 61
       },
       {
        "kind": "check",
        "topic": "service",
        "quote": "보증 기간: 특히 SSD는 제조사별 보증 기간 차이가 크니 구매 전 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 82
       }
      ],
      "unread": [
@@ -13655,19 +14107,22 @@
        "kind": "but",
        "topic": "durable",
        "quote": "HDD는 충격에 약하므로 이동 중 떨어뜨리지 않도록 주의하세요.",
-       "weight": 6
+       "weight": 6,
+       "at": 61
       },
       {
        "kind": "but",
        "topic": "durable",
        "quote": "어떤 제품도 고장을 보장해 막아주진 않습니다.",
-       "weight": 6
+       "weight": 6,
+       "at": 70
       },
       {
        "kind": "check",
        "topic": "service",
        "quote": "구매할 때는 국내 정품·보증 적용 여부도 확인하는 게 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 92
       }
      ],
      "near": {
@@ -13749,6 +14204,7 @@
   {
    "slug": "electronics-smarthome-best-general-3",
    "text": "스마트 도어락 추천해 줘",
+   "rules": 3,
    "names": {
     "게이트맨-gmp-330u": "게이트맨 GMP-330U",
     "쿠잉전자-dl-ht02bk": "쿠잉전자 DL-HT02BK",
@@ -13810,19 +14266,22 @@
        "kind": "check",
        "topic": "fit",
        "quote": "무타공 여부: 기존 도어락 구멍에 맞는지, 보강판이 필요한지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 77
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "문 두께와 규격: 현관문 두께에 맞는 제품인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 83
       },
       {
        "kind": "check",
        "topic": "service",
        "quote": "실제 사용 후기와 AS 여부를 함께 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ],
      "near": {
@@ -13863,7 +14322,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "건전지가 다 방전되었을 때 외부에서 9V 건전지를 대거나 USB-C 케이블을 연결해 비상 전원을 공급할 수 있는지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 83
       }
      ],
      "near": {
@@ -13898,20 +14358,23 @@
        "kind": "check",
        "topic": "fit",
        "quote": "삼성닷컴에는 설치 포함 상품이 올라와 있지만, SmartThings 허브·네트워크 조건과 문 규격은 구매 전에 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 20
       },
       {
        "on": "게이트맨-gp-350r",
        "kind": "check",
        "topic": "fit",
        "quote": "앱 원격 제어가 기본인 모델은 아니므로, 스마트홈 연동이 목적이면 옵션과 호환 모듈을 확인해야 해요.",
-       "weight": 4
+       "weight": 4,
+       "at": 41
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "주문 전에는 문 두께·기존 타공 규격, 설치비 포함 여부를 확인하는 게 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 85
       }
      ],
      "near": {
@@ -13972,7 +14435,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "와이파이 통신팩은 별도로 구매해야 하므로, 원격 제어를 원하는 경우에는 본체 외 추가 비용까지 함께 확인하는 편이 좋아요.",
-       "weight": 6
+       "weight": 6,
+       "at": 36
       },
       {
        "on": "웰콤-올인원-도어락-얼굴인식-지문인식-카드키-iot-현관문도어락-현관-안면-스마트-번호키",
@@ -13980,14 +14444,16 @@
        "topic": "fit",
        "quote": "와이파이 통신팩은 별도 구매 조건이므로 최종 구성품을 확인해야 합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 50
       },
       {
        "on": "직방-삼성-shp-dp940-지문인식-푸시풀-현관문-디지털-번호키-도어락-교체",
        "kind": "check",
        "topic": "fit",
        "quote": "방범 설정과 패닉 기능, 비상 전원 공급을 갖췄으며, 판매 페이지에는 방문 설치 조건이 명시돼 있으므로 구매 전에 설치비를 따로 확인하는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 62
       }
      ],
      "unread": [
@@ -14020,13 +14486,15 @@
        "kind": "check",
        "topic": "fit",
        "quote": "설치 환경: 무타공 설치가 가능한지, 또는 기존 문 조건에 맞는지를 확인하는 것이 중요합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 76
       },
       {
        "kind": "check",
        "topic": "app",
        "quote": "보안 및 기능: IoT 기능이나 원격 제어 기능, 0초 즉시잠김 기능 등 원하는 보안 수준과 편의 기능을 확인해야 합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 86
       }
      ]
     }
@@ -14035,6 +14503,7 @@
   {
    "slug": "home-bath-fixtures-best-general-2",
    "text": "수압 세지는 샤워기 헤드 추천해 줘",
+   "rules": 3,
    "names": {
     "코멧-홈-3단-수압조절-절수-샤워기-헤드": "코멧 홈 3단 수압조절 절수 샤워기 헤드",
     "코멧-홈-파워수압-필터-샤워기": "코멧 홈 파워수압 필터 샤워기",
@@ -14099,7 +14568,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "수압을 체감하게 올리고 싶다면 헤드 선택 전에 집의 기본 수압을 먼저 확인하는 게 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 0
       }
      ],
      "unread": [
@@ -14160,7 +14630,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "샤워기만 약한 게 아니라 수도꼭지도 전반적으로 약하다면 헤드보다 호스 꺾임·필터 막힘·수전 문제를 먼저 확인하는 게 좋아요.",
-       "weight": 3
+       "weight": 3,
+       "at": 85
       }
      ],
      "near": {
@@ -14236,13 +14707,15 @@
        "kind": "check",
        "topic": "care",
        "quote": "필터 크기 및 여과 정밀도 확인 필요",
-       "weight": 2
+       "weight": 2,
+       "at": 56
       },
       {
        "kind": "check",
        "topic": "care",
        "quote": "샤워기 헤드 교체 시에는 수압 상승 효과 외에도 필터의 종류, 분사 방식, 그리고 필터 교체 주기 등을 함께 확인하시는 것이 중요합니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 89
       }
      ]
     }
@@ -14251,6 +14724,7 @@
   {
    "slug": "home-bath-fixtures-best-general-3",
    "text": "녹물 걸러주는 필터 샤워기 추천해 줘",
+   "rules": 3,
    "names": {
     "코멧-홈-파워수압-필터-샤워기": "코멧 홈 파워수압 필터 샤워기",
     "대림바스-디클린-수압상승-필터-샤워기": "대림바스 디클린 / 수압상승 필터 샤워기",
@@ -14290,13 +14764,15 @@
        "kind": "check",
        "topic": "care",
        "quote": "필터 종류: 녹물 입자는 세디멘트(미세 섬유) 필터가 걸러내고, 염소 냄새나 잔류염소는 활성탄 필터가 잡는 경우가 많습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 66
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "세면대나 주방에서도 녹물이 나온다면 배관이나 물탱크 문제일 수 있으니 건물 관리실에 확인해 보는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 87
       }
      ],
      "unread": [
@@ -14346,20 +14822,23 @@
        "kind": "but",
        "topic": "etc",
        "quote": "시험 수치는 제조사 자료 기준입니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 25
       },
       {
        "on": "아토젯-윈도우-필터샤워기",
        "kind": "check",
        "topic": "care",
        "quote": "구매할 때는 리필 필터가 해당 모델과 맞는지 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 43
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "필터가 며칠 만에 짙은 갈색으로 변하거나 녹물이 계속 나오면 필터만 자주 갈기보다 배관·수도 문제를 관리사무소나 수도사업소에 확인하는 게 좋아요.",
-       "weight": 0
+       "weight": 0,
+       "at": 69
       }
      ],
      "near": {
@@ -14402,52 +14881,60 @@
        "kind": "check",
        "topic": "care",
        "quote": "초기 구매 비용뿐 아니라 필터 교체 주기와 추가 구입 비용까지 함께 살펴보는 편이 좋아요.",
-       "weight": 3
+       "weight": 3,
+       "at": 24
       },
       {
        "kind": "check",
        "topic": "weight",
        "quote": "플라스틱 소재라서 무게 부담을 줄이고 싶은 경우 살펴볼 만하지만, 내구성이나 외관 선호도는 실제 후기와 제품 상세에서 확인하는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 34
       },
       {
        "on": "바른생활수-데일리",
        "kind": "check",
        "topic": "fit",
        "quote": "재질과 필터 구성은 공개된 정보에서 확인되지 않아, 교체 비용과 설치 조건을 따로 살펴보는 편이 좋습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 41
       },
       {
        "on": "닥터제로-샤워기헤드",
        "kind": "check",
        "topic": "etc",
        "quote": "재질은 ‘기타’로만 안내돼 있으므로 소재 민감도가 있다면 상세 사양을 추가로 확인하는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 74
       },
       {
        "on": "퓨어레인-필터-샤워기",
        "kind": "check",
        "topic": "perform",
        "quote": "연수와 마사지 기능도 표기돼 있지만, 이러한 부가 기능이 실제 욕실 환경에서 어느 정도로 작동하는지는 구매 전 상세 설명을 확인하는 편이 좋습니다.",
-       "weight": -1
+       "weight": -1,
+       "at": 78
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "제거 목표: 녹물만 걱정한다면 모든 후보가 해당하지만, 염소까지 제거하려면 제품명에 염소 제거가 명시된지를 확인해야 해요.",
-       "weight": 2
+       "weight": 2,
+       "at": 82
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "주문 전에 제조사 상세 페이지에서 국내 표준 규격 호환 여부를 확인하는 편이 안전합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 89
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "제품의 성능만큼이나 실제 사용 환경에서의 만족도가 중요하므로, 구매 결정 전에 사용자들의 생생한 평가를 확인해 보는 것이 좋아요.",
-       "weight": 2
+       "weight": 2,
+       "at": 95
       }
      ],
      "unread": [
@@ -14490,6 +14977,7 @@
   {
    "slug": "home-tools-best-cordless-drill",
    "text": "아파트 가정용으로 쓰기 좋은 충전식 전동 드릴 추천해 줘",
+   "rules": 3,
    "names": {
     "스위스밀리터리-sm-1200m": "스위스밀리터리 SM-1200M",
     "듀플렉스-dp-120cd": "듀플렉스 DP-120CD",
@@ -14532,20 +15020,23 @@
        "kind": "but",
        "topic": "perform",
        "quote": "힘은 18V보다 약할 수 있습니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 28
       },
       {
        "on": "디월트-dcd999-해머드릴",
        "kind": "but",
        "topic": "price",
        "quote": "가격대가 높은 편입니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 47
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "배터리 플랫폼 호환성은 어떤 단일 사양보다 중요하다는 평가도 있습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 78
       }
      ],
      "near": {
@@ -14585,7 +15076,8 @@
        "kind": "but",
        "topic": "perform",
        "quote": "보쉬는 모델명에 GSB(해머 기능 있음)와 GSR(해머 기능 없음, 단순 나사/목재용)가 구분되므로 반드시 GSB 모델을 구매하셔야 콘크리트 벽을 뚫을 수 있습니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 25
       }
      ],
      "unread": [
@@ -14643,19 +15135,22 @@
        "kind": "but",
        "topic": "perform",
        "quote": "12V급 해머드릴이라 아파트 콘크리트 벽이 단단하거나 철근이 걸리면 힘들 수 있고, 소음도 큽니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 47
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "살 때는 본체만이 아니라 배터리와 충전기가 포함된 세트인지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 83
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "벽을 뚫을 땐 비트도 벽 재질에 맞는 것을 쓰고, 전선·배관 위치를 먼저 확인하는 게 안전합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ],
      "near": {
@@ -14694,13 +15189,15 @@
        "kind": "check",
        "topic": "perform",
        "quote": "실제 드릴 비트로 구멍을 뚫어야 한다면 규격과 호환 여부를 구매 전에 확인하는 편이 좋습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 45
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "작업 종류: 작은 나사와 가구 조립은 저전압 제품으로 충분할 수 있지만, 벽면 천공이나 큰 나사 작업에는 해머 기능과 높은 토크가 필요해요.",
-       "weight": -1
+       "weight": -1,
+       "at": 70
       },
       {
        "on": "효자-21v",
@@ -14708,13 +15205,15 @@
        "topic": "weight",
        "quote": "효자 21V는 1.39kg으로 상대적으로 무겁습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 76
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "구성품: 기본세트인지, 배터리와 충전기가 포함되는지, 드릴 비트가 들어가는지를 주문 페이지에서 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 83
       }
      ],
      "near": {
@@ -14750,6 +15249,7 @@
   {
    "slug": "home-tools-best-cordless-drill-2",
    "text": "가구 조립용 전동드라이버 추천해 줘",
+   "rules": 3,
    "names": {
     "보쉬-ixo-시리즈": "보쉬 IXO 시리즈",
     "샤오미-미지아-2세대-권총형-전동드라이버": "샤오미 미지아 2세대 권총형 전동드라이버",
@@ -14784,13 +15284,15 @@
        "topic": "perform",
        "quote": "비트가 십자형만 들어 있는 것이 아쉬움이라는 지적이 있습니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 45
       },
       {
        "kind": "check",
        "topic": "perform",
        "quote": "비트 구성: 육각·십자·일자 비트가 함께 들어 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 82
       }
      ],
      "near": {
@@ -14835,21 +15337,24 @@
        "kind": "but",
        "topic": "body",
        "quote": "권총형 그립이 아니라 꽉 움켜쥐고 써야 함.",
-       "weight": 3
+       "weight": 3,
+       "at": 42
       },
       {
        "on": "보쉬-bosch-gsr-12v-15",
        "kind": "but",
        "topic": "weight",
        "quote": "3.6V 미니 드라이버보다는 크고 무게감이 있음.",
-       "weight": 6
+       "weight": 6,
+       "at": 58
       },
       {
        "on": "디월트-dcf601-12v-max-소형-드라이버",
        "kind": "but",
        "topic": "power",
        "quote": "가격대가 다소 높음 (배터리/충전기 별도 구매 시 비용 증가).",
-       "weight": 5
+       "weight": 5,
+       "at": 68
       }
      ],
      "unread": [
@@ -14932,14 +15437,16 @@
        "kind": "but",
        "topic": "perform",
        "quote": "내장 배터리와 낮은 전압을 갖춘 제품은 큰 힘이 필요한 목재 결합이나 벽 설치보다는 나사 체결 중심의 작업에 더 잘 맞습니다.",
-       "weight": 4
+       "weight": 4,
+       "at": 11
       },
       {
        "on": "밀워키-m12-fid2",
        "kind": "check",
        "topic": "power",
        "quote": "탈착식 배터리를 사용하는 본체 제품이므로 구매 전에 배터리와 충전기의 포함 여부를 확인하는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 47
       },
       {
        "on": "전동-드릴-보쉬-gsr-120-li",
@@ -14947,13 +15454,15 @@
        "topic": "power",
        "quote": "검색 결과에는 배터리 구성이 명시되지 않아 실제 패키지를 확인해야 합니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 56
       },
       {
        "kind": "check",
        "topic": "power",
        "quote": "일부 제품은 본체만 판매될 수 있으므로 배터리와 충전기 포함 여부를 확인해야 합니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 90
       }
      ],
      "near": {
@@ -15000,6 +15509,7 @@
   {
    "slug": "home-grills-best-griddle",
    "text": "캠핑용 그리들 추천해 줘",
+   "rules": 3,
    "names": {
     "gsi-guidecast-griddle": "GSI Guidecast Griddle",
     "베로나-티타늄-멀티-그리들팬": "베로나 티타늄 멀티 그리들팬",
@@ -15061,26 +15571,30 @@
        "kind": "check",
        "topic": "size",
        "quote": "해외 제품이라 국내 구매는 사이즈와 배송을 따로 확인해야 합니다.",
-       "weight": 3
+       "weight": 3,
+       "at": 27
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "열원 확인: 인덕션을 쓴다면 제품 설명에 인덕션 사용 가능 표기가 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 73
       },
       {
        "kind": "check",
        "topic": "size",
        "quote": "크기: 버너 화구보다 너무 작거나 크지 않은지, 차량 수납공간에 들어가는지 확인하세요.",
-       "weight": 3
+       "weight": 3,
+       "at": 77
       },
       {
        "kind": "but",
        "topic": "durable",
        "quote": "코팅 제품은 고온 조리를 피하는 것이 좋습니다.",
        "cut": true,
-       "weight": 3
+       "weight": 3,
+       "at": 87
       }
      ],
      "near": {
@@ -15125,7 +15639,8 @@
        "kind": "but",
        "topic": "weight",
        "quote": "무게가 매우 pesado(3~5kg 이상)하고 가격대가 높은 편.",
-       "weight": 6
+       "weight": 6,
+       "at": 52
       }
      ],
      "unread": [
@@ -15218,7 +15733,8 @@
        "kind": "check",
        "topic": "weight",
        "quote": "실제 사용 후기에서는 예상보다 가볍지 않고 관리가 까다롭다는 의견이 있어, 이름만으로 경량성을 판단하기보다 무게와 세척 조건을 먼저 살펴보는 편이 좋아요.",
-       "weight": 4
+       "weight": 4,
+       "at": 50
       }
      ],
      "unread": [
@@ -15279,6 +15795,7 @@
   {
    "slug": "home-grills-best-gas-grill",
    "text": "캠핑용 가스 그릴 추천해 줘",
+   "rules": 3,
    "names": {
     "weber-q2800n": "Weber Q2800N+",
     "콜맨-로드트립-285": "콜맨 로드트립 285",
@@ -15321,19 +15838,22 @@
        "kind": "but",
        "topic": "weight",
        "quote": "$449로 가격이 높은 편이고, 무게는 ~38 lbs입니다.",
-       "weight": 7
+       "weight": 7,
+       "at": 22
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "부탄 전용 또는 겸용 제품인지 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 84
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "호환성: 제품 설명서와 판매처의 가스 연결 방식과 한국 가스 안전 인증 여부를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 91
       }
      ],
      "unread": [
@@ -15362,13 +15882,15 @@
        "kind": "but",
        "topic": "weight",
        "quote": "무게가 다소 무겁고, 세척 및 기름 관리에 신경을 써야 합니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 48
       },
       {
        "kind": "check",
        "topic": "durable",
        "quote": "기름받이가 분리되는지, 팬 코팅이 잘 되어 있는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 84
       }
      ],
      "near": {
@@ -15412,21 +15934,24 @@
        "kind": "but",
        "topic": "etc",
        "quote": "일부 후기에서는 조리 과정이 약간 불편하다고 느꼈습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 20
       },
       {
        "on": "브라텐-직화-가스-그릴-pro",
        "kind": "but",
        "topic": "care",
        "quote": "불판을 기름받이에서 빼고 끼우는 동작이 매끄럽지 않아 개선이 필요하다는 지적도 있어요.",
-       "weight": 5
+       "weight": 5,
+       "at": 22
       },
       {
        "on": "디바디바-bb1",
        "kind": "check",
        "topic": "fit",
        "quote": "제품명에 ‘멀티 가스화로’라고 적혀 있지만, 실제 구매 옵션은 가스 버너 전용으로 확인되므로 가스 연료 호환 여부를 판매 페이지에서 다시 살펴보는 편이 좋아요.",
-       "weight": 2
+       "weight": 2,
+       "at": 30
       }
      ],
      "near": {
@@ -15480,7 +16005,8 @@
        "topic": "price",
        "quote": "가스 연결이 필요하고 가격대가 높은 편입니다.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 74
       }
      ],
      "near": {
@@ -15501,6 +16027,7 @@
   {
    "slug": "home-grills-best-charcoal-grill-2",
    "text": "캠핑용 화로대 추천해 줘",
+   "rules": 3,
    "names": {
     "온키친-블랙-소형": "온키친 블랙 소형",
     "코멧-아웃도어-심플형": "코멧 아웃도어 심플형",
@@ -15574,7 +16101,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "리뷰 평점과 실사용 후기도 같이 확인해 보세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 93
       }
      ]
     },
@@ -15600,13 +16128,15 @@
        "kind": "but",
        "topic": "size",
        "quote": "부피가 크고 수납이 다소 불편함, 장작 소비량이 많음.",
-       "weight": 5
+       "weight": 5,
+       "at": 23
       },
       {
        "kind": "check",
        "topic": "size",
        "quote": "장작 사이즈 수용 여부: 시중에서 파는 일반 장작(약 30cm)이 대각선으로 튀어나가지 않고 쏙 들어가는 크기인지 확인하세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 81
       }
      ],
      "unread": [
@@ -15700,38 +16230,44 @@
        "kind": "check",
        "topic": "fit",
        "quote": "낮은 가격대의 제품은 무게와 높이 조절 여부를 함께 살펴보는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 32
       },
       {
        "on": "꾸버스-차콜스타터-사각-접이식-숯불-숯-착화기-캠핑-휴대용-바베큐그릴-침니스타터",
        "kind": "check",
        "topic": "perform",
        "quote": "훈제 기능도 표시돼 있지만 실제 훈제 성능과 조리용 석쇠 포함 여부는 구매 페이지에서 추가로 확인하는 편이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 74
       },
       {
        "kind": "check",
        "topic": "size",
        "quote": "사용 인원에 맞춰 크기를 고르세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 78
       },
       {
        "kind": "check",
        "topic": "weight",
        "quote": "이동 방식을 고려해 무게를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 81
       },
       {
        "kind": "check",
        "topic": "service",
        "quote": "필요한 부품이 포함됐는지 살펴보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 86
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "높이 조절과 훈제 기능이 꼭 필요한지도 따져보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ],
      "unread": [
@@ -15756,6 +16292,7 @@
   {
    "slug": "home-tableware-best-tumbler",
    "text": "보온 잘 되는 텀블러 브랜드 추천해 줘",
+   "rules": 3,
    "names": {
     "stanley-drinkware-brand": "Stanley (텀블러)",
     "locknlock": "LocknLock",
@@ -15787,7 +16324,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "용량은 사용 환경에 맞추세요.",
-       "weight": -1
+       "weight": -1,
+       "at": 78
       }
      ],
      "unread": [
@@ -15878,32 +16416,37 @@
        "kind": "check",
        "topic": "service",
        "quote": "프라데라는 진공 구조가 명시되지 않았고, 나머지 제품도 공식 온도 유지 시험값이 없으므로 후기보다는 제조사의 인증 성적표나 보증 조건을 살펴보는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 66
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "보온 지속 시간: 초기 온도와 최종 온도가 몇 시간 동안 유지되는지 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 71
       },
       {
        "kind": "check",
        "topic": "size",
        "quote": "차량에서 쓸 예정이라면 지름과 길이를 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 75
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "밀폐력을 중시한다면 뚜껑 잠금 방식과 누수 여부를 따로 살펴봐야 해요.",
        "cut": true,
-       "weight": 4
+       "weight": 4,
+       "at": 81
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "내부에 들어가는 플라스틱 소재와 비스페놀 A 미함유 여부는 제품별로 다르므로 민감하다면 상세 사양을 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ],
      "unread": [
@@ -15931,7 +16474,8 @@
        "kind": "check",
        "topic": "perform",
        "quote": "따뜻한 차를 마실 때는 보온 성능을, 시원한 음료를 오래 유지하고 싶다면 보냉 성능과 얼음 유지 시간을 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 60
       }
      ]
     }
@@ -15940,6 +16484,7 @@
   {
    "slug": "home-cookware-best-kitchen-knife",
    "text": "잘 드는 주방칼 브랜드 추천해 줘",
+   "rules": 3,
    "names": {
     "휘스토프": "휘스토프",
     "즈윌링": "즈윌링",
@@ -16117,6 +16662,7 @@
   {
    "slug": "home-cookware-transactional-stainless-cookware",
    "text": "가성비 좋은 스텐 냄비 세트 추천해 줘",
+   "rules": 3,
    "names": {
     "한일스텐레스-스플릿-인덕션용-통5중-304-세트": "한일스텐레스 스플릿 인덕션용 통5중 304 세트",
     "cook304-인덕션-스텐-냄비-2종-세트": "Cook304 인덕션 스텐 냄비 2종 세트",
@@ -16175,13 +16721,15 @@
        "kind": "check",
        "topic": "size",
        "quote": "크기 구성: 1인 가구라면 16~18cm 편수 냄비가 편하고, 가족 요리에는 20cm 이상 양수/곰솥 냄비가 있어야 해요.",
-       "weight": 2
+       "weight": 2,
+       "at": 64
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "인덕션 사용 여부: 가스레인지만 쓰는지, 인덕션에서도 쓰는지에 따라 바닥 구조를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 72
       }
      ],
      "unread": [
@@ -16220,7 +16768,8 @@
        "kind": "check",
        "topic": "etc",
        "quote": "스텐 냄비를 고를 때는 'STS 304(18-10)' 재질인지, '통3중' 이상 또는 '바닥3중' 구조인지 확인하는 것이 중요합니다.",
-       "weight": 0
+       "weight": 0,
+       "at": 3
       }
      ],
      "unread": [
@@ -16240,7 +16789,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "스텐 냄비 세트는 상품명만 보지 말고 ‘통3중’인지, 인덕션 사용 가능인지도 확인하는 게 좋습니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 87
       }
      ]
     },
@@ -16299,13 +16849,15 @@
        "kind": "but",
        "topic": "durable",
        "quote": "통5중 구조가 아닌 만큼, 열 분포와 내구성보다는 초기 구매 비용을 우선할 때 비교하기 좋습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 34
       },
       {
        "kind": "check",
        "topic": "fit",
        "quote": "인덕션 호환: 다섯 후보는 인덕션 사용이 명시돼 있지만, 실제 설치 환경에 맞는 규격인지 판매 페이지에서 최종 확인하는 편이 좋아요.",
-       "weight": -1
+       "weight": -1,
+       "at": 82
       }
      ],
      "unread": [
@@ -16331,7 +16883,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "사용 환경: 인덕션 사용 시에는 바닥이 자성을 띠는지, 인덕션 전용 표시가 있는지 확인해야 합니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 81
       }
      ],
      "near": {
@@ -16347,6 +16900,7 @@
   {
    "slug": "home-lighting-best-mood-light",
    "text": "침실 무드등 괜찮은 거 추천해 줘",
+   "rules": 3,
    "names": {
     "yopence-물결-무선-무드등": "YOPENCE 물결 무선 무드등",
     "리베니-16색-led-바다-무드등": "리베니 16색 LED 바다 무드등",
@@ -16389,7 +16943,8 @@
        "kind": "check",
        "topic": "fit",
        "quote": "무선 충전식이면 배치가 자유롭지만, 충전 주기가 있으니 USB 연결식과 비교해 보세요.",
-       "weight": 2
+       "weight": 2,
+       "at": 83
       }
      ],
      "unread": [
@@ -16412,7 +16967,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "무선 vs 유선: 침대 협탁 전원 콘센트 위치를 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 85
       }
      ],
      "unread": [
@@ -16494,7 +17050,8 @@
        "kind": "check",
        "topic": "power",
        "quote": "기능적 측면에서는 밝기 조절, 타이머 기능, 무선/충전 방식 여부 등을 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 78
       }
      ],
      "unread": [
@@ -16508,6 +17065,7 @@
   {
    "slug": "home-storage-best-gap-storage",
    "text": "틈새 수납장 괜찮은 거 추천해 줘",
+   "rules": 3,
    "names": {
     "리바트-키친-틈새수납장": "리바트 키친 틈새수납장",
     "다니즈-4단-이동식-틈새수납장": "다니즈 4단 이동식 틈새수납장",
@@ -16575,19 +17133,22 @@
        "kind": "check",
        "topic": "size",
        "quote": "틈새 폭이 1~2cm만 차이가 나도 제품이 들어가지 않는 난감한 상황이 발생할 수 있거든요.",
-       "weight": 2
+       "weight": 2,
+       "at": 70
       },
       {
        "kind": "check",
        "topic": "size",
        "quote": "너비, 깊이, 높이를 모두 재서 제품 치수와 비교하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 73
       },
       {
        "kind": "check",
        "topic": "etc",
        "quote": "냉장고 열 영향: 냉장고 옆에 둘 때는 간격을 조금 두는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 75
       }
      ],
      "unread": [
@@ -16620,13 +17181,15 @@
        "kind": "check",
        "topic": "etc",
        "quote": "수납장을 깊숙이 넣었다 뺐다 해야 하면 바퀴(캐스터) 유무를 꼭 확인하세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 85
       },
       {
        "kind": "check",
        "topic": "size",
        "quote": "수납할 물건(예: 큰 세제통, 2L 생수병 등)의 높이가 수납장 칸 높이에 맞는지 확인이 필요합니다.",
-       "weight": 2
+       "weight": 2,
+       "at": 89
       }
      ],
      "unread": [
@@ -16655,7 +17218,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "틈새 폭을 딱 맞추면 안 들어갈 수 있으니, 실제 폭보다 여유 있게 고르고 바퀴·손잡이까지 포함한 크기도 확인하세요.",
-       "weight": 4
+       "weight": 4,
+       "at": 73
       }
      ],
      "near": {
@@ -16727,6 +17291,7 @@
   {
    "slug": "home-garden-best-indoor-gardening",
    "text": "집에서 쓰기 좋은 식물재배기 추천해 줘",
+   "rules": 3,
    "names": {
     "lg-틔운-미니": "LG 틔운 미니",
     "팜인팜-12구": "팜인팜 12구",
@@ -16771,7 +17336,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "수확량이 많은 만큼 설치 공간과 전기 사용을 함께 따져 보세요.",
-       "weight": 1
+       "weight": 1,
+       "at": 42
       }
      ],
      "unread": [
@@ -16805,14 +17371,16 @@
        "kind": "but",
        "topic": "size",
        "quote": "재배 공간이 작아 한 번에 많은 양의 채소를 수확하긴 어려움.",
-       "weight": 5
+       "weight": 5,
+       "at": 25
       },
       {
        "on": "lg-틔운",
        "kind": "but",
        "topic": "fit",
        "quote": "높은 제품 가격 및 설치 공간(가전 크기) 필요.",
-       "weight": 3
+       "weight": 3,
+       "at": 83
       }
      ],
      "near": {
@@ -16863,14 +17431,16 @@
        "kind": "but",
        "topic": "size",
        "quote": "한 번에 씨앗키트 모듈 2개, 물탱크 1L라 많은 양의 채소를 수확하기보다는 허브나 잎채소를 조금씩 키우는 용도에 잘 맞습니다.",
-       "weight": 5
+       "weight": 5,
+       "at": 36
       },
       {
        "on": "팜인팜-12구",
        "kind": "check",
        "topic": "perform",
        "quote": "판매 구성이나 자동화 기능은 구매 전에 상품 설명을 확인하는 편이 좋아요.",
-       "weight": 4
+       "weight": 4,
+       "at": 72
       }
      ],
      "near": {
@@ -16924,7 +17494,8 @@
        "kind": "check",
        "topic": "care",
        "quote": "발코니팜 팟 우드는 가장 비싼 만큼 와이파이 제어와 큰 물탱크가 강점이지만, 표시된 물탱크 용량은 구매 전에 판매처에서 다시 확인하는 편이 좋아요.",
-       "weight": 1
+       "weight": 1,
+       "at": 90
       }
      ],
      "unread": [
@@ -16949,7 +17520,8 @@
        "kind": "check",
        "topic": "size",
        "quote": "재배 포트 수, 물통 용량, LED 조명 설정, 소음, 소모품 구매 비용 등을 함께 확인하는 것이 좋습니다.",
-       "weight": 1
+       "weight": 1,
+       "at": 39
       }
      ],
      "near": {
