@@ -1,6 +1,6 @@
 # 뜯기 전에
 
-**[before-open.vercel.app](https://before-open.vercel.app)** · [1분 영상](https://youtube.com/shorts/hWzeHpIyCwo)
+**[before-open.vercel.app](https://before-open.vercel.app)** · [45초 영상](https://youtube.com/shorts/UJ1MH_N5URM)
 
 AI한테 묻고 산 물건이 도착한 날, 상자를 뜯기 전에 여는 웹앱입니다. 가입도 설치도 없습니다.
 
