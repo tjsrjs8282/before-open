@@ -48,16 +48,20 @@ export const measure = (limits: typeof LIMITS): Measured => {
   const KRAFT = [204, 164, 113]; // 골판지 그림의 평균색
   const TAPE = [166, 113, 52];
   const behind = (el: Element): number[] => {
-    if (el.closest("[data-tape]")) return TAPE;
     const layers: ReturnType<typeof parse>[] = [];
+    let base = KRAFT;
     for (let e: Element | null = el; e; e = e.parentElement) {
+      if (e.matches("[data-tape]")) {
+        base = TAPE;
+        break;
+      }
       const style = getComputedStyle(e);
       if (style.backgroundImage.includes("kraft")) break;
       const layer = parse(style.backgroundColor);
       if (layer.alpha > 0) layers.push(layer);
       if (layer.alpha === 1) break;
     }
-    return layers.reverse().reduce((under, layer) => mix(layer, under), KRAFT);
+    return layers.reverse().reduce((under, layer) => mix(layer, under), base);
   };
   const faint = new Set<string>();
   const tiny = new Set<string>();

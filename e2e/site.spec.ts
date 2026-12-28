@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { at, LEAD, on, ready, settle } from "./help";
+import { encode } from "uqr";
+import { at, LEAD, LONG, on, ready, settle } from "./help";
 
 test("화면마다 제목 · 설명 · 정식 주소 · 공유 그림이 따로 있다", async ({ page, request }) => {
   const seen = { title: new Set<string>(), description: new Set<string>(), image: new Set<string>() };
@@ -70,6 +71,18 @@ test("브라우저는 이 서버하고만 통신하고, 오류가 없다", async
   await expect(page.getByRole("button", { name: /견본전자 클린봇/ }).last()).toBeVisible();
   expect(away).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("컴퓨터에서는 이 상자의 주소를 QR 로 휴대폰에 옮긴다", async ({ page, baseURL }) => {
+  const path = `${at(LONG)}?ai=claude&d=2026-12-20`;
+  await page.goto(path);
+  await page.getByRole("button", { name: "휴대폰으로 긋기" }).click();
+  const qr = page.getByRole("dialog", { name: "휴대폰이 칼이 됩니다" }).getByRole("img", { name: /QR/ });
+  await expect(qr).toBeVisible();
+  // 같은 주소로 만든 그림과 칸 하나까지 같은가
+  const { size, data } = encode(`${baseURL}${path}`, { ecc: "L", border: 0 });
+  await expect(qr).toHaveAttribute("viewBox", `-3 -3 ${size + 6} ${size + 6}`);
+  await expect(qr.locator("path")).toHaveAttribute("d", data.flatMap((row, y) => row.flatMap((on, x) => (on ? [`M${x} ${y}h1v1h-1z`] : []))).join(""));
 });
 
 test("글자가 모두 우리가 실은 글꼴로 그려진다", async ({ page }) => {

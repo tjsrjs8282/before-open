@@ -143,6 +143,25 @@ export const Cutter = ({ className }: { className?: string }) => (
   </svg>
 );
 
+/** 화면 가득한 칼의 날 — 칼끝이 그림의 오른쪽 위 모서리에 있다 */
+export const Blade = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 84 260" className={className} aria-hidden="true" focusable="false">
+    <path d="M14 300V44L69 3v297z" fill="#d9dde0" stroke="#17130f" strokeWidth="4.500" strokeLinejoin="round" />
+    <path d="M57 14.500V300h9.800V7.200z" fill="#fff" />
+    <path d="M14 92 69 51M14 140 69 99M14 188l55-41M14 236l55-41" stroke="#17130f" strokeWidth="2.600" fill="none" />
+  </svg>
+);
+
+/** 칼날이 나온 휴대폰 */
+export const PhoneBlade = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 36" className={className} aria-hidden="true" focusable="false">
+    <path d="M6 12.500V8.200L18 .8v11.700z" fill="#d9dde0" stroke="currentColor" strokeWidth="1.800" strokeLinejoin="round" />
+    <rect x="3" y="12.500" width="18" height="22" rx="3" fill="#ffce1b" stroke="currentColor" strokeWidth="2.200" />
+    <path d="M12 17.500v7" stroke="currentColor" strokeWidth="4.400" strokeLinecap="round" />
+    <path d="M9 30.500h6" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" />
+  </svg>
+);
+
 export const ArrowDown = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
     <path d="M5 9h14l-7 9z" fill="currentColor" />

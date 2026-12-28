@@ -1,7 +1,7 @@
 // 손가락과 눈 — 누르는 것이 너무 작지 않은지, 글자가 바탕에 묻히지 않는지 휴대폰 크기에서 잰다.
 
 import { expect, type Page, test } from "@playwright/test";
-import { at, cut, LEAD, LONG, on, settle } from "./help";
+import { at, cut, LEAD, LONG, on, ready, settle } from "./help";
 import { LIMITS, measure } from "./measure";
 
 const LIST = "/q/home-vacuums-best-robot-vacuum";
@@ -23,6 +23,11 @@ const photo = async (page: Page) => {
   await page.getByRole("button", { name: "문 앞 사진에 붙이기" }).click();
   await expect(page.getByRole("dialog").getByRole("status")).toContainText("사진은 이 기기에서만 다룹니다.");
 };
+const knife = async (page: Page) => {
+  await ready(page);
+  await page.getByRole("button", { name: "휴대폰으로 긋기" }).click();
+  await expect(page.getByRole("dialog", { name: "휴대폰이 칼입니다" })).toBeVisible();
+};
 /** 새로 붙은 말이 있는 상자와, 이름이 길고 날짜가 지난 상자 */
 const boxes = async (page: Page) => {
   await page.evaluate(
@@ -39,6 +44,7 @@ const SCREENS: [string, string, ((page: Page) => Promise<void>)?][] = [
   ["첫 화면", "/"],
   ["받은 답", "/", paste],
   ["문 앞 사진에 붙이기", "/", photo],
+  ["휴대폰으로 긋기", "/", knife],
   ["긴 이름", at(LONG)],
   ["상자 속", at(LEAD), back],
   ["물건 고르기", "/", pick],

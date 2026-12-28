@@ -7,4 +7,5 @@ export const BIG = {
   open: "이제 뜯으세요",
   clean: "붙은 말이 없습니다",
   mine: "내 상자",
+  rip: "드르륵",
 } as const;

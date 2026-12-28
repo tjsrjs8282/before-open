@@ -150,6 +150,24 @@ const photo = async () => {
   await page.waitForTimeout(1_500);
   await save(page, "12-photo");
 };
+/** 단추를 누른 채 반쯤 그은 칼 — 센서가 알려 줄 값을 흉내 내어 흘려 보낸다 */
+const knife = async () => {
+  const page = await open(390, 844, scale);
+  await page.getByRole("button", { name: "휴대폰으로 긋기" }).click();
+  const thumb = (await page.getByRole("button", { name: "누르고 있으면 칼날이 나오는 단추" }).boundingBox())!;
+  await page.mouse.move(thumb.x + thumb.width / 2, thumb.y + thumb.height / 2);
+  await page.mouse.down();
+  await page.evaluate(async () => {
+    const hand = document.querySelector<HTMLElement>("dialog [data-step]")!;
+    for (let i = 0; i < 200 && Number(hand.style.getPropertyValue("--cut")) < 0.55; i++) {
+      window.dispatchEvent(new DeviceMotionEvent("devicemotion", { acceleration: { x: 3, y: 0, z: 0 }, interval: 16 }));
+      await new Promise((done) => setTimeout(done, 16));
+    }
+  });
+  await page.waitForTimeout(300);
+  await save(page, "14-knife");
+  await page.mouse.up();
+};
 const found = async () => {
   const page = await open(390, 844, scale);
   await page.locator("#found").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 30));
@@ -162,5 +180,5 @@ const foundWide = async () => {
 };
 
 await Promise.all([phone(), wide(), question(), slow(), none()]);
-await Promise.all([offline(), noProduct(), paste(), photo(), found(), foundWide()]);
+await Promise.all([offline(), noProduct(), paste(), photo(), knife(), found(), foundWide()]);
 await browser.close();

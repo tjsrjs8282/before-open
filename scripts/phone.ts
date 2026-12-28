@@ -45,6 +45,7 @@ const SCREENS: [string, string, ((page: Page) => Promise<void>)?][] = [
     await page.waitForTimeout(900);
   }],
   ["문 앞 사진에 붙이기", "/", press("문 앞 사진에 붙이기")],
+  ["휴대폰으로 긋기", "/", press("휴대폰으로 긋기")],
   ["물건 목록", "/k"],
   ["물건 하나", "/k/robot-vacuum"],
   ["물은 말로 찾기", "/q/home-vacuums-best-robot-vacuum"],
@@ -91,7 +92,39 @@ const first = await inOrder(SIZES, 4, async ([width, height, name]) => {
   return { name, width, height, ...bottoms };
 });
 
-// 2. 화면마다 가장 작은 것
+// 2. 보통 폰의 첫 화면과 칼 화면에서 무엇이 어디에 있나
+const PLACES: Record<"home" | "knife", [string, string][]> = {
+  home: [
+    ["이름과 메뉴", "[data-lid] > header"],
+    ["무엇을 하는 곳인지 두 줄", "h1"],
+    ["송장: 품명, 물어본 곳, 받은 날, 반품 마감", "[data-lid] > :nth-child(3)"],
+    ["첫 스티커: 그 AI가 안 한 말과 원문 링크", "[data-sticker]"],
+    ["받은 답 넣어 보기 · 문 앞 사진에 붙이기", "[data-lid] > :nth-child(5)"],
+    ["다음에 새 말이 붙는 날", 'a[href$="#fresh"]'],
+    ["테이프: 밀어서 뜯는 칼, 휴대폰으로 긋기", "[data-tape]"],
+  ],
+  knife: [
+    ["비치는 상자와 테이프, 칼날", "dialog [data-step] > div:first-child"],
+    ["그은 만큼 짙어지는 ‘드르륵’", "dialog [data-step] > div:last-child > p"],
+    ["엄지로 누르고 있는 단추", 'dialog button[aria-label^="누르고"]'],
+    ["하는 법", "dialog div:has(> h2)"],
+    ["닫기 · 긋지 않고 뜯기", "dialog [data-step] > div:last-child > div:last-child"],
+  ],
+};
+const where = async (page: Page, list: [string, string][]) =>
+  page.evaluate((list) => list.map(([name, at]) => {
+    const r = document.querySelector(at)?.getBoundingClientRect();
+    if (!r) throw new Error(`${name} 자리를 찾지 못했습니다: ${at}`);
+    return { name, top: Math.round(r.top), bottom: Math.round(r.bottom), width: Math.round(r.width) };
+  }), list);
+const usual = await open(browser, 390, 844, "/");
+const home = await where(usual, PLACES.home);
+await press("휴대폰으로 긋기")(usual);
+const knife = await where(usual, PLACES.knife);
+await usual.context().close();
+const placed = (rows: typeof home) => rows.map((r) => `| ${r.name} | ${r.top} ~ ${r.bottom} | ${r.width} |`).join("\n");
+
+// 3. 화면마다 가장 작은 것
 const jobs = SCREENS.flatMap((screen) => [320, 360, 390, 430, 768].map((width) => ({ screen, width })));
 const each = await inOrder(jobs, 4, async ({ screen: [name, at, step], width }) => {
   const page = await open(browser, width, 844, at);
@@ -101,7 +134,7 @@ const each = await inOrder(jobs, 4, async ({ screen: [name, at, step], width }) 
   return { name, width, ...got };
 });
 
-// 3. 느린 휴대폰 — 중급기를 흉내 내 CPU 를 네 배 느리게, 망은 느린 4G 로. 다른 것과 겹치지 않게 따로 잰다
+// 4. 느린 휴대폰 — 중급기를 흉내 내 CPU 를 네 배 느리게, 망은 느린 4G 로. 다른 것과 겹치지 않게 따로 잰다
 const speed = async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "ko-KR" });
   const page = await context.newPage();
@@ -168,6 +201,30 @@ ${dotted(today)}에 운영 빌드를 띄워 놓고 크롬의 휴대폰 화면으
 | 화면 | 크기 | 송장 | 스티커 | 칼 | |
 |---|---|---|---|---|---|
 ${first.map((f) => `| ${f.name} | ${f.width}×${f.height} | ${f.bill} | ${f.sticker} | ${f.knife} | ${f.knife <= f.height ? "다 보임" : f.sticker <= f.height ? "칼은 조금 밀어야 보임" : "스티커까지 밀어야 보임"} |`).join("\n")}
+
+## 무엇이 어디에 있나
+
+390×844에서 위에서부터 몇 px에 놓이고 폭이 얼마인지입니다. 여백은 좌우 16입니다.
+
+| 첫 화면 | 위 ~ 아래 | 폭 |
+|---|---|---|
+${placed(home)}
+
+| 휴대폰으로 긋는 화면 | 위 ~ 아래 | 폭 |
+|---|---|---|
+${placed(knife)}
+
+화면 크기가 달라지면 이렇게 바뀝니다. 규칙은 [\`parcel.module.css\`](../components/parcel.module.css)와 [\`phoneknife.module.css\`](../components/phoneknife.module.css)에 있습니다.
+
+| 화면 | 바뀌는 것 |
+|---|---|
+| 폭 350까지 | 테이프의 칼과 글자, 바코드가 작아지고 출처 줄이 12에서 11.5가 됩니다 |
+| 폭 599까지, 높이 760까지 | 송장의 줄과 여백을 줄이고 스티커를 화면 높이의 33%로 낮춥니다. 칼이 첫 화면에 남습니다 |
+| 높이 830부터 | 다음에 새 말이 붙는 날이 첫 화면에 나옵니다 |
+| 폭 600부터 1179까지 | 읽을 것을 가운데 540에 모으고, 첫 두 줄을 21에서 27로 키웁니다 |
+| 폭 1180부터 | 두 칸이 됩니다. 송장은 왼쪽에 남고, 스티커는 겹치지 않게 오른쪽에 흩어 붙습니다 |
+| 칼 화면, 높이 660까지 | 비치는 상자를 낮추고 글자를 16에서 15로 줄여 하는 법까지 다 들어옵니다 |
+| 칼 화면, 높이 540까지(눕힌 폰) | 단추는 왼쪽, 하는 법은 오른쪽에 둡니다 |
 
 ## 화면마다 가장 작은 것
 

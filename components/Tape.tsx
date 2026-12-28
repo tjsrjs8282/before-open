@@ -1,9 +1,9 @@
 "use client";
 
-// 테이프 — 칼을 밀어 끝까지 가르면 상자가 열린다. 누르기만 해도 저절로 갈린다.
+// 테이프 — 칼을 밀어 끝까지 가르면 상자가 열린다. 누르기만 해도 저절로 갈리고, 휴대폰을 칼처럼 그어 뜯을 수도 있다.
 
 import { type KeyboardEvent, type PointerEvent, type Ref, useEffect, useRef, useState } from "react";
-import { Cutter } from "./Marks";
+import { Cutter, PhoneBlade } from "./Marks";
 import s from "./parcel.module.css";
 
 const DONE = 0.86;
@@ -13,13 +13,17 @@ interface TapeProps {
   /** 다른 상자를 가져오는 동안에는 뜯지 않는다 */
   still: boolean;
   onCut: () => void;
+  /** 휴대폰을 칼로 */
+  onPhone: () => void;
+  onPhoneNear: () => void;
 }
 
-export const Tape = ({ ref, still, onCut }: TapeProps) => {
+export const Tape = ({ ref, still, onCut, onPhone, onPhoneNear }: TapeProps) => {
   const track = useRef<HTMLDivElement>(null);
   const knife = useRef<HTMLButtonElement>(null);
   const cut = useRef<HTMLDivElement>(null);
   const word = useRef<HTMLSpanElement>(null);
+  const phone = useRef<HTMLButtonElement>(null);
   const at = useRef({ x: 0, from: 0, start: 0, id: -1, moved: false, raf: 0, done: false });
   const [busy, setBusy] = useState(false);
 
@@ -30,7 +34,12 @@ export const Tape = ({ ref, still, onCut }: TapeProps) => {
     at.current.x = k;
     if (knife.current) knife.current.style.transform = `translateX(${k}px)`;
     if (cut.current) cut.current.style.width = `${k + (knife.current?.offsetWidth ?? 0) * 0.86}px`;
-    if (word.current) word.current.style.opacity = String(Math.max(0, 1 - (k / Math.max(1, max)) * 2.4));
+    const clear = Math.max(0, 1 - (k / Math.max(1, max)) * 2.4);
+    if (word.current) word.current.style.opacity = String(clear);
+    if (phone.current) {
+      phone.current.style.opacity = String(clear);
+      phone.current.style.visibility = clear > 0 ? "" : "hidden";
+    }
     return k / Math.max(1, max);
   };
 
@@ -127,6 +136,12 @@ export const Tape = ({ ref, still, onCut }: TapeProps) => {
           onKeyDown={key}
         >
           <Cutter />
+        </button>
+        <button ref={phone} type="button" className={s.byPhone} disabled={busy} aria-haspopup="dialog" onClick={onPhone} onPointerEnter={onPhoneNear}>
+          <PhoneBlade />
+          <span>
+            휴대폰으로 <i>긋기</i>
+          </span>
         </button>
       </div>
     </div>

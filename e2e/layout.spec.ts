@@ -31,9 +31,13 @@ for (const [width, height] of SIZES) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), "속").toBeLessThanOrEqual(0);
     await expect(inside(page)).toBeVisible();
     await page.goto("/");
-    for (const name of ["받은 답 넣어 보기", "문 앞 사진에 붙이기"]) {
+    for (const [name, title] of [
+      ["받은 답 넣어 보기", "받은 답 넣어 보기"],
+      ["문 앞 사진에 붙이기", "문 앞 사진에 붙이기"],
+      ["휴대폰으로 긋기", "휴대폰이 칼이 됩니다"],
+    ] as const) {
       await page.getByRole("button", { name }).click();
-      const dialog = page.getByRole("dialog", { name });
+      const dialog = page.getByRole("dialog", { name: title });
       await expect(dialog).toBeVisible();
       const over = await dialog.evaluate((el) => [...el.querySelectorAll("*")].filter((x) => x.getBoundingClientRect().width > 0 && (x.getBoundingClientRect().right > innerWidth + 0.5 || x.getBoundingClientRect().left < -0.5)).map((x) => `${x.tagName} ${x.textContent?.slice(0, 20)}`));
       expect(over, name).toEqual([]);

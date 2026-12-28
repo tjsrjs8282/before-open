@@ -1,0 +1,38 @@
+.phone {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+.phone svg {
+  width: 196px;
+  height: 196px;
+  border: 2px solid var(--black);
+  background: #fff;
+  color: #000;
+}
+.phone ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.phone li::marker {
+  font-weight: 800;
+}
+.here {
+  margin: 16px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-dim);
+  font-size: 15px;
+}
+@media (max-width: 460px) {
+  .phone {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}

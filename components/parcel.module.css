@@ -601,7 +601,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding-left: 72px;
+  padding: 0 122px 0 102px;
   color: #fffaf0;
   font-size: 20px;
   font-weight: 800;
@@ -609,8 +609,38 @@
   text-shadow: 0 1px 2px rgb(60 30 5 / 0.7);
   pointer-events: none;
 }
+/* 글은 테이프에 붙인 흰 딱지에 */
+.byPhone {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 9px 0 8px;
+  translate: 0 -50%;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgb(50 26 4 / 0.55);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+.byPhone svg {
+  width: 23px;
+  height: 34px;
+}
+.byPhone i {
+  display: block;
+  font-style: normal;
+}
 .knife {
   position: absolute;
+  z-index: 1;
   left: 0;
   top: 0;
   display: grid;
@@ -630,6 +660,24 @@
   width: 100px;
   height: 44px;
   filter: drop-shadow(0 3px 3px rgb(40 20 5 / 0.45));
+}
+@media (max-width: 350px) {
+  .tapeWord {
+    padding: 0 88px 0 92px;
+    font-size: 19px;
+  }
+  .knife {
+    width: 92px;
+  }
+  .knife svg {
+    width: 86px;
+  }
+  .byPhone {
+    padding-inline: 10px;
+  }
+  .byPhone svg {
+    display: none;
+  }
 }
 
 /* 속 */
@@ -770,7 +818,18 @@
     height: 57px;
   }
   .tapeWord {
+    padding: 0;
     font-size: 25px;
+  }
+  .byPhone {
+    right: 0;
+    gap: 9px;
+    height: 48px;
+    padding: 0 16px 0 11px;
+    font-size: 17px;
+  }
+  .byPhone i {
+    display: inline;
   }
 }
 @media (min-width: 1180px) and (max-width: 1339px) {

@@ -20,9 +20,11 @@ import { openBox, setSearch, shutBox, useGiven, useLate, useMedia, useOpened, us
 import { openFlaps } from "./flaps";
 import { checksOf, Inside, type Part } from "./Inside";
 import { ArrowDown, CareMarks } from "./Marks";
+import { askMotion } from "./motion";
 import { Packing } from "./Packing";
 import { AiPicker, DayPicker, GoodsPicker } from "./Pickers";
 import s from "./parcel.module.css";
+import { wakeSound } from "./rip";
 import { BlankSticker, Sticker } from "./Sticker";
 import { Tape } from "./Tape";
 import { useTool } from "./useTool";
@@ -30,6 +32,10 @@ import { Welcome } from "./Welcome";
 
 const loadPaste = () => import("./Paste").then((m) => m.Paste);
 const loadPhoto = () => import("./OnMyBox").then((m) => m.OnMyBox);
+const loadKnife = () => import("./PhoneKnife").then((m) => m.PhoneKnife);
+const loadToPhone = () => import("./ToPhone").then((m) => m.ToPhone);
+/** 손가락으로 쓰는 기기인가 — 아니면 휴대폰으로 옮겨 주는 그림을 보인다 */
+const inHand = () => window.matchMedia("(pointer: coarse)").matches;
 
 export interface ParcelProps {
   box: Box;
@@ -122,7 +128,16 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
 
   const paste = useTool(loadPaste);
   const photo = useTool(loadPhoto);
-  const tool = paste.tool.state === "idle" ? photo.tool.state : paste.tool.state;
+  const knife = useTool(loadKnife);
+  const toPhone = useTool(loadToPhone);
+  const tool = [paste, photo, knife, toPhone].map((x) => x.tool.state).find((state) => state !== "idle");
+  const byPhone = () => {
+    if (!inHand()) return toPhone.open();
+    // 움직임을 읽어도 되는지 묻는 것과 소리를 깨우는 것은 누른 바로 그때만 된다
+    void askMotion();
+    wakeSound();
+    knife.open();
+  };
 
   /** part — 명세서에서 고른 것. 그때는 뚜껑이 젖혀지는 것을 기다리지 않고 바로 그 자리로 간다 */
   const cut = (part?: Part) => {
@@ -286,7 +301,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
           )}
         </div>
 
-        <Tape key={open ? "open" : "shut"} ref={seam} still={waiting} onCut={() => cut()} />
+        <Tape key={open ? "open" : "shut"} ref={seam} still={waiting} onCut={() => cut()} onPhone={byPhone} onPhoneNear={() => (inHand() ? knife : toPhone).warm()} />
       </section>
 
       {!open && <Packing checks={checksOf(box, checks).length} deadline={deadline?.day ?? null} untold={untold} onGo={cut} />}
@@ -315,6 +330,16 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
           onClose={photo.close}
         />
       )}
+      {knife.tool.state === "open" && (
+        <knife.tool.Tool
+          onCut={() => {
+            knife.close();
+            cut();
+          }}
+          onClose={knife.close}
+        />
+      )}
+      {toPhone.tool.state === "open" && <toPhone.tool.Tool onClose={toPhone.close} />}
       {picker === "goods" && <GoodsPicker goods={goods.key} query={carry} deadline={deadline && today && deadline.day >= today ? deadline.day : null} onGo={go} onClose={() => setPicker(null)} />}
       {picker === "ai" && (
         <AiPicker
