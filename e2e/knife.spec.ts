@@ -7,7 +7,11 @@ test.beforeEach(async ({ page }) => {
   await on(page, "2026-12-24");
 });
 
-const enter = async (page: Page) => {
+/** answer 는 움직임을 읽어도 되는지 물었을 때의 답이다. 시험 브라우저마다 달라서 여기에서 정한다 */
+const enter = async (page: Page, answer: "granted" | "denied" = "granted") => {
+  await page.addInitScript((answer) => {
+    (DeviceMotionEvent as unknown as { requestPermission: () => Promise<string> }).requestPermission = async () => answer;
+  }, answer);
   await page.goto(at(LEAD));
   await ready(page);
   await page.getByRole("button", { name: "휴대폰으로 긋기" }).click();
@@ -114,11 +118,13 @@ test("움직임을 알려 주지 않는 기기에서는 까닭을 말하고, 긋
 });
 
 test("움직임 읽기를 막으면 그렇다고 말한다", async ({ page }) => {
-  await page.addInitScript(() => {
-    (DeviceMotionEvent as unknown as { requestPermission: () => Promise<string> }).requestPermission = async () => "denied";
-  });
-  await enter(page);
+  await enter(page, "denied");
   await expect(said(page)).toContainText("움직임을 읽지 못하게 되어 있어");
+  // 눌러 보아도 까닭이 그대로 남아 있다
+  await press(page);
+  await expect(page.locator("dialog [data-out]")).toBeAttached();
+  await expect(said(page)).toContainText("움직임을 읽지 못하게 되어 있어");
+  await page.mouse.up();
   await page.getByRole("button", { name: "닫기" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(lid(page)).toBeVisible();

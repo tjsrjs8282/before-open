@@ -61,7 +61,8 @@ const createHand = (host: HTMLElement, tell: { step: (step: Step) => void; cut: 
   let stroke = NO_STROKE;
   let rip: Rip | null = null;
   let left = false;
-  let may: "deaf" | "shut" | null = null;
+  /** 움직임을 읽을 수 있는가. 아이폰이 물어보는 동안에는 아직 모른다 */
+  let able: boolean | null = null;
   let unhear = () => {};
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -85,8 +86,8 @@ const createHand = (host: HTMLElement, tell: { step: (step: Step) => void; cut: 
 
   void askMotion().then((said) => {
     if (left) return;
-    may = said === "no" ? "shut" : "deaf";
-    if (said !== "yes") return tell.step(may);
+    able = said === "yes";
+    if (!able) return tell.step(said === "no" ? "shut" : "deaf");
     unhear = listenMotion((push, seconds) => {
       heard = true;
       if (!held || done) return;
@@ -110,10 +111,12 @@ const createHand = (host: HTMLElement, tell: { step: (step: Step) => void; cut: 
       buzz([5, 45, 5, 45, 5]);
       clicks(3);
       rip = createRip();
+      // 그을 수 없는 까닭을 이미 말했으면 그대로 둔다
+      if (able === false) return;
       tell.step("hold");
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (!heard && may) tell.step(may);
+        if (!heard && able) tell.step("deaf");
       }, DEAF_MS);
     },
     drop: () => {
