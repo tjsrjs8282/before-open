@@ -9,7 +9,7 @@ import sharp from "sharp";
 import { BIG } from "./big";
 import { fitSize } from "./fit";
 import type { Face } from "./page-data";
-import { bandText, sourceText } from "./words";
+import { bandText, saidText } from "./words";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = "image/jpeg";
@@ -97,7 +97,7 @@ export const ogImage = async ({ name, line, seen, ai, picked }: Card): Promise<R
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: BAND, color: "#ffce1b", fontSize: 35, letterSpacing: "-0.04em" }}>{bandText(seen, ai, picked)}</div>
           <div style={{ display: "flex", padding: "24px 46px 0", fontFamily: "BigLatin, Big", fontSize: 114, lineHeight: 1 }}>{BIG.but}</div>
           <div style={{ display: "flex", flex: 1, flexWrap: "wrap", alignContent: "center", padding: "14px 66px 0 46px", fontSize: fitSize(quote, { width: 560, height: 158, line: 1.3, max: 50, min: 24 }), lineHeight: 1.3, letterSpacing: "-0.04em" }}>{words(quote)}</div>
-          <div style={{ display: "flex", padding: "0 46px 30px", fontSize: 25, letterSpacing: "-0.03em" }}>{sourceText(lead.ai, lead.week)}</div>
+          <div style={{ display: "flex", padding: "0 46px 30px", fontSize: 25, letterSpacing: "-0.03em" }}>{saidText(lead.ai, lead.week)}</div>
         </div>
       </div>
       <div style={BILL}>

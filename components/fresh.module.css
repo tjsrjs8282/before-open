@@ -1,6 +1,9 @@
 /* 이번 주에 새로 붙은 말 — 작은 스티커 여섯 장 */
 
+/* 첫 화면 한참 아래에 있다. 다가올 때 그려서, 느린 휴대폰에서도 첫 스티커가 먼저 뜨게 한다 */
 .face {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 860px;
   background:
     linear-gradient(90deg, rgb(80 46 14 / 0.26), transparent 5%, transparent 95%, rgb(80 46 14 / 0.26)),
     linear-gradient(rgb(110 66 20 / 0.1), rgb(110 66 20 / 0.1)),

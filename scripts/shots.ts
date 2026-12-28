@@ -146,7 +146,7 @@ const paste = async () => {
 };
 const photo = async () => {
   const page = await open(390, 844, scale);
-  await page.getByRole("button", { name: "내 상자에 붙이기" }).click();
+  await page.getByRole("button", { name: "문 앞 사진에 붙이기" }).click();
   await page.waitForTimeout(1_500);
   await save(page, "12-photo");
 };

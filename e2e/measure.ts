@@ -6,10 +6,11 @@ export interface Measured {
   small: string[];
   faint: string[];
   tiny: string[];
-  /** 가장 낮은 단추와 줄(px), 가장 작은 글자(px), 가장 옅은 글자의 대비, 옆으로 넘친 길이(px) */
+  /** 가장 낮은 단추와 줄(px), 가장 작은 글자(px), 가장 옅은 글자의 대비(크게 찍은 말은 따로), 옆으로 넘친 길이(px) */
   tap: number;
   text: number;
   ratio: number;
+  big: number;
   over: number;
 }
 
@@ -62,6 +63,7 @@ export const measure = (limits: typeof LIMITS): Measured => {
   const tiny = new Set<string>();
   let text = Infinity;
   let ratio = Infinity;
+  let big = Infinity;
   const walk = document.createTreeWalker(root === document ? document.body : (root as Element), NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const el = n.parentElement;
@@ -74,9 +76,10 @@ export const measure = (limits: typeof LIMITS): Measured => {
     const now = (hi! + 0.05) / (lo! + 0.05);
     const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
     text = Math.min(text, size);
-    if (!large) ratio = Math.min(ratio, now);
+    if (large) big = Math.min(big, now);
+    else ratio = Math.min(ratio, now);
     if (now < (large ? limits.large : limits.ratio)) faint.add(`${n.textContent!.trim().slice(0, 24)} ${now.toFixed(2)}:1`);
     if (size < limits.text) tiny.add(`${n.textContent!.trim().slice(0, 24)} ${size}px`);
   }
-  return { small: [...new Set(small)], faint: [...faint], tiny: [...tiny], tap, text, ratio, over: document.documentElement.scrollWidth - innerWidth };
+  return { small: [...new Set(small)], faint: [...faint], tiny: [...tiny], tap, text, ratio, big, over: document.documentElement.scrollWidth - innerWidth };
 };

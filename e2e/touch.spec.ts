@@ -20,7 +20,7 @@ const paste = async (page: Page) => {
   await expect(page.getByRole("dialog").getByRole("button", { name: /빠진 말 6장/ })).toBeVisible();
 };
 const photo = async (page: Page) => {
-  await page.getByRole("button", { name: "내 상자에 붙이기" }).click();
+  await page.getByRole("button", { name: "문 앞 사진에 붙이기" }).click();
   await expect(page.getByRole("dialog").getByRole("status")).toContainText("사진은 이 기기에서만 다룹니다.");
 };
 /** 새로 붙은 말이 있는 상자와, 이름이 길고 날짜가 지난 상자 */
@@ -38,7 +38,7 @@ const boxes = async (page: Page) => {
 const SCREENS: [string, string, ((page: Page) => Promise<void>)?][] = [
   ["첫 화면", "/"],
   ["받은 답", "/", paste],
-  ["내 상자에 붙이기", "/", photo],
+  ["문 앞 사진에 붙이기", "/", photo],
   ["긴 이름", at(LONG)],
   ["상자 속", at(LEAD), back],
   ["물건 고르기", "/", pick],

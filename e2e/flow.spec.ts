@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => on(page, "2026-12-24"));
 
 test("첫 화면에 하는 일과 첫 스티커가 바로 보인다", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/AI한테 묻고 산 물건이 왔나요\?.*‘다만’부터 떼세요\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/AI한테 묻고 산 물건이 왔나요\?.*그 AI가 말 안 한 단점부터 떼세요\./);
   await expect(live(page)).toContainText("네이버 AI탭이 2번 권하면서 안 한 말");
   await expect(live(page)).toContainText("먼지봉투와 전용 세제 같은 소모품 비용이 해마다 듭니다.");
   await expect(live(page).getByRole("link", { name: "원문" })).toHaveAttribute("href", "https://www.genrank.com/ko-kr/q/home-vacuums-best-robot-vacuum");

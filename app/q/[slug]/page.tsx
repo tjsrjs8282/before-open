@@ -26,7 +26,7 @@ export const generateMetadata = async ({ params }: PageProps<"/q/[slug]">): Prom
   return { title, description, alternates: { canonical: `/q/${slug}` }, openGraph: shareCard(`/q/${slug}`, title, description) };
 };
 
-const leftText = (left: number | null): string => (left === null ? "빈칸" : left === 0 ? "빼놓은 말 없음" : `빼놓은 말 ${left}장`);
+const leftText = (left: number | null): string => (left === null ? "빈 스티커" : left === 0 ? "빼놓은 말 없음" : `빼놓은 말 ${left}장`);
 
 const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
   const { slug } = await params;
@@ -50,7 +50,7 @@ const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
         <span>라고 물었다면</span>
       </h1>
       <p className={s.lede}>
-        물어본 곳을 누르고 온 것을 고르세요. 그곳이 빼놓은 <Q>‘다만’부터</Q> 붙은 상자가 열립니다. {monthDay(asked.week)}에 AI {asked.answers.length}곳이 이 질문에 답하면서 권한 {goods.name}입니다.{" "}
+        물어본 곳을 누르고 온 것을 고르세요. 그곳이 빼놓은 <Q>‘다만’부터</Q> 붙은 상자가 열립니다. <span className="whole">{monthDay(asked.week)}에</span> AI {asked.answers.length}곳이 이 질문에 답하면서 권한 {goods.name}입니다.{" "}
         <a className="whole" href={genrank.question(slug)} target="_blank" rel="noopener">
           출처: GenRank.com
         </a>
@@ -65,7 +65,7 @@ const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
       </nav>
 
       <p className={s.hint}>
-        빈칸은 어느 곳도 또렷한 <Q>‘다만’을</Q> 적지 않은 제품입니다. 흠이 없다는 뜻은 아닙니다.
+        빈 스티커는 어느 곳도 또렷한 <Q>‘다만’을</Q> 적지 않은 제품입니다. 흠이 없다는 뜻은 아닙니다.
       </p>
 
       {asked.answers.map(({ ai }) => {
@@ -105,7 +105,7 @@ const AskedPage = async ({ params }: PageProps<"/q/[slug]">) => {
               )}
               {others.length > 0 && (
                 <p className={s.rest}>
-                  {others.join(", ")}도 권했지만, 권해진 적이 적어 아직 상자가 없습니다.{" "}
+                  {others.join(", ")}도 권했지만, 권한 횟수가 적어 아직 상자가 없습니다.{" "}
                   <Link href={`/b/any--${goods.key}?ai=${ai}`} prefetch={false}>
                     반품 날짜만 셈해 보기
                   </Link>

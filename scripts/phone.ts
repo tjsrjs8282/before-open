@@ -44,7 +44,7 @@ const SCREENS: [string, string, ((page: Page) => Promise<void>)?][] = [
     await page.getByRole("dialog").getByRole("button", { name: "받은 답이 없으면 보기 글로" }).click();
     await page.waitForTimeout(900);
   }],
-  ["내 상자에 붙이기", "/", press("내 상자에 붙이기")],
+  ["문 앞 사진에 붙이기", "/", press("문 앞 사진에 붙이기")],
   ["물건 목록", "/k"],
   ["물건 하나", "/k/robot-vacuum"],
   ["물은 말로 찾기", "/q/home-vacuums-best-robot-vacuum"],
@@ -153,7 +153,7 @@ const middle = (pick: (r: (typeof runs)[number]) => number) => runs.map(pick).so
 const worst = SCREENS.map(([name]) => {
   const mine = each.filter((x) => x.name === name);
   const low = (pick: (x: (typeof mine)[number]) => number) => Math.min(...mine.map(pick));
-  return { name, tap: low((x) => x.tap), text: low((x) => x.text), ratio: low((x) => x.ratio), over: Math.max(...mine.map((x) => x.over)), wrong: mine.flatMap((x) => [...x.small, ...x.faint, ...x.tiny].map((w) => `${x.width} ${w}`)) };
+  return { name, tap: low((x) => x.tap), text: low((x) => x.text), ratio: low((x) => x.ratio), big: low((x) => x.big), over: Math.max(...mine.map((x) => x.over)), wrong: mine.flatMap((x) => [...x.small, ...x.faint, ...x.tiny].map((w) => `${x.width} ${w}`)) };
 });
 for (const w of worst) if (w.wrong.length > 0) console.log(w.name, w.wrong);
 
@@ -171,11 +171,11 @@ ${first.map((f) => `| ${f.name} | ${f.width}×${f.height} | ${f.bill} | ${f.stic
 
 ## 화면마다 가장 작은 것
 
-폭 320, 360, 390, 430, 768에서 재어 가장 나쁜 값을 적었습니다. 문장 속의 링크는 글줄을 따르고, 여럿이 붙어 있는 출처는 높이 ${LIMITS.source} 이상입니다.
+폭 320, 360, 390, 430, 768에서 재어 가장 나쁜 값을 적었습니다. 문장 속의 링크는 글줄을 따르고, 여럿이 붙어 있는 출처는 높이 ${LIMITS.source} 이상입니다. 글자의 대비는 작은 글자 ${LIMITS.ratio}:1, 크게 찍은 말(24px 이상, 굵으면 18.7px 이상) ${LIMITS.large}:1이 문턱입니다.
 
-| 화면 | 옆으로 넘침 | 가장 낮은 단추와 줄 | 가장 작은 글자 | 가장 옅은 글자의 대비 |
-|---|---|---|---|---|
-${worst.map((w) => `| ${w.name} | ${w.over} | ${w.tap.toFixed(0)}px | ${Number(w.text.toFixed(1))}px | ${w.ratio.toFixed(1)}:1 |`).join("\n")}
+| 화면 | 옆으로 넘침 | 가장 낮은 단추와 줄 | 가장 작은 글자 | 가장 옅은 작은 글자 | 가장 옅은 큰 글자 |
+|---|---|---|---|---|---|
+${worst.map((w) => `| ${w.name} | ${w.over} | ${w.tap.toFixed(0)}px | ${Number(w.text.toFixed(1))}px | ${w.ratio.toFixed(1)}:1 | ${Number.isFinite(w.big) ? `${w.big.toFixed(1)}:1` : ""} |`).join("\n")}
 
 ## 느린 휴대폰에서
 

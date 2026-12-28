@@ -217,7 +217,10 @@
   letter-spacing: -0.03em;
   word-break: keep-all;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+.quote p {
+  margin: 0;
 }
 .quote[data-size="xl"] {
   font-size: 23px;
@@ -335,8 +338,9 @@
     width: 46px;
     height: 46px;
   }
+  /* 칸 너비를 따라 — 짧은 말은 두 줄에 들어가게 */
   .quote[data-size="xl"] {
-    font-size: 27px;
+    font-size: min(27px, 7.15cqi);
   }
   .quote[data-size="l"] {
     font-size: 23.5px;

@@ -37,7 +37,7 @@ test("붙여 넣은 답에 빠진 말만 상자에 붙는다", async ({ page }) 
   await cut(page);
   await expect(inside(page).getByText("받은 답에 없는 말")).toHaveCount(4);
   await expect(inside(page).getByText("받은 답에도 있는 말")).toHaveCount(2);
-  await expect(inside(page)).toContainText("받은 답에는 없던 이야기입니다.");
+  await expect(inside(page)).toContainText("받은 날부터 7일이라는 말은 받은 답에 없었습니다.");
 });
 
 test("답이 권한 다른 물건을 고르면 그 상자로 간다", async ({ page }) => {

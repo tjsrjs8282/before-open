@@ -309,6 +309,33 @@
   border-radius: 10px;
   rotate: -3deg;
 }
+.mini small {
+  display: none;
+}
+/* 넓은 화면에는 자리가 있으니 그림 옆에 무엇에 대한 말인지 적는다 — 글자가 있으면 기울이지 않는다 */
+@media (min-width: 960px) {
+  .minis {
+    gap: 6px;
+    max-width: 620px;
+  }
+  .mini {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    padding: 0 11px 0 7px;
+  }
+  .mini:nth-child(n) {
+    rotate: none;
+  }
+  .mini small {
+    display: inline;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+}
 
 /* 물건 이름만 크게 늘어놓은 목록 */
 .shelf section {
@@ -620,6 +647,11 @@
 }
 
 /* 발 */
+/* 상자 밑의 발은 늘 첫 화면 아래에 있다. 다가올 때 그린다 */
+.foot[data-wide="true"] {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 620px;
+}
 .foot {
   position: relative;
   background: #2b1d12;

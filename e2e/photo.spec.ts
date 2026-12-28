@@ -1,4 +1,4 @@
-// 내 상자에 붙이기 — 사진을 고르고, 붙이고, 저장한 파일까지 열어 본다.
+// 문 앞 사진에 붙이기 — 사진을 고르고, 붙이고, 저장한 파일까지 열어 본다.
 
 import { readFile } from "node:fs/promises";
 import { type CDPSession, expect, type Page, test } from "@playwright/test";
@@ -6,11 +6,11 @@ import sharp from "sharp";
 import { TROUBLE } from "../lib/trouble";
 import { on } from "./help";
 
-const room = (page: Page) => page.getByRole("dialog", { name: "내 상자에 붙이기" });
+const room = (page: Page) => page.getByRole("dialog", { name: "문 앞 사진에 붙이기" });
 const stage = (page: Page) => room(page).getByRole("group");
 const openRoom = async (page: Page) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "내 상자에 붙이기" }).click();
+  await page.getByRole("button", { name: "문 앞 사진에 붙이기" }).click();
   await expect(room(page)).toBeVisible();
   await expect(room(page).getByRole("status")).toContainText("사진은 이 기기에서만 다룹니다.");
 };
@@ -125,8 +125,8 @@ test("Esc 와 닫기로 닫히고, 누르던 단추로 돌아온다", async ({ p
   await openRoom(page);
   await page.keyboard.press("Escape");
   await expect(room(page)).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "내 상자에 붙이기" })).toBeFocused();
-  await page.getByRole("button", { name: "내 상자에 붙이기" }).click();
+  await expect(page.getByRole("button", { name: "문 앞 사진에 붙이기" })).toBeFocused();
+  await page.getByRole("button", { name: "문 앞 사진에 붙이기" }).click();
   await room(page).getByRole("button", { name: "닫기" }).click();
   await expect(room(page)).toHaveCount(0);
 });

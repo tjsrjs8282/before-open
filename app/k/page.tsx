@@ -20,7 +20,7 @@ const List = () => {
   return (
     <Shell here="list">
       <h1 className={s.name}>어떤 물건이 왔나요?</h1>
-      <p className={s.lede}>온 물건을 고르면, AI들이 그 제품을 권하면서 붙인 <Q>‘다만’이</Q> 나옵니다.</p>
+      <p className={s.lede}>온 물건을 고르면, AI들이 그 제품을 권하면서 붙인 <Q>‘다만’이</Q> 나옵니다. 숫자는 상자가 있는 제품의 수입니다.</p>
       <div className={s.shelf}>
         {(Object.entries(GROUPS) as [GroupId, string][]).map(([id, name]) => {
           const goods = GOODS.filter((g) => g.group === id && kinds.has(g.key));
@@ -29,14 +29,17 @@ const List = () => {
             <section key={id}>
               <h2>{name}</h2>
               <ul>
-                {goods.map((g) => (
-                  <li key={g.key}>
-                    <Link href={`/k/${g.key}`}>
-                      {g.name}
-                      {kinds.get(g.key)!.boxes.length > 0 && <span>{kinds.get(g.key)!.boxes.length}개</span>}
-                    </Link>
-                  </li>
-                ))}
+                {goods.map((g) => {
+                  const { boxes, quiet } = kinds.get(g.key)!;
+                  return (
+                    <li key={g.key}>
+                      <Link href={`/k/${g.key}`}>
+                        {g.name}
+                        <span>{boxes.length + quiet.length}개</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           );

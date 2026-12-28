@@ -37,13 +37,16 @@ export const isBlank = (q: Quiet): boolean => q.silent >= q.times;
 
 /** '다만'이 없는 상자에 적는 말 */
 export const quietText = (q: Quiet): string =>
-  isBlank(q) ? `${pickedText(q)} 권하면서 ‘다만’을 한 번도 적지 않았습니다.` : `${pickedText(q)} 권했는데, 또렷한 ‘다만’은 찾지 못했습니다.${q.silent > 0 ? ` 적어도 ${q.silent}번은 한마디도 없었습니다.` : ""}`;
+  isBlank(q) ? `${pickedText(q)} 권하면서 ‘다만’을 한 번도 적지 않았습니다.` : `${pickedText(q)} 권했는데, 또렷한 ‘다만’은 찾지 못했습니다.${q.silent > 0 ? ` 그 가운데 적어도 ${q.silent}번은 한마디도 없었습니다.` : ""}`;
 
 const TIMES = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"] as const;
 /** 열 번에 몇 번꼴인가 — 말로 */
 export const inTen = (n: number): string => (n <= 0 ? "열 번에 한 번도 안 되는 꼴" : n >= 10 ? "거의 매번" : `열 번에 ${TIMES[n]} 번꼴`);
 
 export const sourceText = (ai: AiId, week: Day): string => `${AI[ai].name}, ${monthDay(week)} 답`;
+
+/** 스티커 아랫줄 — 띠에 적힌 '안 한 말'을 누가 언제 했는지 */
+export const saidText = (ai: AiId, week: Day): string => `${AI[ai].name}${AI[ai].subject} ${monthDay(week)}에 한 말`;
 
 /** 받은 답이 없는 사람이 눌러 보는 보기 글. AI 의 답이 아니라 손으로 쓴 것이고, 제품을 두고 지어낸 말은 넣지 않는다 */
 export const sampleAnswer = (product: string): string => `[보기 글입니다. AI가 쓴 답이 아닙니다]\n\n${josa(product, "을", "를")} 추천합니다.\n가격은 파는 곳마다 다르니 사기 전에 확인하세요.`;

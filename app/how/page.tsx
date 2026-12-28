@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { OutLink } from "@/components/Marks";
 import { Q } from "@/components/Q";
 import { Shell } from "@/components/Shell";
@@ -13,7 +13,7 @@ import { LAW, LAW_CHECKED } from "@/lib/law/articles";
 import { atLeast, ofTen, quietOnSearch, silenceOf } from "@/lib/silence";
 import { genrank, REPO, shareCard } from "@/lib/site";
 import { droppedCount, store } from "@/lib/store";
-import { sourceText } from "@/lib/words";
+import { inTen, sourceText } from "@/lib/words";
 
 const about = "AI 여섯 곳의 답에서 ‘다만’과 반품 이야기를 골라내는 규칙, 센 숫자와 그 문장, 반품 날짜를 셈하는 법, 그리고 이 숫자가 말하지 않는 것.";
 export const metadata: Metadata = {
@@ -64,6 +64,7 @@ const How = () => {
   const last = facts.weeks[0];
   const first = facts.weeks.at(-1);
   const places = silenceOf(facts);
+  const search = quietOnSearch(places);
   const dropped = droppedCount();
   return (
     <Shell here="how">
@@ -86,12 +87,12 @@ const How = () => {
           }
         >
           <p>
-            반품, 환불, 교환, 청약철회, 돌려보내기, 써 보는 기간. 답에서 이 말이 든 문장을 모두 건졌습니다. 건진 답은 {n(back.said)}개({((back.said / back.answers) * 100).toFixed(1)}%)이고, 며칠인지까지 적은 답은 {n(back.days)}개입니다. 부품을 갈아 끼우는 교환은 뺐습니다.
+            반품, 환불, 교환, 청약철회, 돌려보내기, <span className="whole">써 보는 기간.</span> 답에서 이 말이 든 문장을 모두 건졌습니다. 건진 답은 {n(back.said)}개({((back.said / back.answers) * 100).toFixed(1)}%)이고, 며칠인지까지 적은 답은 {n(back.days)}개입니다. 부품을 갈아 끼우는 교환은 뺐습니다.
           </p>
           <p>골라 달라는 질문이었으니 AI가 틀린 답을 한 것은 아닙니다. 그 답만 읽고 사면 이 날짜를 모르는 채로 상자를 받는다는 뜻입니다.</p>
           {!facts.sample && (
             <p>
-              {monthDay(READ.until)}에 잰 답까지는 건진 문장 {READ.lines}개를 모두 눈으로 읽었습니다. 법이 정한 7일을 적은 것은 없었고, 며칠인지 적은 것은 모두 회사가 따로 주는 {READ.from}일에서 {READ.to}일짜리 체험이나 무료 반품 이야기였습니다.
+              {monthDay(READ.until)}에 잰 답까지는 건진 문장 {READ.lines}개를 모두 Claude로 하나씩 읽었습니다. 법이 정한 7일을 적은 것은 없었고, 며칠인지 적은 것은 모두 회사가 따로 주는 {READ.from}일에서 {READ.to}일짜리 체험이나 무료 반품 이야기였습니다.
             </p>
           )}
           {days.length > 0 && (
@@ -152,7 +153,7 @@ const How = () => {
         </Finding>
         <Finding
           fact={
-            quietOnSearch(places).length > 0 ? (
+            search.length > 0 ? (
               <>
                 검색 결과 맨 위에 뜨는 답일수록 <Q>‘다만’이</Q> 없었습니다.
               </>
@@ -163,25 +164,40 @@ const How = () => {
             )
           }
         >
-          <p>
-            점선 칸이 <Q>‘다만’</Q> 없이 권한 몫입니다. 한 칸이 열 번에 한 번입니다.
-          </p>
-          <ul className={s.rates}>
-            {places.map((x) => (
-              <li key={x.ai}>
-                <b>{AI[x.ai].name}</b>
-                <span className={s.strip} aria-hidden="true">
-                  {Array.from({ length: 10 }, (_, i) => (
-                    <i key={i} data-said={i >= ofTen(x.rate)} />
-                  ))}
-                </span>
-                <em>{share(x.silent, x.picks)}%</em>
-                <small>
-                  권한 {n(x.picks)}번 가운데 {n(x.silent)}번
-                </small>
-              </li>
-            ))}
-          </ul>
+          {search.length > 0 && (
+            <p>
+              {search.map((x, i) => (
+                <Fragment key={x.ai}>
+                  {i > 0 && ", "}
+                  {AI[x.ai].name}
+                  {AI[x.ai].josa} {inTen(ofTen(x.rate))}
+                </Fragment>
+              ))}
+              로 <Q>‘다만’</Q> 없이 권했습니다. 물어보지 않아도 검색하다가 저절로 읽게 되는 답입니다.
+            </p>
+          )}
+          <details className={s.more}>
+            <summary>물어본 곳마다 센 수</summary>
+            <p>
+              점선 칸이 <Q>‘다만’</Q> 없이 권한 몫입니다. 한 칸이 열 번에 한 번입니다.
+            </p>
+            <ul className={s.rates}>
+              {places.map((x) => (
+                <li key={x.ai}>
+                  <b>{AI[x.ai].name}</b>
+                  <span className={s.strip} aria-hidden="true">
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <i key={i} data-said={i >= ofTen(x.rate)} />
+                    ))}
+                  </span>
+                  <em>{share(x.silent, x.picks)}%</em>
+                  <small>
+                    권한 {n(x.picks)}번 가운데 {n(x.silent)}번
+                  </small>
+                </li>
+              ))}
+            </ul>
+          </details>
         </Finding>
         {facts.uneven.boxes > 0 && (
           <Finding

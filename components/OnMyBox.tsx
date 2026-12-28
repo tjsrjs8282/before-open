@@ -11,7 +11,7 @@ import { LOOKS } from "@/lib/looks";
 import type { Pt } from "@/lib/peel";
 import { cornerOf, dragCorner, holds, keep, pinch, type Spot } from "@/lib/place";
 import { TROUBLE } from "@/lib/trouble";
-import { sourceText } from "@/lib/words";
+import { saidText } from "@/lib/words";
 import { useCanSend } from "./browser";
 import { TopicMark } from "./Marks";
 import s from "./photo.module.css";
@@ -96,7 +96,7 @@ export const OnMyBox = ({ name, stickers, deadline, onClose }: PhotoProps) => {
             look: LOOKS[i % LOOKS.length]!,
             band,
             quote: `“${lead.cut ? "… " : ""}${lead.quote}”`,
-            source: sourceText(lead.ai, lead.week),
+            source: saidText(lead.ai, lead.week),
             label: TOPICS[topic].label,
             mark: tray.current?.querySelector<SVGElement>(`[data-id="${CSS.escape(id)}"] svg`) ?? null,
           }),
@@ -306,7 +306,7 @@ export const OnMyBox = ({ name, stickers, deadline, onClose }: PhotoProps) => {
     >
       <div className={s.room}>
         <header className={s.top}>
-          <h2 id={title}>내 상자에 붙이기</h2>
+          <h2 id={title}>문 앞 사진에 붙이기</h2>
           <button type="button" onClick={onClose}>
             닫기
           </button>

@@ -34,7 +34,8 @@ export const TROUBLE = {
   newsStale: (week: Day) => `새로 잰 답을 아직 가져오지 못했습니다. ${monthDay(week)}에 잰 답까지 보고 알려 드립니다.`,
 
   // 빈 결과
-  noName: (typed: string) => `‘${typed}’에 맞는 제품이 없습니다. 이름을 줄여 보거나, 글자를 지우고 물건 종류에서 골라 보세요.`,
+  noName: (typed: string) => `‘${typed}’에 맞는 제품이 없습니다. 이름을 줄여 보거나, 아래에서 물건 종류를 고르세요.`,
+  noNameDue: (day: string) => `목록에 없는 물건이어도, 온라인으로 샀으면 대개 ${day}까지 돌려보낼 수 있습니다.`,
   noRecord: (ai: string) => `${ai} 권한 기록이 없어 다른 곳의 말만 붙였습니다`,
   noNews: (week: Day) => `${monthDay(week)}에 잰 답까지 보니 새로 붙은 말은 없습니다.`,
   noBoxes: "아직 뜯은 상자가 없습니다. 상자를 뜯으면 여기에 저절로 쌓이고, 반품할 수 있는 날과 그 뒤에 새로 붙은 ‘다만’을 알려 드립니다.",

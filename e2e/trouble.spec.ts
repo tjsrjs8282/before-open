@@ -75,18 +75,29 @@ test.describe("물건 목록", () => {
     await expect(pick(page).getByRole("button", { name: /견본전자 클린봇/ })).toBeVisible();
   });
 
-  test("찾는 이름이 없으면 다르게 찾는 법을, 목록에 없는 제품이면 그래도 볼 것을 준다", async ({ page }) => {
+  test("찾는 이름이 없으면 반품 마감과 물건 종류를, 목록에 없는 제품이면 그래도 볼 것을 준다", async ({ page }) => {
     await on(page, "2026-12-24");
     await page.goto("/");
     await openPicker(page);
     await pick(page).getByLabel("이름으로 좁히기").fill("냉장고");
     await expect(pick(page).getByRole("status")).toHaveText(TROUBLE.noName("냉장고"));
-    await pick(page).getByLabel("이름으로 좁히기").fill("");
+    await expect(pick(page)).toContainText(TROUBLE.noNameDue("12월 31일(목)"));
+    // 이름을 지우지 않고도 바로 아래에서 고른다
+    await pick(page).getByRole("button", { name: "로봇청소기", exact: true }).click();
     await pick(page).getByRole("button", { name: "여기 없는 로봇청소기입니다" }).click();
     await expect(page).toHaveURL(/\/b\/any--robot-vacuum\?ai=naver-tab$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("로봇청소기");
     await expect(live(page)).toContainText("어느 로봇청소기에나 붙는 말");
     await expect(live(page)).toContainText("로봇청소기는 문턱이 2cm를 넘으면 넘지 못할 수 있습니다.");
+  });
+
+  test("받은 날이 오래돼 마감이 지났으면 그 날짜는 말하지 않는다", async ({ page }) => {
+    await on(page, "2026-12-24");
+    await page.goto(at(LEAD, "?d=2026-12-01"));
+    await openPicker(page);
+    await pick(page).getByLabel("이름으로 좁히기").fill("냉장고");
+    await expect(pick(page).getByRole("status")).toHaveText(TROUBLE.noName("냉장고"));
+    await expect(pick(page)).not.toContainText("돌려보낼 수 있습니다");
   });
 });
 
@@ -154,12 +165,12 @@ test("물어본 곳이 권한 적 없는 제품이면 다른 곳의 말만 붙�
   await expect(stickers(page)).toHaveCount(2);
 });
 
-test("‘다만’이 한 번도 없던 제품은 목록에 빈칸으로 있고, 빈 스티커가 붙는다", async ({ page }) => {
+test("‘다만’이 한 번도 없던 제품은 목록에 빈 스티커라고 적히고, 빈 스티커가 붙는다", async ({ page }) => {
   await on(page, "2026-12-24");
   await page.goto("/");
   await openPicker(page);
   await pick(page).getByLabel("이름으로 좁히기").fill("구석봇");
-  await pick(page).getByRole("button", { name: "가나다 구석봇 C5 빈칸" }).click();
+  await pick(page).getByRole("button", { name: "가나다 구석봇 C5 빈 스티커" }).click();
   await expect(live(page)).toContainText("3곳이 6번 권하면서 비워 둔 칸");
   await expect(live(page)).toContainText("흠이 없다는 뜻은 아닙니다.");
   await live(page).getByRole("button", { name: "빈 스티커 떼기" }).click();

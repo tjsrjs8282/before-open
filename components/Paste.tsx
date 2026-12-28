@@ -74,7 +74,7 @@ export const Paste = ({ box, onPick, onClose }: PasteProps) => {
         <textarea value={text} rows={text ? 5 : 4} onChange={(e) => setText(e.target.value)} placeholder="여기에 붙여 넣기" />
       </label>
       <p className={s.actions}>
-        <button type="button" onClick={paste}>
+        <button type="button" data-quiet={text !== "" || undefined} onClick={paste}>
           붙여 넣기
         </button>
         {text ? (
@@ -118,7 +118,7 @@ export const Paste = ({ box, onPick, onClose }: PasteProps) => {
             <li key={r.slug}>
               <button type="button" onClick={() => onPick(mine, r.slug, r.name)}>
                 {r.name}
-                <span>{r.all === 0 ? "빈칸" : r.left === null ? `${r.all}장` : r.left === 0 ? "빠진 말 없음" : `빠진 말 ${r.left}장`}</span>
+                <span>{r.all === 0 ? "빈 스티커" : r.left === null ? `${r.all}장` : r.left === 0 ? "빠진 말 없음" : `빠진 말 ${r.left}장`}</span>
               </button>
             </li>
           ))}

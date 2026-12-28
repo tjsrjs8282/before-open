@@ -5,8 +5,8 @@ const host = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRO
 export const SITE = {
   name: "뜯기 전에",
   url: host.replace(/\/$/, ""),
-  line: "AI한테 묻고 산 물건이 왔다면, 그 AI가 말하지 않은 ‘다만’부터 떼어 보세요.",
-  about: "ChatGPT · Claude · Gemini · 네이버 · 구글의 AI한테 묻고 산 물건이 도착한 날 씁니다. 그 AI가 빼놓은 ‘다만’은 상자에 스티커로 붙어 있고, 뜯어도 되는 까닭과 돌려보낼 수 있는 마지막 날은 상자 안에 들어 있습니다.",
+  line: "AI한테 묻고 산 물건이 왔다면, 그 AI가 말 안 한 단점부터 떼어 보세요.",
+  about: "ChatGPT · Claude · Gemini · 네이버 · 구글의 AI한테 묻고 산 물건이 도착한 날 씁니다. 그 AI가 말 안 한 단점은 ‘다만’ 스티커로 상자에 붙어 있고, 뜯어도 되는 까닭과 돌려보낼 수 있는 마지막 날은 상자 안에 들어 있습니다.",
 } as const;
 
 /** 코드와 자료가 있는 곳 */

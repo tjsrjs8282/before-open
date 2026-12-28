@@ -31,7 +31,7 @@ for (const [width, height] of SIZES) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), "속").toBeLessThanOrEqual(0);
     await expect(inside(page)).toBeVisible();
     await page.goto("/");
-    for (const name of ["받은 답 넣어 보기", "내 상자에 붙이기"]) {
+    for (const name of ["받은 답 넣어 보기", "문 앞 사진에 붙이기"]) {
       await page.getByRole("button", { name }).click();
       const dialog = page.getByRole("dialog", { name });
       await expect(dialog).toBeVisible();
@@ -110,6 +110,8 @@ test("내용이 짧아도 발은 화면 맨 아래에 있고, 속의 띠는 아�
 });
 
 test("닫는 따옴표와 뒤에 붙은 토씨가 다른 줄로 갈라지지 않는다", async ({ page }) => {
+  // 화면 쉰 개를 차례로 연다
+  test.slow();
   await on(page, "2026-12-25");
   const split = () =>
     page.evaluate(() => {

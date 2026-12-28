@@ -70,6 +70,10 @@ a svg {
 .whole {
   white-space: nowrap;
 }
+/* 상자를 뜯으면 앞면에 붙어 있던 종이는 치운다 — 내 물건 이야기가 어디서 끝나는지 보이게 */
+main:has(> [data-inside]:not([hidden])) ~ [data-outer] {
+  display: none;
+}
 /* 베껴 둔 겉면 — 스티커가 내려앉는 움직임이 처음부터 다시 돌면 뜯는 순간에 깜빡인다 */
 [data-still] * {
   animation: none !important;

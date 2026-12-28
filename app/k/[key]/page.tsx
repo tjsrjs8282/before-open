@@ -8,6 +8,7 @@ import { Shell } from "@/components/Shell";
 import s from "@/components/pages.module.css";
 import { AI, type AiId } from "@/lib/daman/ai";
 import { type Box, quietOf } from "@/lib/daman/box";
+import { TOPICS } from "@/lib/daman/topics";
 import { monthDay } from "@/lib/dates";
 import { goodsByKey } from "@/lib/goods";
 import { genrank, shareCard, SITE } from "@/lib/site";
@@ -69,7 +70,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
       <p className={s.lede}>
         {mine.length > 0 ? (
           <>
-            AI가 권한 {goods.name} 가운데 <Q>‘다만’이</Q> 붙은 제품입니다. 많이 권해진 차례입니다. 온 것을 고르세요.
+            AI가 권한 {goods.name} 가운데 <Q>‘다만’이</Q> 붙은 제품 {mine.length}개입니다. 많이 권한 순서입니다. 온 것을 고르세요.
           </>
         ) : (
           `AI들이 ${josa(goods.name, "을", "를")} 권하면서 한 말입니다. 제품 이름을 분명히 댄 답이 없어, 물건 전체에 붙은 말만 모았습니다.`
@@ -90,6 +91,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
                     {b.damans.slice(0, 8).map((d) => (
                       <span key={d.id} className={s.mini}>
                         <TopicMark topic={d.topic} />
+                        <small>{TOPICS[d.topic].label}</small>
                       </span>
                     ))}
                   </span>

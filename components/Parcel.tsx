@@ -176,14 +176,14 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
             ) : (
               <>
                 AI한테 묻고 산 물건이 왔나요?
-                <br />그 AI가 빼놓은 ‘다만’부터 떼세요.
+                <br />그 AI가 말 안 한 단점부터 떼세요.
               </>
             )}
           </h1>
         ) : (
           <p className={s.say}>
             AI한테 묻고 산 물건이 왔나요?
-            <br />그 AI가 빼놓은 ‘다만’부터 떼세요.
+            <br />그 AI가 말 안 한 단점부터 떼세요.
           </p>
         )}
 
@@ -267,7 +267,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
             받은 답 넣어 보기
           </button>
           <button type="button" onClick={photo.open} onPointerEnter={photo.warm} aria-haspopup="dialog">
-            내 상자에 붙이기
+            문 앞 사진에 붙이기
           </button>
           <p role="status">{tool === "fail" ? TROUBLE.toolFail : tool === "wait" ? TROUBLE.toolWait : ""}</p>
         </div>
@@ -315,7 +315,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
           onClose={photo.close}
         />
       )}
-      {picker === "goods" && <GoodsPicker goods={goods.key} query={carry} onGo={go} onClose={() => setPicker(null)} />}
+      {picker === "goods" && <GoodsPicker goods={goods.key} query={carry} deadline={deadline && today && deadline.day >= today ? deadline.day : null} onGo={go} onClose={() => setPicker(null)} />}
       {picker === "ai" && (
         <AiPicker
           box={box}

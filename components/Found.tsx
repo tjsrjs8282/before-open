@@ -11,6 +11,7 @@ import { inTen } from "@/lib/words";
 import { Field } from "./Field";
 import s from "./found.module.css";
 import { Q } from "./Q";
+import { Words } from "./Words";
 
 /** 말이 적힌 스티커가 놓이는 차례 — 한쪽에 몰리면 막대그래프로 읽힌다 */
 const PLACES = [1, 8, 4, 5, 3, 7, 0, 9, 2, 6];
@@ -27,7 +28,7 @@ export const Found = () => {
   const search = quietOnSearch(silenceOf(facts));
   const lost = forgot[0];
   return (
-    <section className={s.face} aria-labelledby="found">
+    <section className={s.face} aria-labelledby="found" data-outer>
       <div className={s.sheet}>
         <header>
           <h2 id="found">답 {n(back.answers)}개를 세어 보고 안 것</h2>
@@ -49,7 +50,7 @@ export const Found = () => {
               )}
             </h3>
             <p>
-              반품 이야기를 꺼낸 답부터 {n(back.said)}개뿐이고, 대부분 조건을 확인하라는 말이었습니다. 골라 달라고만 물었으니 AI 탓은 아닙니다. 그래서 그 날짜는 이 상자가 셈해 둡니다.
+              반품 이야기를 꺼낸 답이 {n(back.said)}개뿐이고, 대부분 조건을 확인하라는 말이었습니다. 골라 달라고만 물었으니 AI 탓은 아닙니다. 그래서 반품 마감은 이 상자가 셈합니다.
             </p>
             <p>
               <Link className={s.go} href="/how#back">
@@ -71,7 +72,9 @@ export const Found = () => {
                     <b>
                       {monthDay(lost.week)} {AI[lost.ai].name}
                     </b>
-                    <span>“{lost.quote}”</span>
+                    <span>
+                      “<Words>{lost.quote}</Words>”
+                    </span>
                   </div>
                   <div data-said="false">
                     <b>

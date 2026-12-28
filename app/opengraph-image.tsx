@@ -9,6 +9,6 @@ export const contentType = OG_TYPE;
 const Image = () => {
   const { boxes, facts } = store();
   const lead = facts.lead && boxes.get(facts.lead.slug);
-  return ogImage({ name: "AI한테 묻고 산 물건이 왔나요?", line: "그 AI가 빼놓은 ‘다만’부터 떼세요", ...(lead ? faceOf(lead, facts.lead!.ai) : faceOf(loudBoxes()[0]!)) });
+  return ogImage({ name: "AI한테 묻고 산 물건이 왔나요?", line: "그 AI가 말 안 한 단점부터 떼세요", ...(lead ? faceOf(lead, facts.lead!.ai) : faceOf(loudBoxes()[0]!)) });
 };
 export default Image;

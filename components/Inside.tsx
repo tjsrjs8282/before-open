@@ -23,6 +23,7 @@ import { Calendar } from "./Calendar";
 import s from "./inside.module.css";
 import { OutLink, TopicMark } from "./Marks";
 import { Q } from "./Q";
+import { Words } from "./Words";
 
 /** 상자 속에 든 것 — 겉에 붙은 명세서가 이 자리로 데려간다 */
 export type Part = "law" | "due" | "checks" | "decide";
@@ -67,32 +68,38 @@ const Basis = ({ laws }: { laws: Article[] }) => (
 /** 켜기 전에 볼 것 — 제품에 붙은 말부터, 물건 모두에 대한 말까지 */
 export const checksOf = (box: Box, common: Saying[]): Saying[] => [...box.checks, ...common.filter((c) => !box.checks.some((b) => b.quote === c.quote))].slice(0, 6);
 
-export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today, week, untold, onShut, onDay }: Props) => (
-  <div className={s.box}>
-    <header className={s.top}>
-      <p>{box.name}</p>
-      <button type="button" onClick={onShut}>
-        겉면 다시 보기
-      </button>
-    </header>
-    <div className={s.floor}>
-      <div className={s.main}>
-        <LawSlip />
-        <DueDate box={box} day={day} today={today} unsaid={given !== null && !given.back} untold={untold} onDay={onDay} />
-      </div>
-      <div className={s.side}>
-        <Checks box={box} goods={goods} common={checks} />
-        <Decide box={box} ai={ai} quiet={quiet} missed={ai !== null && view.stickers.some((x) => x.heard === "never") && view.picked > 0} day={day} week={week} />
-        <Said view={view} ai={ai} given={given !== null} quiet={quiet} />
+export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today, week, untold, onShut, onDay }: Props) => {
+  // 두 칸으로 펴지는 넓은 화면(inside.module.css)에서는 고르는 칸을 날짜 밑에 둔다 — 왼쪽이 먼저 끝나 비지 않게
+  const wide = useMedia("(min-width: 960px)");
+  const decide = <Decide box={box} ai={ai} quiet={quiet} missed={ai !== null && view.stickers.some((x) => x.heard === "never") && view.picked > 0} day={day} week={week} />;
+  return (
+    <div className={s.box}>
+      <header className={s.top}>
+        <p>{box.name}</p>
+        <button type="button" onClick={onShut}>
+          겉면 다시 보기
+        </button>
+      </header>
+      <div className={s.floor}>
+        <div className={s.main}>
+          <LawSlip />
+          <DueDate box={box} day={day} today={today} unsaid={given !== null && !given.back} untold={untold} onDay={onDay} />
+          {wide && decide}
+        </div>
+        <div className={s.side}>
+          <Checks box={box} goods={goods} common={checks} />
+          {!wide && decide}
+          <Said view={view} ai={ai} given={given !== null} quiet={quiet} />
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const LawSlip = () => (
   <section id="law" className={s.law}>
     <h2 className={s.fine}>{BIG.fine}</h2>
-    <p className={s.point}>법에도 <Q>‘다만’이</Q> 있습니다. 이번 것은 산 사람 편입니다.</p>
+    <p className={s.point}>법에도 <Q>‘다만’이</Q> 있습니다. 이번 것은 <span className="whole">물건 산 사람</span> 편입니다.</p>
     <figure>
       <blockquote cite={LAW.openIsFine.url}>“{LAW.openIsFine.text}”</blockquote>
       <figcaption>
@@ -108,12 +115,12 @@ const LawSlip = () => (
 
 /** unsaid — 붙여 넣은 답에 반품 이야기가 없었다 */
 const DueDate = ({ box, day, today, unsaid, untold, onDay }: { box: Box; day: Day | null; today: Day | null; unsaid: boolean; untold: number | null; onDay: () => void }) => {
-  const nowhere = untold ? ` AI가 제품을 권한 답 ${untold.toLocaleString("ko-KR")}개 어디에도 없던 이야기입니다.` : "";
+  const nowhere = untold ? `AI가 제품을 권한 답 ${untold.toLocaleString("ko-KR")}개 어디에도` : "";
   if (!day || !today) {
     return (
       <section id="due" className={`${s.sheet} ${s.due}`}>
         <h2>돌려보낼 수 있는 날</h2>
-        <p>받은 날부터 7일입니다.{nowhere} 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
+        <p>받은 날부터 7일입니다.{nowhere && ` ${nowhere} 없던 이야기입니다.`} 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
         <p className={s.row}>
           <button type="button" className={s.ink} onClick={onDay}>
             받은 날 고르기
@@ -155,7 +162,7 @@ const DueDate = ({ box, day, today, unsaid, untold, onDay }: { box: Box; day: Da
       {over ? (
         <p>7일은 지났어도, 물건이 광고나 계약과 다르면 받은 날부터 석 달 안에는 돌려보낼 수 있습니다. 다르다는 것을 안 날부터는 30일입니다.</p>
       ) : (
-        (unsaid || nowhere) && <p>{unsaid ? "받은 답에는 없던 이야기입니다." : nowhere.trim()}</p>
+        (unsaid || nowhere) && <p>받은 날부터 7일이라는 말은 {unsaid ? "받은 답에" : nowhere} 없었습니다.</p>
       )}
       <Calendar from={day} to={due.day} again={asks ? again : null} today={today} />
       <ul className={s.marks}>
@@ -201,7 +208,7 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
               <input type="checkbox" />
               <span>
                 “{c.cut ? "… " : ""}
-                {c.quote}”
+                <Words>{c.quote}</Words>”
               </span>
             </label>
             <Out href={genrank.question(c.q)}>{sourceText(c.ai, c.week)}</Out>
@@ -234,7 +241,7 @@ const Said = ({ view, ai, given, quiet }: { view: View; ai: AiId | null; given: 
             <div>
               <p className={s.words}>
                 “{seen.daman.lead.cut ? "… " : ""}
-                {seen.daman.lead.quote}”
+                <Words>{seen.daman.lead.quote}</Words>”
               </p>
               <p className={s.who}>
                 {[seen.daman.lead, ...seen.daman.others.filter((o) => o.ai !== seen.daman.lead.ai)].map((o) => (
@@ -274,9 +281,10 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
   const [told, setTold] = useState("");
   const text = letter ?? returnLetter(box.name, day);
 
+  /** 고른 것을 다시 누르면 고르지 않은 것으로 */
   const decide = (to: "keep" | "back") => {
     setTold("");
-    writeSaved((now) => putSaved(now, { slug: box.slug, name: box.name, ai, day, week: mine?.week ?? week, decided: to }));
+    writeSaved((now) => putSaved(now, { slug: box.slug, name: box.name, ai, day, week: mine?.week ?? week, decided: decided === to ? null : to }));
   };
   const copy = async (what: string, done: string) => {
     try {

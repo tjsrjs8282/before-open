@@ -9,6 +9,7 @@ import { store } from "@/lib/store";
 import { sourceText } from "@/lib/words";
 import s from "./fresh.module.css";
 import { Q } from "./Q";
+import { Words } from "./Words";
 
 export const Fresh = () => {
   const [week, before] = store().facts.weeks;
@@ -18,7 +19,7 @@ export const Fresh = () => {
   if (shown.length === 0) return null;
   const n = new Set(all.map((f) => f.box.slug)).size;
   return (
-    <section className={s.face} aria-labelledby="fresh">
+    <section className={s.face} aria-labelledby="fresh" data-outer>
       <div className={s.in}>
         <h2 id="fresh">
           {monthDay(week)}에 새로 붙은 <Q>‘다만’</Q> {all.length}장
@@ -34,7 +35,7 @@ export const Fresh = () => {
                 <b>{box.name}</b>
                 <span>
                   “{daman.lead.cut ? "… " : ""}
-                  {daman.lead.quote}”
+                  <Words>{daman.lead.quote}</Words>”
                 </span>
                 <small>{sourceText(daman.lead.ai, daman.lead.week)}</small>
               </Link>

@@ -37,7 +37,7 @@ describe("문장", () => {
     const quiet = (silent: number): Quiet => ({ ais: ["chatgpt", "gemini"], times: 5, silent });
     expect([5, 3, 0].map((n) => isBlank(quiet(n)))).toEqual([true, false, false]);
     expect(quietText(quiet(5))).toBe("2곳이 5번 권하면서 ‘다만’을 한 번도 적지 않았습니다.");
-    expect(quietText(quiet(3))).toBe("2곳이 5번 권했는데, 또렷한 ‘다만’은 찾지 못했습니다. 적어도 3번은 한마디도 없었습니다.");
+    expect(quietText(quiet(3))).toBe("2곳이 5번 권했는데, 또렷한 ‘다만’은 찾지 못했습니다. 그 가운데 적어도 3번은 한마디도 없었습니다.");
     expect(quietText(quiet(0))).toBe("2곳이 5번 권했는데, 또렷한 ‘다만’은 찾지 못했습니다.");
   });
 

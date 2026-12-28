@@ -8,10 +8,11 @@ import { TOPICS } from "@/lib/daman/topics";
 import { BIG } from "@/lib/big";
 import type { Look } from "@/lib/looks";
 import { genrank } from "@/lib/site";
-import { bandText, isBlank, pickedText, sourceText } from "@/lib/words";
+import { bandText, isBlank, pickedText, saidText } from "@/lib/words";
 import { OutLink, TopicMark } from "./Marks";
 import { createPeeler, type Peeler } from "./peeler";
 import s from "./sticker.module.css";
+import { Words } from "./Words";
 
 const sizeOf = (n: number): string => (n <= 30 ? "xl" : n <= 52 ? "l" : n <= 82 ? "m" : n <= 118 ? "s" : "xs");
 
@@ -109,11 +110,13 @@ export const Sticker = ({ seen, ai, picked, band, isNew, ...paper }: Props) => {
         </span>
       </div>
       <blockquote className={s.quote} data-size={sizeOf(lead.quote.length)} cite={genrank.question(lead.q)}>
-        “{lead.cut ? "… " : ""}
-        {lead.quote}”
+        <p>
+          “{lead.cut ? "… " : ""}
+          <Words>{lead.quote}</Words>”
+        </p>
       </blockquote>
       <p className={s.source}>
-        {sourceText(lead.ai, lead.week)}
+        {saidText(lead.ai, lead.week)}
         <a href={genrank.question(lead.q)} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1} aria-label="GenRank.com의 그 질문에서 원문 보기">
           원문
           <OutLink />
@@ -126,7 +129,7 @@ export const Sticker = ({ seen, ai, picked, band, isNew, ...paper }: Props) => {
 /** 여럿이 권했는데 '다만'이 없는 제품에 붙는 빈칸 */
 export const BlankSticker = ({ quiet, week, source, ...paper }: Omit<PaperProps, "id" | "name"> & { quiet: Quiet; week: Day; source: string }) => (
   <Paper id="blank" name="빈" {...paper}>
-    <p className={s.band}>{isBlank(quiet) ? `${pickedText(quiet)} 권하면서 비워 둔 칸` : `${pickedText(quiet)} 권했지만 또렷한 말이 없는 칸`}</p>
+    <p className={s.band}>{isBlank(quiet) ? `${pickedText(quiet)} 권하면서 비워 둔 칸` : `${pickedText(quiet)} 권하면서 또렷이 적지 않은 칸`}</p>
     <div className={s.head}>
       <b className={s.but}>{BIG.but}</b>
     </div>
@@ -134,7 +137,7 @@ export const BlankSticker = ({ quiet, week, source, ...paper }: Omit<PaperProps,
       <i />
       <i />
       <p>
-        {isBlank(quiet) ? "아무도 적지 않았습니다." : quiet.silent > 0 ? `적어도 ${quiet.silent}번은 한마디도 없었습니다.` : "또렷하게 적은 답을 찾지 못했습니다."}
+        {isBlank(quiet) ? "아무도 적지 않았습니다." : quiet.silent > 0 ? `${quiet.times}번 가운데 적어도 ${quiet.silent}번은 한마디도 없었습니다.` : "또렷하게 적은 답을 찾지 못했습니다."}
         <br />흠이 없다는 뜻은 아닙니다.
       </p>
     </div>

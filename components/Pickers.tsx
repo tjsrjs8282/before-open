@@ -78,11 +78,13 @@ interface GoodsPickerProps {
   goods: string;
   /** 고른 AI 와 받은 날 — 다음 상자까지 데려간다 */
   query: string;
+  /** 돌려보낼 수 있는 마지막 날 — 찾는 물건이 없어도 이것은 알려 준다 */
+  deadline: Day | null;
   onGo: (path: string, name: string) => void;
   onClose: () => void;
 }
 
-export const GoodsPicker = ({ goods, query, onGo, onClose }: GoodsPickerProps) => {
+export const GoodsPicker = ({ goods, query, deadline, onGo, onClose }: GoodsPickerProps) => {
   const [load, again] = useIndex();
   const off = useOffline();
   const [typed, setTyped] = useState("");
@@ -108,24 +110,7 @@ export const GoodsPicker = ({ goods, query, onGo, onClose }: GoodsPickerProps) =
     const { file } = load;
     const found = typed.trim() ? narrow(file, typed) : null;
     const groups = Object.entries(GROUPS) as [GroupId, string][];
-    body = found ? (
-      found.length > 0 ? (
-        <ul className={s.products}>
-          {found.slice(0, 60).map((b) => (
-            <li key={b.s}>
-              <button type="button" onClick={() => onGo(`/b/${b.s}${query}`, b.n)}>
-                {b.n}
-                <span>{b.f.length > 0 ? `${b.f.length}장` : "빈칸"}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className={s.state} role="status">
-          {TROUBLE.noName(typed.trim())}
-        </p>
-      )
-    ) : (
+    const shelves = (
       <div className={s.shelves}>
         {groups.map(([id, name]) => {
           const kinds = file.goods.filter((g) => g.group === id);
@@ -149,7 +134,7 @@ export const GoodsPicker = ({ goods, query, onGo, onClose }: GoodsPickerProps) =
                       <li key={b.s}>
                         <button type="button" onClick={() => onGo(`/b/${b.s}${query}`, b.n)}>
                           {b.n}
-                          <span>{b.f.length > 0 ? `${b.f.length}장` : "빈칸"}</span>
+                          <span>{b.f.length > 0 ? `${b.f.length}장` : "빈 스티커"}</span>
                         </button>
                       </li>
                     ))}
@@ -165,13 +150,41 @@ export const GoodsPicker = ({ goods, query, onGo, onClose }: GoodsPickerProps) =
         })}
       </div>
     );
+    body = !found ? (
+      shelves
+    ) : found.length > 0 ? (
+      <ul className={s.products}>
+        {found.slice(0, 60).map((b) => (
+          <li key={b.s}>
+            <button type="button" onClick={() => onGo(`/b/${b.s}${query}`, b.n)}>
+              {b.n}
+              <span>{b.f.length > 0 ? `${b.f.length}장` : "빈 스티커"}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <>
+        <div className={s.nothing}>
+          <p role="status">{TROUBLE.noName(typed.trim())}</p>
+          {deadline && <p>{TROUBLE.noNameDue(monthDayWeek(deadline))}</p>}
+        </div>
+        {shelves}
+      </>
+    );
   }
+
+  const type = (now: string) => {
+    setTyped(now);
+    // 찾는 것이 없을 때 펴 보일 선반에는 지금 상자의 물건이 펼쳐져 있지 않게
+    if (now.trim() && open === goods) setOpen(null);
+  };
 
   return (
     <Sheet title="무엇이 왔나요?" onClose={onClose}>
       <label className={s.find}>
         <span>이름으로 좁히기</span>
-        <input type="text" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="상자에 적힌 모델 이름" autoComplete="off" enterKeyHint="done" />
+        <input type="text" value={typed} onChange={(e) => type(e.target.value)} placeholder="상자에 적힌 모델 이름" autoComplete="off" enterKeyHint="done" />
       </label>
       {body}
     </Sheet>
