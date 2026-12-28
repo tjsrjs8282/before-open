@@ -45,6 +45,9 @@ export const inTen = (n: number): string => (n <= 0 ? "열 번에 한 번도 안
 
 export const sourceText = (ai: AiId, week: Day): string => `${AI[ai].name}, ${monthDay(week)} 답`;
 
+/** 받은 답이 없는 사람이 눌러 보는 보기 글. AI 의 답이 아니라 손으로 쓴 것이고, 제품을 두고 지어낸 말은 넣지 않는다 */
+export const sampleAnswer = (product: string): string => `[보기 글입니다. AI가 쓴 답이 아닙니다]\n\n${josa(product, "을", "를")} 추천합니다.\n가격은 파는 곳마다 다르니 사기 전에 확인하세요.`;
+
 /** 판매자에게 보낼 글 — 법이 정한 말만 적고 까닭을 지어내지 않는다 */
 export const returnLetter = (product: string, received: Day | null): string =>
   [

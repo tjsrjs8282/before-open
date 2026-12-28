@@ -7,6 +7,7 @@ import { type ReactNode, useState } from "react";
 import { BIG } from "@/lib/big";
 import { AI, type AiId } from "@/lib/daman/ai";
 import type { Box, Quiet, Saying, Seen, View } from "@/lib/daman/box";
+import type { Mine } from "@/lib/daman/mine";
 import { TOPICS } from "@/lib/daman/topics";
 import { addDays, type Day, monthDay, monthDayWeek, nextSunday } from "@/lib/dates";
 import { calendar } from "@/lib/ics";
@@ -22,11 +23,16 @@ import s from "./inside.module.css";
 import { OutLink, TopicMark } from "./Marks";
 import { Q } from "./Q";
 
+/** 상자 속에 든 것 — 겉에 붙은 명세서가 이 자리로 데려간다 */
+export type Part = "law" | "due" | "checks" | "decide";
+
 interface Props {
   box: Box;
   goods: { key: string; name: string };
   checks: Saying[];
   ai: AiId | null;
+  /** 붙여 넣은 답 — 있으면 그 답과 견준 것이다 */
+  given: Mine | null;
   /** '다만'을 찾지 못한 제품이면 누가 몇 번 권했나 */
   quiet: Quiet | null;
   view: View;
@@ -55,7 +61,10 @@ const Basis = ({ laws }: { laws: Article[] }) => (
   </p>
 );
 
-export const Inside = ({ box, goods, checks, ai, quiet, view, day, today, week, onShut, onDay }: Props) => (
+/** 켜기 전에 볼 것 — 제품에 붙은 말부터, 물건 모두에 대한 말까지 */
+export const checksOf = (box: Box, common: Saying[]): Saying[] => [...box.checks, ...common.filter((c) => !box.checks.some((b) => b.quote === c.quote))].slice(0, 6);
+
+export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today, week, onShut, onDay }: Props) => (
   <div className={s.box}>
     <header className={s.top}>
       <p>{box.name}</p>
@@ -66,19 +75,19 @@ export const Inside = ({ box, goods, checks, ai, quiet, view, day, today, week, 
     <div className={s.floor}>
       <div className={s.main}>
         <LawSlip />
-        <DueDate box={box} day={day} today={today} onDay={onDay} />
+        <DueDate box={box} day={day} today={today} unsaid={given !== null && !given.back} onDay={onDay} />
       </div>
       <div className={s.side}>
         <Checks box={box} goods={goods} common={checks} />
         <Decide box={box} ai={ai} quiet={quiet} missed={ai !== null && view.stickers.some((x) => x.heard === "never") && view.picked > 0} day={day} week={week} />
-        <Said view={view} ai={ai} quiet={quiet} />
+        <Said view={view} ai={ai} given={given !== null} quiet={quiet} />
       </div>
     </div>
   </div>
 );
 
 const LawSlip = () => (
-  <section className={s.law}>
+  <section id="law" className={s.law}>
     <h2>법에도 <Q>‘다만’이</Q> 있습니다. 이번 것은 산 사람 편입니다.</h2>
     <blockquote cite={LAW.openIsFine.url}>“{LAW.openIsFine.text}”</blockquote>
     <Basis laws={[LAW.openIsFine]} />
@@ -90,10 +99,11 @@ const LawSlip = () => (
   </section>
 );
 
-const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today: Day | null; onDay: () => void }) => {
+/** unsaid — 붙여 넣은 답에 반품 이야기가 없었다 */
+const DueDate = ({ box, day, today, unsaid, onDay }: { box: Box; day: Day | null; today: Day | null; unsaid: boolean; onDay: () => void }) => {
   if (!day || !today) {
     return (
-      <section className={s.due}>
+      <section id="due" className={s.due}>
         <h2>돌려보낼 수 있는 날</h2>
         <p>받은 날부터 7일입니다. 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
         <button type="button" className={s.ink} onClick={onDay}>
@@ -123,7 +133,7 @@ const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today:
   };
 
   return (
-    <section className={s.due}>
+    <section id="due" className={s.due}>
       <h2>돌려보낼 수 있는 마지막 날</h2>
       <p className={s.big} data-over={over}>
         <b>{`${Number(due.day.slice(5, 7))}.${Number(due.day.slice(8, 10))}`}</b>
@@ -131,6 +141,7 @@ const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today:
       </p>
       <p>
         {monthDay(day)}에 받았으니 그날은 빼고 7일을 셉니다.
+        {unsaid && " 받은 답에는 없던 이야기입니다."}
         {due.moved.length > 0 && ` 7일째인 ${monthDay(due.seventh)}이 ${josa(due.moved[0]!.why, "이라", "라")} ${monthDayWeek(due.day)}까지로 밀립니다.`}
       </p>
       {over ? (
@@ -158,10 +169,10 @@ const DueDate = ({ box, day, today, onDay }: { box: Box; day: Day | null; today:
 };
 
 const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; common: Saying[] }) => {
-  const all = [...box.checks, ...common.filter((c) => !box.checks.some((b) => b.quote === c.quote))].slice(0, 6);
+  const all = checksOf(box, common);
   if (all.length === 0) return null;
   return (
-    <section className={s.checks}>
+    <section id="checks" className={s.checks}>
       <h2>켜기 전에 볼 것</h2>
       <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다. 날짜를 누르면 GenRank.com의 그 질문에서 원문을 봅니다.</p>
       <ul>
@@ -182,7 +193,7 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
   );
 };
 
-const Said = ({ view, ai, quiet }: { view: View; ai: AiId | null; quiet: Quiet | null }) => {
+const Said = ({ view, ai, given, quiet }: { view: View; ai: AiId | null; given: boolean; quiet: Quiet | null }) => {
   const rows: Seen[] = [...view.stickers, ...view.heard];
   if (rows.length === 0 && !quiet) return null;
   return (
@@ -212,6 +223,7 @@ const Said = ({ view, ai, quiet }: { view: View; ai: AiId | null; quiet: Quiet |
                     {sourceText(o.ai, o.week)}
                   </Out>
                 ))}
+                {given && <em>{seen.heard === "never" ? "받은 답에 없는 말" : "받은 답에도 있는 말"}</em>}
                 {ai && view.picked > 0 && <em>{seen.heard === "never" ? `${AI[ai].name}${AI[ai].josa} 하지 않은 말` : alsoText(seen, ai)}</em>}
               </p>
             </div>
@@ -268,7 +280,7 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
   };
 
   return (
-    <section className={s.decide}>
+    <section id="decide" className={s.decide}>
       <h2>어떻게 할까요?</h2>
       <div className={s.two}>
         <button type="button" data-to="back" aria-pressed={decided === "back"} onClick={() => decide("back")}>
@@ -278,54 +290,51 @@ const Decide = ({ box, ai, quiet, missed, day, week }: DecideProps) => {
           {BIG.keep}
         </button>
       </div>
-      {decided === "back" && (
-        <div className={s.after}>
-          <label>
-            판매자에게 보낼 글입니다. 사실과 다른 줄은 고쳐서 보내세요.
-            <textarea value={text} rows={9} onChange={(e) => setLetter(e.target.value)} />
-          </label>
-          <p className={s.row}>
-            <button type="button" className={s.ink} onClick={() => copy(text, "글을 복사했습니다. 산 곳의 주문 목록을 열어 까닭 칸에 붙여 넣으세요.")}>
-              글 복사하기
-            </button>
-            {phone && (
-              <a className={s.line} href={`sms:?&body=${encodeURIComponent(text)}`}>
-                문자로 보내기
-              </a>
-            )}
-          </p>
-          <div className={s.shops}>
-            <h3>산 곳에서 반품을 신청하세요</h3>
-            <p>주문 목록에서 이 물건을 찾아 반품 신청을 누르고, 까닭 칸에 위 글을 붙여 넣으면 됩니다.</p>
-            <ul>
-              {SHOPS.map((shop) => (
-                <li key={shop.name}>
-                  <a href={phone ? shop.phone : shop.wide} target="_blank" rel="noopener noreferrer" aria-label={`${shop.name} 주문 목록`}>
-                    {shop.name}
-                    <OutLink />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className={s.small}>다른 곳에서 샀으면 그곳의 주문 목록에서 신청하세요.</p>
-          </div>
-          <p>반품 배송비는 마음이 바뀐 것이면 산 사람이 내고, 광고나 계약과 다른 물건이면 판매자가 냅니다. 물건을 돌려받은 판매자는 3영업일 안에 돈을 돌려줘야 합니다.</p>
-          <Basis laws={[LAW.costMine, LAW.costTheirs, LAW.refund]} />
+      {/* 고르기 전에도 글에는 들어 있다 — 스크립트가 막힌 브라우저에서도 보낼 글과 주문 목록을 쓸 수 있게 */}
+      <div className={s.after} data-after hidden={decided !== "back"}>
+        <label>
+          판매자에게 보낼 글입니다. 사실과 다른 줄은 고쳐서 보내세요.
+          <textarea value={text} rows={9} onChange={(e) => setLetter(e.target.value)} />
+        </label>
+        <p className={s.row}>
+          <button type="button" className={s.ink} onClick={() => copy(text, "글을 복사했습니다. 산 곳의 주문 목록을 열어 까닭 칸에 붙여 넣으세요.")}>
+            글 복사하기
+          </button>
+          {phone && (
+            <a className={s.line} href={`sms:?&body=${encodeURIComponent(text)}`}>
+              문자로 보내기
+            </a>
+          )}
+        </p>
+        <div className={s.shops}>
+          <h3>산 곳에서 반품을 신청하세요</h3>
+          <p>주문 목록에서 이 물건을 찾아 반품 신청을 누르고, 까닭 칸에 위 글을 붙여 넣으면 됩니다.</p>
+          <ul>
+            {SHOPS.map((shop) => (
+              <li key={shop.name}>
+                <a href={phone ? shop.phone : shop.wide} target="_blank" rel="noopener noreferrer" aria-label={`${shop.name} 주문 목록`}>
+                  {shop.name}
+                  <OutLink />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className={s.small}>다른 곳에서 샀으면 그곳의 주문 목록에서 신청하세요.</p>
         </div>
-      )}
-      {decided === "keep" && (
-        <div className={s.after}>
-          <p>좋습니다. 이 상자는 내 상자에 두었습니다. 마감 전까지 새 <Q>‘다만’이</Q> 나오면 거기에 붙습니다.</p>
-          <p className={s.row}>
-            <button type="button" className={s.ink} onClick={send}>
-              같은 걸 산 사람에게 보내기
-            </button>
-            <Link className={s.line} href="/my">
-              내 상자 보기
-            </Link>
-          </p>
-        </div>
-      )}
+        <p>반품 배송비는 마음이 바뀐 것이면 산 사람이 내고, 광고나 계약과 다른 물건이면 판매자가 냅니다. 물건을 돌려받은 판매자는 3영업일 안에 돈을 돌려줘야 합니다.</p>
+        <Basis laws={[LAW.costMine, LAW.costTheirs, LAW.refund]} />
+      </div>
+      <div className={s.after} hidden={decided !== "keep"}>
+        <p>좋습니다. 이 상자는 내 상자에 두었습니다. 마감 전까지 새 <Q>‘다만’이</Q> 나오면 거기에 붙습니다.</p>
+        <p className={s.row}>
+          <button type="button" className={s.ink} onClick={send}>
+            같은 걸 산 사람에게 보내기
+          </button>
+          <Link className={s.line} href="/my">
+            내 상자 보기
+          </Link>
+        </p>
+      </div>
       <p role="status" className={s.told}>
         {told}
       </p>

@@ -5,7 +5,8 @@ import { daysBetween } from "../dates.ts";
 import { alike, echoes, twins } from "./alike.ts";
 import { isProduct } from "./names.ts";
 import { facetOf, touches } from "./topics.ts";
-import { tracesOf, type WeekFile, type WeekNote } from "./week.ts";
+import { tracesOf } from "./traces.ts";
+import type { WeekFile, WeekNote } from "./week.ts";
 
 export interface Again {
   /** 지난주에 붙였고 이번 주에도 같은 제품을 권한 '다만' */

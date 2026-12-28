@@ -1,0 +1,216 @@
+/* 사진 위에 스티커를 붙이는 창 — 좁은 화면에서는 화면 전체, 넓은 화면에서는 사진 옆에 단추를 둔다 */
+
+.full {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #211c17;
+  color: var(--paper);
+  overflow: hidden;
+}
+.full::backdrop {
+  background: #211c17;
+}
+.room {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  padding: max(2px, env(safe-area-inset-top)) 14px max(8px, env(safe-area-inset-bottom));
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.top button {
+  min-height: 46px;
+  margin-right: -10px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+.photo:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 1px;
+}
+.photo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.photo canvas:active {
+  cursor: grabbing;
+}
+
+.desk {
+  display: grid;
+  gap: 8px;
+  padding-top: 9px;
+}
+.hint,
+.told {
+  margin: 0;
+  color: #e9dfcf;
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+.told {
+  min-height: 2.9em;
+  color: #cfc3b1;
+  font-size: 12.5px;
+}
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tray button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 6px 11px 6px 9px;
+  border: 1.5px solid #8d8171;
+  background: none;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.tray button[aria-pressed="true"] {
+  --mark-cut: var(--yellow);
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--black);
+}
+.tray svg {
+  width: 19px;
+  height: 19px;
+}
+.turns,
+.go {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  margin: 0;
+}
+.turns button {
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  background: #3a332b;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 800;
+}
+.turns button:disabled {
+  color: #a89c8b;
+}
+.go {
+  grid-auto-columns: auto;
+}
+.go button,
+.go label {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  padding: 8px 12px;
+  border: 1.5px solid #8d8171;
+  background: none;
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+}
+.go [data-main] {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--black);
+}
+.go input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.go label:has(input:focus-visible) {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.full button:focus-visible {
+  outline-color: var(--yellow);
+}
+
+@media (min-width: 900px) {
+  .room {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 340px;
+    column-gap: 36px;
+    max-width: 1240px;
+    margin: auto;
+    padding: 18px 32px 30px;
+  }
+  .top {
+    grid-column: 1 / -1;
+    padding-bottom: 12px;
+  }
+  .top h2 {
+    font-size: 24px;
+  }
+  .desk {
+    align-content: center;
+    gap: 16px;
+    padding: 0;
+  }
+  .hint {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .told {
+    font-size: 14px;
+  }
+}
+/* 가로로 눕힌 휴대폰 */
+@media (max-height: 480px) and (max-width: 899px) {
+  .room {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: 16px;
+  }
+  .top {
+    grid-column: 1 / -1;
+  }
+  .desk {
+    align-content: start;
+    overflow-y: auto;
+  }
+}

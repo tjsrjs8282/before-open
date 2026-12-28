@@ -5,13 +5,12 @@ import type { Day } from "../dates.ts";
 import type { QuestionResults } from "../genrank/types.ts";
 import { goodsOf } from "../goods.ts";
 import { type AiId, aiOf } from "./ai.ts";
-import { traceOf } from "./alike.ts";
 import { type Back, readBack } from "./back.ts";
 import { isThing } from "./names.ts";
-import { ANYONE, readAnswer, SOMEONE } from "./notes.ts";
+import { readAnswer } from "./notes.ts";
 import type { NoteKind } from "./pick.ts";
 import { linesOf } from "./text.ts";
-import { facetsIn, type TopicId } from "./topics.ts";
+import type { TopicId } from "./topics.ts";
 
 /** 뽑는 규칙이 바뀌면 올린다 — 답 전문은 저장소에 없으니 다시 받아 뽑아야 한다는 뜻이다(npm run sync -- --again). 3: 돌려보내는 이야기와 말이 적힌 자리 */
 export const RULES = 3;
@@ -54,15 +53,6 @@ export interface WeekFile {
   week: Day;
   questions: WeekQuestion[];
 }
-
-/** 답이 그 제품을 두고 건드린 이야기 — own 은 흠으로 읽힌 말만, all 은 확인하라고 이른 것까지 */
-export const tracesOf = (answer: WeekAnswer, slug: string): { own: string[]; all: string[] } => {
-  // 이름을 찾지 못한 제품은 그 답의 어느 말이 제 이야기인지 모른다
-  const own = answer.unread?.includes(slug) ? Object.values(answer.near ?? {}).flat() : [...(answer.near?.[slug] ?? []), ...(answer.near?.[SOMEONE] ?? [])];
-  // 확인하라고 이른 것도 그 이야기를 건드린 것이다 — '무게를 확인하세요' 라고 했으면 무게를 빼놓지는 않았다
-  const asked = answer.notes.filter((n) => n.kind === "check" && (!n.on || n.on === slug)).flatMap((n) => [...facetsIn(n.quote), traceOf(n.quote)]);
-  return { own, all: [...own, ...(answer.near?.[ANYONE] ?? []), ...asked] };
-};
 
 /** skip — 여섯 곳이 아닌 AI 의 답을 건너뛸 때 그 모델 이름을 넘긴다 */
 export const readQuestion = (results: QuestionResults, skip: (model: string) => void = () => {}): WeekQuestion => {

@@ -83,6 +83,24 @@
   mix-blend-mode: multiply;
 }
 
+/* 다시 온 사람에게 — 두 줄을 지킨다. 이름이 길면 줄인다 */
+.again {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.again > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.again > span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 /* 송장 */
 .bill {
   display: grid;
@@ -193,6 +211,7 @@
 .foot a {
   color: inherit;
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .stale {
@@ -219,6 +238,15 @@
   opacity: 0.28;
 }
 
+/* '12월 27일에 잰 답 · 출처: GenRank.com' 이 한 줄에 들어가게 */
+@media (max-width: 374px) {
+  .foot {
+    gap: 10px;
+  }
+  .foot svg {
+    width: 80px;
+  }
+}
 @media (max-width: 350px) {
   .foot {
     gap: 9px;
@@ -310,6 +338,41 @@
   text-underline-offset: 4px;
 }
 
+/* 내 답과 내 상자를 넣는 두 단추 */
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 8px;
+  margin-bottom: 10px;
+}
+.tools button {
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--ink);
+  background: rgb(255 249 236 / 0.5);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+@media (hover: hover) {
+  .tools button:hover {
+    background: #ffe9a3;
+  }
+}
+.tools p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  letter-spacing: -0.03em;
+  text-align: center;
+  word-break: keep-all;
+}
+.tools p:not(:empty) {
+  padding-top: 6px;
+}
+
 /* 스티커를 뗀 자리 — 겉종이가 같이 뜯겨 밝은 속살이 보인다 */
 .torn {
   position: absolute;
@@ -381,22 +444,44 @@
 @media (min-height: 830px) and (max-width: 1179px) {
   .marks {
     display: block;
-    align-self: flex-start;
-    margin-top: 10px;
+    margin: 2px 0 12px;
   }
 }
 
-/* 키가 작은 휴대폰 — 칼까지 첫 화면에 */
-@media (max-width: 599px) and (max-height: 700px) {
+/* 견본이라고 알리는 띠가 자리를 차지하면 뺀다 */
+@media (max-width: 1179px) {
+  :global(html[data-sample]) .marks {
+    display: none;
+  }
+}
+
+/* 키가 작은 휴대폰 — 주소창과 아래 단추까지 떠 있는 사파리(390×664)에서도 칼까지 첫 화면에 */
+@media (max-width: 599px) and (max-height: 760px) {
   .say {
     margin-bottom: 8px;
+  }
+  .bill button {
+    min-height: 45px;
+    padding-block: 3px 4px;
+  }
+  .bill .product button {
+    min-height: 48px;
+  }
+  .foot {
+    padding-block: 5px;
   }
   .board {
     padding: 11px 0 3px;
   }
+  .stack {
+    height: clamp(212px, 33svh, 310px);
+  }
   .count {
     min-height: 28px;
-    margin-top: 11px;
+    margin-top: 10px;
+  }
+  .tools {
+    margin-bottom: 6px;
   }
   .tape {
     margin-bottom: 10px;
@@ -405,10 +490,13 @@
 
 /* 태블릿 — 상자는 화면을 채우고, 읽을 것은 가운데로 모은다 */
 @media (min-width: 600px) and (max-width: 1179px) {
-  .lid > :not(.tape) {
+  .lid > :not(.tape, .marks) {
     width: 100%;
     max-width: 540px;
     margin-inline: auto;
+  }
+  .marks {
+    margin-left: calc((100% - 540px) / 2);
   }
   .head {
     padding-top: 18px;
@@ -423,6 +511,18 @@
   .stack {
     width: 100%;
     height: clamp(260px, 32svh, 360px);
+  }
+}
+@media (min-width: 600px) and (max-width: 1179px) and (max-height: 820px) {
+  .head {
+    padding-top: 6px;
+  }
+  .say {
+    margin-block: 8px 12px;
+    font-size: 25px;
+  }
+  .stack {
+    height: 236px;
   }
 }
 
@@ -503,7 +603,7 @@
   }
   .lid {
     display: grid;
-    grid-template: "head head" auto "say board" auto "bill board" auto ". board" 1fr "tape tape" auto / clamp(350px, 30vw, 440px) minmax(0, 1fr);
+    grid-template: "head head" auto "say board" auto "bill board" auto "tools board" auto "marks board" 1fr "tape tape" auto / clamp(350px, 30vw, 440px) minmax(0, 1fr);
     column-gap: 40px;
     min-height: max(var(--tall), 640px);
     padding: 0 var(--side);
@@ -598,11 +698,19 @@
   .done b {
     font-size: 58px;
   }
+  .tools {
+    grid-area: tools;
+    margin: 20px 0 0;
+  }
+  .tools button {
+    min-height: 48px;
+    font-size: 16px;
+  }
   .marks {
-    position: absolute;
-    right: calc(100% + 40px + clamp(350px, 30vw, 440px) - 234px);
-    bottom: 26px;
+    grid-area: marks;
+    align-self: end;
     width: 230px;
+    margin: 18px 0 26px 4px;
   }
   .tape {
     grid-area: tape;

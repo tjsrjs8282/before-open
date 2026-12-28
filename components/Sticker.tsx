@@ -6,27 +6,12 @@ import type { Quiet, Seen } from "@/lib/daman/box";
 import { type Day, monthDay } from "@/lib/dates";
 import { TOPICS } from "@/lib/daman/topics";
 import { BIG } from "@/lib/big";
-import type { Shape } from "@/lib/peel";
+import type { Look } from "@/lib/looks";
 import { genrank } from "@/lib/site";
 import { bandText, isBlank, pickedText, sourceText } from "@/lib/words";
 import { OutLink, TopicMark } from "./Marks";
 import { createPeeler, type Peeler } from "./peeler";
 import s from "./sticker.module.css";
-
-export interface Look {
-  tone: "yellow" | "white" | "orange" | "black" | "red";
-  shape: Shape;
-  tilt: number;
-}
-
-/** 붙는 차례대로 돌려 쓴다 — 저마다 다른 데서 떼어 온 것처럼 */
-export const LOOKS: readonly Look[] = [
-  { tone: "yellow", shape: "round", tilt: -2.2 },
-  { tone: "white", shape: "cut", tilt: 1.7 },
-  { tone: "orange", shape: "pinked", tilt: -1.1 },
-  { tone: "black", shape: "ticket", tilt: 2.4 },
-  { tone: "red", shape: "pill", tilt: -2.8 },
-];
 
 const sizeOf = (n: number): string => (n <= 30 ? "xl" : n <= 52 ? "l" : n <= 82 ? "m" : n <= 118 ? "s" : "xs");
 

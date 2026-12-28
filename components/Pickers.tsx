@@ -1,7 +1,7 @@
 "use client";
 
 import { useOffline } from "next/offline";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { AI, AI_IDS, type AiId } from "@/lib/daman/ai";
 import type { Box } from "@/lib/daman/box";
 import { addDays, type Day, isDay, monthDayWeek } from "@/lib/dates";
@@ -9,43 +9,28 @@ import { GROUPS, type GroupId } from "@/lib/goods";
 import { narrow } from "@/lib/index-file";
 import { TROUBLE } from "@/lib/trouble";
 import s from "./pickers.module.css";
+import { Sheet } from "./Sheet";
 import { useIndex } from "./useIndex";
 
-/** 송장 칸을 누르면 아래에서 올라오는 종이 한 장 */
-const Sheet = ({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) => {
-  const ref = useRef<HTMLDialogElement>(null);
-  const id = useId();
-  useEffect(() => {
-    // 떼어 낼 때 close() 를 부르지 않는다 — 닫힘 알림이 늦게 와서 막 연 창까지 닫는다
-    const el = ref.current;
-    if (el && !el.open) el.showModal();
-  }, []);
-  return (
-    <dialog
-      ref={ref}
-      className={s.sheet}
-      aria-labelledby={id}
-      onClose={onClose}
-      onClick={(e) => {
-        if (e.target === ref.current) onClose();
-      }}
-    >
-      <div className={s.paper}>
-        <header className={s.top}>
-          <h2 id={id}>{title}</h2>
-          <button type="button" onClick={onClose}>
-            닫기
-          </button>
-        </header>
-        {children}
-      </div>
-    </dialog>
-  );
-};
+interface AiPickerProps {
+  box: Box;
+  ai: AiId | null;
+  /** 지금 붙여 넣은 답과 견주고 있나 */
+  given: boolean;
+  onPick: (ai: AiId | null) => void;
+  onPaste: () => void;
+  onClose: () => void;
+}
 
-export const AiPicker = ({ box, ai, onPick, onClose }: { box: Box; ai: AiId | null; onPick: (ai: AiId | null) => void; onClose: () => void }) => (
+export const AiPicker = ({ box, ai, given, onPick, onPaste, onClose }: AiPickerProps) => (
   <Sheet title="어느 AI한테 물어봤나요?" onClose={onClose}>
     <ul className={s.choices}>
+      <li>
+        <button type="button" aria-pressed={given} onClick={onPaste}>
+          <b>받은 답 붙여 넣기</b>
+          <span>그 답에 빠진 말만</span>
+        </button>
+      </li>
       {AI_IDS.map((id) => {
         const n = box.picked[id]?.length ?? 0;
         return (
@@ -58,7 +43,7 @@ export const AiPicker = ({ box, ai, onPick, onClose }: { box: Box; ai: AiId | nu
         );
       })}
       <li>
-        <button type="button" aria-pressed={ai === null} onClick={() => onPick(null)}>
+        <button type="button" aria-pressed={ai === null && !given} onClick={() => onPick(null)}>
           <b>기억나지 않습니다</b>
           <span>모두 붙입니다</span>
         </button>

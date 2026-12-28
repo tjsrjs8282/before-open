@@ -30,6 +30,16 @@ for (const [width, height] of SIZES) {
     await page.getByRole("button", { name: "돌려보내기" }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), "속").toBeLessThanOrEqual(0);
     await expect(inside(page)).toBeVisible();
+    await page.goto("/");
+    for (const name of ["받은 답 넣어 보기", "내 상자에 붙이기"]) {
+      await page.getByRole("button", { name }).click();
+      const dialog = page.getByRole("dialog", { name });
+      await expect(dialog).toBeVisible();
+      const over = await dialog.evaluate((el) => [...el.querySelectorAll("*")].filter((x) => x.getBoundingClientRect().width > 0 && (x.getBoundingClientRect().right > innerWidth + 0.5 || x.getBoundingClientRect().left < -0.5)).map((x) => `${x.tagName} ${x.textContent?.slice(0, 20)}`));
+      expect(over, name).toEqual([]);
+      await dialog.getByRole("button", { name: "닫기" }).click();
+      await expect(dialog).toHaveCount(0);
+    }
   });
 }
 

@@ -4,6 +4,7 @@
 // 서버가 그린 첫 화면과 어긋나지 않게 모두 useSyncExternalStore 로 읽는다.
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { type Mine, parseMine } from "@/lib/daman/mine";
 import { type Day, todayInKorea } from "@/lib/dates";
 import { KEY, parseSaved, type SavedBox } from "@/lib/saved";
 
@@ -98,6 +99,37 @@ export const writeSaved = (change: (now: readonly SavedBox[]) => SavedBox[]) => 
   window.dispatchEvent(new Event(SAVED));
 };
 
+const ANSWER = "before-open:answer";
+let given: { raw: string | null; mine: Mine | null } = { raw: null, mine: null };
+const readGiven = (): Mine | null => {
+  try {
+    const next = window.sessionStorage.getItem(ANSWER);
+    if (next !== given.raw) given = { raw: next, mine: parseMine(next) };
+  } catch {
+    // 저장 칸을 막아 둔 브라우저 — 이번 화면에서만 기억한다
+  }
+  return given.mine;
+};
+/** 붙여 넣은 답에서 읽은 것 — 이 탭을 닫으면 사라진다 */
+export const useGiven = (): Mine | null =>
+  useSyncExternalStore(
+    (tell) => {
+      window.addEventListener(SAVED, tell);
+      return () => window.removeEventListener(SAVED, tell);
+    },
+    readGiven,
+    () => null,
+  );
+export const writeGiven = (mine: Mine) => {
+  const raw = JSON.stringify(mine);
+  try {
+    window.sessionStorage.setItem(ANSWER, raw);
+  } catch {
+    given = { raw: null, mine };
+  }
+  window.dispatchEvent(new Event(SAVED));
+};
+
 export const useMedia = (query: string): boolean =>
   useSyncExternalStore(
     (tell) => {
@@ -124,3 +156,12 @@ export const useLate = (on: boolean, ms: number): boolean => {
 };
 
 export const useCanShare = (): boolean => useSyncExternalStore(none, () => typeof navigator.share === "function", () => false);
+
+let sends: boolean | null = null;
+/** 사진 파일도 보낼 수 있나 */
+export const useCanSend = (): boolean =>
+  useSyncExternalStore(
+    none,
+    () => (sends ??= typeof navigator.canShare === "function" && navigator.canShare({ files: [new File(["."], "a.jpg", { type: "image/jpeg" })] })),
+    () => false,
+  );

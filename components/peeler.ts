@@ -109,7 +109,7 @@ export const createPeeler = (sheet: Sheet, shape: Shape, tilt: number, onOff: ()
   /** 모서리를 한 번 들썩인다 */
   const hint = (up: number, down: number) => {
     const r = rest();
-    run([r[0] - 74, r[1] - 46], up, out, () => run(r, down, out));
+    run([r[0] - 34, r[1] - 18], up, out, () => run(r, down, out));
   };
 
   const off = () => {

@@ -13,6 +13,7 @@ import { badAt, endsWell, isBad, isNoise, type Label, labelOf, type NoteKind, pi
 import { type Block, blocksOf, HEAD_WORD, isClause, plain, sentencesOf } from "./text.ts";
 import { traceOf } from "./alike.ts";
 import { facetsIn, type TopicId, topicOf } from "./topics.ts";
+import { ANYONE, SOMEONE } from "./traces.ts";
 import { createWho, only } from "./who.ts";
 
 export interface Note {
@@ -26,11 +27,6 @@ export interface Note {
   /** 스티커에 앞세울 만한가 — 클수록 먼저 */
   weight: number;
 }
-
-/** 물건 모두를 두고 한 말이 모이는 자리 */
-export const ANYONE = "*";
-/** 누구 이야기인지 모르는 말이 모이는 자리 */
-export const SOMEONE = "?";
 
 export interface Read {
   /** 이 답이 권한 제품 — 나온 차례대로 */

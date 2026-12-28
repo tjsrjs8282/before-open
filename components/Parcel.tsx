@@ -9,18 +9,27 @@ import { type CSSProperties, useRef, useState, useTransition } from "react";
 import { BIG } from "@/lib/big";
 import { AI, type AiId, isAiId } from "@/lib/daman/ai";
 import { type Box, type Daman, isNew, type Quiet, quietOf, type Saying, type Seen, viewFor } from "@/lib/daman/box";
+import { hasBox, viewOfMine } from "@/lib/daman/mine";
 import { type Day, daysBetween, isDay, isStale, monthDay, monthDayWeek } from "@/lib/dates";
 import { returnDeadline } from "@/lib/law/deadline";
+import { LOOKS } from "@/lib/looks";
 import { putSaved } from "@/lib/saved";
 import { SLOW_MS, SOON_MS, TROUBLE } from "@/lib/trouble";
-import { openBox, setSearch, shutBox, useLate, useMedia, useOpened, useSaved, useSearch, useToday, writeSaved } from "./browser";
+import { bandText } from "@/lib/words";
+import { openBox, setSearch, shutBox, useGiven, useLate, useMedia, useOpened, useSaved, useSearch, useToday, writeGiven, writeSaved } from "./browser";
 import { openFlaps } from "./flaps";
-import { Inside } from "./Inside";
+import { checksOf, Inside, type Part } from "./Inside";
 import { ArrowDown, CareMarks } from "./Marks";
+import { Packing } from "./Packing";
 import { AiPicker, DayPicker, GoodsPicker } from "./Pickers";
 import s from "./parcel.module.css";
-import { BlankSticker, LOOKS, Sticker } from "./Sticker";
+import { BlankSticker, Sticker } from "./Sticker";
 import { Tape } from "./Tape";
+import { useTool } from "./useTool";
+import { Welcome } from "./Welcome";
+
+const loadPaste = () => import("./Paste").then((m) => m.Paste);
+const loadPhoto = () => import("./OnMyBox").then((m) => m.OnMyBox);
 
 export interface ParcelProps {
   box: Box;
@@ -58,6 +67,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
   const query = useSearch();
   const today = useToday();
   const saved = useSaved();
+  const answer = useGiven();
   const wide = useMedia("(min-width: 1180px)");
   const lid = useRef<HTMLElement>(null);
   const seam = useRef<HTMLDivElement>(null);
@@ -80,36 +90,48 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
     startMove(() => router.push(path));
   };
 
-  const mine = saved?.find((b) => b.slug === box.slug);
+  const kept = saved?.find((b) => b.slug === box.slug);
   const askedAi = query.get("ai");
-  const ai: AiId | null = askedAi === "none" ? null : isAiId(askedAi) ? askedAi : mine ? mine.ai : first;
+  // 받은 답을 붙여 넣었으면 매주 잰 답이 아니라 그 답과 견준다
+  const given = askedAi === "mine" && hasBox(answer, box.slug) ? answer : null;
+  const ai: AiId | null = askedAi === "none" || askedAi === "mine" ? null : isAiId(askedAi) ? askedAi : kept ? kept.ai : first;
   const askedDay = query.get("d");
-  const day: Day | null = isDay(askedDay) ? askedDay : (mine?.day ?? today);
+  const day: Day | null = isDay(askedDay) ? askedDay : (kept?.day ?? today);
 
   // 앞서 뜯은 상자면 그 뒤에 새로 나온 말을 앞세운다
-  const since = mine?.week ?? null;
+  const askedSince = query.get("since");
+  const since = kept?.week ?? (isDay(askedSince) ? askedSince : null);
   const own = box.damans.length > 0;
   const quiet = quietOf(box);
   // 물건 모두에 대한 말은 누구에게 물었든 같게 붙인다
-  const view = own ? viewFor(box, ai, since) : viewFor({ ...box, picked: {}, damans: common }, null, since);
+  const stuck = own ? box : { ...box, picked: {}, damans: common };
+  const view = given ? viewOfMine(stuck, given, since) : viewFor(stuck, own ? ai : null, since);
   const labels: Label[] = [...(quiet ? [{ id: "blank", quiet }] : []), ...view.stickers.map((seen) => ({ id: seen.daman.id, seen }))];
-  const of = `${box.slug}/${ai}`;
+  const of = `${box.slug}/${given ? given.at : ai}`;
   const peeled = gone.of === of ? gone.ids : [];
   const left = labels.filter((x) => !peeled.includes(x.id));
   const deadline = day ? returnDeadline(day) : null;
-  const carry = `?${new URLSearchParams({ ...(ai ? { ai } : { ai: "none" }), ...(isDay(askedDay) ? { d: askedDay } : {}) })}`;
+  const carry = `?${new URLSearchParams({ ai: given ? "mine" : (ai ?? "none"), ...(isDay(askedDay) ? { d: askedDay } : {}) })}`;
 
   const peel = (id: string) => setGone({ of, ids: [...peeled, id] });
   const putBack = () => setGone({ of, ids: peeled.slice(0, -1) });
 
-  const cut = () => {
+  const paste = useTool(loadPaste);
+  const photo = useTool(loadPhoto);
+  const tool = paste.tool.state === "idle" ? photo.tool.state : paste.tool.state;
+
+  /** part — 명세서에서 고른 것. 그때는 뚜껑이 젖혀지는 것을 기다리지 않고 바로 그 자리로 간다 */
+  const cut = (part?: Part) => {
     const show = () => {
       here.current = true;
       openBox();
       window.scrollTo(0, 0);
-      requestAnimationFrame(() => inside.current?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => {
+        inside.current?.focus({ preventScroll: true });
+        if (part) document.getElementById(part)?.scrollIntoView();
+      });
     };
-    if (lid.current && seam.current) void openFlaps(lid.current, seam.current, show);
+    if (!part && lid.current && seam.current) void openFlaps(lid.current, seam.current, show);
     else show();
     // 뜯은 상자는 저절로 '내 상자'에 — 다음 주에 새 말이 붙는지 보려고
     writeSaved((now) => putSaved(now, { slug: box.slug, name: box.name, ai, day, week, decided: now.find((b) => b.slug === box.slug)?.decided ?? null }));
@@ -121,6 +143,8 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
     window.scrollTo(0, 0);
   };
 
+  const band = !own ? `어느 ${goods.name}에나 붙는 말` : given ? "받은 답에 없는 말" : undefined;
+  const bandOf = (seen: Seen) => band ?? bandText(seen, ai, view.picked);
   const dayText = !day || !today ? "날짜 고르기" : day === today ? "오늘" : daysBetween(day, today) === 1 ? "어제" : monthDay(day);
   const Name = home ? "div" : "h1";
   const name = waiting ? next : box.name;
@@ -129,7 +153,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
     <main id="main" className={s.world}>
       {/* 스크립트가 막힌 브라우저에서는 뜯을 수 없으니 속까지 펴서 보여 준다 */}
       <noscript>
-        <style>{"[data-inside]{display:block!important}"}</style>
+        <style>{"[data-inside],[data-after]{display:block!important}"}</style>
         <p className={s.stale}>{TROUBLE.noScript}</p>
       </noscript>
       <section ref={lid} className={s.lid} data-lid data-waiting={waiting || undefined} hidden={open} aria-label="상자 겉면">
@@ -143,8 +167,14 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
 
         {home ? (
           <h1 className={s.say}>
-            AI한테 묻고 산 물건이 왔나요?
-            <br />그 AI가 빼놓은 ‘다만’부터 떼세요.
+            {saved && saved.length > 0 && today ? (
+              <Welcome saved={saved} today={today} />
+            ) : (
+              <>
+                AI한테 묻고 산 물건이 왔나요?
+                <br />그 AI가 빼놓은 ‘다만’부터 떼세요.
+              </>
+            )}
           </h1>
         ) : (
           <p className={s.say}>
@@ -163,7 +193,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
           </Name>
           <button type="button" className={s.asked} onClick={() => setPicker("ai")} aria-haspopup="dialog">
             <span>물어본 곳</span>
-            <b>{ai ? AI[ai].name : askedAi === "none" || mine ? "모름" : "고르기"}</b>
+            <b>{given ? "받은 답" : ai ? AI[ai].name : askedAi === "none" || kept ? "모름" : "고르기"}</b>
             <ArrowDown />
           </button>
           <button type="button" className={s.received} onClick={() => setPicker("day")} aria-haspopup="dialog" disabled={!today}>
@@ -199,7 +229,8 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
             left={left}
             ai={ai}
             picked={view.picked}
-            band={own ? undefined : `어느 ${goods.name}에나 붙는 말`}
+            band={band}
+            given={given !== null}
             since={since}
             week={week}
             source={source}
@@ -225,24 +256,61 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
                     : `${left.length}장 남았습니다`}
             </span>
           </p>
-          <CareMarks className={s.marks} />
         </div>
 
-        <Tape key={open ? "open" : "shut"} ref={seam} still={waiting} onCut={cut} />
+        <div className={s.tools}>
+          <button type="button" onClick={paste.open} onPointerEnter={paste.warm} aria-haspopup="dialog">
+            받은 답 넣어 보기
+          </button>
+          <button type="button" onClick={photo.open} onPointerEnter={photo.warm} aria-haspopup="dialog">
+            내 상자에 붙이기
+          </button>
+          <p role="status">{tool === "fail" ? TROUBLE.toolFail : tool === "wait" ? TROUBLE.toolWait : ""}</p>
+        </div>
+        <CareMarks className={s.marks} />
+
+        <Tape key={open ? "open" : "shut"} ref={seam} still={waiting} onCut={() => cut()} />
       </section>
+
+      {!open && <Packing checks={checksOf(box, checks).length} deadline={deadline?.day ?? null} onGo={cut} />}
 
       <section ref={inside} className={s.inside} data-inside hidden={!open} tabIndex={-1} aria-label="상자 속">
-        <Inside box={box} goods={goods} checks={checks} ai={ai} quiet={quiet} view={view} day={day} today={today} week={week} onShut={shut} onDay={() => setPicker("day")} />
+        <Inside box={box} goods={goods} checks={checks} ai={ai} given={given} quiet={quiet} view={view} day={day} today={today} week={week} onShut={shut} onDay={() => setPicker("day")} />
       </section>
 
+      {paste.tool.state === "open" && (
+        <paste.tool.Tool
+          box={box}
+          onPick={(mine, slug, name) => {
+            writeGiven(mine);
+            paste.close();
+            if (slug === box.slug) setSearch({ ai: "mine" });
+            else go(`/b/${encodeURIComponent(slug)}?${new URLSearchParams({ ai: "mine", ...(isDay(askedDay) ? { d: askedDay } : {}) })}`, name);
+          }}
+          onClose={paste.close}
+        />
+      )}
+      {photo.tool.state === "open" && (
+        <photo.tool.Tool
+          name={box.name}
+          stickers={labels.flatMap((x) => (x.seen ? [{ seen: x.seen, band: bandOf(x.seen) }] : []))}
+          deadline={deadline?.day ?? null}
+          onClose={photo.close}
+        />
+      )}
       {picker === "goods" && <GoodsPicker goods={goods.key} query={carry} onGo={go} onClose={() => setPicker(null)} />}
       {picker === "ai" && (
         <AiPicker
           box={box}
           ai={ai}
+          given={given !== null}
           onPick={(next) => {
             setSearch({ ai: next ?? "none" });
             setPicker(null);
+          }}
+          onPaste={() => {
+            setPicker(null);
+            paste.open();
           }}
           onClose={() => setPicker(null)}
         />
@@ -263,6 +331,8 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ba
 };
 
 interface StickersProps {
+  /** 받은 답을 붙여 넣은 상자인가 */
+  given: boolean;
   all: Label[];
   left: Label[];
   ai: AiId | null;
@@ -276,7 +346,7 @@ interface StickersProps {
   onPeel: (id: string) => void;
 }
 
-const Stickers = ({ all, left, ai, picked, band, since, week, source, wide, fresh, onPeel }: StickersProps) => {
+const Stickers = ({ given, all, left, ai, picked, band, since, week, source, wide, fresh, onPeel }: StickersProps) => {
   const n = Math.min(all.length, SPOTS_MAX);
   const spots = SPOTS[n] ?? SPOTS[1]!;
   return (
@@ -288,12 +358,10 @@ const Stickers = ({ all, left, ai, picked, band, since, week, source, wide, fres
       })}
       {left.length === 0 && (
         <p className={s.done}>
-          {all.length === 0 && ai && picked > 0 ? (
+          {all.length === 0 && (given || (ai && picked > 0)) ? (
             <>
               <b>{BIG.clean}</b>
-              <span>
-                다른 곳이 한 말을 {AI[ai].name}도 모두 했습니다.
-              </span>
+              <span>{given ? "여섯 곳이 한 말이 받은 답에 모두 있습니다." : ai && `다른 곳이 한 말을 ${AI[ai].name}도 모두 했습니다.`}</span>
             </>
           ) : (
             <>

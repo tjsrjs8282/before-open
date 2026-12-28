@@ -9,7 +9,8 @@ import { tellsDays, tellsSeven } from "./back.ts";
 import { type Box, type Daman, quietOf, type Saying, timesOf, viewFor } from "./box.ts";
 import { isProduct } from "./names.ts";
 import { facetOf, type TopicId, touches } from "./topics.ts";
-import { RULES, tracesOf, type WeekFile, type WeekNote } from "./week.ts";
+import { tracesOf } from "./traces.ts";
+import { RULES, type WeekFile, type WeekNote } from "./week.ts";
 
 export interface Kind {
   key: string;

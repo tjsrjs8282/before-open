@@ -12,8 +12,20 @@ const pick = async (page: Page) => {
   await page.getByRole("button", { name: /품명/ }).click();
   await expect(page.getByRole("dialog").getByRole("button", { name: /견본전자 클린봇/ })).toBeVisible();
 };
+/** 받은 답을 넣어 결과까지 나온 창 */
+const paste = async (page: Page) => {
+  await page.getByRole("button", { name: "받은 답 넣어 보기" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "받은 답이 없으면 보기 글로" }).click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /빠진 말 6장/ })).toBeVisible();
+};
+const photo = async (page: Page) => {
+  await page.getByRole("button", { name: "내 상자에 붙이기" }).click();
+  await expect(page.getByRole("dialog").getByRole("status")).toContainText("사진은 이 기기에서만 다룹니다.");
+};
 const SCREENS: [string, string, ((page: Page) => Promise<void>)?][] = [
   ["첫 화면", "/"],
+  ["받은 답", "/", paste],
+  ["내 상자에 붙이기", "/", photo],
   ["긴 이름", at(LONG)],
   ["상자 속", at(LEAD), back],
   ["물건 고르기", "/", pick],

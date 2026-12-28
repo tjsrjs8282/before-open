@@ -18,8 +18,8 @@ export default defineConfig({
     ...(process.env.CI ? {} : { channel: "chrome" }),
   },
   projects: [
-    { name: "phone", testMatch: /(flow|pickers|pages|trouble|touch)\.spec\.ts/, use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 }, ...(process.env.CI ? {} : { channel: "chrome" }) } },
-    { name: "desktop", testMatch: /(flow|layout|site)\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
+    { name: "phone", testMatch: /(flow|pickers|pages|trouble|touch|mine|photo|again)\.spec\.ts/, use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 }, ...(process.env.CI ? {} : { channel: "chrome" }) } },
+    { name: "desktop", testMatch: /(flow|layout|site|photo)\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: `npm run build && npx next start -p ${PORT}`,

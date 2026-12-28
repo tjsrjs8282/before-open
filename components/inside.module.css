@@ -327,6 +327,9 @@
   outline: 4px solid var(--ink);
   outline-offset: 3px;
 }
+.after[hidden] {
+  display: none;
+}
 .after {
   margin-top: 20px;
 }
