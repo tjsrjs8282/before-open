@@ -61,7 +61,7 @@ test("누르지 않고 움직인 것은 셈하지 않는다", async ({ page }) =
 test("덜 그으면 그만큼만 갈리고, 이어서 그으면 마저 뜯긴다", async ({ page }) => {
   await enter(page);
   await press(page);
-  await sweep(page, 0.09, 0.4);
+  await sweep(page, 0.06, 0.35);
   await page.mouse.up();
   await expect(said(page)).toContainText("아직 덜 뜯겼습니다");
   const some = await cutSoFar(page);

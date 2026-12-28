@@ -5,7 +5,7 @@
 
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { BIG } from "@/lib/big";
-import { addPush, NO_STROKE, size, TAPE } from "@/lib/stroke";
+import { addPush, again, NO_STROKE, settle, size, TAPE } from "@/lib/stroke";
 import { TROUBLE } from "@/lib/trouble";
 import { Blade } from "./Marks";
 import { askMotion, listenMotion } from "./motion";
@@ -90,7 +90,11 @@ const createHand = (host: HTMLElement, tell: { step: (step: Step) => void; cut: 
     if (!able) return tell.step(said === "no" ? "shut" : "deaf");
     unhear = listenMotion((push, seconds) => {
       heard = true;
-      if (!held || done) return;
+      if (done) return;
+      if (!held) {
+        stroke = settle(stroke, push, seconds);
+        return;
+      }
       const was = stroke.length;
       stroke = addPush(stroke, push, seconds);
       rip?.pull(stroke.length > was ? size(stroke.speed) : 0);
@@ -106,7 +110,7 @@ const createHand = (host: HTMLElement, tell: { step: (step: Step) => void; cut: 
     hold: () => {
       if (held || done) return;
       held = true;
-      stroke = { ...NO_STROKE, length: stroke.length };
+      stroke = again(stroke);
       host.dataset.out = "";
       buzz([5, 45, 5, 45, 5]);
       clicks(3);
