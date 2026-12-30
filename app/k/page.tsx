@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Going } from "@/components/Going";
 import { Q } from "@/components/Q";
 import { Shell } from "@/components/Shell";
 import s from "@/components/pages.module.css";
@@ -35,7 +36,10 @@ const List = () => {
                     <li key={g.key}>
                       <Link href={`/k/${g.key}`}>
                         {g.name}
-                        <span>{boxes.length + quiet.length}개</span>
+                        <span>
+                          <Going />
+                          {boxes.length + quiet.length}개
+                        </span>
                       </Link>
                     </li>
                   );

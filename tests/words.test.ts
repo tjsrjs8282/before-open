@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Daman, Quiet, Seen } from "@/lib/daman/box";
 import { calendar, foldLine } from "@/lib/ics";
 import { dropSaved, parseSaved, putSaved, type SavedBox } from "@/lib/saved";
-import { alsoText, bandText, inTen, isBlank, josa, pickedText, quietText, returnLetter } from "@/lib/words";
+import { alsoText, bandText, inTen, isBlank, josa, outText, pastText, pickedText, quietText, returnLetter } from "@/lib/words";
 
 const daman: Daman = { id: "noise", topic: "noise", lead: { ai: "gemini", week: "2026-12-20", q: "q", quote: "소음이 큽니다." }, others: [], said: { gemini: ["2026-12-20"] }, first: "2026-12-20" };
 const seen = (heard: Seen["heard"], said = 0, missed = 0): Seen => ({ daman, heard, said, missed });
@@ -26,6 +26,13 @@ describe("문장", () => {
   it("또렷하게 뽑지 못한 답만 있으면 '비슷하게 한 말' 이라고 적는다", () => {
     expect(alsoText(seen("always", 2), "claude")).toBe("Claude도 한 말");
     expect(alsoText(seen("always", 0), "naver-tab")).toBe("네이버 AI탭도 비슷하게 한 말");
+  });
+
+  it("GenRank.com 에 펴져 있지 않은 주의 말에는 원문이라고 적지 않는다", () => {
+    expect(outText("2026-12-20", "2026-12-20").text).toBe("원문");
+    expect(outText("2026-12-13", "2026-12-20")).toEqual({ text: "그 질문", label: "GenRank.com의 그 질문 보기. 12월 20일에 잰 답이 있습니다" });
+    expect(pastText(["2026-12-20", "2026-12-20"], "2026-12-20")).toBe("");
+    expect(pastText(["2026-12-20", "2026-12-13"], "2026-12-20")).toBe("GenRank.com에는 12월 20일에 잰 답만 펴져 있어, 그 전에 한 말은 보이지 않을 수 있습니다.");
   });
 
   it("누가 몇 번 권했나", () => {

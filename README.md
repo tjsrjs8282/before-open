@@ -40,10 +40,41 @@ npm run phone                # 띄워 둔 화면을 휴대폰 크기로 재어 d
 |---|---|
 | 부르는 API(v2) | `GET /runs`, `GET /questions/results`, `GET /questions/{slug}/results`. 부르는 곳은 [`lib/genrank/client.ts`](lib/genrank/client.ts) 하나입니다 |
 | 읽는 것 | 순위가 아니라 **답의 글**입니다. 택배로 오는 물건 42가지, 질문 75개의 답 10주치에서 '다만'과 반품 이야기를 글자 그대로 고릅니다. 답 전문은 저장소에 올리지 않고, 짧은 인용과 어디서 왔는지만 `data/` 에 둡니다 |
-| 새 주가 나오면 | [`weekly.yml`](.github/workflows/weekly.yml)이 아침저녁으로 `GET /runs` 를 보고, 다 잰 새 주가 있으면 없는 답만 받아([`plan.ts`](lib/genrank/plan.ts)의 `planSync`) `data/` 를 다시 쓰고 배포합니다. 저장소 비밀값 `GENRANK_API_KEY` 가 있어야 돕니다 |
-| 화면의 링크 | 스티커의 '원문', '켜기 전에 볼 것'의 날짜, 물은 말 화면의 출처를 누르면 GenRank.com의 **그 질문**이, 송장의 출처를 누르면 **그 제품**이 열립니다. 모아서 센 숫자의 출처는 읽은 질문 75개를 하나씩 이어 둔 `/how#asked` 로 갑니다. 인용마다 잰 날이 붙습니다([`lib/site.ts`](lib/site.ts)의 `genrank`) |
-| 늦거나 오류가 나면 | 물건 목록이 4초 넘게 늦으면 느리다고 알리고, 20초가 지나거나 요청이 오류면 '가져오지 못했습니다'와 '다시 가져오기'를 냅니다([`useIndex.ts`](components/useIndex.ts), [`Pickers.tsx`](components/Pickers.tsx)). API 오류로 새 답을 아흐레 넘게 못 받으면 첫 화면에 그렇다고 적습니다([`Parcel.tsx`](components/Parcel.tsx)). 나머지는 [안 될 때 보이는 것](#안-될-때-보이는-것)에 있습니다 |
+| 새 주가 나오면 | [`weekly.yml`](.github/workflows/weekly.yml)이 날마다 아침저녁 7시 20분에 `GET /runs` 를 보고, 다 잰 새 주가 있으면 없는 답만 받아 `data/` 를 다시 쓰고 배포합니다 |
+| 화면의 링크 | 인용마다 잰 날과, GenRank.com의 **그 질문에서 AI들이 답한 자리**(`/q/…#model-answers`)로 가는 링크가 붙습니다. GenRank.com은 가장 새로 잰 답만 펴 두므로, 그 전에 한 말에는 '원문' 대신 '그 질문'이라고 적습니다. 송장의 출처는 **그 제품**으로, 모아서 센 숫자는 읽은 질문 75개를 하나씩 이어 둔 `/how#asked` 로 갑니다 |
 | API 키 | 받는 스크립트만 읽습니다. 화면과 브라우저 코드에는 없습니다([`rules.test.ts`](tests/rules.test.ts)) |
+
+```yaml
+# .github/workflows/weekly.yml
+on:
+  schedule:
+    - cron: "20 22 * * *" # 한국 아침 7시 20분
+    - cron: "20 10 * * *" # 한국 저녁 7시 20분
+# npm run sync → npm run data → npm run verify → npm run build → git push(배포)
+```
+
+## 안 될 때 보이는 것
+
+느린 응답, API 오류, 빈 결과마다 무슨 일인지와 지금 할 일을 적습니다. 말은 [`lib/trouble.ts`](lib/trouble.ts) 한 곳에 있고, 하나씩 일으켜 보는 시험은 [`e2e/trouble.spec.ts`](e2e/trouble.spec.ts)에 있습니다.
+
+| 언제 | 화면에 나오는 것 | 코드 |
+|---|---|---|
+| 물건 목록이 4초 넘게 늦을 때([그림](docs/screens/7-slow.jpg)) | "연결이 느립니다. 조금만 더 기다려 주세요." | `components/useFile.ts` |
+| 20초가 지나거나 오류일 때 | "물건 목록을 가져오지 못했습니다."와 '다시 가져오기' | `components/Pickers.tsx` |
+| 고른 상자가 늦을 때([그림](docs/screens/15-lost.jpg)) | 4초에 느리다고, 20초에 "이 상자를 가져오지 못했습니다."와 '다시 가져오기' · '그만두기' | `components/Parcel.tsx` |
+| API 오류로 새 답을 아흐레 넘게 못 받았을 때 | "새로 잰 답을 아직 가져오지 못했습니다. 12월 27일에 잰 답까지만 붙어 있습니다." | `components/Stale.tsx` |
+| 찾는 이름이 없을 때([그림](docs/screens/8-none.jpg)) | "'김치냉장고'에 맞는 제품이 없습니다." 아래에 반품 마감과 물건 종류를 폅니다 | `components/Pickers.tsx` |
+| 이번 주에 새로 붙은 말이 없을 때 | 없다는 말과 다음에 묻는 날 | `components/Fresh.tsx` |
+| 인터넷이 끊겼을 때([그림](docs/screens/9-offline.jpg)) | "이 화면은 그대로 쓸 수 있습니다." 그사이 고른 상자는 연결되면 저절로 열립니다 | `components/Offline.tsx` |
+
+```ts
+// components/useFile.ts
+const slow = setTimeout(() => say({ state: "slow" }), SLOW_MS); // 4초
+const over = setTimeout(() => stop.abort(), GIVE_UP_MS); // 20초
+fetch(path, { signal: stop.signal })
+  // … 받으면 say({ state: "ready", file }), r.ok 가 아니면 throw
+  .catch(() => say({ state: "error" }))
+```
 
 ## 세어 보고 안 것
 
@@ -53,12 +84,9 @@ npm run phone                # 띄워 둔 화면을 휴대폰 크기로 재어 d
 - **같은 AI가 한 주 뒤 같은 제품을 또 권할 때, 475번 가운데 적어도 180번은 지난번에 한 '다만'이 사라졌습니다.** 12월 20일에 다이슨 V15 Detect를 권하며 "무게가 약 3kg 이상이라 오래 들고 쓰기는 부담될 수 있습니다"라고 한 Claude가, 27일에는 또 권하면서 그 말을 하지 않았습니다. 그래서 받은 답을 그대로 넣으면 그 답에 빠진 말만 골라 줍니다.
 - **AI가 제품을 권한 23,839번 가운데 적어도 12,000번은 '다만'이 한마디도 없었습니다.** 검색 결과 맨 위에 뜨는 답은 더했습니다. 네이버 AI 브리핑은 84%, 구글 AI 개요는 69%, 나머지 네 곳은 38%에서 52%였습니다.
 
-<p>
-  <img src="docs/screens/13-found.jpg" width="24%" alt="답 4,133개를 한 칸씩 늘어놓고 반품 이야기를 꺼낸 답만 칠한 그림. 휴대폰">
-  <img src="docs/screens/wide-found.jpg" width="72%" alt="같은 그림. 넓은 화면">
-</p>
+<img src="docs/screens/wide-found.jpg" alt="답 4,133개를 한 칸씩 늘어놓고 반품 이야기를 꺼낸 답만 칠한 그림">
 
-센 방법, 돌려보내는 이야기를 꺼낸 답 64개의 문장과 원문 링크, 하나씩 다시 읽어 고친 기록은 [`/how`](https://before-open.vercel.app/how)에 있습니다. '적어도'라고 쓴 두 수는 센 수(185번, 12,715번)의 끝자리를 내려 적은 것이고, 센 수는 [`data/facts.json`](data/facts.json)에 있습니다.
+센 방법과 문장은 [`/how`](https://before-open.vercel.app/how)에, 센 수는 [`data/facts.json`](data/facts.json)에 있습니다. '적어도'라고 쓴 두 수는 185번, 12,715번의 끝자리를 내려 적은 것입니다.
 
 ## 휴대폰 화면
 
@@ -71,18 +99,10 @@ npm run phone                # 띄워 둔 화면을 휴대폰 크기로 재어 d
 | 이름과 메뉴 | 0 ~ 52 | 358 |
 | 무엇을 하는 곳인지 두 줄 | 55 ~ 109 | 358 |
 | 송장: 품명, 물어본 곳, 받은 날, 반품 마감 | 120 ~ 280 | 358 |
-| 첫 스티커: 그 AI가 안 한 말과 원문 링크 | 288 ~ 597 | 369 |
+| 첫 스티커: 그 AI가 안 한 말과 GenRank.com 링크 | 288 ~ 597 | 369 |
 | 받은 답 넣어 보기 · 문 앞 사진에 붙이기 | 648 ~ 692 | 358 |
 | 다음에 새 말이 붙는 날 | 704 ~ 759 | 218 |
 | 테이프: 밀어서 뜯는 칼, 휴대폰으로 긋기 | 771 ~ 831 | 390 |
-
-| 휴대폰으로 긋는 화면([그림](docs/screens/14-knife.jpg)) | 위 ~ 아래 | 폭 |
-|---|---|---|
-| 비치는 상자와 테이프, 칼날 | 0 ~ 228 | 390 |
-| 그은 만큼 짙어지는 ‘드르륵’ | 261 ~ 331 | 194 |
-| 엄지로 누르고 있는 단추 | 524 ~ 612 | 104 |
-| 하는 법 | 639 ~ 771 | 322 |
-| 닫기 · 긋지 않고 뜯기 | 786 ~ 832 | 322 |
 
 **화면 크기가 달라지면.** 규칙은 [`parcel.module.css`](components/parcel.module.css)와 [`phoneknife.module.css`](components/phoneknife.module.css)에 있습니다.
 
@@ -94,11 +114,20 @@ npm run phone                # 띄워 둔 화면을 휴대폰 크기로 재어 d
 | 폭 1180부터 | 두 칸이 됩니다. 송장은 왼쪽에 남고, 스티커는 겹치지 않게 오른쪽에 흩어 붙습니다([그림](docs/screens/wide.jpg)) |
 | 눕힌 폰의 칼 화면 | 흰 단추는 왼쪽, 하는 법은 오른쪽에 둡니다 |
 
+- **손**: 단추와 줄은 높이 44 이상. 스티커는 손가락을 따라 말리고, 조금만 들고 놓으면 도로 붙습니다. 눌러도, 키보드로도 떨어집니다. 움직임 줄이기를 켜면 바로 바뀝니다.
 - **글자**: 읽을 것은 모두 흰 종이(#fbfaf5) 위에 짙은 갈색(#2b1d12)으로, Gothic A1 500과 800으로 적습니다. 골판지에는 크게 찍은 말만 둡니다. 가석 원은 이름과 '다만,' 같은 스티커 말에만 씁니다. 본문 15.5에서 17, 가장 작은 글자 12(폭 350까지만 11.5). 대비는 4.5:1 이상, 큰 글자는 3:1 이상입니다.
 - **색**: 골판지(#cba370), 경고 노랑(#ffce1b), 도장 빨강(#cf2418), 검정(#17130f). 취급 주의 딱지에서 가져왔습니다.
-- **손**: 단추와 줄은 높이 44 이상. 스티커는 손가락을 따라 말리고, 조금만 들고 놓으면 도로 붙습니다. 눌러도, 키보드로도 떨어집니다. 움직임 줄이기를 켜면 바로 바뀝니다.
-- **긋기**: 움직임 센서의 가속도를 두 번 더해 길이를 셈합니다([`lib/stroke.ts`](lib/stroke.ts)). 흰 단추를 누르고 있을 때만 셈해서, 들고 다니거나 내려놓다가 뜯기지 않습니다. 누르기 전에 가만히 있을 때 남는 값을 재어 빼고 떨림도 걸러 내서, 센서가 조금 틀어져 있어도 저절로 갈리지 않고 천천히 그어도 뜯깁니다. 덜 그었으면 그만큼만 갈린 채로 기다립니다. 테이프가 갈리는 소리는 긋는 빠르기를 따르고, 안드로이드에서는 톱니마다 떨립니다. 움직인 값은 화면 안에서만 쓰고 남기지 않습니다.
 - **점선 네모**: 어디서나 '없던 말'이라는 뜻입니다.
+
+**휴대폰으로 긋는 화면.** 움직임 센서의 가속도를 두 번 더해 길이를 셈합니다([`lib/stroke.ts`](lib/stroke.ts)). 흰 단추를 누르고 있을 때만 셈해서, 들고 다니거나 내려놓다가 뜯기지 않습니다. 누르기 전에 가만히 있을 때 남는 값을 재어 빼고 떨림도 걸러 내서, 센서가 조금 틀어져 있어도 저절로 갈리지 않고 천천히 그어도 뜯깁니다. 덜 그었으면 그만큼만 갈린 채로 기다립니다. 테이프가 갈리는 소리는 긋는 빠르기를 따르고, 안드로이드에서는 톱니마다 떨립니다. 움직인 값은 화면 안에서만 쓰고 남기지 않습니다.
+
+| 휴대폰으로 긋는 화면([그림](docs/screens/14-knife.jpg)) | 위 ~ 아래 | 폭 |
+|---|---|---|
+| 비치는 상자와 테이프, 칼날 | 0 ~ 228 | 390 |
+| 그은 만큼 짙어지는 ‘드르륵’ | 261 ~ 331 | 194 |
+| 엄지로 누르고 있는 단추 | 524 ~ 612 | 104 |
+| 하는 법 | 639 ~ 771 | 322 |
+| 닫기 · 긋지 않고 뜯기 | 786 ~ 832 | 322 |
 
 ## 써 보는 순서
 
@@ -126,44 +155,29 @@ npm run phone                # 띄워 둔 화면을 휴대폰 크기로 재어 d
 | 일요일이 지난 뒤 | 첫 화면 머리말이 내 상자에 새로 붙은 말의 수로 바뀝니다. 12월 27일에는 전부터 권하던 제품 64개에 처음 듣는 말 66장이 붙었습니다 |
 | 반품 마감 전날 | 달력에 넣어 둔 알림. 첫 화면 머리말도 가장 가까운 마감 날짜로 바뀝니다 |
 
-## 안 될 때 보이는 것
+## 그 밖에 안 될 때
 
-말은 모두 [`lib/trouble.ts`](lib/trouble.ts)에 있고, 하나씩 일으켜 화면에 나오는지 보는 시험이 [`e2e/trouble.spec.ts`](e2e/trouble.spec.ts), [`mine.spec.ts`](e2e/mine.spec.ts), [`photo.spec.ts`](e2e/photo.spec.ts), [`knife.spec.ts`](e2e/knife.spec.ts)에 있습니다. 아래 그림은 하나씩 정말로 일으켜 놓고 찍은 것입니다.
+[앞에 적은 것](#안-될-때-보이는-것) 말고도 이런 때에 할 말을 정해 두었습니다. 시험은 [`mine.spec.ts`](e2e/mine.spec.ts), [`photo.spec.ts`](e2e/photo.spec.ts), [`knife.spec.ts`](e2e/knife.spec.ts)에 있습니다. 그림은 앞에 적은 것 가운데 넷을 정말로 일으켜 놓고 찍은 것입니다.
 
 <p>
-  <img src="docs/screens/7-slow.jpg" width="24%" alt="물건 목록이 늦을 때 연결이 느리다고 알리는 창">
-  <img src="docs/screens/8-none.jpg" width="24%" alt="찾는 이름이 없을 때 다르게 찾는 법을 알리는 창">
-  <img src="docs/screens/9-offline.jpg" width="24%" alt="인터넷이 끊겼다고 알리는 띠와 기다리는 상자">
-  <img src="docs/screens/10-noproduct.jpg" width="24%" alt="붙여 넣은 글에서 아는 제품을 찾지 못했다고 알리는 창">
+  <img src="docs/screens/7-slow.jpg" width="24%" alt="물건 목록이 늦을 때">
+  <img src="docs/screens/15-lost.jpg" width="24%" alt="고른 상자를 못 가져왔을 때">
+  <img src="docs/screens/8-none.jpg" width="24%" alt="찾는 이름이 없을 때">
+  <img src="docs/screens/9-offline.jpg" width="24%" alt="인터넷이 끊겼을 때">
 </p>
 
 | 언제 | 화면에 나오는 말 | 코드 |
 |---|---|---|
-| 목록이 4초 넘게 안 올 때 | "연결이 느립니다. 조금만 더 기다려 주세요." 20초가 지나면 '다시 가져오기' | `components/useIndex.ts` |
-| 고른 상자가 늦게 올 때 | "이 상자를 가져오는 중입니다." 앞 상자는 흐려져 눌리지 않습니다 | `components/Parcel.tsx` |
-| 인터넷이 끊겼을 때 | "인터넷이 끊겼습니다. 이 화면은 그대로 쓸 수 있습니다." 그사이 고른 상자는 연결되면 저절로 열립니다 | `components/Offline.tsx` |
-| 목록 요청이 오류일 때 | "물건 목록을 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요." | `components/Pickers.tsx` |
-| API 오류로 새 답을 아흐레 넘게 못 받았을 때 | "새로 잰 답을 아직 가져오지 못했습니다. 12월 27일에 잰 답까지만 붙어 있습니다." | `components/Parcel.tsx` |
-| 찾는 이름이 없을 때 | "'김치냉장고'에 맞는 제품이 없습니다. 이름을 줄여 보거나, 아래에서 물건 종류를 고르세요." 그 아래에 반품 마감과 물건 종류를 폅니다 | `components/Pickers.tsx` |
+| 목록에서 누른 줄이 늦을 때 | 그 줄 안에 "가져오는 중", 4초가 지나면 "연결이 느립니다" | `components/Going.tsx` |
+| '받은 답 넣어 보기' 같은 창이 늦을 때 | 4초에 느리다고, 20초에 "여는 데 필요한 것을 받지 못했습니다." 그 뒤에 늦게 와도 저절로 열지 않습니다 | `components/useTool.ts` |
 | 물어본 AI가 권한 적 없는 제품일 때 | "ChatGPT는 권한 기록이 없어 다른 곳의 말만 붙였습니다" | `components/Parcel.tsx` |
-| 붙여 넣은 글에 아는 제품이 없을 때 | "이 글에서 아는 제품 이름을 찾지 못했습니다." 다음에 할 일을 같이 적습니다 | `components/Paste.tsx` |
+| 붙여 넣은 글에 아는 제품이 없을 때([그림](docs/screens/10-noproduct.jpg)) | "이 글에서 아는 제품 이름을 찾지 못했습니다." 다음에 할 일을 같이 적습니다 | `components/Paste.tsx` |
+| 빠진 말을 세지 못했을 때 | "빠진 말이 몇 장인지는 세지 못했습니다. 물건을 누르면 그 상자에 빠진 말만 붙습니다." | `components/Paste.tsx` |
 | 붙여 넣은 답에 빠진 말이 없을 때 | "여섯 곳이 한 말이 받은 답에 모두 있습니다." | `components/Parcel.tsx` |
 | 움직임을 알려 주지 않는 기기이거나, 읽기를 막았을 때 | "이 기기는 움직인 것을 알려 주지 않아 그을 수 없습니다. 아래의 '긋지 않고 뜯기'를 누르세요." 누르고 1.2초 동안 값이 오지 않으면 나오고, 막아 두었으면 바로 나옵니다 | `components/PhoneKnife.tsx` |
 | 열 수 없는 사진일 때 | "이 사진은 열 수 없습니다. 화면을 캡처한 것이나 다른 사진을 골라 주세요." | `components/OnMyBox.tsx` |
-| 새로 붙은 말이 없을 때 | "12월 27일에 잰 답까지 보니 새로 붙은 말은 없습니다." | `components/MyBoxes.tsx` |
+| 내 상자에 새로 붙은 말이 없을 때 | "12월 27일에 잰 답까지 보니 새로 붙은 말은 없습니다." | `components/MyBoxes.tsx` |
 | 복사나 스크립트가 막혔을 때, 화면이 멈췄을 때 | 손으로 복사하는 법, 펴 둔 상자 속, '다시 해 보기' | `components/Inside.tsx`, `app/error.tsx` |
-
-늦는 것과 안 오는 것은 이렇게 가릅니다(`components/useIndex.ts`).
-
-```ts
-const slow = setTimeout(() => setLoad((l) => (l.state === "loading" ? { state: "slow" } : l)), SLOW_MS);  // 4초
-const over = setTimeout(() => stop.abort(), GIVE_UP_MS);                                                // 20초
-fetch("/data/index.json", { signal: stop.signal })
-  .then((r) => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.json() as Promise<IndexFile>;
-  })
-```
 
 ## 화면
 

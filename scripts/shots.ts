@@ -9,7 +9,7 @@ import { chromium, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { addDays } from "../lib/dates.ts";
 import { store } from "../lib/store.ts";
-import { TROUBLE } from "../lib/trouble.ts";
+import { GIVE_UP_MS, TROUBLE } from "../lib/trouble.ts";
 import { ROOT } from "./glyphs.ts";
 
 const big = process.argv.indexOf("--big");
@@ -125,6 +125,21 @@ const offline = async () => {
   await save(page, "9-offline");
 };
 
+/** 고른 상자가 끝내 오지 않을 때 — 정말로 스무 초를 기다린다 */
+const lost = async () => {
+  const page = await open(390, 844, scale);
+  await goods(page);
+  const list = page.getByRole("dialog");
+  await list.getByRole("button", { name: "로봇청소기", exact: true }).click();
+  const first = list.getByRole("listitem").getByRole("button").first();
+  await first.waitFor();
+  await page.route((url) => url.pathname.startsWith("/b/"), () => {}); // 답을 보내지 않는다
+  await first.click();
+  await page.getByText(TROUBLE.boxFail).waitFor({ timeout: GIVE_UP_MS + 5_000 });
+  await rest(page);
+  await save(page, "15-lost");
+};
+
 /** 붙여 넣은 글에서 아는 제품을 찾지 못했을 때 */
 const noProduct = async () => {
   const page = await open(390, 844, scale);
@@ -180,5 +195,5 @@ const foundWide = async () => {
 };
 
 await Promise.all([phone(), wide(), question(), slow(), none()]);
-await Promise.all([offline(), noProduct(), paste(), photo(), knife(), found(), foundWide()]);
+await Promise.all([offline(), lost(), noProduct(), paste(), photo(), knife(), found(), foundWide()]);
 await browser.close();

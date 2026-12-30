@@ -8,7 +8,7 @@ import { TOPICS } from "@/lib/daman/topics";
 import { BIG } from "@/lib/big";
 import type { Look } from "@/lib/looks";
 import { genrank } from "@/lib/site";
-import { bandText, isBlank, pickedText, saidText } from "@/lib/words";
+import { bandText, isBlank, outText, pickedText, saidText } from "@/lib/words";
 import { OutLink, TopicMark } from "./Marks";
 import { createPeeler, type Peeler } from "./peeler";
 import s from "./sticker.module.css";
@@ -93,11 +93,14 @@ interface Props extends Omit<PaperProps, "id" | "name"> {
   band?: string;
   /** 상자를 뜯은 뒤에 새로 나온 말인가 */
   isNew: boolean;
+  /** 가장 새로 잰 주 */
+  week: Day;
 }
 
 /** AI 가 한 말 한 장 */
-export const Sticker = ({ seen, ai, picked, band, isNew, ...paper }: Props) => {
+export const Sticker = ({ seen, ai, picked, band, isNew, week, ...paper }: Props) => {
   const { id, lead, topic } = seen.daman;
+  const out = outText(lead.week, week);
   return (
     <Paper id={id} name={TOPICS[topic].label} {...paper}>
       <p className={s.band}>{band ?? bandText(seen, ai, picked)}</p>
@@ -117,8 +120,8 @@ export const Sticker = ({ seen, ai, picked, band, isNew, ...paper }: Props) => {
       </blockquote>
       <p className={s.source}>
         {saidText(lead.ai, lead.week)}
-        <a href={genrank.question(lead.q)} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1} aria-label="GenRank.com의 그 질문에서 원문 보기">
-          원문
+        <a href={genrank.answers(lead.q)} target="_blank" rel="noopener" tabIndex={paper.live ? undefined : -1} aria-label={out.label}>
+          {out.text}
           <OutLink />
         </a>
       </p>

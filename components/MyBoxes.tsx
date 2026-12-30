@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { BIG } from "@/lib/big";
 import { AI } from "@/lib/daman/ai";
-import { isStale, monthDay } from "@/lib/dates";
+import { type Day, isStale, monthDay } from "@/lib/dates";
+import type { IndexFile } from "@/lib/index-file";
 import { leftUntil, returnDeadline } from "@/lib/law/deadline";
 import { dropSaved } from "@/lib/saved";
 import { TROUBLE } from "@/lib/trouble";
 import { useSaved, useToday, writeSaved } from "./browser";
+import { Going } from "./Going";
 import s from "./my.module.css";
 import p from "./pages.module.css";
 import { Q } from "./Q";
-import { type Load, useIndex } from "./useIndex";
+import type { Load } from "./useFile";
+import { useIndex } from "./useIndex";
 
 /** 새로 붙은 말을 찾아봤나 — 찾는 중인 것과 못 찾은 것과 없는 것은 다르다 */
-const News = ({ load, today, fresh, onAgain }: { load: Load; today: string; fresh: number; onAgain: () => void }) => {
+const News = ({ load, today, fresh, onAgain }: { load: Load<IndexFile>; today: Day; fresh: number; onAgain: () => void }) => {
   if (load.state === "error") {
     return (
       <p className={s.news} role="alert">
@@ -84,6 +87,7 @@ export const MyBoxes = () => {
                     {left.state === "over" ? `반품은 ${monthDay(due.day)}까지였습니다` : left.state === "last" ? "반품은 오늘까지" : `반품은 ${monthDay(due.day)}까지, ${left.days}일 남음`}
                   </span>
                 )}
+                <Going />
                 {fresh > 0 && (
                   <strong className={s.fresh}>
                     {BIG.but}

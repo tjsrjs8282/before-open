@@ -3,7 +3,7 @@
 // 받은 답을 붙여 넣는 종이. 글은 이 기기에서만 읽고, 그 글이 권한 물건마다 빠진 말을 센다.
 
 import { useOffline } from "next/offline";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import type { Box } from "@/lib/daman/box";
 import { type Mine, viewOfMine } from "@/lib/daman/mine";
 import { readMine, SHORT } from "@/lib/daman/read-mine";
@@ -13,6 +13,7 @@ import { sampleAnswer } from "@/lib/words";
 import s from "./pickers.module.css";
 import { Q } from "./Q";
 import { Sheet } from "./Sheet";
+import { useFile } from "./useFile";
 import { useIndex } from "./useIndex";
 
 export interface PasteProps {
@@ -20,25 +21,6 @@ export interface PasteProps {
   onPick: (mine: Mine, slug: string, name: string) => void;
   onClose: () => void;
 }
-
-/** 그 물건의 상자에 붙은 말들 — 못 받으면 세지 않고 붙은 장수만 보여 준다 */
-const useShelf = (goods: string | undefined): Shelf | null => {
-  const [got, setGot] = useState<{ goods: string; shelf: Shelf } | null>(null);
-  useEffect(() => {
-    if (!goods) return;
-    let left = false;
-    fetch(`/data/box/${goods}`)
-      .then((r) => (r.ok ? (r.json() as Promise<Shelf>) : Promise.reject(new Error(String(r.status)))))
-      .then((shelf) => {
-        if (!left) setGot({ goods, shelf });
-      })
-      .catch(() => {});
-    return () => {
-      left = true;
-    };
-  }, [goods]);
-  return got && got.goods === goods ? got.shelf : null;
-};
 
 export const Paste = ({ box, onPick, onClose }: PasteProps) => {
   const [load, again] = useIndex();
@@ -50,7 +32,9 @@ export const Paste = ({ box, onPick, onClose }: PasteProps) => {
   const mine = useMemo(() => (file && typed.length >= SHORT ? readMine(typed, file, box.slug) : undefined), [file, typed, box.slug]);
   const inFile = new Map(file?.boxes.map((b) => [b.s, b]));
   const goods = mine ? inFile.get(mine.products[0]!.slug)?.g : undefined;
-  const shelf = useShelf(goods);
+  // 그 물건의 상자에 붙은 말들 — 못 받으면 세지 않고 붙은 장수만 보여 준다
+  const [stock] = useFile<Shelf>(goods ? `/data/box/${goods}` : null);
+  const shelf = stock.state === "ready" ? stock.file : null;
 
   const paste = async () => {
     try {
@@ -109,6 +93,8 @@ export const Paste = ({ box, onPick, onClose }: PasteProps) => {
               이 답이 권한 물건 {rows.length}개{shelf && missed > 0 && <>에서 빠진 <Q>‘다만’</Q> {missed}장</>}
             </h3>
             <p>{mine.back ? "반품 이야기는 있습니다." : "반품 이야기는 없습니다. 받은 날부터 7일 안에는 돌려보낼 수 있습니다."} 온 물건을 누르세요.</p>
+            {stock.state === "slow" && <p>{TROUBLE.slow}</p>}
+            {stock.state === "error" && <p>{TROUBLE.shelfFail}</p>}
           </>
         )}
       </div>

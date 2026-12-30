@@ -49,6 +49,19 @@
   display: none;
 }
 
+/* 새 답을 오래 못 받았을 때 */
+.stale {
+  width: fit-content;
+  margin: 0 0 20px;
+  padding: 9px 14px 10px;
+  background: var(--black);
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+
 /* 내용이 짧아도 발은 화면 맨 아래에 */
 .shell {
   display: flex;
@@ -384,6 +397,9 @@
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.02em;
+}
+.shelf .going {
+  margin-right: 10px;
 }
 @media (hover: hover) {
   .shelf a:hover {

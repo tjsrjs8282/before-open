@@ -6,7 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { type Browser, chromium, type Page } from "@playwright/test";
 import { LIMITS, measure } from "../e2e/measure.ts";
-import { addDays, dotted } from "../lib/dates.ts";
+import { addDays, type Day, dotted } from "../lib/dates.ts";
 import { store } from "../lib/store.ts";
 import { ROOT } from "./glyphs.ts";
 
@@ -15,6 +15,8 @@ const { facts } = store();
 const week = facts.weeks[0];
 if (!week || facts.sample) throw new Error("진짜 자료로 띄운 뒤에 불러 주세요.");
 const today = addDays(week, 1);
+/** 글머리에 적는 날은 정말로 잰 날이다. 화면 속 오늘은 위의 today 로 못 박는다 */
+const measured = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10) as Day;
 
 const SIZES: [number, number, string][] = [
   [320, 568, "가장 작은 폰"],
@@ -98,7 +100,7 @@ const PLACES: Record<"home" | "knife", [string, string][]> = {
     ["이름과 메뉴", "[data-lid] > header"],
     ["무엇을 하는 곳인지 두 줄", "h1"],
     ["송장: 품명, 물어본 곳, 받은 날, 반품 마감", "[data-lid] > :nth-child(3)"],
-    ["첫 스티커: 그 AI가 안 한 말과 원문 링크", "[data-sticker]"],
+    ["첫 스티커: 그 AI가 안 한 말과 GenRank.com 링크", "[data-sticker]"],
     ["받은 답 넣어 보기 · 문 앞 사진에 붙이기", "[data-lid] > :nth-child(5)"],
     ["다음에 새 말이 붙는 날", 'a[href$="#fresh"]'],
     ["테이프: 밀어서 뜯는 칼, 휴대폰으로 긋기", "[data-tape]"],
@@ -192,7 +194,7 @@ for (const w of worst) if (w.wrong.length > 0) console.log(w.name, w.wrong);
 
 const md = `# 휴대폰에서 잰 값
 
-${dotted(today)}에 운영 빌드를 띄워 놓고 크롬의 휴대폰 화면으로 잰 값입니다. 도구는 [\`scripts/phone.ts\`](../scripts/phone.ts)이고 \`npm run phone\` 으로 다시 잽니다. 실제 기기의 발열이나 손맛은 이것으로 알 수 없습니다.
+${dotted(measured)}에 운영 빌드를 띄워 놓고 크롬의 휴대폰 화면으로 잰 값입니다. 도구는 [\`scripts/phone.ts\`](../scripts/phone.ts)이고 \`npm run phone\` 으로 다시 잽니다. 실제 기기의 발열이나 손맛은 이것으로 알 수 없습니다.
 
 ## 첫 화면에 다 들어오나
 

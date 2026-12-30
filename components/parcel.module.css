@@ -230,6 +230,51 @@
 .wait {
   grid-column: 1 / -1;
 }
+/* 끝내 안 오면 다시 가져올지 그만둘지 고른다 */
+.lost {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 8px;
+  padding: 10px 10px 11px;
+  background: var(--black);
+  color: var(--paper);
+}
+.lost p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+.bill .lost button {
+  display: block;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--paper);
+  background: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.bill .lost p + button {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--black);
+}
+.lost button:focus-visible {
+  outline-color: var(--yellow);
+}
+@media (hover: hover) {
+  .bill .lost button:hover {
+    background: #3a2f24;
+  }
+  .bill .lost p + button:hover {
+    background: #ffe9a3;
+  }
+}
 .board,
 .tape {
   transition: opacity 0.2s;

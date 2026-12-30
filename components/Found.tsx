@@ -6,10 +6,12 @@ import { BIG } from "@/lib/big";
 import { AI, AI_IDS } from "@/lib/daman/ai";
 import { dotted, monthDay } from "@/lib/dates";
 import { atLeast, ofTen, quietOnSearch, silenceOf } from "@/lib/silence";
+import { genrank } from "@/lib/site";
 import { store } from "@/lib/store";
 import { inTen } from "@/lib/words";
 import { Field } from "./Field";
 import s from "./found.module.css";
+import { OutLink } from "./Marks";
 import { Q } from "./Q";
 import { Words } from "./Words";
 
@@ -82,6 +84,12 @@ export const Found = () => {
                     </b>
                     <span>또 권하면서 이 말은 없었습니다</span>
                   </div>
+                  <p>
+                    <a href={genrank.answers(lost.q)} target="_blank" rel="noopener">
+                      GenRank.com에서 이 질문의 답 보기
+                      <OutLink />
+                    </a>
+                  </p>
                 </div>
               )}
               <p>그래서 언제 물었느냐에 따라 듣는 말이 달라집니다. 받은 답을 그대로 붙여 넣으면 그 답에 빠진 말만 골라 드립니다.</p>
@@ -123,7 +131,10 @@ export const Found = () => {
 
         <footer>
           <Link href="/how">무엇을 어떻게 셌나</Link>
-          <Link href="/how#asked">출처: GenRank.com의 질문 {asked.size}개</Link>
+          <a href={genrank.home} target="_blank" rel="noopener">
+            출처: GenRank.com
+          </a>
+          <Link href="/how#asked">읽은 질문 {asked.size}개</Link>
         </footer>
       </div>
     </section>

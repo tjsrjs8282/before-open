@@ -17,7 +17,7 @@ import { putSaved } from "@/lib/saved";
 import { SHOPS } from "@/lib/shops";
 import { genrank } from "@/lib/site";
 import { TROUBLE } from "@/lib/trouble";
-import { alsoText, josa, quietText, returnLetter, sourceText } from "@/lib/words";
+import { alsoText, josa, pastText, quietText, returnLetter, sourceText } from "@/lib/words";
 import { useCanShare, useMedia, useSaved, writeSaved } from "./browser";
 import { Calendar } from "./Calendar";
 import s from "./inside.module.css";
@@ -89,7 +89,7 @@ export const Inside = ({ box, goods, checks, ai, given, quiet, view, day, today,
         <div className={s.side}>
           <Checks box={box} goods={goods} common={checks} />
           {!wide && decide}
-          <Said view={view} ai={ai} given={given !== null} quiet={quiet} />
+          <Said view={view} ai={ai} given={given !== null} quiet={quiet} week={week} />
         </div>
       </div>
     </div>
@@ -115,12 +115,20 @@ const LawSlip = () => (
 
 /** unsaid — 붙여 넣은 답에 반품 이야기가 없었다 */
 const DueDate = ({ box, day, today, unsaid, untold, onDay }: { box: Box; day: Day | null; today: Day | null; unsaid: boolean; untold: number | null; onDay: () => void }) => {
-  const nowhere = untold ? `AI가 제품을 권한 답 ${untold.toLocaleString("ko-KR")}개 어디에도` : "";
+  const nowhere = untold ? (
+    <>
+      AI가 제품을 권한{" "}
+      <Link href="/how#back" className="whole">
+        답 {untold.toLocaleString("ko-KR")}개
+      </Link>{" "}
+      어디에도
+    </>
+  ) : null;
   if (!day || !today) {
     return (
       <section id="due" className={`${s.sheet} ${s.due}`}>
         <h2>돌려보낼 수 있는 날</h2>
-        <p>받은 날부터 7일입니다.{nowhere && ` ${nowhere} 없던 이야기입니다.`} 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
+        <p>받은 날부터 7일입니다.{nowhere && <> {nowhere} 없던 이야기입니다.</>} 받은 날을 고르면 마지막 날을 셈해 드립니다.</p>
         <p className={s.row}>
           <button type="button" className={s.ink} onClick={onDay}>
             받은 날 고르기
@@ -200,7 +208,7 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
   return (
     <section id="checks" className={`${s.sheet} ${s.checks}`}>
       <h2>켜기 전에 볼 것</h2>
-      <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다. 날짜를 누르면 GenRank.com의 그 질문에서 원문을 봅니다.</p>
+      <p>AI들이 {josa(goods.name, "을", "를")} 권하면서 확인하라고 한 것입니다. 날짜를 누르면 GenRank.com의 그 질문으로 갑니다.</p>
       <ul>
         {all.map((c) => (
           <li key={`${c.ai}${c.quote}`}>
@@ -211,7 +219,7 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
                 <Words>{c.quote}</Words>”
               </span>
             </label>
-            <Out href={genrank.question(c.q)}>{sourceText(c.ai, c.week)}</Out>
+            <Out href={genrank.answers(c.q)}>{sourceText(c.ai, c.week)}</Out>
           </li>
         ))}
       </ul>
@@ -219,9 +227,10 @@ const Checks = ({ box, goods, common }: { box: Box; goods: { name: string }; com
   );
 };
 
-const Said = ({ view, ai, given, quiet }: { view: View; ai: AiId | null; given: boolean; quiet: Quiet | null }) => {
+const Said = ({ view, ai, given, quiet, week }: { view: View; ai: AiId | null; given: boolean; quiet: Quiet | null; week: Day }) => {
   const rows: Seen[] = [...view.stickers, ...view.heard];
   if (rows.length === 0 && !quiet) return null;
+  const past = pastText(rows.flatMap((seen) => [seen.daman.lead, ...seen.daman.others].map((o) => o.week)), week);
   return (
     <section className={`${s.sheet} ${s.said}`}>
       <h2>{rows.length > 0 ? `붙어 있던 말 ${rows.length}가지` : "붙어 있던 빈칸"}</h2>
@@ -245,7 +254,7 @@ const Said = ({ view, ai, given, quiet }: { view: View; ai: AiId | null; given: 
               </p>
               <p className={s.who}>
                 {[seen.daman.lead, ...seen.daman.others.filter((o) => o.ai !== seen.daman.lead.ai)].map((o) => (
-                  <Out key={o.ai} href={genrank.question(o.q)}>
+                  <Out key={o.ai} href={genrank.answers(o.q)}>
                     {sourceText(o.ai, o.week)}
                   </Out>
                 ))}
@@ -256,7 +265,9 @@ const Said = ({ view, ai, given, quiet }: { view: View; ai: AiId | null; given: 
           </li>
         ))}
       </ul>
-      <p className={s.note}>AI가 한 말을 글자 그대로 옮겼습니다. 틀릴 수 있고, 제품이 나쁘다는 뜻이 아닙니다.</p>
+      <p className={s.note}>
+        AI가 한 말을 글자 그대로 옮겼습니다. 틀릴 수 있고, 제품이 나쁘다는 뜻이 아닙니다.{past && ` ${past}`}
+      </p>
     </section>
   );
 };

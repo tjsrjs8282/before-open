@@ -1,7 +1,7 @@
 // 받은 답 넣어 보기 — 붙여 넣은 글에서 온 물건을 찾고, 그 글에 빠진 말만 붙는지.
 
-import { expect, type Page, test } from "@playwright/test";
-import { TROUBLE } from "../lib/trouble";
+import { expect, type Page, type Route, test } from "@playwright/test";
+import { GIVE_UP_MS, SLOW_MS, TROUBLE } from "../lib/trouble";
 import { at, cut, inside, LEAD, lid, live, LONG, on, stickers } from "./help";
 
 const ANSWER = `로봇청소기를 찾으신다면 견본전자 클린봇 R10 Ultra를 추천합니다.
@@ -133,8 +133,26 @@ test.describe("안 될 때", () => {
     await page.goto("/");
     await openSheet(page);
     await put(page, ANSWER);
+    await expect(sheet(page).getByRole("status")).toContainText(TROUBLE.shelfFail);
     await sheet(page).getByRole("button", { name: /^견본전자 클린봇 R10 Ultra\s*6장$/ }).click();
     await expect(stickers(page)).toHaveCount(4);
+  });
+
+  test("화면 조각이 늦으면 느리다고 하고, 끝내 안 오면 다시 누르게 한다", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-24T10:00:00+09:00") });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const held: Route[] = [];
+    await page.route("**/_next/static/**", (route) => void held.push(route));
+    await page.getByRole("button", { name: "받은 답 넣어 보기" }).click();
+    await expect(lid(page).getByText(TROUBLE.toolWait)).toBeVisible();
+    await page.clock.fastForward(SLOW_MS + 100);
+    await expect(lid(page).getByText(TROUBLE.slow)).toBeVisible();
+    await page.clock.fastForward(GIVE_UP_MS);
+    await expect(lid(page).getByText(TROUBLE.toolFail)).toBeVisible();
+    // 그만둔 뒤에 늦게 와도 창이 불쑥 뜨지 않는다
+    await Promise.all(held.splice(0).map((r) => r.continue()));
+    await page.waitForTimeout(400);
+    await expect(sheet(page)).toHaveCount(0);
   });
 
   test("화면 조각을 못 받으면 말하고, 다시 누르면 열린다", async ({ page }) => {

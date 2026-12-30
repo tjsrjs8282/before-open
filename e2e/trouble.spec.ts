@@ -4,6 +4,7 @@ import { expect, type Page, type Route, test } from "@playwright/test";
 import { AI } from "../lib/daman/ai";
 import { GIVE_UP_MS, SLOW_MS, TROUBLE } from "../lib/trouble";
 import { at, cut, inside, LEAD, lid, live, on, stickers } from "./help";
+import { LIMITS, measure } from "./measure";
 
 const OTHER = /보기가전 스톰 V7/;
 const pick = (page: Page) => page.getByRole("dialog", { name: "무엇이 왔나요?" });
@@ -121,6 +122,33 @@ test.describe("다음 상자", () => {
     await expect(lid(page).getByText(TROUBLE.slow)).toHaveCount(0);
   });
 
+  test("끝내 안 오면 기다리게 두지 않고, 그만두거나 다시 가져오게 한다", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-24T10:00:00+09:00") });
+    await page.goto("/");
+    const box = hold();
+    // 화면을 옮기며 받는 것만 붙든다. 새로 여는 것은 보낸다
+    await page.route((url) => url.pathname.startsWith("/b/"), (route) => (route.request().isNavigationRequest() ? route.continue() : box.route(route)));
+    await openPicker(page);
+    await choose(page);
+    await page.clock.fastForward(GIVE_UP_MS + 500);
+    const told = lid(page).getByRole("alert");
+    await expect(told).toContainText(TROUBLE.boxFail);
+    const { small, faint, tiny, over } = await page.evaluate(measure, LIMITS);
+    expect([small, faint, tiny, over]).toEqual([[], [], [], 0]);
+    // 그만두면 보던 상자가 그대로 돌아온다
+    await told.getByRole("button", { name: TROUBLE.boxStay }).click();
+    await expect(told).toHaveCount(0);
+    await expect(lid(page).getByRole("button", { name: /품명/ })).toContainText("견본전자 클린봇 R10 Ultra");
+    await expect(lid(page).locator("[data-tape]")).not.toHaveAttribute("inert", "");
+    // 다시 골라 또 안 오면, 다시 가져오기로 새로 받는다
+    await openPicker(page);
+    await choose(page);
+    await page.clock.fastForward(GIVE_UP_MS + 500);
+    await told.getByRole("button", { name: TROUBLE.boxAgain }).click();
+    await expect(page).toHaveURL(/%EC%8A%A4%ED%86%B0-v7/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("보기가전 스톰 V7");
+  });
+
   test("인터넷이 끊긴 채 골라도 화면을 잃지 않고, 연결되면 저절로 열린다", async ({ page, context }) => {
     await on(page, "2026-12-24");
     await page.goto("/", { waitUntil: "networkidle" });
@@ -156,6 +184,29 @@ test("새 답을 아흐레 넘게 못 받아 왔으면 어디까지 본 것인�
   await expect(page.getByText(TROUBLE.stale("2026-12-20"))).toBeVisible();
   await page.goto("/my");
   await expect(page.getByText(TROUBLE.newsStale("2026-12-20"))).toBeVisible();
+  // 검색에서 바로 들어오는 화면에도 한 번씩만
+  for (const path of ["/k", "/k/robot-vacuum", "/q/home-vacuums-best-robot-vacuum", "/how"]) {
+    await page.goto(path);
+    await expect(page.getByText(TROUBLE.stale("2026-12-20"))).toHaveCount(1);
+  }
+  await on(page, "2026-12-24");
+  await page.goto("/k");
+  await expect(page.getByText(TROUBLE.stale("2026-12-20"))).toHaveCount(0);
+});
+
+test("목록에서 누른 줄이 늦게 오면 그 줄에 가져오는 중이라고, 더 늦으면 느리다고 적는다", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-24T10:00:00+09:00") });
+  const box = hold();
+  await page.route((url) => url.pathname.startsWith("/b/") || url.pathname.startsWith("/k/"), box.route);
+  await page.goto("/k");
+  const row = page.getByRole("main").getByRole("link", { name: /^로봇청소기/ });
+  await row.click();
+  await page.clock.fastForward(500);
+  await expect(row).toContainText(TROUBLE.rowWait);
+  await page.clock.fastForward(SLOW_MS);
+  await expect(row).toContainText(TROUBLE.rowSlow);
+  await box.release();
+  await expect(page).toHaveURL("/k/robot-vacuum");
 });
 
 test("물어본 곳이 권한 적 없는 제품이면 다른 곳의 말만 붙였다고 적는다", async ({ page }) => {

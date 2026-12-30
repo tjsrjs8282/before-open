@@ -13,7 +13,7 @@ import { monthDay } from "@/lib/dates";
 import { goodsByKey } from "@/lib/goods";
 import { genrank, shareCard, SITE } from "@/lib/site";
 import { store } from "@/lib/store";
-import { josa, pickedText, sourceText } from "@/lib/words";
+import { josa, pastText, pickedText, sourceText } from "@/lib/words";
 
 /** 누가 권했나 — 셋부터는 수로 */
 const pickedBy = (box: Box): string => {
@@ -55,6 +55,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
   const mine = kind.boxes.map((slug) => boxes.get(slug)!);
   const quiet = kind.quiet.map((slug) => boxes.get(slug)!);
   const common = [...kind.damans.map((d) => d.lead), ...kind.checks];
+  const past = facts.weeks[0] ? pastText(common.map((c) => c.week), facts.weeks[0]) : "";
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -86,6 +87,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
                   <span>
                     <b>{b.name}</b>
                     <small>{pickedBy(b)} 권함</small>
+                    <Going />
                   </span>
                   <span className={s.minis} role="img" aria-label={`스티커 ${b.damans.length}장`}>
                     {b.damans.slice(0, 8).map((d) => (
@@ -139,7 +141,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
         <section className={`${s.part} ${s.split}`}>
           <div>
             <h2>어느 {josa(goods.name, "이든", "든")} 뜯기 전에 볼 것</h2>
-            <p>제품을 가리지 않고 AI들이 붙인 말입니다. 목록에 없는 제품이 왔을 때도 봅니다.</p>
+            <p>제품을 가리지 않고 AI들이 붙인 말입니다. 목록에 없는 제품이 왔을 때도 봅니다.{past && ` ${past}`}</p>
           </div>
           <ul className={`${s.quotes} ${s.paper}`}>
             {common.map((c) => (
@@ -148,7 +150,7 @@ const KindPage = async ({ params }: PageProps<"/k/[key]">) => {
                   “{c.cut ? "… " : ""}
                   {c.quote}”
                 </b>
-                <a href={genrank.question(c.q)} target="_blank" rel="noopener">
+                <a href={genrank.answers(c.q)} target="_blank" rel="noopener">
                   {sourceText(c.ai, c.week)}
                 </a>
               </li>

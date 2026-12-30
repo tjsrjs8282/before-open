@@ -14,8 +14,10 @@ export const REPO = "https://github.com/tjsrjs8282/before-open";
 
 const GENRANK = "https://www.genrank.com/ko-kr";
 export const genrank = {
-  home: "https://www.genrank.com",
+  home: GENRANK,
   question: (slug: string) => `${GENRANK}/q/${encodeURIComponent(slug)}`,
+  /** 그 질문에 AI 마다 답한 글이 있는 자리. 질문 화면의 맨 위는 순위표라 답까지 한참 내려가야 한다 */
+  answers: (slug: string) => `${GENRANK}/q/${encodeURIComponent(slug)}#model-answers`,
   entity: (slug: string) => `${GENRANK}/e/${encodeURIComponent(slug)}`,
 };
 

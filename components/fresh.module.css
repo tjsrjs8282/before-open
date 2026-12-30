@@ -41,41 +41,40 @@
   display: none;
 }
 
-.in a {
+/* 한 장에 갈 곳이 둘 — 말은 그 상자로, 맨 아랫줄은 GenRank.com 의 그 질문으로 */
+.in li {
   --stock: #ffce1b;
   --text: var(--black);
   --band-bg: var(--black);
   --band-text: #ffce1b;
   display: flex;
   flex-direction: column;
-  height: 100%;
   border-radius: 9px;
   background: var(--stock);
   color: var(--text);
   box-shadow: 0 1px 0 rgb(60 35 10 / 0.45), 0 4px 10px rgb(60 35 10 / 0.28);
-  text-decoration: none;
   overflow: hidden;
 }
-.in a[data-tone="white"] {
+.in li[data-tone="white"] {
   --stock: #fdfcf8;
   --band-bg: var(--red);
   --band-text: #fff;
   border-radius: 2px;
 }
-.in a[data-tone="orange"] {
+.in li[data-tone="orange"] {
   --stock: #ff7a1f;
   --band-bg: #fffdf5;
   --band-text: var(--black);
   border-radius: 3px;
 }
-.in a[data-tone="black"] {
+.in li[data-tone="black"] {
   --stock: #1a1611;
   --text: #fff7e2;
   --band-bg: #ffce1b;
   --band-text: var(--black);
   border-radius: 4px;
 }
-.in a[data-tone="red"] {
+.in li[data-tone="red"] {
   --stock: #cf2418;
   --text: #fff;
   --band-bg: #fff;
@@ -91,9 +90,15 @@
   line-height: 1.3;
   letter-spacing: -0.035em;
 }
-.in li span {
+.in a:first-child {
   flex: 1;
-  padding: 12px 14px 5px;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.in li span {
+  padding: 12px 14px 3px;
   font-size: 18px;
   font-weight: 800;
   line-height: 1.45;
@@ -101,10 +106,24 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.in small {
-  padding: 0 14px 12px;
+.in li i {
+  padding: 2px 14px 0;
+}
+.in a + a {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0 14px 2px;
+  color: inherit;
   font-size: 14px;
   letter-spacing: -0.02em;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.in a + a svg {
+  width: 11px;
+  height: 11px;
 }
 @media (hover: hover) {
   .in a:hover span {
@@ -123,7 +142,7 @@
     gap: 18px;
   }
   .in li:nth-child(n + 5) {
-    display: block;
+    display: flex;
   }
 }
 @media (min-width: 1180px) {
@@ -142,11 +161,14 @@
     font-size: 17px;
   }
   .in li span {
-    padding: 14px 18px 6px;
+    padding: 14px 18px 4px;
     font-size: 20px;
   }
-  .in small {
-    padding: 0 18px 14px;
+  .in li i {
+    padding-inline: 18px;
+  }
+  .in a + a {
+    padding: 0 18px 4px;
     font-size: 15px;
   }
 }

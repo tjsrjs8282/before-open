@@ -13,7 +13,7 @@ import { LAW, LAW_CHECKED } from "@/lib/law/articles";
 import { atLeast, ofTen, quietOnSearch, silenceOf } from "@/lib/silence";
 import { genrank, REPO, shareCard } from "@/lib/site";
 import { droppedCount, store } from "@/lib/store";
-import { inTen, sourceText } from "@/lib/words";
+import { inTen, pastText, sourceText } from "@/lib/words";
 
 const about = "AI 여섯 곳의 답에서 ‘다만’과 반품 이야기를 골라내는 규칙, 센 숫자와 그 문장, 반품 날짜를 셈하는 법, 그리고 이 숫자가 말하지 않는 것.";
 export const metadata: Metadata = {
@@ -39,12 +39,12 @@ const Finding = ({ id, fact, children }: { id?: string; fact: ReactNode; childre
   </section>
 );
 
-/** 돌려보내는 이야기를 꺼낸 답의 그 문장과, 원문이 있는 곳 */
+/** 돌려보내는 이야기를 꺼낸 답의 그 문장과, 물어본 질문이 있는 곳 */
 const Told = ({ list }: { list: readonly Told[] }) => (
   <ul className={s.told}>
     {list.map((t) => (
       <li key={t.n}>
-        <a href={genrank.question(t.q)} target="_blank" rel="noopener">
+        <a href={genrank.answers(t.q)} target="_blank" rel="noopener">
           <b>“{t.quote}”</b>
           <span>
             {sourceText(t.ai, t.week)}, {goodsOf(t.q)?.name}
@@ -66,13 +66,18 @@ const How = () => {
   const places = silenceOf(facts);
   const search = quietOnSearch(places);
   const dropped = droppedCount();
+  const past = last ? pastText([...told, ...forgot].map((t) => t.week), last) : "";
   return (
     <Shell here="how">
       <h1 className={s.name}>무엇을 어떻게 셌나</h1>
       <p className={s.lede}>
         {first && last && first !== last ? `${dotted(first)}부터 ${dotted(last)}까지 ${facts.weeks.length}주` : last ? `${dotted(last)}에 잰 한 주` : ""} 동안 AI {AI_IDS.length}곳이 물건을 권한 답 {n(facts.answers)}개를 읽었습니다.{" "}
+        <a className="whole" href={genrank.home} target="_blank" rel="noopener">
+          출처: GenRank.com
+        </a>
+        ,{" "}
         <a className="whole" href="#asked">
-          출처: GenRank.com의 질문 {asked.size}개
+          읽은 질문 {asked.size}개
         </a>
       </p>
 
@@ -95,6 +100,7 @@ const How = () => {
               {monthDay(READ.until)}에 잰 답까지는 건진 문장 {READ.lines}개를 모두 Claude로 하나씩 읽었습니다. 법이 정한 7일을 적은 것은 없었고, 며칠인지 적은 것은 모두 회사가 따로 주는 {READ.from}일에서 {READ.to}일짜리 체험이나 무료 반품 이야기였습니다.
             </p>
           )}
+          <p>문장을 누르면 GenRank.com의 그 질문으로 갑니다.{past && ` ${past}`}</p>
           {days.length > 0 && (
             <details className={s.more}>
               <summary>며칠인지까지 적은 답 {n(days.length)}개</summary>
@@ -130,7 +136,7 @@ const How = () => {
                 {forgot.map((f) => (
                   <li key={f.slug}>
                     <b>“{f.quote}”</b>
-                    <a href={genrank.question(f.q)} target="_blank" rel="noopener">
+                    <a href={genrank.answers(f.q)} target="_blank" rel="noopener">
                       {sourceText(f.ai, f.week)}
                     </a>
                     . {monthDay(f.next)}에도 {boxes.has(f.slug) ? <Link href={`/b/${encodeURIComponent(f.slug)}?ai=${f.ai}`}>{f.name}</Link> : f.name}, 이 말은 없었습니다.
@@ -284,7 +290,7 @@ const How = () => {
                 <ul className={s.asks}>
                   {list.map((q) => (
                     <li key={q.slug}>
-                      <a href={genrank.question(q.slug)} target="_blank" rel="noopener">
+                      <a href={genrank.answers(q.slug)} target="_blank" rel="noopener">
                         {q.text}
                         <OutLink />
                       </a>

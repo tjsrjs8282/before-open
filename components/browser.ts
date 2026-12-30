@@ -141,8 +141,8 @@ export const useMedia = (query: string): boolean =>
     () => false,
   );
 
-/** on 이 된 지 ms 가 지났나 — 금방 끝나는 일까지 알리지 않으려고 */
-export const useLate = (on: boolean, ms: number): boolean => {
+/** on 이 된 지 ms 가 지났나 — 금방 끝나는 일까지 알리지 않으려고. turn 이 바뀌면 처음부터 다시 잰다 */
+export const useLate = (on: boolean, ms: number, turn = 0): boolean => {
   const [late, setLate] = useState(false);
   useEffect(() => {
     if (!on) return;
@@ -151,7 +151,7 @@ export const useLate = (on: boolean, ms: number): boolean => {
       clearTimeout(timer);
       setLate(false);
     };
-  }, [on, ms]);
+  }, [on, ms, turn]);
   return on && late;
 };
 

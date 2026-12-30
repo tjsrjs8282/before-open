@@ -48,6 +48,16 @@ export const sourceText = (ai: AiId, week: Day): string => `${AI[ai].name}, ${mo
 /** 스티커 아랫줄 — 띠에 적힌 '안 한 말'을 누가 언제 했는지 */
 export const saidText = (ai: AiId, week: Day): string => `${AI[ai].name}${AI[ai].subject} ${monthDay(week)}에 한 말`;
 
+/** 그 옆의 링크. GenRank.com 의 질문 화면에는 가장 새로 잰 답만 있다. 그 전에 한 말에 '원문' 이라고 적으면 눌러도 그 말이 없다 */
+export const outText = (said: Day, last: Day): { text: string; label: string } =>
+  said === last
+    ? { text: "원문", label: "GenRank.com의 그 질문에서 원문 보기" }
+    : { text: "그 질문", label: `GenRank.com의 그 질문 보기. ${monthDay(last)}에 잰 답이 있습니다` };
+
+/** 인용이 여럿 있는 화면에 한 번 적는다 — 모두 가장 새로 잰 답이면 적을 것이 없다 */
+export const pastText = (said: readonly Day[], last: Day): string =>
+  said.some((week) => week !== last) ? `GenRank.com에는 ${monthDay(last)}에 잰 답만 펴져 있어, 그 전에 한 말은 보이지 않을 수 있습니다.` : "";
+
 /** 받은 답이 없는 사람이 눌러 보는 보기 글. AI 의 답이 아니라 손으로 쓴 것이고, 제품을 두고 지어낸 말은 넣지 않는다 */
 export const sampleAnswer = (product: string): string => `[보기 글입니다. AI가 쓴 답이 아닙니다]\n\n${josa(product, "을", "를")} 추천합니다.\n가격은 파는 곳마다 다르니 사기 전에 확인하세요.`;
 

@@ -14,7 +14,7 @@ import { type Day, daysBetween, isDay, isStale, monthDay, monthDayWeek } from "@
 import { returnDeadline } from "@/lib/law/deadline";
 import { LOOKS } from "@/lib/looks";
 import { putSaved } from "@/lib/saved";
-import { SLOW_MS, SOON_MS, TROUBLE } from "@/lib/trouble";
+import { GIVE_UP_MS, SLOW_MS, SOON_MS, TROUBLE } from "@/lib/trouble";
 import { bandText } from "@/lib/words";
 import { openBox, setSearch, shutBox, useGiven, useLate, useMedia, useOpened, useSaved, useSearch, useToday, writeGiven, writeSaved } from "./browser";
 import { openFlaps } from "./flaps";
@@ -90,15 +90,21 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
   // 다른 상자를 고르면 그 상자가 올 때까지 — 송장의 이름부터 바꾸고, 지금 붙은 스티커는 흐려 둔다
   const router = useRouter();
   const [moving, startMove] = useTransition();
-  const [next, setNext] = useState("");
-  const waiting = useLate(moving, SOON_MS);
-  const slow = useLate(moving, SLOW_MS);
+  const [next, setNext] = useState({ path: "", name: "", turn: 0 });
   const off = useOffline();
+  const waiting = useLate(moving, SOON_MS, next.turn);
+  // 끊긴 동안은 세지 않는다. 연결되면 저절로 이어서 가져온다
+  const slow = useLate(moving && !off, SLOW_MS, next.turn);
+  const lost = useLate(moving && !off, GIVE_UP_MS, next.turn);
   const go = (path: string, name: string) => {
     setPicker(null);
-    setNext(name);
+    setNext((now) => ({ path, name, turn: now.turn + 1 }));
     startMove(() => router.push(path));
   };
+  /** 기다리던 것을 버리고 새로 받는다 */
+  const again = () => window.location.assign(new URL(next.path, window.location.href));
+  /** 지금 주소를 다시 적으면 기다리던 이동이 취소되고 보던 상자가 그대로 남는다 */
+  const stay = () => window.history.replaceState(null, "", window.location.href);
 
   const kept = saved?.find((b) => b.slug === box.slug);
   const askedAi = query.get("ai");
@@ -166,7 +172,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
   const bandOf = (seen: Seen) => band ?? bandText(seen, ai, view.picked);
   const dayText = !day || !today ? "날짜 고르기" : day === today ? "오늘" : daysBetween(day, today) === 1 ? "어제" : monthDay(day);
   const Name = home ? "div" : "h1";
-  const name = waiting ? next : box.name;
+  const name = waiting ? next.name : box.name;
 
   return (
     <main id="main" className={s.world}>
@@ -237,8 +243,19 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
             </p>
           )}
           <div className={s.wait} role="status">
-            {waiting && <p className={s.stale}>{off ? TROUBLE.offlineBox : slow ? TROUBLE.slow : TROUBLE.boxWait}</p>}
+            {waiting && !lost && <p className={s.stale}>{off ? TROUBLE.offlineBox : slow ? TROUBLE.slow : TROUBLE.boxWait}</p>}
           </div>
+          {lost && (
+            <div className={s.lost} role="alert">
+              <p>{TROUBLE.boxFail}</p>
+              <button type="button" onClick={again}>
+                {TROUBLE.boxAgain}
+              </button>
+              <button type="button" onClick={stay}>
+                {TROUBLE.boxStay}
+              </button>
+            </div>
+          )}
         </div>
 
         <div className={s.board} inert={waiting}>
@@ -284,7 +301,7 @@ export const Parcel = ({ box, source, goods, common, checks, ai: first, week, ne
           <button type="button" onClick={photo.open} onPointerEnter={photo.warm} aria-haspopup="dialog">
             문 앞 사진에 붙이기
           </button>
-          <p role="status">{tool === "fail" ? TROUBLE.toolFail : tool === "wait" ? TROUBLE.toolWait : ""}</p>
+          <p role="status">{tool === "fail" ? TROUBLE.toolFail : tool === "slow" ? TROUBLE.slow : tool === "wait" ? TROUBLE.toolWait : ""}</p>
         </div>
         <div className={s.care}>
           <CareMarks className={s.marks} />
@@ -429,7 +446,7 @@ const Stickers = ({ given, all, left, ai, picked, band, since, week, source, wid
             {label.quiet ? (
               <BlankSticker quiet={label.quiet} week={week} source={source} {...paper} />
             ) : (
-              <Sticker seen={label.seen} ai={ai} picked={picked} band={band} isNew={isNew(label.seen.daman, since)} {...paper} />
+              <Sticker seen={label.seen} ai={ai} picked={picked} band={band} isNew={isNew(label.seen.daman, since)} week={week} {...paper} />
             )}
           </div>
         );

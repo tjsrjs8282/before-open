@@ -4,10 +4,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BIG } from "@/lib/big";
 import { monthDay } from "@/lib/dates";
-import { REPO } from "@/lib/site";
+import { genrank, REPO } from "@/lib/site";
 import { store } from "@/lib/store";
 import { goodsByKey } from "@/lib/goods";
 import s from "./pages.module.css";
+import { Stale } from "./Stale";
 
 export const Shell = ({ children, here }: { children: ReactNode; here?: "list" | "my" | "how" }) => (
   <div className={s.shell}>
@@ -25,6 +26,8 @@ export const Shell = ({ children, here }: { children: ReactNode; here?: "list" |
       </nav>
     </header>
     <main id="main" className={s.main}>
+      {/* 내 상자는 어디까지 보고 알려 주는지를 따로 적는다 */}
+      {(here === "list" || here === "how") && <Stale week={store().facts.weeks[0]} />}
       {children}
     </main>
     <Foot />
@@ -52,7 +55,7 @@ export const Foot = ({ wide = false }: { wide?: boolean }) => {
           <Link href="/k">{kinds.size}가지 모두 보기</Link>
         </p>
         <p>
-          AI들이 한 말은 {facts.weeks[0] ? `${monthDay(facts.weeks[0])}까지 ` : ""}잰 답에서 글자 그대로 옮겼습니다. <Link href="/how#asked">출처: GenRank.com의 질문 {asked.size}개</Link>. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
+          AI들이 한 말은 {facts.weeks[0] ? `${monthDay(facts.weeks[0])}까지 ` : ""}잰 답에서 글자 그대로 옮겼습니다. <a href={genrank.home} target="_blank" rel="noopener">출처: GenRank.com</a>, <Link href="/how#asked">읽은 질문 {asked.size}개</Link>. 인용은 AI가 한 말이고 이 서비스의 의견이 아니며, 제품의 품질을 매긴 것도 아닙니다.
         </p>
         <p className={s.links}>
           <Link href="/how">무엇을 어떻게 셌나</Link>

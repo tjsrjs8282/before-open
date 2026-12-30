@@ -95,12 +95,15 @@ test("첫 화면 아래에 세어 보고 안 것과 그 근거가 있다", async
   await page.goBack();
   // 지난주에 한 말이 이번 주에 없던 제품은 그 상자로 이어진다
   await expect(found.getByRole("link", { name: "가나다 뷰 27Q" })).toHaveAttribute("href", /ai=chatgpt$/);
+  // 그 말이 정말 없는지 GenRank.com 의 그 질문에서 바로 볼 수 있다
+  await expect(found.getByRole("link", { name: "GenRank.com에서 이 질문의 답 보기" })).toHaveAttribute("href", /^https:\/\/www\.genrank\.com\/ko-kr\/q\/[^/]+#model-answers$/);
+  await expect(found.getByRole("link", { name: "출처: GenRank.com" })).toHaveAttribute("href", "https://www.genrank.com/ko-kr");
   // 모아서 센 숫자의 출처는 읽은 질문들을 하나씩 이어 둔 곳으로 간다
-  await found.getByRole("link", { name: /^출처: GenRank\.com의 질문 \d+개$/ }).click();
+  await found.getByRole("link", { name: /^읽은 질문 \d+개$/ }).click();
   await expect(page).toHaveURL(/\/how#asked$/);
   const read = page.locator("#asked");
   await expect(read.getByRole("heading", { level: 2 })).toHaveText(/^읽은 질문 \d+개$/);
   await read.locator("summary").first().click();
-  await expect(read.getByRole("link", { name: "물걸레까지 되는 올인원 로봇청소기 추천해 줘" })).toHaveAttribute("href", "https://www.genrank.com/ko-kr/q/home-vacuums-best-robot-vacuum");
+  await expect(read.getByRole("link", { name: "물걸레까지 되는 올인원 로봇청소기 추천해 줘" })).toHaveAttribute("href", "https://www.genrank.com/ko-kr/q/home-vacuums-best-robot-vacuum#model-answers");
   expect(await read.locator("a").count()).toBe(Number((await read.getByRole("heading", { level: 2 }).textContent())!.match(/\d+/)![0]));
 });
